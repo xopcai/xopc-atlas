@@ -107,3 +107,16 @@ test('the model turn fixture uses a real tool and keeps only paired model histor
   assert.equal(tool.name, 'read_file');
   assert(tool.parameters.required.includes('path'));
 });
+
+test('Skill lesson exercises real source precedence, visibility, catalog, and on-demand reads', () => {
+  const sample = data.skillLoading;
+  assert.equal(sample.untrusted.origin, 'xopc-global');
+  assert.equal(sample.trusted.origin, 'agents-workspace');
+  assert(sample.trusted.priority > sample.untrusted.priority);
+  assert.equal(sample.catalogLocation, 'stable-prefix');
+  assert(sample.catalog.includes('<available_skills>'));
+  assert(sample.catalog.includes(sample.skill));
+  assert(!sample.catalog.includes('Verify the two monthly totals'));
+  assert.equal(sample.denial, 'skill_agent_denied');
+  assert(sample.markdown.includes('Verify the two monthly totals'));
+});

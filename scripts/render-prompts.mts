@@ -3,6 +3,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import { renderSkillLoading } from './render-skill-loading.mts';
+
 const root = process.argv[2];
 assert(root);
 const load = (path: string) => import(pathToFileURL(join(root, 'src', path)).href);
@@ -120,6 +122,7 @@ try {
   const stable = (prompt: string) => prompt.replaceAll(personal, 'personal-<fixture>');
   console.log(JSON.stringify({
     modelTurn: { rows, first, continued, tool },
+    skillLoading: await renderSkillLoading(root, isolatedWorkspace),
     variants: variants.map(({ prompt, ...variant }) => ({ ...variant, prompt: stable(prompt) })),
     cache: { stablePrefix: stable(a.stablePrefix), dynamicBefore: stable(a.dynamicSuffix), dynamicAfter: stable(b.dynamicSuffix) },
   }));

@@ -79,7 +79,7 @@ export const coreLessons = {
       ['授权属于宿主判断', '提示词能解释如何请求确认。实际动作必须通过运行时的权限检查，工具成功回应后才有动作结果。', 'trustPolicy'],
     ],
     exercise: ['观察工具策略和信任级别如何限制同一动作', '对照执行工具过滤与信任级别测试。把“模型建议调用”和“已授权执行”画成两个动作，再找回执产生的位置。', 'trustTest', 'pnpm exec vitest run src/user-context/__tests__/trust-policy.test.ts'],
-    related: ['product-search', 'model-turn', 'connections', 'devices', 'delivery'],
+    related: ['skill-loading', 'product-search', 'model-turn', 'connections', 'devices', 'delivery'],
   },
   'memory-context': {
     tag: '上下文与记忆',

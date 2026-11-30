@@ -97,7 +97,7 @@ try {
     removed: old?.variants.filter(item => !variants.some(variant => variant.id === item.id)).map(item => item.id) ?? [],
   };
   const data = {
-    revision, date, repository, variants, delta, modelTurn: generated.modelTurn,
+    revision, date, repository, variants, delta, modelTurn: generated.modelTurn, skillLoading: generated.skillLoading,
     sources: Object.fromEntries(Object.entries(sourceIndex).map(([name, args]) => [name, getSource(...args)])),
     cache: {
       ...generated.cache,

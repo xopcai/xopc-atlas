@@ -122,7 +122,7 @@ export const pages = {
     title: 'System Prompt 图谱',
     description: '对照 xopc 当前运行时样本、双语历史图谱和实际构建源码。',
     content: `${header('System Prompt', '系统指令怎么组成', '从 Agent 角色与档案出发，看每段文字为什么进入请求。展开源码，再读渲染后的中英对照。')}
-    <div class="chapter-links"><a class="button primary" href="./prompt-reference.html">打开完整中英双语图谱</a>${more('model-turn', '查看模型请求全貌')}${more('kv-cache', '了解 KV Cache')}${more('product-search', '查看 Ada 如何查找对象')}</div>
+    <div class="chapter-links"><a class="button primary" href="./prompt-reference.html">打开完整中英双语图谱</a>${more('model-turn', '查看模型请求全貌')}${more('skill-loading', '查看 Skill 如何加载')}${more('kv-cache', '了解 KV Cache')}${more('product-search', '查看 Ada 如何查找对象')}</div>
     <section class="section">${sectionHead('组装路径', '从角色到最终指令')}
     <div class="build-rail">
       <article><h3>确定角色</h3><p>会话和运行场景确定个人对话、执行 Agent 与语音等模式。Ada 的规则会随已注册工具投影。</p>${label('Ada 指令构建', 'ada')}</article>

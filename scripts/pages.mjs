@@ -122,7 +122,7 @@ export const pages = {
     title: 'System Prompt 图谱',
     description: '对照 xopc 当前运行时样本、双语历史图谱和实际构建源码。',
     content: `${header('System Prompt', '系统指令怎么组成', '从 Agent 角色与档案出发，看每段文字为什么进入请求。展开源码，再读渲染后的中英对照。')}
-    <div class="chapter-links"><a class="button primary" href="./prompt-reference.html">打开完整中英双语图谱</a>${more('model-turn', '查看模型请求全貌')}${more('kv-cache', '了解 KV Cache')}</div>
+    <div class="chapter-links"><a class="button primary" href="./prompt-reference.html">打开完整中英双语图谱</a>${more('model-turn', '查看模型请求全貌')}${more('kv-cache', '了解 KV Cache')}${more('product-search', '查看 Ada 如何查找对象')}</div>
     <section class="section">${sectionHead('组装路径', '从角色到最终指令')}
     <div class="build-rail">
       <article><h3>确定角色</h3><p>会话和运行场景确定个人对话、执行 Agent 与语音等模式。Ada 的规则会随已注册工具投影。</p>${label('Ada 指令构建', 'ada')}</article>
@@ -214,7 +214,7 @@ export const pages = {
       <article class="paper"><p class="eyebrow">预期聊天结果</p><h2>150 · 210 · +40%</h2><p>一月和二月总额分别为 150 和 210，环比为 (210 − 150) ÷ 150 = 40%。</p><p>在 GPT‑5.6 Sol 的两轮有效对照里，两版都两次交付了正确结果，宿主验收各通过一次。</p></article>
     </section>
     ${lab('聊天已收到正确结果，为什么任务还显示待验收？', `<p>交付回执记录结果是否进入原聊天。验收回执记录契约和证据检查是否通过。工具已读取源文件且数字正确时，仍可能缺少宿主验收所需的结构化证据。</p><p>可以先查 ${label('验收判定', 'verification')}，再对照 ${label('交付服务', 'delivery')}。</p>`)}
-    <div class="chapter-links">${more('task-artifacts', '深入文件发布与验收')}${more('reliability', '用交付回执定位问题')}${more('system-prompt', '比较 Ada 与 Worker 指令')}</div>`,
+    <div class="chapter-links">${more('task-artifacts', '深入文件发布与验收')}${more('personal-report', '查看长报告怎样交付为网页')}${more('reliability', '用交付回执定位问题')}${more('system-prompt', '比较 Ada 与 Worker 指令')}</div>`,
   },
   updates: {
     title: '站点更新与源码版本',

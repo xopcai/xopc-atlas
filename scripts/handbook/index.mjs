@@ -1,8 +1,10 @@
 import { coreLessons } from './lessons-core.mjs';
 import { platformLessons } from './lessons-platform.mjs';
+import { deliveryLessons, deliveryRevision } from './lessons-delivery.mjs';
 
-export const reviewed = '6efa9feb0842ef1e701e610c76097f9c401f7100';
-const lessons = { ...coreLessons, ...platformLessons };
+const originalReview = '6efa9feb0842ef1e701e610c76097f9c401f7100';
+const lessons = { ...coreLessons, ...platformLessons, ...deliveryLessons };
+export const lessonRevision = id => Object.hasOwn(deliveryLessons, id) ? deliveryRevision : originalReview;
 const existing = {
   message: '一条消息的旅程',
   'system-prompt': 'System Prompt',
@@ -17,7 +19,7 @@ const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').r
 const code = value => `<pre class="example"><code>${escape(value)}</code></pre>`;
 const assets = '<link rel="stylesheet" href="./assets/handbook.css">\n<script src="./assets/handbook.js" type="module"></script>';
 
-function head(tag, heading, summary, back) {
+function head(tag, heading, summary, back, reviewed = deliveryRevision) {
   return `<header class="chapter-head handbook-head">
     ${back ? link(back, back === 'modules' ? '技术模块' : '学习路径') : ''}
     <p class="eyebrow">${tag}</p><h1>${heading}</h1><p class="lede">${summary}</p>
@@ -70,7 +72,7 @@ function lessonPage(id, item) {
     extraAssets: assets,
     sourceTrail: item.flow.map(([name, , , , ref]) => [name, ref]),
     content: `
-    ${head(item.tag, item.title, item.summary, 'modules')}
+    ${head(item.tag, item.title, item.summary, 'modules', lessonRevision(id))}
     ${cover(item.question)}
     ${lessonNav}
     ${section('flow', '运行过程', diagram(id, item.flow))}
@@ -83,15 +85,15 @@ function lessonPage(id, item) {
 }
 
 const paths = [
-  ['第一次认识 xopc', '从产品入口理解系统职责，再跟一条消息看真实运行。', ['topology', 'message', 'workspace-data', 'session-recovery']],
+  ['第一次认识 xopc', '从产品入口理解系统职责，再跟一条消息看真实运行。', ['topology', 'message', 'workspace-data', 'product-search', 'session-recovery']],
   ['理解 Ada 的一次回答', '把角色、记忆、系统指令、工具与 Provider 请求串起来。', ['agent-tools', 'memory-context', 'model-turn', 'system-prompt', 'providers', 'kv-cache']],
-  ['把工作做到可交付', '跟着任务从用户委派走到可访问成果，再看什么时候需要重试。', ['delivery', 'task-artifacts', 'connections', 'automations']],
+  ['把工作做到可交付', '跟着任务从用户委派走到可访问成果，再看什么时候需要重试。', ['delivery', 'task-artifacts', 'personal-report', 'connections', 'automations']],
   ['走到跨端运营和开发', '按执行端、设备、实时链路、观测和代码交付看工程边界。', ['realtime-media', 'media-files', 'devices', 'reliability', 'engineering']],
 ];
 
 const productGroups = [
   ['Ada、聊天与专家', '一次对话为什么可以直接回答，也可以委派、追问或等工具回执？', 'productAda', ['message', 'agent-tools', 'model-turn']],
-  ['项目、任务、笔记与文件', '对话之外有哪些持久对象？结果怎样进项目或回到聊天？', 'workObjects', ['workspace-data', 'delivery', 'task-artifacts']],
+  ['项目、任务、笔记与文件', '对话之外有哪些持久对象？结果怎样进项目或回到聊天？', 'workObjects', ['workspace-data', 'product-search', 'delivery', 'task-artifacts', 'personal-report']],
   ['记忆与个性化', 'Ada 从哪些来源学习？哪些信息会影响这轮协作？', 'memoryGuide', ['memory-context', 'system-prompt']],
   ['定时与持续工作', '怎样让一次检查按计划或事件触发，结果如何记录与通知？', 'automationGuide', ['automations']],
   ['渠道、连接与扩展', '从别的应用发来请求，以及在会话里访问外部服务，分别怎样接入？', 'channelGuide', ['connections', 'agent-tools']],
@@ -102,7 +104,7 @@ const productGroups = [
 const moduleGroups = [
   ['入口与 Gateway', ['topology', 'message', 'session-recovery'], ['src/gateway', 'src/realtime', 'src/channels', 'web', 'apps']],
   ['Agent 与推理上下文', ['agent-tools', 'model-turn', 'system-prompt', 'prompt-reference', 'providers', 'kv-cache'], ['src/agent', 'src/agent-catalog', 'src/agent-config', 'src/providers']],
-  ['会话、工作与知识数据', ['workspace-data', 'memory-context', 'delivery', 'task-artifacts'], ['src/session', 'src/storage', 'src/tasks', 'src/projects', 'src/user-model', 'src/notes']],
+  ['会话、工作与知识数据', ['workspace-data', 'product-search', 'memory-context', 'delivery', 'task-artifacts', 'personal-report'], ['src/session', 'src/storage', 'src/tasks', 'src/projects', 'src/user-model', 'src/notes']],
   ['外部连接与执行能力', ['connections', 'automations', 'realtime-media', 'media-files', 'devices'], ['src/connectors', 'src/mcp', 'src/extensions', 'src/voice', 'src/media', 'src/endpoint-tools', 'src/execution-environments']],
   ['稳定性与发布', ['reliability', 'engineering'], ['src/observability', 'src/usage', '.github/workflows', 'electron']],
 ];

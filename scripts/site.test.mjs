@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { navigation, pages } from './pages.mjs';
 import { lessonIds } from './handbook/index.mjs';
+import { deliveryLessons, deliveryRevision } from './handbook/lessons-delivery.mjs';
 
 const from = name => new URL(`../${name}`, import.meta.url);
 const read = name => readFileSync(from(name), 'utf8');
@@ -80,7 +81,8 @@ test('public build uses Atlas navigation, excludes host paths, and resolves proj
     }
     assert(lesson.includes('解说核验'));
     assert(lesson.includes('查看对应提交的文件'));
-    assert((lesson.match(new RegExp(`/blob/${revision}/`, 'g')) ?? []).length >= 5);
+    const sourceRevision = Object.hasOwn(deliveryLessons, id) ? deliveryRevision : revision;
+    assert((lesson.match(new RegExp(`/blob/${sourceRevision}/`, 'g')) ?? []).length >= 5);
   }
   const page = read('dist/prompt-reference.html');
   assert.match(page, /class="site-header"/);

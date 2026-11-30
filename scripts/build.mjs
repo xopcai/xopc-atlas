@@ -1,12 +1,18 @@
 import assert from 'node:assert/strict';
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { deliveryRevision, deliverySources } from './handbook/lessons-delivery.mjs';
 import { navigation, pages } from './pages.mjs';
 
 const here = fileURLToPath(new URL('../', import.meta.url));
 const site = `${here}/site`;
 const dist = `${here}/dist`;
 const runtime = JSON.parse(readFileSync(`${site}/data/runtime.json`, 'utf8'));
+const editorialSources = Object.fromEntries(Object.entries(deliverySources).map(([key, [path, line]]) => [
+  key,
+  { path, line, url: `${runtime.repository}/blob/${deliveryRevision}/${path}#L${line}` },
+]));
+const sources = { ...runtime.sources, ...editorialSources };
 const repo = 'https://github.com/xopcai/xopc-atlas';
 
 mkdirSync(dist, { recursive: true });
@@ -15,19 +21,19 @@ cpSync(`${here}/LICENSE`, `${dist}/LICENSE`);
 const htmlText = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 function renderSourceTrail(trail) {
   const entries = trail.map(([label, key]) => {
-    const source = runtime.sources[key];
+    const source = sources[key];
     assert(source, `Missing handbook source ${key}`);
     return `<details class="handbook-source"><summary><strong>${label}</strong><code>${htmlText(source.path)}${source.line ? ` · L${source.line}` : ''}</code></summary>
       <div>${source.excerpt ? `<pre class="prompt-text"><code>${htmlText(source.excerpt)}</code></pre>` : ''}
       <a href="${source.url}" class="source-link">查看对应提交的文件</a></div></details>`;
   }).join('');
   return `<section class="section handbook-section" id="source-reading"><div class="section-head"><h2>源码阅读顺序</h2>
-    <p>按运行步骤打开实现。摘录和链接随源码快照生成。</p></div><div class="paper handbook-source-list">${entries}</div></section>`;
+    <p>按运行步骤打开实现。每个链接指向固定提交。</p></div><div class="paper handbook-source-list">${entries}</div></section>`;
 }
 for (const [id, page] of Object.entries(pages)) {
   const linkedContent = page.content.replace(/\{\{(\w+)\}\}/g, (_, name) => {
-    assert(runtime.sources[name], `No source registered as ${name}`);
-    return runtime.sources[name].url;
+    assert(sources[name], `No source registered as ${name}`);
+    return sources[name].url;
   });
   const content = page.sourceTrail ? linkedContent.replace('<!--source-reading-->', () => renderSourceTrail(page.sourceTrail)) : linkedContent;
   const nav = navigation.map(([key, title]) => `<a href="./${key}.html"${id === key ? ' aria-current="page"' : page.navSection === key ? ' aria-current="location"' : ''}>${title}</a>`).join('');

@@ -18,7 +18,7 @@ export const platformLessons = {
       ['外部影响需要核对', '回执不明时先判断动作实际是否生效。恢复针对剩余工作，减少重放带来的重复提交或发布。', 'storageRecovery'],
     ],
     exercise: ['分别制造一次「产物缺失」和一次「收到部分结果」', '第一种检查文件引用与发布日志，第二种检查验收缺口和交付回执。用两套测试区分失败发生在哪一步。', 'artifactTest', 'pnpm exec vitest run src/agent/tools/__tests__/publish-artifacts.test.ts src/tasks/__tests__/personal-delivery-benchmark.test.ts'],
-    related: ['delivery', 'workspace-data', 'reliability'],
+    related: ['delivery', 'personal-report', 'workspace-data', 'reliability'],
   },
   automations: {
     tag: '自动化',

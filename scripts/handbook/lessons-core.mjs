@@ -79,7 +79,7 @@ export const coreLessons = {
       ['授权属于宿主判断', '提示词能解释如何请求确认。实际动作必须通过运行时的权限检查，工具成功回应后才有动作结果。', 'trustPolicy'],
     ],
     exercise: ['观察工具策略和信任级别如何限制同一动作', '对照执行工具过滤与信任级别测试。把“模型建议调用”和“已授权执行”画成两个动作，再找回执产生的位置。', 'trustTest', 'pnpm exec vitest run src/user-context/__tests__/trust-policy.test.ts'],
-    related: ['model-turn', 'connections', 'devices', 'delivery'],
+    related: ['product-search', 'model-turn', 'connections', 'devices', 'delivery'],
   },
   'memory-context': {
     tag: '上下文与记忆',
@@ -119,7 +119,7 @@ export const coreLessons = {
       ['先看允许读取的范围', '工作区文件不一定自动进入模型。是否可读取由工作区绑定、工具可用性及当前上下文决定。', 'workspaceGuide'],
     ],
     exercise: ['为一个真实但去标识的案例画领域关系图', '从现有 Chat 选出一条会持续推进的工作，指出要保留哪个 Task contract、哪份长期 Note、哪个最终文件。检查每条边由谁写入，哪个页面消费该数据。', 'storageGuide'],
-    related: ['delivery', 'memory-context', 'automations', 'session-recovery'],
+    related: ['product-search', 'delivery', 'memory-context', 'automations', 'session-recovery'],
   },
   'session-recovery': {
     tag: '会话控制与恢复',

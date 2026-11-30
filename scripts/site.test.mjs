@@ -120,3 +120,22 @@ test('Skill lesson exercises real source precedence, visibility, catalog, and on
   assert.equal(sample.denial, 'skill_agent_denied');
   assert(sample.markdown.includes('Verify the two monthly totals'));
 });
+
+test('Tool lesson captures deferred activation, the paired Provider result, and schema rejection', () => {
+  const { eligible, offered, search, call, events, readDefinition, toolResult, transcript, rejected } = data.toolCalling;
+  assert.equal(eligible.find(tool => tool.name === 'data_batch')?.exposure, 'deferred');
+  assert.equal(search.name, 'tool_search');
+  assert(offered.first.includes('read_file') && offered.first.includes('tool_search'));
+  assert(!offered.first.includes('data_batch'));
+  assert(offered.afterSearch.includes('data_batch'));
+  assert(readDefinition.parameters.required.includes('path'));
+  assert.equal(toolResult.type, 'function_call_output');
+  assert.equal(toolResult.call_id, call.call_id);
+  assert.match(toolResult.output, /January report is ready/);
+  assert.equal(transcript.toolCallId.split('|')[0], call.call_id);
+  assert(events.some(event => event.type === 'tool_execution_end' && event.toolCallId === transcript.toolCallId && event.isError === false));
+  assert.deepEqual(rejected.allowedTools, ['read_file']);
+  assert.equal(rejected.result.call_id, rejected.call.call_id);
+  assert.match(rejected.result.output, /path: missing/);
+  assert(rejected.events.some(event => event.type === 'tool_execution_end' && event.isError === true));
+});

@@ -1,4 +1,4 @@
-const lab = document.querySelector('#model-turn-lab, #skill-loading-lab');
+const lab = document.querySelector('#model-turn-lab, #skill-loading-lab, #tool-calling-lab');
 
 function element(tag, text, attributes = {}) {
   const node = document.createElement(tag);
@@ -72,13 +72,32 @@ function skillLoading({ skillLoading: example }) {
   );
 }
 
+function toolCalling({ toolCalling: example }) {
+  const variants = [
+    ['组装与首轮声明', { eligible: example.eligible, firstRequest: example.offered.first },
+      'read_file 首轮可用。data_batch 已通过会话筛选，首轮请求里还没有它的定义。'],
+    ['搜索后激活', { search: example.search, before: example.offered.first, after: example.offered.afterSearch },
+      '执行实际 tool_search 后，下一次 Provider 请求增加了 data_batch。'],
+    ['正常调用与回执', { call: example.call, events: example.events, nextRequest: example.toolResult, transcript: example.transcript, answer: example.answer },
+      '同一个调用 ID 串起工具执行、会话记录和下一次请求。Responses API 使用 call_id 关联回执。'],
+    ['参数校验失败', example.rejected,
+      '重跑时只允许 read_file。脚本省略必填的 path，运行时返回校验错误和 isError 标记。'],
+  ];
+  lab.replaceChildren(
+    element('h3', '查看同一回合的工具声明与结果'),
+    element('p', '脚本提供模型响应，xopc 执行真实的工具加载与调用。下面是本地生成的请求、事件和结果摘录。'),
+    ...interactiveExamples('tool-calling-view', 'Tool 调用视图', variants),
+    disclosure('展开 read_file 的 Provider 请求定义', example.readDefinition),
+  );
+}
+
 if (lab) {
   try {
     const response = await fetch(new URL('../data/runtime.json', import.meta.url));
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
-    if (lab.id === 'skill-loading-lab') skillLoading(data);
-    else modelTurn(data);
+    const render = { 'model-turn-lab': modelTurn, 'skill-loading-lab': skillLoading, 'tool-calling-lab': toolCalling };
+    render[lab.id](data);
   } catch {
     lab.replaceChildren(element('p', '无法加载实验样例，请刷新页面重试。', { role: 'alert' }));
   }

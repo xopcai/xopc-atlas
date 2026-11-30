@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import { renderSkillLoading } from './render-skill-loading.mts';
+import { renderToolCalling } from './render-tool-calling.mts';
 
 const root = process.argv[2];
 assert(root);
@@ -123,6 +124,7 @@ try {
   console.log(JSON.stringify({
     modelTurn: { rows, first, continued, tool },
     skillLoading: await renderSkillLoading(root, isolatedWorkspace),
+    toolCalling: await renderToolCalling(root, isolatedWorkspace),
     variants: variants.map(({ prompt, ...variant }) => ({ ...variant, prompt: stable(prompt) })),
     cache: { stablePrefix: stable(a.stablePrefix), dynamicBefore: stable(a.dynamicSuffix), dynamicAfter: stable(b.dynamicSuffix) },
   }));

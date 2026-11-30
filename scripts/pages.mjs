@@ -116,7 +116,7 @@ export const pages = {
       <article class="paper"><h3>聊天呈现</h3><p>实时事件驱动增量显示，REST 与持久历史支撑刷新恢复。</p>${clip('subscribe: run:&lt;runId&gt;\n事件: 文本增量与执行事件\n持久记录: 会话历史与回执')}</article>
     </div>
     ${lab('刷新页面后，聊天怎样找回已经写下来的结果？', `<p>重新读取会话快照。实时 Run 主题用于持续输出，持久化记录为恢复提供依据。跟读 ${label('实时协议', 'realtime')} 和 ${label('模型历史投影', 'transcript')}，比较两者的职责。</p>`)}
-    <div class="chapter-links">${more('model-turn', '查看完整模型请求')}${more('session-recovery', '查看停止、重连与恢复')}${more('delivery', '继续看委派怎样执行')}</div></section>`,
+    <div class="chapter-links">${more('model-turn', '查看完整模型请求')}${more('tool-calling', '查看工具怎样加载和调用')}${more('session-recovery', '查看停止、重连与恢复')}${more('delivery', '继续看委派怎样执行')}</div></section>`,
   },
   'system-prompt': {
     title: 'System Prompt 图谱',

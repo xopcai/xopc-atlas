@@ -4498,6 +4498,140 @@
     "denial": "skill_agent_denied",
     "markdown": "---\nname: atlas-csv-check\ndescription: Project CSV checklist\nmetadata:\n  xopc:\n    requires_tools: [read_file]\n---\n\nRead sales.csv. Verify the two monthly totals before reporting.\n"
   },
+  "toolCalling": {
+    "eligible": [
+      {
+        "name": "data_batch",
+        "exposure": "deferred"
+      },
+      {
+        "name": "read_file",
+        "exposure": "eager"
+      }
+    ],
+    "offered": {
+      "first": [
+        "read_file",
+        "tool_search"
+      ],
+      "afterSearch": [
+        "read_file",
+        "tool_search",
+        "data_batch"
+      ]
+    },
+    "readDefinition": {
+      "type": "function",
+      "name": "read_file",
+      "description": "Read file contents. Relative paths are from the current agent workspace; profile Markdown (SOUL.md, etc.) is found automatically when given by filename.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "properties": {
+          "path": {
+            "description": "File path to read",
+            "type": "string"
+          },
+          "offset": {
+            "minimum": 1,
+            "description": "First line to read, one-based (default: 1)",
+            "type": "integer"
+          },
+          "limit": {
+            "minimum": 1,
+            "maximum": 2000,
+            "description": "Max lines (default: 500)",
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "search": {
+      "type": "function_call",
+      "id": "fc_atlas-search",
+      "call_id": "atlas-search",
+      "name": "tool_search",
+      "arguments": "{\"query\":\"data_batch\",\"limit\":1}",
+      "status": "completed"
+    },
+    "call": {
+      "type": "function_call",
+      "id": "fc_atlas-read",
+      "call_id": "atlas-read",
+      "name": "read_file",
+      "arguments": "{\"path\":\"tool-fixture.txt\"}",
+      "status": "completed"
+    },
+    "events": [
+      {
+        "type": "tool_execution_start",
+        "toolCallId": "atlas-search|fc_atlas-search",
+        "toolName": "tool_search"
+      },
+      {
+        "type": "tool_execution_end",
+        "toolCallId": "atlas-search|fc_atlas-search",
+        "toolName": "tool_search",
+        "isError": false
+      },
+      {
+        "type": "tool_execution_start",
+        "toolCallId": "atlas-read|fc_atlas-read",
+        "toolName": "read_file"
+      },
+      {
+        "type": "tool_execution_end",
+        "toolCallId": "atlas-read|fc_atlas-read",
+        "toolName": "read_file",
+        "isError": false
+      }
+    ],
+    "toolResult": {
+      "type": "function_call_output",
+      "call_id": "atlas-read",
+      "output": "January report is ready.\n"
+    },
+    "transcript": {
+      "role": "toolResult",
+      "toolCallId": "atlas-read|fc_atlas-read",
+      "toolName": "read_file",
+      "isError": false
+    },
+    "answer": "January report is ready.",
+    "rejected": {
+      "allowedTools": [
+        "read_file"
+      ],
+      "call": {
+        "type": "function_call",
+        "id": "fc_atlas-invalid",
+        "call_id": "atlas-invalid",
+        "name": "read_file",
+        "arguments": "{\"offset\":1}",
+        "status": "completed"
+      },
+      "events": [
+        {
+          "type": "tool_execution_start",
+          "toolCallId": "atlas-invalid|fc_atlas-invalid",
+          "toolName": "read_file"
+        },
+        {
+          "type": "tool_execution_end",
+          "toolCallId": "atlas-invalid|fc_atlas-invalid",
+          "toolName": "read_file",
+          "isError": true
+        }
+      ],
+      "result": {
+        "type": "function_call_output",
+        "call_id": "atlas-invalid",
+        "output": "Validation failed for tool \"read_file\":\n  - path: missing\n\nReceived arguments:\n{\n  \"offset\": 1\n}"
+      }
+    }
+  },
   "sources": {
     "productGuide": {
       "path": "docs/getting-started.md",
@@ -4650,6 +4784,60 @@
       "line": 37,
       "excerpt": "export function resolveExecutionToolPolicy(conversationId: string): ExecutionToolPolicy {\n  let surface: ExecutionToolPolicy['surface'] = 'agent';\n  if (isPersonalConversation(conversationId)) surface = 'personal_main';\n  else if (personalRequestForExecution(conversationId)\n    || (isXopcDatabaseOpen() && getSessionMetadata(conversationId)?.customData?.personalReadRequestId)) {\n    surface = 'personal_request_worker';\n  }\n  const configured = surface === 'agent';\n  const authority = getExecutionAuthority();\n  const interaction = getSessionInteractionPolicy(conversationId);\n  const readOnly = interaction.mode === 'plan' || interaction.access === 'read-only';\n  const taskSession = isXopcDatabaseOpen() ? new TaskConversationRepository().resolveActiveExecutionSession(conversationId) : undefined;\n  const taskRun = taskSession?.runId ? new TaskRunRepository().get(taskSession.runId) : undefined;",
       "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/agent/embedded/execution-tool-policy.ts#L37"
+    },
+    "toolAssembly": {
+      "path": "src/agent/tools/factory.ts",
+      "line": 1258,
+      "excerpt": "  createAllTools(coreOptions?: CreateCoreToolsOptions): AgentTool<any, any>[] {\n    const coreTools = this.createCoreTools(coreOptions);\n    if (coreOptions?.inspectOnly) {\n      return sortToolsForPromptCache(coreTools);\n    }\n    const wrapped = wrapToolsWithProtection(coreTools, this.executorConfigFor(coreOptions?.conversationId));\n\n    const executionId = coreOptions?.conversationId ?? getEmbeddedExecutionSession() ?? this.deps.getCurrentContext()?.conversationId;\n    const taskExecution = executionId && isXopcDatabaseOpen() && new TaskConversationRepository().resolveActiveExecutionSession(executionId);\n    const observed = wrapped.map(tool => taskExecution || tool.name.startsWith('personal_')\n      ? withPersonalPerformance(tool, executionId, taskExecution ? taskExecution.taskId : undefined,\n        taskExecution ? taskExecution.runId : undefined, taskExecution ? taskExecution.assignmentEpoch : undefined) : tool);\n    return sortToolsForPromptCache(taskExecution ? observed.map(tool => withTaskEvidenceIdentity(tool)) : observed);",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/agent/tools/factory.ts#L1258"
+    },
+    "toolActivation": {
+      "path": "src/agent/embedded/session-runner.ts",
+      "line": 342,
+      "excerpt": "    const toolDefs = xopcToolsToDefinitions(tools.filter(tool => tool.name !== 'tool_search'));\n    const toolNames = tools.filter(tool => !['deferred', 'hidden'].includes(getXopcToolMetadata(tool)?.exposure ?? '') && tool.name !== 'tool_search').map(tool => tool.name);\n    const discoveryState = piSm.getBranch().findLast(entry => entry.type === 'custom' && entry.customType === TOOL_DISCOVERY_STATE);\n    const saved = discoveryState?.type === 'custom' ? discoveryState.data as { loaded?: { name: string; contract: string }[] } : undefined;\n    const restored = new Map((saved?.loaded ?? []).map(tool => [tool.name, tool.contract]));\n    toolNames.push(...tools.filter(tool => params.executionToolPolicy?.discovery !== false\n      && getXopcToolMetadata(tool)?.exposure === 'deferred'\n      && restored.get(tool.name) === deferredToolContract(tool)).map(tool => tool.name));\n    if (params.executionToolPolicy?.discovery !== false && params.executionToolPolicy?.surface !== 'personal_request_worker') {\n      const autoActiveDeviceTools = tools.filter(tool => {\n        const meta = getXopcToolMetadata(tool);\n        return meta?.exposure === 'deferred'\n          && (meta.external?.deviceRole === 'source' || meta.external?.deviceRole === 'selected');",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/agent/embedded/session-runner.ts#L342"
+    },
+    "toolDiscovery": {
+      "path": "src/agent/embedded/tool-search-extension.ts",
+      "line": 17,
+      "excerpt": "export function createXopcToolSearchExtension(tools: readonly AgentTool[], options: {\n  nativeDiscovery?: boolean;\n  externalDiscovery?: boolean;\n  registry?: ExternalToolRegistry;\n  externalTimeoutMs?: number;\n  refreshNative?: () => Promise<AgentTool[]>;\n} = {}): ExtensionFactory {\n  let deferred = tools.filter(tool => getXopcToolMetadata(tool)?.exposure === 'deferred');\n  const registry = options.externalDiscovery === false ? undefined : options.registry ?? getExternalToolRegistry(tools);\n  const nativeDiscovery = options.nativeDiscovery !== false;\n  const mcpSetupAvailable = tools.some(tool => tool.name === 'mcp_setup');\n  return pi => {\n    const setActiveTools = (names: string[]) => {",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/agent/embedded/tool-search-extension.ts#L17"
+    },
+    "toolBeforeCall": {
+      "path": "src/agent/embedded/run-turn.ts",
+      "line": 913,
+      "excerpt": "      const decision = await params.turnPolicy?.beforeToolCall(externalPolicyContext(context, tools), signal);\n      if (decision?.block) {\n        if (isClarificationSuspended(conversationId, runId)) return pauseForClarification(context.toolCall.id);\n        if (isSecretRequestSuspended(conversationId, runId)) return pauseForSecret(context.toolCall.id);\n        policyStopped ||= decision.terminate === true;\n        if (decision.terminate) policyStopReason = decision.reason;\n        return decision;\n      }\n      const tool = tools.find(candidate => candidate.name === context.toolCall.name);\n      const metadata = tool && getXopcToolMetadata(tool);\n      const readOnly = RECOVERY_READ_TOOLS.has(context.toolCall.name)\n        || metadata?.external?.readOnly === true || metadata?.annotations?.readOnlyHint === true\n        || (context.toolCall.name === 'task_collaboration' && (context.args as { command?: string }).command === 'get')",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/agent/embedded/run-turn.ts#L913"
+    },
+    "toolProtection": {
+      "path": "src/agent/tools/executor.ts",
+      "line": 399,
+      "excerpt": "export async function executeToolWithProtection<TDetails>(\n  tool: AgentTool<any, TDetails>,\n  toolCallId: string,\n  params: any,\n  signal?: AbortSignal,\n  onUpdate?: AgentToolUpdateCallback<TDetails>,\n  config: Partial<ToolExecutorConfig> = {},\n): Promise<AgentToolResult<TDetails>> {\n  const fullConfig = { ...DEFAULT_CONFIG, ...config };\n  const toolName = tool.name;\n  const hints = readToolHints(tool);\n\n  const startTime = Date.now();",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/agent/tools/executor.ts#L399"
+    },
+    "toolEvents": {
+      "path": "src/agent/embedded/subscribe-session.ts",
+      "line": 57,
+      "excerpt": "      case 'tool_execution_end': {\n        const t = base as Extract<AgentEvent, { type: 'tool_execution_end' }>;\n        onEvent({\n          type: 'tool_execution_end',\n          ...parent,\n          toolName: t.toolName,\n          toolCallId: t.toolCallId,\n          isError: t.isError,\n          result: t.result,\n          durationMs: t.durationMs,\n        });\n        break;\n      }",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/agent/embedded/subscribe-session.ts#L57"
+    },
+    "toolHistory": {
+      "path": "src/session/session-context-for-llm.ts",
+      "line": 626,
+      "excerpt": "export function buildSessionContextForLlm(rows: TranscriptStoredRow[]): AgentMessage[] {\n  const out: AgentMessage[] = [];\n  for (const r of rows) {\n    if (isTranscriptSideChatOriginEntry(r)) {\n      out.length = 0;\n      out.push(...r.contextMessages.map(ensureAssistantRuntimeFields));\n      continue;\n    }\n    if (isTranscriptCompactionEntry(r)) {\n      out.length = 0;\n      out.push(...r.messages);\n      continue;\n    }",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/session/session-context-for-llm.ts#L626"
+    },
+    "nativeToolDiscovery": {
+      "path": "src/agent/embedded/session-runner.ts",
+      "line": 361,
+      "excerpt": "    const mcp = params.mcp;\n    const hasMcp = Boolean(mcp?.servers.length);\n    const usesMcpCodemode = mcp?.servers.some(server => server.config.enabled !== false\n      && [server.config.exposure ?? 'codemode', ...Object.values(server.config.toolExposure ?? {})].includes('codemode'));\n    const codemode = params.executionToolPolicy?.codemode === false ? undefined\n      : params.codemode?.enabled ? params.codemode : usesMcpCodemode\n      ? { enabled: true, timeoutMs: 60_000, maxConcurrentCalls: 4, maxCalls: 32, maxOutputTokens: 4000 } : undefined;\n    if (codemode) toolNames.push('codemode');\n    const registry = getExternalToolRegistry(tools);\n    const nativeDiscovery = params.executionToolPolicy?.discovery !== false && registry?.discovery?.native !== false;\n    const externalDiscovery = registry?.discovery?.connectors !== false;\n    const discovery = (nativeDiscovery && (hasMcp || (externalDiscovery && Boolean(registry)) || tools.some(tool => getXopcToolMetadata(tool)?.exposure === 'deferred')))\n      || (externalDiscovery && params.executionToolPolicy?.surface === 'personal_request_worker');",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/agent/embedded/session-runner.ts#L361"
+    },
+    "toolFactoryTests": {
+      "path": "src/agent/tools/__tests__/factory.test.ts",
+      "line": 38,
+      "excerpt": "  it('keeps core execution eager and preserves specialized capabilities through native discovery', () => {\n    const factory = new AgentToolsFactory({ workspace: '/tmp', bus: {} as MessageBus, getCurrentContext: () => null });\n    const tools = factory.createAllTools();\n    for (const name of ['read_file', 'write_file', 'exec_command', 'review_workspace', 'tool_manual']) {\n      expect(getXopcToolMetadata(tools.find(tool => tool.name === name)!)?.exposure).not.toBe('deferred');\n    }\n    for (const name of ['browser_use', 'web_search', 'send_message', 'knowledge_write', 'data_batch', 'clarify', 'update_plan', 'session_status']) {\n      expect(getXopcToolMetadata(tools.find(tool => tool.name === name)!)?.exposure).toBe('deferred');\n    }\n    const all = tools.reduce((sum, tool) => sum + JSON.stringify(tool.parameters).length, 0);\n    const eager = tools.filter(tool => getXopcToolMetadata(tool)?.exposure !== 'deferred')\n      .reduce((sum, tool) => sum + JSON.stringify(tool.parameters).length, 0);\n    expect(eager).toBeLessThan(all * 0.35);",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/agent/tools/__tests__/factory.test.ts#L38"
     },
     "agentCapabilities": {
       "path": "docs/design/technical/agent-capabilities.md",

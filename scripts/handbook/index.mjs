@@ -2,10 +2,11 @@ import { coreLessons } from './lessons-core.mjs';
 import { platformLessons } from './lessons-platform.mjs';
 import { deliveryLessons, deliveryRevision } from './lessons-delivery.mjs';
 import { skillLessons, skillsRevision } from './lessons-skills.mjs';
+import { toolLessons, toolsRevision } from './lessons-tools.mjs';
 
 const originalReview = '6efa9feb0842ef1e701e610c76097f9c401f7100';
-const lessons = { ...coreLessons, ...platformLessons, ...deliveryLessons, ...skillLessons };
-const reviewRevisions = { 'skill-loading': skillsRevision, ...Object.fromEntries(Object.keys(deliveryLessons).map(id => [id, deliveryRevision])) };
+const lessons = { ...coreLessons, ...platformLessons, ...deliveryLessons, ...skillLessons, ...toolLessons };
+const reviewRevisions = { 'skill-loading': skillsRevision, 'tool-calling': toolsRevision, ...Object.fromEntries(Object.keys(deliveryLessons).map(id => [id, deliveryRevision])) };
 export const lessonRevision = id => reviewRevisions[id] ?? originalReview;
 const existing = {
   message: '一条消息的旅程',
@@ -66,7 +67,7 @@ const lessonNav = `<nav class="handbook-jumps" aria-label="本页章节">
   <a href="#flow">运行过程</a><a href="#example">输入与输出</a><a href="#decisions">设计取舍</a><a href="#source-reading">源码阅读</a><a href="#exercise">动手验证</a>
 </nav>`;
 
-const labTitles = { 'model-turn': '模型历史投影实验', 'skill-loading': 'Skill 加载实验' };
+const labTitles = { 'model-turn': '模型历史投影实验', 'skill-loading': 'Skill 加载实验', 'tool-calling': 'Tool 调用实验' };
 
 function lessonPage(id, item) {
   return {
@@ -90,7 +91,7 @@ function lessonPage(id, item) {
 
 const paths = [
   ['第一次认识 xopc', '从产品入口理解系统职责，再跟一条消息看真实运行。', ['topology', 'message', 'workspace-data', 'product-search', 'session-recovery']],
-  ['理解 Ada 的一次回答', '把角色、记忆、系统指令、工具与 Provider 请求串起来。', ['agent-tools', 'skill-loading', 'memory-context', 'model-turn', 'system-prompt', 'providers', 'kv-cache']],
+  ['理解 Ada 的一次回答', '把角色、记忆、系统指令、工具与 Provider 请求串起来。', ['agent-tools', 'tool-calling', 'skill-loading', 'memory-context', 'model-turn', 'system-prompt', 'providers', 'kv-cache']],
   ['把工作做到可交付', '跟着任务从用户委派走到可访问成果，再看什么时候需要重试。', ['delivery', 'task-artifacts', 'personal-report', 'connections', 'automations']],
   ['走到跨端运营和开发', '按执行端、设备、实时链路、观测和代码交付看工程边界。', ['realtime-media', 'media-files', 'devices', 'reliability', 'engineering']],
 ];
@@ -107,7 +108,7 @@ const productGroups = [
 
 const moduleGroups = [
   ['入口与 Gateway', ['topology', 'message', 'session-recovery'], ['src/gateway', 'src/realtime', 'src/channels', 'web', 'apps']],
-  ['Agent 与推理上下文', ['agent-tools', 'skill-loading', 'model-turn', 'system-prompt', 'prompt-reference', 'providers', 'kv-cache'], ['src/agent', 'src/agent-catalog', 'src/agent-config', 'src/providers']],
+  ['Agent 与推理上下文', ['agent-tools', 'tool-calling', 'skill-loading', 'model-turn', 'system-prompt', 'prompt-reference', 'providers', 'kv-cache'], ['src/agent', 'src/agent-catalog', 'src/agent-config', 'src/providers']],
   ['会话、工作与知识数据', ['workspace-data', 'product-search', 'memory-context', 'delivery', 'task-artifacts', 'personal-report'], ['src/session', 'src/storage', 'src/tasks', 'src/projects', 'src/user-model', 'src/notes']],
   ['外部连接与执行能力', ['connections', 'automations', 'realtime-media', 'media-files', 'devices'], ['src/connectors', 'src/mcp', 'src/extensions', 'src/voice', 'src/media', 'src/endpoint-tools', 'src/execution-environments']],
   ['稳定性与发布', ['reliability', 'engineering'], ['src/observability', 'src/usage', '.github/workflows', 'electron']],
@@ -116,6 +117,7 @@ const moduleGroups = [
 const learningQuestions = [
   ['消息发送后页面断了，系统从哪里恢复？', 'session-recovery', '对照 Run 事件游标与持久会话快照。'],
   ['模型为何会调用这个工具？', 'model-turn', '检查真实工具定义、首轮输入和工具回执后的投影。'],
+  ['工具为什么没出现在首轮请求里？', 'tool-calling', '检查会话策略与工具的激活时机。'],
   ['用户为什么已经拿到结果，任务还没关闭？', 'task-artifacts', '对照执行、验收、文件发布和聊天交付回执。'],
   ['修改一条 Agent 指令，应该验证什么？', 'engineering', '从产品行为定位请求构建、运行测试和平台验证。'],
 ];
@@ -141,7 +143,7 @@ const modules = {
   ${section('glossary', '容易混淆的概念', `<div class="handbook-paths">
     <article class="paper"><h3>Conversation 与 Transcript</h3><p>Conversation 表示持续存在的聊天身份，Transcript 是其中一段会话记录。重置可切换记录，同一会话仍保留身份。</p>${link('workspace-data')}</article>
     <article class="paper"><h3>Task 与 Run</h3><p>Task 保存目标、要求与状态。Run 表示一次实际执行。验收和交付以各自的回执核对。</p>${link('task-artifacts')}</article>
-    <article class="paper"><h3>Tool 与 Skill</h3><p>Tool 定义可调用动作、参数和返回。Skill 提供面向具体工作的操作指引。</p>${link('skill-loading')}</article>
+    <article class="paper"><h3>Tool 与 Skill</h3><p>Tool 定义可调用动作、参数和返回。Skill 提供面向具体工作的操作指引。</p>${link('tool-calling')} · ${link('skill-loading')}</article>
     <article class="paper"><h3>历史投影与 KV Cache</h3><p>历史投影决定本轮送给模型的会话内容。KV Cache 复用符合条件的输入前缀计算。</p>${link('model-turn')} · ${link('kv-cache')}</article>
   </div>`)}
   <div class="handbook-related">${link('topology', '先看系统拓扑')}${source('runtimeMap', '上游架构与代码归属')}</div>`,

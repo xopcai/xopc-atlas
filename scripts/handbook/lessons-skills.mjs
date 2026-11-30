@@ -22,6 +22,6 @@ export const skillLessons = {
       ['来源与读取边界分别校验', '工作区来源遵从信任策略；正文与附属文件读取遵从 Skill 目录边界。公开加载器也支持由认知资产存储提供虚拟文档，走解析与重名合并。', 'cognitiveSkillStore'],
     ],
     exercise: ['复验项目优先级、工具门控和目录裁剪', '先看未受信与受信工作区的同名 Skill 结果，再去掉 read_file，比较目录与 skill_view 的拒绝回执。若只在目录列表找不到条目，还要核对是否被预算延后。', 'skillLoaderTests', 'pnpm exec vitest run src/agent/skills/__tests__/load-skills.test.ts src/agent/skills/__tests__/skill-tool-gating.test.ts src/agent/skills/__tests__/format-skills-prompt.test.ts src/agent/skills/__tests__/skill-view-path.test.ts'],
-    related: ['agent-tools', 'system-prompt', 'kv-cache', 'connections'],
+    related: ['agent-tools', 'tool-calling', 'system-prompt', 'kv-cache', 'connections'],
   },
 };

@@ -39,7 +39,7 @@ export const coreLessons = {
       ['在 Provider 层处理协议差异', '请求编码与缓存策略依赖提供方能力。相同 prompt 文本可以落成不同字段与缓存标记。', 'cachePayload'],
     ],
     exercise: ['运行会话投影测试，检查合成审计条目和未配对调用', '测试应保留真实配对的调用与工具结果，过滤不属于提供方历史的审计记录。页面里的互动样例也由同一投影函数生成。', 'historyTest', 'pnpm exec vitest run src/session/__tests__/session-context-for-llm.test.ts'],
-    related: ['system-prompt', 'providers', 'kv-cache', 'memory-context', 'agent-tools'],
+    related: ['tool-calling', 'system-prompt', 'providers', 'kv-cache', 'memory-context', 'agent-tools'],
   },
   providers: {
     tag: '模型路由与用量',
@@ -79,7 +79,7 @@ export const coreLessons = {
       ['授权属于宿主判断', '提示词能解释如何请求确认。实际动作必须通过运行时的权限检查，工具成功回应后才有动作结果。', 'trustPolicy'],
     ],
     exercise: ['观察工具策略和信任级别如何限制同一动作', '对照执行工具过滤与信任级别测试。把“模型建议调用”和“已授权执行”画成两个动作，再找回执产生的位置。', 'trustTest', 'pnpm exec vitest run src/user-context/__tests__/trust-policy.test.ts'],
-    related: ['skill-loading', 'product-search', 'model-turn', 'connections', 'devices', 'delivery'],
+    related: ['tool-calling', 'skill-loading', 'product-search', 'model-turn', 'connections', 'devices', 'delivery'],
   },
   'memory-context': {
     tag: '上下文与记忆',

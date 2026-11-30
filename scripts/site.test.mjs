@@ -4,7 +4,8 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
-import { pages } from './pages.mjs';
+import { navigation, pages } from './pages.mjs';
+import { lessonIds } from './handbook/index.mjs';
 
 const from = name => new URL(`../${name}`, import.meta.url);
 const read = name => readFileSync(from(name), 'utf8');
@@ -67,10 +68,19 @@ test('public build uses Atlas navigation, excludes host paths, and resolves proj
   for (const id of Object.keys(pages)) {
     const page = read(`dist/${id}.html`);
     assert(!page.includes('{{'));
-    assert.equal([...page.matchAll(/aria-current="page"/g)].length, ['updates', 'prompt-reference'].includes(id) ? 0 : 1);
+    assert.equal([...page.matchAll(/aria-current="page"/g)].length, navigation.some(([key]) => key === id) ? 1 : 0);
     for (const match of page.matchAll(/(?:href|src)="\.\/([^"#?]+)"/g)) {
       assert(existsSync(from(`dist/${match[1]}`)), `Missing link from ${id} to ${match[1]}`);
     }
+  }
+  for (const id of lessonIds) {
+    const lesson = read(`dist/${id}.html`);
+    for (const section of ['flow', 'example', 'decisions', 'source-reading', 'exercise', 'related']) {
+      assert(lesson.includes(`id="${section}"`), `${id} is missing ${section}`);
+    }
+    assert(lesson.includes('解说核验'));
+    assert(lesson.includes('查看对应提交的文件'));
+    assert((lesson.match(new RegExp(`/blob/${revision}/`, 'g')) ?? []).length >= 5);
   }
   const page = read('dist/prompt-reference.html');
   assert.match(page, /class="site-header"/);
@@ -79,4 +89,19 @@ test('public build uses Atlas navigation, excludes host paths, and resolves proj
   assert.match(page, /src="\.\/assets\/prompt-reference\.js"/);
   assert(!page.includes('id="report-data"'));
   assert.equal(read('dist/data/prompt-archive.json'), archive);
+});
+
+test('the model turn fixture uses a real tool and keeps only paired model history', () => {
+  const { rows, first, continued, tool } = data.modelTurn;
+  assert.equal(rows.length, 4);
+  assert.equal(rows[1].kind, 'context');
+  assert.deepEqual(first, [rows[0]]);
+  assert.deepEqual(continued.map(message => message.role), ['user', 'assistant', 'toolResult']);
+  const [call] = continued[1].content;
+  assert.equal(call.id, continued[2].toolCallId);
+  assert.equal(continued[1].content.length, 1);
+  assert(!JSON.stringify(continued).includes('合成审计事件'));
+  assert(JSON.stringify(continued[2].content).includes('2026-01-15,50'));
+  assert.equal(tool.name, 'read_file');
+  assert(tool.parameters.required.includes('path'));
 });

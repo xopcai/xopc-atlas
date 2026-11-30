@@ -1,4 +1,7 @@
+import { handbookSources } from './handbook/sources.mjs';
+
 export const sourceIndex = {
+  ...handbookSources,
   architecture: ['docs/design/technical/architecture.md', '## System Architecture'],
   inputProtocol: ['docs/design/technical/session-input-control.md', '## Control protocol'],
   inputCoordinator: ['src/gateway/service/session-input-coordinator.ts', 'export class SessionInputCoordinator'],
@@ -26,7 +29,7 @@ export const sourceIndex = {
   runDispatcher: ['src/tasks/task-run-dispatcher.ts', 'export class TaskRunDispatcher'],
   verification: ['src/tasks/task-run-coordinator.ts', 'const lightweightComplete'],
   delivery: ['src/tasks/task-result-delivery-service.ts', 'export class TaskResultDeliveryService'],
-  compositionReply: ['src/personal-agent/reply-composer.ts', 'async function completeReply('],
+  compositionReply: ['src/personal-agent/reply-composer.ts', 'export class PersonalReplyComposer'],
   taskTest: ['src/tasks/__tests__/personal-delivery-benchmark.test.ts', 'describe('],
   schema: ['src/storage/sqlite/schema.sql', 'CREATE TABLE transcript_entries'],
 };

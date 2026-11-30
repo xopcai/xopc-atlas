@@ -12,11 +12,24 @@ const repo = 'https://github.com/xopcai/xopc-atlas';
 mkdirSync(dist, { recursive: true });
 cpSync(site, dist, { recursive: true });
 cpSync(`${here}/LICENSE`, `${dist}/LICENSE`);
+const htmlText = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+function renderSourceTrail(trail) {
+  const entries = trail.map(([label, key]) => {
+    const source = runtime.sources[key];
+    assert(source, `Missing handbook source ${key}`);
+    return `<details class="handbook-source"><summary><strong>${label}</strong><code>${htmlText(source.path)}${source.line ? ` · L${source.line}` : ''}</code></summary>
+      <div>${source.excerpt ? `<pre class="prompt-text"><code>${htmlText(source.excerpt)}</code></pre>` : ''}
+      <a href="${source.url}" class="source-link">查看对应提交的文件</a></div></details>`;
+  }).join('');
+  return `<section class="section handbook-section" id="source-reading"><div class="section-head"><h2>源码阅读顺序</h2>
+    <p>按运行步骤打开实现。摘录和链接随源码快照生成。</p></div><div class="paper handbook-source-list">${entries}</div></section>`;
+}
 for (const [id, page] of Object.entries(pages)) {
-  const content = page.content.replace(/\{\{(\w+)\}\}/g, (_, name) => {
+  const linkedContent = page.content.replace(/\{\{(\w+)\}\}/g, (_, name) => {
     assert(runtime.sources[name], `No source registered as ${name}`);
     return runtime.sources[name].url;
   });
+  const content = page.sourceTrail ? linkedContent.replace('<!--source-reading-->', () => renderSourceTrail(page.sourceTrail)) : linkedContent;
   const nav = navigation.map(([key, title]) => `<a href="./${key}.html"${id === key ? ' aria-current="page"' : page.navSection === key ? ' aria-current="location"' : ''}>${title}</a>`).join('');
   const html = `<!doctype html>
 <html lang="zh-CN"><head>

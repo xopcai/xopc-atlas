@@ -2,6 +2,8 @@
 
 [xopc 技术架构图谱](https://xopcai.github.io/xopc-atlas) 从产品全景走到运行链路和模块源码。一个合成 CSV 委派案例串起消息、提示词、模型缓存、Worker 验收与交付。
 
+- **学习路径 / 技术模块** 从产品、运行时、模型请求、数据、任务、连接和多端展开到发布与运维。章节包含交互时序、输入输出、设计取舍、版本固定的源码入口与练习。
+- **模型请求实验** 在隔离工作区执行真实的 read_file，用上游会话投影函数生成首轮和带工具结果的历史。
 - **System Prompt** 包含当前公开 xopc 源码生成的 Agent 样本，以及归档双语图谱、逐段源码、注入路径与辅助模型调用。
 - **KV Cache** 用真实构建器比较两个只改变活跃项目的输入，核对稳定前缀和动态后缀的指纹，并解释 Provider 适配及缓存计量。
 - **站点更新** 展示源码 commit 和上一份快照的提示词差异。
@@ -28,7 +30,7 @@ npm run check
 npm run build
 ```
 
-刷新脚本调用 xopc 的 SystemPromptBuilder，使用内存 SQLite 与合成输入。源码链接固定到生成样本时的 xopc 提交。已有中文按精确匹配复用，新增内容先显示原文。教学章节维护在 `scripts/pages.mjs`，翻译和区块索引维护在 `scripts/prompt-reference.json`。
+刷新脚本调用 xopc 的 SystemPromptBuilder，使用内存 SQLite 与合成输入。源码链接固定到生成样本时的 xopc 提交。已有中文按精确匹配复用，新增内容先显示原文。主页面维护在 `scripts/pages.mjs`，教学章节和已核验版本维护在 `scripts/handbook/`，翻译和区块索引维护在 `scripts/prompt-reference.json`。章节源码随公开快照重新定位，正文的核验版本独立标注。
 
 归档图谱保留标准产品样本。重新导入原 HTML 时使用 `node scripts/import-reference.mjs <html>`，脚本会移除本机档案分支、绝对路径和仅属于本机的源码引用，并把归档数据写入 `site/data/prompt-archive.json`。
 

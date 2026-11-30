@@ -1,6 +1,8 @@
+import { handbookPages } from './handbook/index.mjs';
+
 export const navigation = [
-  ['index', '全景'], ['message', '消息链路'], ['system-prompt', 'System Prompt'],
-  ['kv-cache', 'KV Cache'], ['delivery', '任务交付'],
+  ['index', '全景'], ['learn', '学习路径'], ['modules', '技术模块'],
+  ['system-prompt', 'System Prompt'], ['kv-cache', 'KV Cache'],
 ];
 
 const code = value => `<code>${value}</code>`;
@@ -75,13 +77,14 @@ const deliverySteps = [
 ];
 
 export const pages = {
+  ...handbookPages,
   index: {
     title: 'xopc Atlas · 工程架构图谱',
     description: '从产品全景到模块源码，探索 xopc 的实际实现。',
     content: `<section class="hero">
       <div><p class="eyebrow">xopc / 工程架构图谱</p><h1>从一次对话，<br><em>读懂 xopc。</em></h1>
       <p class="lede">从产品全景走进运行链路，沿着消息、指令、工具和回执，找到每一步的实现。</p>
-      <div class="hero-links"><a class="button primary" href="./message.html">沿一条消息开始</a><a class="button secondary" href="./system-prompt.html">查看双语提示词</a></div></div>
+      <div class="hero-links"><a class="button primary" href="./learn.html">开始学习</a><a class="button secondary" href="./modules.html#product-map">查看产品地图</a></div></div>
       <div class="hero-figure" aria-label="消息从用户发出，经过 Gateway 和 Agent，结果回到聊天">
         <div class="hero-figure-label"><span class="sync-dot"></span>Web Chat</div>
         <div class="trace-chat">交给 Data Analyst 分析 CSV。</div>
@@ -90,7 +93,7 @@ export const pages = {
       </div>
     </section>
     <section class="section">${sectionHead('系统全景', '产品怎么连起来', '点击模块，查看职责、运行链路和源码入口。')}${map()}</section>
-    <section class="section">${sectionHead('深入阅读', '沿着同一个案例拆解')}
+    <section class="section">${sectionHead('运行链路', '沿着同一个案例拆解')}
     <div class="read-grid">
       <a class="read-card" href="./message.html"><span>User Message</span><h3>一条消息的旅程</h3><p>从输入持久化到模型、工具和实时回复。</p></a>
       <a class="read-card" href="./system-prompt.html"><span>System Prompt</span><h3>指令怎么组成</h3><p>浏览 Ada 与专家配置、双语样本和代码来源。</p></a>
@@ -99,6 +102,7 @@ export const pages = {
     </div></section>`,
   },
   message: {
+    navSection: 'learn',
     title: '一条消息的旅程',
     description: '跟读 xopc Web Chat 从消息进入 Gateway 到模型、工具、实时回复和持久化的过程。',
     content: `${header('User Message', '一条消息的旅程', '从点击发送到回复出现在聊天里，追踪一次 Run 中消息、状态和工具结果的去向。')}
@@ -112,13 +116,13 @@ export const pages = {
       <article class="paper"><h3>聊天呈现</h3><p>实时事件驱动增量显示，REST 与持久历史支撑刷新恢复。</p>${clip('subscribe: run:&lt;runId&gt;\n事件: 文本增量与执行事件\n持久记录: 会话历史与回执')}</article>
     </div>
     ${lab('刷新页面后，聊天怎样找回已经写下来的结果？', `<p>重新读取会话快照。实时 Run 主题用于持续输出，持久化记录为恢复提供依据。跟读 ${label('实时协议', 'realtime')} 和 ${label('模型历史投影', 'transcript')}，比较两者的职责。</p>`)}
-    <div class="chapter-links">${more('system-prompt', '继续看模型指令怎样组装')}${more('delivery', '继续看委派怎样执行')}</div></section>`,
+    <div class="chapter-links">${more('model-turn', '查看完整模型请求')}${more('session-recovery', '查看停止、重连与恢复')}${more('delivery', '继续看委派怎样执行')}</div></section>`,
   },
   'system-prompt': {
     title: 'System Prompt 图谱',
     description: '对照 xopc 当前运行时样本、双语历史图谱和实际构建源码。',
     content: `${header('System Prompt', '系统指令怎么组成', '从 Agent 角色与档案出发，看每段文字为什么进入请求。展开源码，再读渲染后的中英对照。')}
-    <div class="chapter-links"><a class="button primary" href="./prompt-reference.html">打开完整中英双语图谱</a>${more('kv-cache', '了解 KV Cache')}</div>
+    <div class="chapter-links"><a class="button primary" href="./prompt-reference.html">打开完整中英双语图谱</a>${more('model-turn', '查看模型请求全貌')}${more('kv-cache', '了解 KV Cache')}</div>
     <section class="section">${sectionHead('组装路径', '从角色到最终指令')}
     <div class="build-rail">
       <article><h3>确定角色</h3><p>会话和运行场景确定个人对话、执行 Agent 与语音等模式。Ada 的规则会随已注册工具投影。</p>${label('Ada 指令构建', 'ada')}</article>
@@ -194,10 +198,12 @@ export const pages = {
         <article class="paper"><h3>比输入</h3><p>检查稳定前缀、模型、工具定义等。动态项目变化会反映在后缀，模型或工具变化也可能影响复用条件。</p>${label('缓存键', 'cacheKey')}</article>
         <article class="paper"><h3>看回执</h3><p>结合同一提供方的缓存读写 token、总输入 token 和耗时判断。上游缺少缓存计量时保留未知。</p>${label('缓存观测', 'cacheMetrics')}</article>
       </div>
+      <div class="chapter-links">${more('model-turn', '查看前缀所在的完整请求')}${more('reliability', '跟踪缓存用量与耗时')}</div>
       ${lab('前缀指纹相同，能证明 Provider 已命中吗？', '<p>指纹证明样本中前缀一致。线上是否真正复用，还要结合原生请求条件和 Provider 的缓存读写回执。这个站只执行提示词构建，不调用模型。</p>')}
     </section>`,
   },
   delivery: {
+    navSection: 'learn',
     title: '从委派到交付',
     description: '理解 xopc 中 Ada、宿主、Worker、验收、原聊天交付之间的边界。',
     content: `${header('Task Lifecycle', '工作怎样回到聊天', '用一个数据分析案例区分前台确认、后台执行、宿主验收和结果回传。')}
@@ -208,7 +214,7 @@ export const pages = {
       <article class="paper"><p class="eyebrow">预期聊天结果</p><h2>150 · 210 · +40%</h2><p>一月和二月总额分别为 150 和 210，环比为 (210 − 150) ÷ 150 = 40%。</p><p>在 GPT‑5.6 Sol 的两轮有效对照里，两版都两次交付了正确结果，宿主验收各通过一次。</p></article>
     </section>
     ${lab('聊天已收到正确结果，为什么任务还显示待验收？', `<p>交付回执记录结果是否进入原聊天。验收回执记录契约和证据检查是否通过。工具已读取源文件且数字正确时，仍可能缺少宿主验收所需的结构化证据。</p><p>可以先查 ${label('验收判定', 'verification')}，再对照 ${label('交付服务', 'delivery')}。</p>`)}
-    <div class="chapter-links">${more('message', '回到消息旅程')}${more('system-prompt', '比较 Ada 与 Worker 指令')}</div>`,
+    <div class="chapter-links">${more('task-artifacts', '深入文件发布与验收')}${more('reliability', '用交付回执定位问题')}${more('system-prompt', '比较 Ada 与 Worker 指令')}</div>`,
   },
   updates: {
     title: '站点更新与源码版本',

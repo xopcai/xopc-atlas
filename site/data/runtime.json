@@ -4326,7 +4326,525 @@
     ],
     "removed": []
   },
+  "modelTurn": {
+    "rows": [
+      {
+        "role": "user",
+        "content": "读取 sales.csv，告诉我一月合计。",
+        "timestamp": 1
+      },
+      {
+        "kind": "context",
+        "text": "合成审计事件 · 输入已领取"
+      },
+      {
+        "role": "assistant",
+        "stopReason": "toolUse",
+        "timestamp": 2,
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "atlas-read-1",
+            "name": "read_file",
+            "arguments": {
+              "path": "sales.csv"
+            }
+          },
+          {
+            "type": "toolCall",
+            "id": "atlas-unfinished",
+            "name": "list_dir",
+            "arguments": {
+              "path": "."
+            }
+          }
+        ]
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "atlas-read-1",
+        "toolName": "read_file",
+        "isError": false,
+        "timestamp": 3,
+        "content": [
+          {
+            "type": "text",
+            "text": "date,amount\n2026-01-01,100\n2026-01-15,50\n"
+          }
+        ]
+      }
+    ],
+    "first": [
+      {
+        "role": "user",
+        "content": "读取 sales.csv，告诉我一月合计。",
+        "timestamp": 1
+      }
+    ],
+    "continued": [
+      {
+        "role": "user",
+        "content": "读取 sales.csv，告诉我一月合计。",
+        "timestamp": 1
+      },
+      {
+        "role": "assistant",
+        "stopReason": "toolUse",
+        "timestamp": 2,
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "atlas-read-1",
+            "name": "read_file",
+            "arguments": {
+              "path": "sales.csv"
+            }
+          }
+        ]
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "atlas-read-1",
+        "toolName": "read_file",
+        "isError": false,
+        "timestamp": 3,
+        "content": [
+          {
+            "type": "text",
+            "text": "date,amount\n2026-01-01,100\n2026-01-15,50\n"
+          }
+        ]
+      }
+    ],
+    "tool": {
+      "name": "read_file",
+      "description": "Read file contents. Relative paths are from the current agent workspace; profile Markdown (SOUL.md, etc.) is found automatically when given by filename.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "properties": {
+          "path": {
+            "description": "File path to read",
+            "type": "string"
+          },
+          "offset": {
+            "minimum": 1,
+            "description": "First line to read, one-based (default: 1)",
+            "type": "integer"
+          },
+          "limit": {
+            "minimum": 1,
+            "maximum": 2000,
+            "description": "Max lines (default: 500)",
+            "type": "integer"
+          }
+        }
+      }
+    }
+  },
   "sources": {
+    "productGuide": {
+      "path": "docs/getting-started.md",
+      "line": 58,
+      "excerpt": "## Learn the main parts as you need them\n\n| Part | What it is for | Guide |\n| --- | --- | --- |\n| User model | Reviewable assertions, goals, priority windows, collaboration rules, and knowledge | [User model and memory](./user-understanding.md) |\n| Session | A conversation you can return to from any connected client | [Chat and sessions](./session.md) |\n| Agent | A named agent with its own role, model choices, tools, and workspace | [Agents](./routing-system.md) |\n| Project and Task | Long-running work with an explicit result, status, and next action | [Projects, Tasks, and Notes](./projects-tasks-notes.md) |\n| Automation | A schedule, webhook, or manual trigger that starts work | [Automations](./automations.md) |\n| Channel | Telegram, Weixin, or Feishu access to the same agent | [Channels](./channels/index.md) |\n\n\n## Recommended next steps",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/getting-started.md#L58"
+    },
+    "workObjects": {
+      "path": "docs/projects-tasks-notes.md",
+      "line": 7,
+      "excerpt": "## Choose the right place\n\n| Need | Use |\n| --- | --- |\n| Ask a question or complete a small request | Session |\n| Keep one result moving across time | Task |\n| Share context across several related Tasks | Project |\n| Save source material or an artifact | Note or workspace file |\n| Start work on a schedule or event | Automation |\n\n## Create a useful Task\n\nA Task should answer:",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/projects-tasks-notes.md#L7"
+    },
+    "workspaceGuide": {
+      "path": "docs/workspace-guide.md",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/workspace-guide.md"
+    },
+    "productAda": {
+      "path": "docs/personal-ai.md",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/personal-ai.md"
+    },
+    "delegation": {
+      "path": "docs/task-delegation.md",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/task-delegation.md"
+    },
+    "taskReview": {
+      "path": "docs/task-review.md",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/task-review.md"
+    },
+    "taskModel": {
+      "path": "docs/design/technical/task-model-cutover.md",
+      "line": 12,
+      "excerpt": "## 2. 目标模型\n\n下表定义逻辑实体。能够复用现有实体及主键的地方沿用原身份。成果记录复用现有产物引用，进度和投递继续使用各自的持久队列。\n\n| 实体 | 主要字段与职责 |\n| --- | --- |\n| Task | `id`、`title`、`phase`、`resolution`、`specVersion`、`version`、`locale` 和时间。可选规划信息包含项目、优先级、截止日期和看板排序。来源、分配、项目关系沿用对应记录。 |\n| TaskSpec | `taskId + version`、`brief`、`completion`、可选 `outputs[]` 和 `checks[]`，以及实际需要的约束和审批要求。原始用户请求保留在来源记录，宿主执行说明由执行层注入。明确保存回复或发布要求、是否需要证据审阅、是否需要选择最终成果，停止根据正文搜索工具名来决定执行流程。 |\n| TaskRun | `runId`、父子与重试关系、要求版本、执行者、执行对话、分配代次、指令序号、上下文快照、状态、租约和幂等键。保留用户手动改阶段的版本保护。 |\n| TaskResult | `resultId`、结果版本、来源运行、要求版本、适用的分配代次和指令序号，以及实际成果引用。任务可以有多个结果版本。当前结果由明确的版本和选择记录确定。 |\n| CheckResult / Signoff | 核验记录关联要求版本、`checkId`、实际结果版本、证据 ID、方法和时间。人工检查保存操作者与判定。签收记录绑定具体结果及签收人，保留明确的确认动作。 |\n| Wait | 保存有效阻塞的种类、关联任务版本或运行、原因、处理方、解除条件和处理状态。权限请求、澄清、依赖、暂停和操作结果待核对沿用各自的处理规则。 |\n| Delivery | 保存向哪个对话投递哪个结果、消息或附件引用、状态、重试和去重身份。协作通知与成果投递使用独立队列。 |",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/design/technical/task-model-cutover.md#L12"
+    },
+    "taskArtifact": {
+      "path": "src/agent/tools/publish-artifacts.ts",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/agent/tools/publish-artifacts.ts"
+    },
+    "artifactTest": {
+      "path": "src/agent/tools/__tests__/publish-artifacts.test.ts",
+      "line": 27,
+      "excerpt": "describe('publish_artifacts', () => {\n  it('does not advertise unavailable prerequisites in its tool schema', () => {\n    const tool = createPublishArtifactsTool('/workspace');\n    expect(tool.description).not.toContain('exec_command');\n    expect(tool.description).toContain('cannot read, edit, create files, or execute commands');\n  });\n\n  beforeEach(() => {\n    vi.clearAllMocks();\n    vi.mocked(realpath).mockImplementation(async (path) => resolve(String(path)));\n  });\n\n  it('publishes generated spreadsheets as explicit durable artifacts', async () => {",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/agent/tools/__tests__/publish-artifacts.test.ts#L27"
+    },
+    "gatewayGuide": {
+      "path": "docs/gateway.md",
+      "line": 5,
+      "excerpt": "## Start locally\n\n```bash\nxopc gateway\n```\n\nOpen the printed URL, normally `http://127.0.0.1:18790`. The foreground process remains attached to the terminal; press `Ctrl+C` to stop it.\n\nCheck status from another terminal:\n\n```bash\nxopc gateway status\nxopc gateway health",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/gateway.md#L5"
+    },
+    "gatewayRemote": {
+      "path": "docs/remote-access.md",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/remote-access.md"
+    },
+    "localEnvironmentAdr": {
+      "path": "docs/adr/0003-execution-environments.md",
+      "line": 9,
+      "excerpt": "## Decision\n\nA project session uses one local execution environment:\n\n- `local_checkout`: the user's existing directory, which may be shared by sessions. xopc never deletes its files.\n- `managed_worktree`: an isolated, detached, locked Git worktree owned by xopc and bound to at most one session.\n\nNew project conversations use the project's local checkout by default, including conversations in coding repositories. Implementation delegation provisions a separate managed worktree for the task. Existing session bindings and explicit Worktree requests retain their execution environment.\n\nTools use the bound local directory directly. This feature has no remote host registry, execution transport, cross-host handoff, or workspace snapshot format. Bindings belong to sessions, not hypothetical future run types.\n\n## Invariants\n",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/adr/0003-execution-environments.md#L9"
+    },
+    "endpointsAdr": {
+      "path": "docs/adr/0004-cloud-brain-multi-endpoint.md",
+      "line": 7,
+      "excerpt": "## Decision\n\nxopc separates the **Agent Brain (Control Plane)** from **Execution Endpoints (Execution Plane)** across both cloud-hosted and self-hosted deployments:\n\n1. **Unified Endpoint Abstraction**: All environments that touch filesystems, shells, browsers, GUIs, or device hardware are modeled as typed Endpoints speaking `@xopcai/endpoint-tools-protocol` (`sandbox`, `desktop`, `mobile`, `browser`, `web`, and `bridge`). There is no privileged implicit host filesystem inside the Brain runtime.\n2. **Cloud Workspace Default (`kind: 'sandbox'`)**: In cloud deployments, every user receives a managed, hardware-isolated Cloud Sandbox Endpoint (`sandbox:default`) with an active/hibernated lifecycle (`wakeable`). It remains invisible to non-technical users by default and wakes on demand.\n3. **Multi-Endpoint Session Orchestration**: A single conversation may orchestrate multiple Endpoints in one pipeline using a session `defaultEndpointId`, optional per-tool `endpointId` overrides, `(conversationId, endpointId)` resource leases, and explicit content-addressed `artifact://` handles backed by presigned object storage. Implicit bidirectional folder sync across Endpoints is prohibited.\n4. **Cognitive vs. Execution Asset Split**: Cognitive assets needed for prompt construction (`SOUL.md`, `AGENTS.md`, `TOOLS.md`, `SKILL.md` metadata, memory, notes, tasks, and cached endpoint directory summaries) reside in the Brain's storage layer so prompt assembly never blocks on waking or reaching an Endpoint.\n5. **Open-Core Repository & Dual-Mode Client Boundary**:\n   - The `xopc` repository remains complete and MIT-licensed, owning the Brain core, protocol contracts, single-user SQLite/in-process local adapters (`localTransport: true`), and auditable client/companion runtimes.\n   - Multi-tenant IAM, billing, distributed endpoint routing, and MicroVM sandbox pool orchestration live in a separate proprietary `xopc-cloud` repository with a strict one-way dependency on `@xopcai/*` packages.\n   - A single Electron desktop distribution supports both **Cloud Companion Mode** (lightweight endpoint bridge without spawning a local Gateway subprocess) and **Standalone Local Mode**.\n",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/adr/0004-cloud-brain-multi-endpoint.md#L7"
+    },
+    "modelRouting": {
+      "path": "src/agent/embedded/run-for-session.ts",
+      "line": 193,
+      "excerpt": "      getResolvedModelForSession: (sessionKey: string) => RunXopcEmbeddedTurnParams['model'];\n    }>;\n    const voiceOptions = params.presentation === 'voice' ? config?.voice?.realtime?.assistant : undefined;\n    const voiceModelRef = voiceOptions?.model;\n    const voiceHistoryTokens = params.presentation === 'voice' ? voiceOptions?.historyTokens ?? 4000 : undefined;\n    const effective = config ? resolveEffectiveAgentProfileForSession(conversationId).config : undefined;\n    const dispatchedTask = config && isXopcDatabaseOpen() && Boolean(findSessionInputByRunId(conversationId, runId)?.taskRunId);\n    const { configured: configuredModelRef, selected: selectedRef, refs, useSessionModel } =\n      resolveTurnModelRefs(modelManager, conversationId, effective, voiceModelRef, dispatchedTask);\n    const resolvedCandidates: Array<{\n      ref: string;\n      model: RunXopcEmbeddedTurnParams['model'];\n    }> = dispatchedTask ? await resolveAvailableTaskModels(refs, selectedRef) : [];",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/agent/embedded/run-for-session.ts#L193"
+    },
+    "readTool": {
+      "path": "src/agent/tools/read.ts",
+      "line": 39,
+      "excerpt": "export function createReadFileTool(\n  workspace: string,\n  options?: CreateReadFileToolOptions,\n): AgentTool {\n  return {\n    name: 'read_file',\n    description:\n      'Read file contents. Relative paths are from the current agent workspace; profile Markdown (SOUL.md, etc.) is found automatically when given by filename.',\n    parameters: ReadFileSchema,\n    label: '📄 Read',\n    supportsParallel: true,\n    idempotent: true,\n",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/agent/tools/read.ts#L39"
+    },
+    "providerTest": {
+      "path": "src/providers/__tests__/model-usage.test.ts",
+      "line": 5,
+      "excerpt": "describe('provider usage scope', () => {\n  it.each(['xiaomi-token-plan-cn', 'kimi-coding'])('allows unknown and background calls for %s', provider => {\n    expect(() => assertProviderUsage(provider)).not.toThrow();\n    expect(() => withModelUsageOrigin('background', () => assertProviderUsage(provider))).not.toThrow();\n    expect(() => withModelUsageOrigin('interactive', () => assertProviderUsage(provider))).not.toThrow();\n  });\n  it.each(['qwen-token-plan-cn', 'qwen-token-plan', 'qwen-token-plan-individual', 'QWEN-TOKEN-PLAN-CN'])('allows Bailian %s in background and unknown scopes', provider => {\n    expect(() => assertProviderUsage(provider)).not.toThrow();\n    expect(() => withModelUsageOrigin('background', () => assertProviderUsage(provider))).not.toThrow();\n  });\n  it.each(['token-plan.cn-beijing.maas.aliyuncs.com', 'token-plan.ap-southeast-1.maas.aliyuncs.com', 'coding.dashscope.aliyuncs.com', 'coding-intl.dashscope.aliyuncs.com'])('allows a Bailian endpoint alias at %s', hostname => {\n    expect(() => withModelUsageOrigin('background', () => assertProviderUsage('custom', `https://${hostname}./v1`))).not.toThrow();\n  });",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/providers/__tests__/model-usage.test.ts#L5"
+    },
+    "runtimeMap": {
+      "path": "docs/design/technical/architecture.md",
+      "line": 25,
+      "excerpt": "## Runtime Composition\n\n| Layer | Main code | Responsibility |\n|-------|-----------|----------------|\n| CLI and service bootstrap | `src/cli/`, `src/daemon/`, `electron/` | Starts foreground gateway, installs or controls a background service, runs CLI/TUI turns, and hosts the Electron shell. |\n| HTTP and realtime gateway | `src/gateway/server.ts`, `src/gateway/hono/`, `src/realtime/` | Hono REST server, auth, CORS/CSRF checks, rate limits, durable session-input routes, the authenticated realtime WebSocket, and static Web console serving. |\n| Gateway composition root | `src/gateway/service.ts` | Owns `MessageBus`, `ChannelManager`, `AgentService`, `SessionIndex`, tasks, automations, notes, projects, extension loading, the realtime broker, and config hot reload. |\n| Agent runtime | `src/agent/service.ts`, `src/agent/embedded/`, `src/agent/orchestration/` | Builds per-session agents, prompts, tools, memory, skills, MCP tools, model selection, streaming events, compaction, and direct/webchat turn dispatch. |\n| Channels | `src/channels/`, `extensions/telegram`, `extensions/weixin`, `extensions/feishu` | Channel plugins receive external messages, normalize routing/session keys, publish inbound bus messages, and send outbound replies. |\n| Extension runtime | `src/extensions/`, `extensions/*` | Loads extension manifests and code by activation plan, then registers hooks, tools, channel plugins, gateway methods, and extension UI assets. |\n| State and storage | `src/storage/sqlite/`, `src/session/`, `src/config/` | SQLite database, session metadata/transcripts/FTS, notes, user-model assertions, knowledge items, JSON config, agent profiles, workspace files, media, logs, and extension state. |\n| User model and memory | `src/user-model/`, `src/knowledge-memory/`, `src/agent/context/`, `src/memory-maintenance/` | Evidence-backed user assertions, goals, priority windows, collaboration rules, scoped knowledge, bounded per-turn planning, and deterministic maintenance. See [User model and memory](../../user-understanding.md). |\n| External integrations | `src/providers/`, `src/agent/mcp/`, `src/mcp/`, `src/browser/`, `src/remote-access/` | LLM providers through `@earendil-works/pi-ai`, outbound MCP tools over stdio/HTTP, inbound channel MCP bridge, browser extension WebSocket bridge, and optional Tailscale/FRP/SSH exposure. |",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/design/technical/architecture.md#L25"
+    },
+    "channelGuide": {
+      "path": "docs/channels/index.md",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/channels/index.md"
+    },
+    "channelRuntime": {
+      "path": "src/channels/manager.ts",
+      "line": 40,
+      "excerpt": "export class ChannelManager {\n  private config: Config;\n  private readonly registry = new ChannelPluginRegistry();\n  private readonly healthMonitor = new ChannelHealthMonitor();\n  private readonly lifecycle: ChannelLifecycleSupervisor;\n  private readonly heartbeat: ChannelHeartbeatScheduler;\n  private readonly outbound: ChannelOutboundSender;\n  private sessionModelHooks?: ChannelPluginSessionModelHooks;\n  private statusChangeListener?: () => void;\n\n  constructor(config: Config, private readonly bus: MessageBus) {\n    this.config = config;\n",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/channels/manager.ts#L40"
+    },
+    "mobileRelease": {
+      "path": "docs/design/release/mobile-build-release.md",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/design/release/mobile-build-release.md"
+    },
+    "modelGuide": {
+      "path": "docs/models.md",
+      "line": 108,
+      "excerpt": "## Default model and model intents\n\nThe global chat model is used when an Agent does not specify another model. Set it with:\n\n```bash\nxopc models set <provider>/<model>\n```\n\n\n## Verify and troubleshoot\n\n```bash\nxopc models status",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/models.md#L108"
+    },
+    "configuredModel": {
+      "path": "src/config/agent-model-intents.ts",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/config/agent-model-intents.ts"
+    },
+    "modelCall": {
+      "path": "src/providers/model-call.ts",
+      "line": 22,
+      "excerpt": "export function isLocalModelBaseUrl(baseUrl: string | undefined): boolean {\n  if (!baseUrl) return false;\n  try {\n    const url = new URL(baseUrl);\n    const host = url.hostname.toLowerCase();\n    return (\n      host === 'localhost' ||\n      host === '127.0.0.1' ||\n      host === '::1' ||\n      host === '[::1]' ||\n      host.startsWith('127.') ||\n      host.startsWith('10.') ||\n      host.startsWith('192.168.') ||",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/providers/model-call.ts#L22"
+    },
+    "providerIndex": {
+      "path": "src/providers/index.ts",
+      "line": 84,
+      "excerpt": "export function resolveModel(ref: string): Model<Api> {\n\tconst trimmedRef = typeof ref === 'string' ? ref.trim() : '';\n\tif (!trimmedRef) {\n\t\tthrow new Error(\n\t\t\t'No default model configured. Choose a model in onboarding or update global Agent defaults.',\n\t\t);\n\t}\n\tconst requestedProvider = splitProviderModelRef(trimmedRef)?.provider;\n\tif (requestedProvider) assertCurrentModelProvider(requestedProvider);\n\n\t// First try ModelRegistry (includes custom models)\n\tconst registry = getModelRegistry();\n\tconst customModel = registry.resolve(trimmedRef);",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/providers/index.ts#L84"
+    },
+    "historyTest": {
+      "path": "src/session/__tests__/session-context-for-llm.test.ts",
+      "line": 57,
+      "excerpt": "  it('buildSessionContextForLlm drops kind: context', () => {\n    const u = { role: 'user', content: [{ type: 'text', text: 'x' }] } as AgentMessage;\n    const rows = [u, { kind: 'context', text: 'note' } as const];\n    expect(buildSessionContextForLlm(rows)).toEqual([u]);\n  });\n\n  it('buildSessionContextForLlm keeps completed tool calls without synthesizing user messages', () => {\n    const user = { role: 'user', content: [{ type: 'text', text: 'fix tests' }] } as AgentMessage;\n    const assistant = {\n      role: 'assistant',\n      content: [\n        { type: 'tool_use', id: 'plan-1', name: 'update_plan', input: {} },\n        { type: 'tool_use', id: 'cmd-1', name: 'exec_command', input: { cmd: 'pnpm test' } },",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/session/__tests__/session-context-for-llm.test.ts#L57"
+    },
+    "cacheTest": {
+      "path": "src/providers/__tests__/prompt-cache-payload.test.ts",
+      "line": 19,
+      "excerpt": "describe('prompt cache payload adaptation', () => {\n  it('creates a real Anthropic cache boundary before dynamic system content', () => {\n    const payload = transformPromptCachePayload(model('anthropic-messages'), {\n      system: [{ type: 'text', text: prompt, cache_control: { type: 'ephemeral' } }],\n    });\n\n    expect(payload).toEqual({\n      system: [\n        { type: 'text', text: 'stable', cache_control: { type: 'ephemeral' } },\n        { type: 'text', text: 'dynamic' },\n      ],\n    });\n  });",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/providers/__tests__/prompt-cache-payload.test.ts#L19"
+    },
+    "agentConfig": {
+      "path": "src/agent-config/resolver.ts",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/agent-config/resolver.ts"
+    },
+    "profileContext": {
+      "path": "src/agent/embedded/agent-profile-context.ts",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/agent/embedded/agent-profile-context.ts"
+    },
+    "executionPolicy": {
+      "path": "src/agent/embedded/execution-tool-policy.ts",
+      "line": 37,
+      "excerpt": "export function resolveExecutionToolPolicy(conversationId: string): ExecutionToolPolicy {\n  let surface: ExecutionToolPolicy['surface'] = 'agent';\n  if (isPersonalConversation(conversationId)) surface = 'personal_main';\n  else if (personalRequestForExecution(conversationId)\n    || (isXopcDatabaseOpen() && getSessionMetadata(conversationId)?.customData?.personalReadRequestId)) {\n    surface = 'personal_request_worker';\n  }\n  const configured = surface === 'agent';\n  const authority = getExecutionAuthority();\n  const interaction = getSessionInteractionPolicy(conversationId);\n  const readOnly = interaction.mode === 'plan' || interaction.access === 'read-only';\n  const taskSession = isXopcDatabaseOpen() ? new TaskConversationRepository().resolveActiveExecutionSession(conversationId) : undefined;\n  const taskRun = taskSession?.runId ? new TaskRunRepository().get(taskSession.runId) : undefined;",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/agent/embedded/execution-tool-policy.ts#L37"
+    },
+    "agentCapabilities": {
+      "path": "docs/design/technical/agent-capabilities.md",
+      "line": 11,
+      "excerpt": "## Built-in Capabilities\n\n| Capability | Purpose | Default TTL |\n| --- | --- | --- |\n| `desktop-pet-authoring` | Create, repair, and update desktop pet packages. | `until-complete` |\n| `automation-authoring` | Create or update reminders, monitors, and recurring automations. | `until-complete` |\n| `extension-authoring` | Scaffold, inspect, and package plugins or extensions. | `until-complete` |\n| `skill-authoring` | Create, edit, inspect, and maintain skills. | `until-complete` |\n| `visual-asset-authoring` | Generate and inspect images, icons, sprites, and visual assets. | `session` |\n| `browser-research` | Perform deeper web research with search, extraction, and browser tools. | `turn` |\n| `data-analysis` | Analyze local structured data and produce derived artifacts. | `session` |\n\n## Activation",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/design/technical/agent-capabilities.md#L11"
+    },
+    "skillGuide": {
+      "path": "docs/skills.md",
+      "line": 34,
+      "excerpt": "## Configure and verify\n\n```bash\nxopc skills config <skill-name>\nxopc skills audit <skill-name>\nxopc skills test <skill-name>\n```\n\nAfter enabling a Skill, start a new Session with the relevant Agent and make a small request that clearly matches the Skill. The Agent should identify the Skill's workflow and report any missing requirement.\n\n## Trust and security\n\nA Skill can instruct an Agent to use powerful tools or install dependencies. Before enabling a Skill from outside this repository:",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/skills.md#L34"
+    },
+    "mcpGuide": {
+      "path": "docs/mcp.md",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/mcp.md"
+    },
+    "extensionRegistry": {
+      "path": "src/extensions/extension-registry-impl.ts",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/extensions/extension-registry-impl.ts"
+    },
+    "trustPolicy": {
+      "path": "src/user-context/trust-policy.ts",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/user-context/trust-policy.ts"
+    },
+    "trustTest": {
+      "path": "src/user-context/__tests__/trust-policy.test.ts",
+      "line": 10,
+      "excerpt": "describe('user trust policy', () => {\n  it('uses ask-before-action as the safe default', () => {\n    expect(DEFAULT_USER_TRUST_LEVEL).toBe('confirm');\n  });\n\n  it('validates only supported trust levels', () => {\n    expect(isUserTrustLevel('confirm')).toBe(true);\n    expect(isUserTrustLevel('auto')).toBe(true);\n    expect(isUserTrustLevel('unrestricted')).toBe(false);\n  });\n\n  it('maps generated automation safety to the selected trust level', () => {\n    expect(resolveAutomationSafetyForTrust('observe', 'auto_apply')).toBe('suggest_only');",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/user-context/__tests__/trust-policy.test.ts#L10"
+    },
+    "memoryGuide": {
+      "path": "docs/user-understanding.md",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/user-understanding.md"
+    },
+    "memoryArchitecture": {
+      "path": "docs/design/technical/memory-architecture.md",
+      "line": 92,
+      "excerpt": "## Execution context\n\n`ExecutionContextCoordinator` builds context before each eligible private turn. It selects active scope-visible collaboration rules; active valid assertions ranked by relevance, importance, consequence, actionability, and urgency; active or proposed goals; active priority windows; and active current scope-visible knowledge found by FTS5.\n\nThe context is capped by `maxAssertions`, `maxKnowledge`, and `maxChars`, then prepended to the current model message. Temporary or disabled user-context sessions receive no shared context. Every selection is recorded before model execution.\n\nThe Agent can request exact additional information through `user_context_search`, `user_context_get`, `knowledge_search`, `knowledge_get`, `knowledge_write`, `session_recall`, and `session_search`.\n\n## Deterministic maintenance\n\nThe Gateway reconciles three built-in system automations on startup and configuration reload. They use the configured timezone, or the host timezone when omitted.\n\n| Job | Default | Current behavior |",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/design/technical/memory-architecture.md#L92"
+    },
+    "memoryLearning": {
+      "path": "docs/design/technical/memory-learning-and-retrieval.md",
+      "line": 194,
+      "excerpt": "## 9. 召回、中文与上下文预算\n\n### 9.1 检索路径\n\n统一 KnowledgeRetrievalService，供自动上下文、knowledge tools、project context、voice 使用。权限与有效性过滤在每条检索路线上先执行，精排和提示生成之前再次校验。\n\n召回三路：\n\n1. 原文/知识 lexical 检索：保留英文 token；中文连续文本生成 unigram + bigram 索引，查询同样规范化，使用有上限的 OR term。精确字符串、项目名、路径、错误码优先匹配。\n2. 工作连续性：按当前 project/task/topic 取近期未关闭目标、决策与未解决问题；不要求用户再次说出原来的关键词。\n3. 后续可选 semantic 检索：在同样权限边界内加入向量候选，以 rank fusion 合并；embedding model/version 可重建，失败回退 lexical，不影响启动与回答。\n\n中文索引初期保存到普通 FTS5 searchText 列，可用确定性预处理避免依赖自定义 SQLite 扩展。用中文 unigram 提高单字查询召回，bigram 与精确命中提高排序质量；索引大小、噪声召回和不同字符/混合语言场景必须评测。不直接修改已有原始 content。",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/design/technical/memory-learning-and-retrieval.md#L194"
+    },
+    "memoryTest": {
+      "path": "scripts/memory-acquisition-benchmark.mts",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/scripts/memory-acquisition-benchmark.mts"
+    },
+    "storageGuide": {
+      "path": "docs/design/storage-architecture.md",
+      "line": 11,
+      "excerpt": "## Ownership matrix\n\n| Data | Authority | Reason |\n| --- | --- | --- |\n| Sessions, transcripts, current notes, tasks, automation and understanding records | Existing SQLite repositories | Existing business state |\n| Note history | `note_snapshots` | Parent linkage, stable version identity, retention and deletion |\n| Channel outbound messages | `durable_messages`, queue `outbound` | Durable enqueue and acknowledgement |\n| Agent IPC | `durable_messages`, queue `agent-ipc` | Atomic claims, lease recovery and acknowledgement |\n| Share and site records, counters | SQLite `durable_state` | Immediate persistence; no process-local authoritative maps |\n| Hosted share bindings | SQLite `durable_state` | Per-binding records and transactional reconciliation |\n| Extension UI KV | SQLite `durable_state` | Exact namespace isolation; follows active database |\n| Composio trigger archive | SQLite `durable_state` | Unique event identity across the entire retained history |\n| Telegram and Weixin cursors | SQLite `durable_state` | Durable per-account consumption position |",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/design/storage-architecture.md#L11"
+    },
+    "storageRecovery": {
+      "path": "docs/design/storage-architecture.md",
+      "line": 65,
+      "excerpt": "## Execution and restart semantics\n\nSQLite uses WAL, foreign keys, a bounded lock timeout and `synchronous=FULL`. Checkpoint code checks the returned busy flag rather than treating absence of an exception as success. Failed connection setup closes the connection and its timer.\n\nDetected NFS, SMB/CIFS and SSHFS mounts are rejected before creating a database file. Filesystem detection cannot certify every possible remote filesystem; the deployment contract remains local persistent storage.\n\nIPC watchers claim a message with a renewable lease. Only successful handling marks it processed. A failed handler releases the claim; an abandoned claim becomes eligible after expiry. A stale owner's acknowledgement cannot finish a newer claim. Polling observes writes made by other local processes without depending on filesystem-watch events.\n\nThis is **at-least-once processing**, not exactly-once external execution. If a process sends a message and crashes before acknowledgement, delivery may repeat. Receivers and external actions that support idempotency should use the durable message/action ID. Moving the queue into SQLite does not make an external API call and a database commit atomic.\n\nThe outbound queue retains its existing enqueue/send/ack behavior. It is scoped by Agent identity rather than an absolute internal directory. Gateway ownership must still ensure one outbound replay loop; this change does not introduce active-active Gateway replicas.\n\nCommand receipts do not resurrect OS processes. A receipt whose process ownership is missing is reported as interrupted; execution is not silently restarted.",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/design/storage-architecture.md#L65"
+    },
+    "conversationStore": {
+      "path": "src/storage/sqlite/conversation-repository.ts",
+      "line": 14,
+      "excerpt": "export function createConversation(input: SessionMetadataSeed & { agentId: string }, cwd = '', conversationId: string = randomUUID()): SessionMetadata {\n  requireXopcDatabase();\n  return runSqliteWriteTransaction(db => {\n    const id = validateConversationId(conversationId);\n    if (getSessionMetadata(id)) throw new ConversationAlreadyExistsError(`Conversation already exists: ${id}`);\n    return ensureSessionInTransaction(db, id, cwd, input);\n  });\n}\n\nexport function requireConversation(conversationId: string): SessionMetadata {\n  const id = validateConversationId(conversationId);\n  requireXopcDatabase();\n  const metadata = getSessionMetadata(id);",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/storage/sqlite/conversation-repository.ts#L14"
+    },
+    "sessionStore": {
+      "path": "src/session/store.ts",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/session/store.ts"
+    },
+    "releaseConfig": {
+      "path": ".github/workflows/npm-publish.yml",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/.github/workflows/npm-publish.yml"
+    },
+    "buildDocs": {
+      "path": "docs/design/technical/architecture.md",
+      "line": 147,
+      "excerpt": "## Build and Distribution\n\nThe package is ESM TypeScript on Node.js 26.12.1+. `tsdown` builds unbundled Node\noutput under `dist/src/**` and extension output under `dist/extensions/**`.\nDeclaration files are emitted by `tsc`. The Web console is a separate Vite/React\npackage under `web/`; its production build is copied to the gateway static root.\n\nPackaging surfaces include:\n\n- npm CLI binary: `xopc -> dist/src/cli/bin.js`,\n- foreground/background gateway service,\n- Electron desktop shell with an embedded gateway subprocess,\n- Web console and mobile client talking to the gateway API,",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/design/technical/architecture.md#L147"
+    },
+    "automationGuide": {
+      "path": "docs/automations.md",
+      "line": 65,
+      "excerpt": "## Reliable schedules\n\n- Confirm the displayed time zone and next run time.\n- Give the action a clear success condition.\n- Set a realistic timeout.\n- Use limited retries for transient failures, not for invalid credentials or bad input.\n- Avoid overlapping runs when actions modify the same external data.\n- Review failures regularly; do not assume a schedule guarantees success.\n\n## Webhook safety\n\nTreat a webhook URL and secret as credentials. Do not put them in public repositories, screenshots, or logs. Validate any external input before allowing the action to write files, send messages, or change connected services.\n",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/automations.md#L65"
+    },
+    "automationDispatcher": {
+      "path": "src/automations/api/dispatcher.ts",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/automations/api/dispatcher.ts"
+    },
+    "automationEvent": {
+      "path": "src/automations/events/event-dispatcher.ts",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/automations/events/event-dispatcher.ts"
+    },
+    "webhookTest": {
+      "path": "src/gateway/hono/routes/__tests__/automation-webhook.test.ts",
+      "line": 25,
+      "excerpt": "describe('automation webhook ingress', () => {\n  beforeEach(() => {\n    process.env.XOPC_AUTOMATION_WEBHOOK_SECRETS = JSON.stringify({ primary: 'secret-value-long' });\n  });\n  afterEach(() => {\n    delete process.env.XOPC_AUTOMATION_WEBHOOK_SECRETS;\n  });\n\n  it('authenticates and durably ingests a targeted event', async () => {\n    const { app, ingestAutomationEvent } = createApp();\n    const response = await app.request('/api/automation-hooks/automation-1', {\n      method: 'POST',\n      headers: {",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/gateway/hono/routes/__tests__/automation-webhook.test.ts#L25"
+    },
+    "connectorGuide": {
+      "path": "docs/design/technical/connector-experience-and-multi-account.md",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/design/technical/connector-experience-and-multi-account.md"
+    },
+    "accountSelection": {
+      "path": "src/connectors/account-selection.ts",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/connectors/account-selection.ts"
+    },
+    "connectorPreflight": {
+      "path": "src/connectors/requirements-preflight.ts",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/connectors/requirements-preflight.ts"
+    },
+    "connectorRecovery": {
+      "path": "src/connectors/connection-recovery-service.ts",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/connectors/connection-recovery-service.ts"
+    },
+    "mediaUri": {
+      "path": "src/media/uri.ts",
+      "line": 19,
+      "excerpt": "export function parseMediaUri(source: string): { bucket: MediaBucket; id: string; uri: string } {\n  const trimmed = source.trim();\n  if (!/^media:\\/\\//i.test(trimmed)) {\n    throw new MediaUriError(`Not a media URI: ${JSON.stringify(source)}`);\n  }\n\n  let parsed: URL;\n  try {\n    parsed = new URL(trimmed);\n  } catch {\n    throw new MediaUriError(`Invalid media URI: ${trimmed}`);\n  }\n",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/media/uri.ts#L19"
+    },
+    "mediaStorage": {
+      "path": "src/media/store.ts",
+      "line": 116,
+      "excerpt": "export async function saveMediaBuffer(\n  buffer: Buffer,\n  opts?: {\n    contentType?: string;\n    bucket?: MediaBucket;\n    maxBytes?: number;\n    originalFilename?: string;\n  },\n): Promise<SavedMedia> {\n  const bucket = opts?.bucket ?? 'inbound';\n  const maxBytes = opts?.maxBytes ?? MEDIA_MAX_BYTES;\n  if (buffer.byteLength > maxBytes) {\n    throw new Error(`Media exceeds ${Math.floor(maxBytes / (1024 * 1024))}MB limit`);",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/media/store.ts#L116"
+    },
+    "mediaReferences": {
+      "path": "src/media/session-references.ts",
+      "line": 40,
+      "excerpt": "export function collectMediaUrisFromMessages(messages: readonly AgentMessage[]): Set<string> {\n  return collectMediaUrisFromValues(messages);\n}\n\nexport function messagesReferenceMediaUri(messages: readonly AgentMessage[], uri: string): boolean {\n  return collectMediaUrisFromMessages(messages).has(uri.trim());\n}\n\n/** Published task results are display rows, so they are absent from provider history. */\nexport function taskResultReferencesMediaUri(conversationId: string, uri: string): boolean {\n  const escaped = JSON.stringify(uri.trim()).replaceAll('\\\\', '\\\\\\\\').replaceAll('%', '\\\\%').replaceAll('_', '\\\\_');\n  const rows = getSqliteDatabase().prepare(`SELECT e.payload_json FROM transcript_entries e\n    JOIN transcripts t ON t.transcript_id = e.transcript_id",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/media/session-references.ts#L40"
+    },
+    "mediaTests": {
+      "path": "src/media/__tests__/session-references.test.ts",
+      "line": 6,
+      "excerpt": "describe('session media references', () => {\n  it('finds generated media nested in tool result details', () => {\n    const uri = 'media://outbound/generated---id.jpg';\n    const messages = [{\n      role: 'toolResult',\n      toolCallId: 'call-image',\n      toolName: 'image_generate',\n      content: [{ type: 'text', text: 'Generated and attached 1 image.' }],\n      details: {\n        provider: 'test',\n        media: [{ uri, mimeType: 'image/jpeg' }],\n      },\n      isError: false,",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/media/__tests__/session-references.test.ts#L6"
+    },
+    "mediaArtifactTest": {
+      "path": "src/media/__tests__/generated-artifact-sync.test.ts",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/media/__tests__/generated-artifact-sync.test.ts"
+    },
+    "imageGeneration": {
+      "path": "src/image-generation/worker.ts",
+      "line": 58,
+      "excerpt": "export class ImageGenerationWorker {\n  private timer?: ReturnType<typeof setInterval>;\n  private work?: Promise<void>;\n\n  constructor(private readonly getConfig: () => Config | undefined) {}\n\n  start(): void {\n    if (this.timer) return;\n    this.timer = setInterval(() => this.tick(), 1_000);\n    this.timer.unref();\n    this.tick();\n  }\n",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/image-generation/worker.ts#L58"
+    },
+    "videoArtifact": {
+      "path": "src/video-generation/artifact.ts",
+      "line": 28,
+      "excerpt": "export async function storeVideoArtifact(jobId: string, response: Response): Promise<void> {\n  const path = videoArtifactPath(jobId);\n  const temporary = `${path}.${randomUUID()}.part`;\n  await mkdir(dirname(path), { recursive: true, mode: 0o700 });\n  let size = 0;\n  const limit = new Transform({\n    transform(chunk: Buffer, _encoding, callback) {\n      size += chunk.length;\n      if (size > VIDEO_ARTIFACT_MAX_BYTES) return callback(new Error('Generated video exceeds the media size limit'));\n      callback(null, chunk);\n    },\n  });\n  try {",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/video-generation/artifact.ts#L28"
+    },
+    "musicArtifact": {
+      "path": "src/music-generation/artifact.ts",
+      "line": 30,
+      "excerpt": "export async function saveMusicArtifact(id: string, provider: MusicProvider, source: string, canPublish: () => boolean, key?: string): Promise<void> {\n  const url = new URL(source);\n  const download = provider.downloadAudio && key\n    ? () => provider.downloadAudio!(key, url)\n    : undefined;\n  if (url.protocol !== 'https:' || url.username || url.password || url.port || (!download && !provider.allowsAudioHost(url.hostname))) {\n    throw new Error('Music provider returned an untrusted audio URL.');\n  }\n  await assertSafeUrl(url);\n  const path = artifactPath(id);\n  const temporary = `${path}.${randomUUID()}.part`;\n  await mkdir(dirname(path), { recursive: true, mode: 0o700 });\n",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/music-generation/artifact.ts#L30"
+    },
+    "voiceGuide": {
+      "path": "docs/voice.md",
+      "line": 9,
+      "excerpt": "## Realtime calls\n\nRepeated calls share the same conversation, confirmed user profile, Ada persona, memory permissions and bounded recent context. Everyday speech and tentative expressions stay in a hidden voice stream; they do not appear sentence by sentence in main Chat. Ada can place substantial explanations, settled decisions, useful drafts and explicitly requested content in Chat as natural agent messages. Actual delegated task results are retained independently of the call connection. There is no required call card or end-of-call summary.\n\nThe hidden stream remains in SQLite for context continuity and permitted memory learning. It is not automatically deleted, and normal Chat pagination excludes it. A reset starts a new transcript; late publications cannot cross the reset. Interrupted generated speech is not treated as a reply the user fully heard. Typed Chat updates are synchronized into an active native call as quoted context, without replaying requests as new actions.\n\nConfigure voice in **Settings → Capabilities → Voice**. For Higgs, configure the Boson key and select Higgs as the natural voice model. Ada's **Edit profile → Voice calls → Advanced call settings** can override the automatic engine, model and voice. Service capability checks precede microphone permission; they cannot prove a live provider connection will succeed.\n\nAda delegates explicit actions to the existing Agent, retaining its tools, permissions and on-screen approval controls. A task runs while conversation continues, and Ada reports the actual result during a quiet gap. Stopping speech and cancelling execution are separate actions. Hanging up does not cancel work: its result remains in Chat, and redialing restores running voice tasks in the same transcript. Cancellation cannot undo already completed effects. Ordinary speech cannot approve a pending permission request.\n\nThe call has its own window. Minimize it to keep talking while visiting other pages. **Mute microphone** disables capture upload and discards unfinished input while agent playback continues; **End call** releases the microphone. Dictation buffers text until **Finish**, applies the configured cleanup, and inserts an editable draft without sending. **Cancel** leaves the original draft untouched, including cancellation during cleanup. Finalized text remains recoverable after a disconnect. An automatic native call can begin while an existing Agent task is running; the fallback Agent engine still requires the execution lane to be available.\n\nChoose **XOPC hosted** or **Your API key** once under **Settings → Capabilities → Voice**. This configures dictation, Agent speech and natural conversation together, without changing ordinary message readout. Natural voice defaults to the shared input credential; independent endpoints, keys and instructions are optional advanced settings. If setup is missing, the call window links to Voice settings, with a return link to the original Chat. Capability validation precedes microphone permission; it does not prove a live provider connection will succeed.",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/voice.md#L9"
+    },
+    "voiceRuntime": {
+      "path": "src/voice/realtime/runtime.ts",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/voice/realtime/runtime.ts"
+    },
+    "voiceEvents": {
+      "path": "docs/design/realtime-voice-websocket-protocol.md",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/design/realtime-voice-websocket-protocol.md"
+    },
+    "voiceTest": {
+      "path": "src/session/__tests__/session-context-for-llm.test.ts",
+      "line": 44,
+      "excerpt": "  it('restores native speech with its actual role and excludes unconfirmed interrupted output', () => {\n    const rows = [\n      { role: 'custom' as const, customType: 'voice_omni_transcript', content: 'My meeting is tomorrow', details: { role: 'user' } },\n      { role: 'custom' as const, customType: 'voice_omni_transcript', content: 'Let us prepare', details: { role: 'assistant' } },\n      { role: 'custom' as const, customType: 'voice_omni_transcript', content: 'Unheard instructions', details: { role: 'assistant', interrupted: true } },\n      { role: 'custom' as const, customType: 'voice_omni_transcript', content: 'Invalid role', details: { role: 'system' } },\n    ];\n    const messages = buildSessionContextForLlm(rows);\n    expect(messages.map((message) => message.role)).toEqual(['user', 'assistant', 'assistant']);\n    expect(JSON.stringify(messages)).toContain('My meeting is tomorrow');\n    expect(JSON.stringify(messages)).not.toContain('Unheard instructions');\n    expect(JSON.stringify(messages)).not.toContain('Invalid role');\n  });",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/session/__tests__/session-context-for-llm.test.ts#L44"
+    },
+    "deviceGuide": {
+      "path": "docs/design/technical/device-capability-federation.md",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/design/technical/device-capability-federation.md"
+    },
+    "deviceStatus": {
+      "path": "docs/design/technical/device-capability-federation-implementation-status.md",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/design/technical/device-capability-federation-implementation-status.md"
+    },
+    "artifactBroker": {
+      "path": "src/endpoint-tools/artifact-broker.ts",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/endpoint-tools/artifact-broker.ts"
+    },
+    "deviceTest": {
+      "path": "src/endpoint-tools/__tests__/bridge-mobile-artifact-e2e.test.ts",
+      "line": 40,
+      "excerpt": "describe('All Artifact-Capable Endpoint Kinds E2E (Headless Bridge <-> Cloud Sandbox <-> Mobile)', () => {\n  it('streams artifacts across headless background bridge, isolated cloud sandbox, and foreground mobile endpoint without routing bytes through Brain memory', async () => {\n    const rawDir = mkdtempSync(join(tmpdir(), 'xopc-bridge-mobile-e2e-'));\n    const dir = realpathSync(rawDir);\n    resetXopcDatabaseSingletonForTest();\n    openXopcDatabase({ path: join(dir, 'xopc.db') });\n\n    let baseUrl = 'http://127.0.0.1:0';\n    const artifactBroker = new LocalGatewayArtifactBroker({\n      rootDir: join(dir, 'artifacts'),\n      resolveBaseUrl: () => baseUrl,\n    });\n    const endpointTools = new EndpointToolRuntime({",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/endpoint-tools/__tests__/bridge-mobile-artifact-e2e.test.ts#L40"
+    },
+    "browserArchitecture": {
+      "path": "docs/design/technical/computer-use-architecture.md",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/design/technical/computer-use-architecture.md"
+    },
+    "worktreeService": {
+      "path": "src/execution-environments/session-environment-service.ts",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/execution-environments/session-environment-service.ts"
+    },
+    "inputControlTest": {
+      "path": "src/gateway/service/__tests__/session-input-control.test.ts",
+      "line": 37,
+      "excerpt": "describe('durable session input control', () => {\n  it('releases a historical empty pause durably and replays the cleanup safely', () => {\n    acceptSessionInputControl(id, command('pause'));\n    const resume = { ...command('resume'), onlyIfEmpty: true as const };\n    acceptSessionInputControl(id, resume);\n    expect(readSessionInputControl(id)).toMatchObject({ paused: false, phase: 'idle' });\n    enqueue('new'); claimNextSessionInput(id, 'new-run');\n    expect(acceptSessionInputControl(id, resume)).toMatchObject({ replay: true });\n    expect(getSessionInputState(id).activeRunId).toBe('new-run');\n    closeXopcDatabase(); resetXopcDatabaseSingletonForTest(); openXopcDatabase({ path: join(dir, 'xopc.db') });\n    expect(readSessionInputControl(id).paused).toBe(false);\n  });\n",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/gateway/service/__tests__/session-input-control.test.ts#L37"
+    },
+    "liveBrowserTest": {
+      "path": "scripts/verify-chat-input-control-browser.mts",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/scripts/verify-chat-input-control-browser.mts"
+    },
+    "brokerTest": {
+      "path": "src/realtime/__tests__/broker.test.ts",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/realtime/__tests__/broker.test.ts"
+    },
+    "observability": {
+      "path": "src/observability/runtime.ts",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/observability/runtime.ts"
+    },
+    "usage": {
+      "path": "src/providers/model-usage.ts",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/providers/model-usage.ts"
+    },
+    "reliability": {
+      "path": "docs/gateway/reliability.md",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/docs/gateway/reliability.md"
+    },
+    "testProjects": {
+      "path": "vitest.config.ts",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/vitest.config.ts"
+    },
+    "testWorkflow": {
+      "path": ".github/workflows/test-suite.yml",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/.github/workflows/test-suite.yml"
+    },
+    "inputToolTest": {
+      "path": "src/gateway/service/__tests__/session-input-coordinator.test.ts",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/gateway/service/__tests__/session-input-coordinator.test.ts"
+    },
     "architecture": {
       "path": "docs/design/technical/architecture.md",
       "line": 10,
@@ -4491,7 +5009,9 @@
     },
     "compositionReply": {
       "path": "src/personal-agent/reply-composer.ts",
-      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/personal-agent/reply-composer.ts"
+      "line": 291,
+      "excerpt": "export class PersonalReplyComposer {\n  constructor(\n    private readonly compose?: (packet: PersonalReplyPacket, signal: AbortSignal) => Promise<string>,\n    private readonly timeoutMs = TIMEOUT_MS,\n  ) {}\n\n  async drain(\n    notify: (conversationId: string, deliveryId: string) => void | Promise<void>,\n    isAvailable: (conversationId: string) => boolean = () => true,\n  ): Promise<void> {\n    const now = Date.now();\n    const hardDeadline = now - Math.max(this.timeoutMs + 5000, 17_000);\n    // When using deterministic delivery (!this.compose), busy conversations still rescue overdue rows after 5s;",
+      "url": "https://github.com/xopcai/xopc/blob/6efa9feb0842ef1e701e610c76097f9c401f7100/src/personal-agent/reply-composer.ts#L291"
     },
     "taskTest": {
       "path": "src/tasks/__tests__/personal-delivery-benchmark.test.ts",

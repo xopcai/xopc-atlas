@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -11,12 +11,13 @@ const [
   { SystemPromptBuilder }, { openXopcDatabase, closeXopcDatabase },
   { createConversation }, { personalAgentId }, { STARTER_AGENTS },
   { PERSONAL_MAIN_TOOL_IDS, PERSONAL_TOOL_DESCRIPTIONS }, { stripFrontMatter },
-  { splitPromptCacheBoundary },
+  { splitPromptCacheBoundary }, { buildSessionContextForLlm }, { createReadFileTool },
 ] = await Promise.all([
   load('agent/prompt/service-prompt-builder.ts'), load('storage/sqlite/index.ts'),
   load('storage/sqlite/conversation-repository.ts'), load('personal-agent/repository.ts'),
   load('agent/starter-agents.ts'), load('personal-agent/policy.ts'),
   load('agent/context/workspace.ts'), load('agent/prompt/cache-boundary.ts'),
+  load('session/session-context-for-llm.ts'), load('agent/tools/read.ts'),
 ]);
 
 type ProfileFile = { path: string; content: string };
@@ -88,8 +89,37 @@ try {
     { id: 'subagent', title: 'Subagent · 最小模式', kind: '合成场景', prompt: render([], { agentId: 'data-analyst', promptMode: 'minimal', registeredToolNames: ['read_file'] }) },
     { id: 'automation', title: 'Automation · 最小模式', kind: '合成场景', prompt: render([], { agentId: 'main', promptMode: 'minimal', registeredToolNames: ['read_file'] }) },
   ];
+  const user = { role: 'user', content: '读取 sales.csv，告诉我一月合计。', timestamp: 1 };
+  const audit = { kind: 'context', text: '合成审计事件 · 输入已领取' };
+  const call = {
+    role: 'assistant', stopReason: 'toolUse', timestamp: 2,
+    content: [
+      { type: 'toolCall', id: 'atlas-read-1', name: 'read_file', arguments: { path: 'sales.csv' } },
+      { type: 'toolCall', id: 'atlas-unfinished', name: 'list_dir', arguments: { path: '.' } },
+    ],
+  };
+  const isolatedWorkspace = process.env.XOPC_WORKSPACE;
+  assert(isolatedWorkspace, 'Expected an isolated xopc workspace.');
+  writeFileSync(join(isolatedWorkspace, 'sales.csv'), 'date,amount\n2026-01-01,100\n2026-01-15,50\n');
+  const read = createReadFileTool(isolatedWorkspace, { allowOutsideWorkspace: false });
+  const toolOutput = await read.execute('atlas-read-1', { path: 'sales.csv' });
+  assert(JSON.stringify(toolOutput.content).includes('2026-01-15,50'));
+  const result = {
+    role: 'toolResult', toolCallId: 'atlas-read-1', toolName: 'read_file', isError: false, timestamp: 3,
+    content: toolOutput.content,
+  };
+  const tool = { name: read.name, description: read.description, parameters: read.parameters };
+  const rows = [user, audit, call, result];
+  const first = buildSessionContextForLlm(rows.slice(0, 2));
+  const continued = buildSessionContextForLlm(rows);
+  assert.deepEqual(first, [user]);
+  assert.deepEqual(continued.map((message: { role: string }) => message.role), ['user', 'assistant', 'toolResult']);
+  assert(!JSON.stringify(continued).includes('atlas-unfinished'));
+  assert(!JSON.stringify(continued).includes('合成审计事件'));
+
   const stable = (prompt: string) => prompt.replaceAll(personal, 'personal-<fixture>');
   console.log(JSON.stringify({
+    modelTurn: { rows, first, continued, tool },
     variants: variants.map(({ prompt, ...variant }) => ({ ...variant, prompt: stable(prompt) })),
     cache: { stablePrefix: stable(a.stablePrefix), dynamicBefore: stable(a.dynamicSuffix), dynamicAfter: stable(b.dynamicSuffix) },
   }));

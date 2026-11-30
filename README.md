@@ -1,0 +1,37 @@
+# xopc Atlas
+
+[xopc 技术架构图谱](https://xopcai.github.io/xopc-atlas) 从产品全景走到运行链路和模块源码。一个合成 CSV 委派案例串起消息、提示词、模型缓存、Worker 验收与交付。
+
+- **System Prompt** 包含当前公开 xopc 源码生成的 Agent 样本，以及归档双语图谱、逐段源码、注入路径与辅助模型调用。
+- **KV Cache** 用真实构建器比较两个只改变活跃项目的输入，核对稳定前缀和动态后缀的指纹，并解释 Provider 适配及缓存计量。
+- **站点更新** 展示源码 commit 和上一份快照的提示词差异。
+
+## 本地预览
+
+需要 Node.js 26.12.1 或更新版本。站点本身没有第三方运行时依赖。
+
+```sh
+npm run check
+npm run dev
+```
+
+打开 [http://127.0.0.1:4173/xopc-atlas/](http://127.0.0.1:4173/xopc-atlas/)。构建产物位于 `dist/`。
+
+## 更新源码快照
+
+对公开 [xopc](https://github.com/xopcai/xopc) 使用干净的 checkout，安装它的依赖后执行：
+
+```sh
+pnpm --dir ../xopc install --filter @xopcai/xopc... --frozen-lockfile --ignore-scripts
+npm run refresh -- ../xopc
+npm run check
+npm run build
+```
+
+刷新脚本调用 xopc 的 SystemPromptBuilder，使用内存 SQLite 与合成输入。源码链接固定到生成样本时的 xopc 提交。已有中文按精确匹配复用，新增内容先显示原文。教学章节维护在 `scripts/pages.mjs`，翻译和区块索引维护在 `scripts/prompt-reference.json`。
+
+归档图谱保留标准产品样本。重新导入原 HTML 时使用 `node scripts/import-reference.mjs <html>`，脚本会移除本机档案分支、绝对路径和仅属于本机的源码引用。
+
+GitHub Actions 每天 08:17（北京时间）检查 xopc 主分支，每周一 09:43 完整重建。快照有变化才提交，站点由同一条工作流部署。也可以在 Actions 手动运行刷新。
+
+源代码摘录来自 xopc，按仓库 MIT 许可证分发。

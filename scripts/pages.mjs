@@ -1,0 +1,184 @@
+export const navigation = [
+  ['index', '全景'], ['message', '消息链路'], ['system-prompt', 'System Prompt'],
+  ['kv-cache', 'KV Cache'], ['delivery', '任务交付'],
+];
+
+const code = value => `<code>${value}</code>`;
+const label = (text, source) => `<a class="source-link" href="{{${source}}}">${text}</a>`;
+const more = (page, text) => `<a class="text-link" href="./${page}.html">${text}</a>`;
+const header = (tag, title, text) => `<header class="chapter-head"><p class="eyebrow">${tag}</p><h1>${title}</h1><p class="lede">${text}</p></header>`;
+const sectionHead = (tag, title, text = '') => `<div class="section-head"><p class="eyebrow">${tag}</p><h2>${title}</h2>${text ? `<p>${text}</p>` : ''}</div>`;
+const lab = (question, answer) => `<details class="lab"><summary><span>动手验证</span>${question}</summary><div>${answer}</div></details>`;
+const clip = content => `<pre class="example"><code>${content}</code></pre>`;
+const story = '请把这项工作交给 Data Analyst（data-analyst），读取工作区中的 sales.csv，计算一月和二月销售额及二月环比，完成后在当前聊天用纯文本交付。';
+const showStory = () => `<aside class="case"><div class="case-icon" aria-hidden="true">◈</div><div><p class="eyebrow">贯穿案例</p><p>${story}</p></div></aside>`;
+
+const architecture = [
+  { name: '入口', nodes: [
+    ['clients', 'Web / 移动端', '发送消息、查看执行状态', '客户端提交内容与附件引用。聊天界面订阅 Run 输出，并用 REST 读取持久状态。', 'message', 'inputProtocol'],
+    ['channels', '渠道 / CLI', '接入不同交互表面', '渠道插件把外部平台事件归一化后交给 AgentService。CLI/TUI 另有直接执行入口。', 'message', 'architecture'],
+  ] },
+  { name: '宿主', nodes: [
+    ['gateway', 'Gateway', '认证、HTTP、实时事件', 'Gateway 负责接收请求、编排服务并发出实时事件，连接客户端与 Agent 运行时。', 'message', 'gatewayRunner'],
+    ['session', 'Session Input', '排队、领取、停止', '宿主为输入分配交付状态，将输入绑定到会话，执行前依据当前控制状态领取。', 'message', 'inputCoordinator'],
+  ] },
+  { name: '执行', nodes: [
+    ['runtime', 'Agent Runtime', '上下文、模型、工具循环', '运行时准备 System Prompt、历史与工具定义，消费模型事件并把工具回执接回对话。', 'system-prompt', 'runTurn'],
+    ['tasks', 'Tasks / Workers', '分配、执行、验收、回传', '委派创建独立任务与执行记录。Worker 返回结果后，宿主按契约检查证据，并把可交付内容写回原聊天。', 'delivery', 'runDispatcher'],
+  ] },
+  { name: '基础能力', nodes: [
+    ['provider', '模型与缓存', '模型协议、前缀复用', 'xopc 为适配器准备前缀与负载，实际 KV 复用由提供方实现；缓存计量来自提供方响应。', 'kv-cache', 'cachePayload'],
+    ['storage', 'SQLite', '会话、任务、回执', '持久记录支撑恢复、审计和界面重载。构建模型上下文时只选取该轮需要的会话内容。', 'message', 'schema'],
+  ] },
+];
+const map = () => `<div class="map" data-switcher>
+  <div class="map-grid" aria-label="xopc 模块导航">${architecture.map(({ name, nodes }) => `<div class="map-lane"><h3>${name}</h3>${nodes.map(([id, title, subtitle], i) =>
+    `<button type="button" class="map-node" data-switch="${id}" aria-controls="module-${id}" aria-pressed="${id === 'gateway'}"><span class="node-glyph" aria-hidden="true">${i ? '◇' : '◈'}</span><span><strong>${title}</strong><small>${subtitle}</small></span></button>`).join('')}</div>`).join('')}</div>
+  ${architecture.flatMap(({ nodes }) => nodes).map(([id, title, , detail, page, source]) =>
+    `<section class="map-detail" id="module-${id}" data-panel="${id}" ${id !== 'gateway' ? 'hidden' : ''}><div><p class="eyebrow">模块职责</p><h3>${title}</h3><p>${detail}</p></div><div class="detail-links">${more(page, '沿流程继续读')}${label('源码', source)}</div></section>`).join('')}
+</div>`;
+
+const stepper = (name, steps) => `<div class="stepper" data-switcher>
+  <div class="step-rail" aria-label="${name}">
+  ${steps.map(({ title }, index) => `<button type="button" data-switch="${index}" aria-controls="${name}-${index}" aria-pressed="${index === 0}"><span>${index + 1}</span>${title}</button>`).join('')}
+  </div>
+  ${steps.map(({ title, summary, input, output, sources }, index) => `<section class="step-panel" id="${name}-${index}" data-panel="${index}" ${index ? 'hidden' : ''}>
+    <h3>${title}</h3><p>${summary}</p>
+    <dl class="step-io"><div><dt>输入</dt><dd>${input}</dd></div><div><dt>产出</dt><dd>${output}</dd></div></dl>
+    <div class="source-strip">${sources.map(([text, source]) => label(text, source)).join('')}</div>
+  </section>`).join('')}
+  </div>`;
+
+const messageSteps = [
+  { title: '发送', summary: 'Web Chat 将消息提交给 Gateway。新消息与正在执行时的 steer 通过同一类会话输入入口表达。',
+    input: '用户文本、附件引用、会话与客户端消息标识', output: '提交到会话的输入请求', sources: [['输入协议', 'inputProtocol']] },
+  { title: '入队', summary: 'SessionInputCoordinator 持久化输入。队列与控制状态共同决定它什么时候会被领取。',
+    input: '已验证的会话输入', output: '持久的输入记录与接收回执', sources: [['SessionInputCoordinator', 'inputCoordinator']] },
+  { title: '准备上下文', summary: 'GatewayRunner 启动一轮 Agent Run。提示词构建器根据角色、档案、工具和会话上下文生成 System Prompt；会话层投影可用于模型的历史。',
+    input: '选定 Agent、当前输入、档案与历史', output: '系统指令、模型历史、当前消息及工具定义', sources: [['GatewayAgentRunner', 'gatewayRunner'], ['SystemPromptBuilder', 'composition'], ['模型历史投影', 'transcript']] },
+  { title: '调用模型与工具', summary: '模型可以流式回复，也可以返回工具请求。执行工具后，回执会作为后续模型上下文的一部分。',
+    input: '模型请求负载与已注册工具', output: '文本、工具调用及工具结果', sources: [['嵌入式执行', 'runTurn'], ['模型请求准备', 'providerRequest']] },
+  { title: '回流与持久化', summary: '实时频道传播 Run 事件。持久记录负责刷新、重连和历史展示。任务若被委派，可在初次回复完成后异步返回。',
+    input: '执行事件与会话记录', output: '聊天增量、持久历史和可恢复状态', sources: [['实时主题', 'realtime'], ['会话存储结构', 'schema']] },
+];
+const deliverySteps = [
+  { title: '提交', summary: 'Ada 用 personal_task 提交自包含请求时，可用 useOriginalRequest 保存原文。明确点名的专家随请求送到宿主。',
+    input: '目标、原请求或完整描述、显式请求的专家', output: '任务与分配记录', sources: [['personal_task', 'taskTool']] },
+  { title: '分配', summary: '分配器检查专家候选能否按契约执行。匹配明确时可以走宿主快速路径；后续仍由 Worker 执行。',
+    input: '任务契约、候选专家与能力', output: '选中的专家与执行归属', sources: [['TaskAllocationDispatcher', 'allocation']] },
+  { title: '执行', summary: '执行调度器启动专家会话。本例中 Worker 实际读取 sales.csv，再计算每月总额和环比。',
+    input: '任务、源文件及执行上下文', output: '模型回复、工具证据与运行记录', sources: [['TaskRunDispatcher', 'runDispatcher'], ['专家预置', 'specialist']] },
+  { title: '验收', summary: '协调器检查任务契约、交付物和核验证据。验收通过、待人工复核和运行完成可以是不同状态。',
+    input: '执行结果、证据、约束与验收规则', output: '逐项检查结果与任务状态', sources: [['验收判定', 'verification'], ['确定性交付基准', 'taskTest']] },
+  { title: '回传', summary: '结果服务把可交付内容写回原聊天。播报模型可以整理结果，已有结果也可以作为交付回退。',
+    input: '执行回执与原始会话引用', output: '发送给用户的结果与交付回执', sources: [['交付服务', 'delivery'], ['回复组装', 'compositionReply']] },
+];
+
+export const pages = {
+  index: {
+    title: 'xopc Atlas · 工程架构图谱',
+    description: '从产品全景到模块源码，探索 xopc 的实际实现。',
+    content: `<section class="hero">
+      <div><p class="eyebrow">xopc / 工程架构图谱</p><h1>从一次对话，<br><em>读懂 xopc。</em></h1>
+      <p class="lede">从产品全景走进运行链路，沿着消息、指令、工具和回执，找到每一步的实现。</p>
+      <div class="hero-links"><a class="button primary" href="./message.html">沿一条消息开始</a><a class="button secondary" href="./system-prompt.html">查看双语提示词</a></div></div>
+      <div class="hero-figure" aria-label="消息从用户发出，经过 Gateway 和 Agent，结果回到聊天">
+        <div class="hero-figure-label"><span class="sync-dot"></span>Web Chat</div>
+        <div class="trace-chat">交给 Data Analyst 分析 CSV。</div>
+        <div class="trace-line"><span>Gateway</span><span>Agent</span><span>Worker</span></div>
+        <div class="trace-result"><small>交付回到原聊天</small><strong>一月 150 <span>·</span> 二月 210 <span>·</span> 环比 +40%</strong></div>
+      </div>
+    </section>
+    <section class="section">${sectionHead('系统全景', '产品怎么连起来', '点击模块，查看职责、运行链路和源码入口。')}${map()}</section>
+    <section class="section">${sectionHead('深入阅读', '沿着同一个案例拆解')}
+    <div class="read-grid">
+      <a class="read-card" href="./message.html"><span>User Message</span><h3>一条消息的旅程</h3><p>从输入持久化到模型、工具和实时回复。</p></a>
+      <a class="read-card" href="./system-prompt.html"><span>System Prompt</span><h3>指令怎么组成</h3><p>浏览 Ada 与专家配置、双语样本和代码来源。</p></a>
+      <a class="read-card" href="./kv-cache.html"><span>KV Cache</span><h3>前缀怎样复用</h3><p>看见缓存边界，并动手比较两个模型输入样本。</p></a>
+      <a class="read-card" href="./delivery.html"><span>Task Lifecycle</span><h3>工作怎样交付</h3><p>区分专家分配、执行、验收和回到原聊天。</p></a>
+    </div></section>`,
+  },
+  message: {
+    title: '一条消息的旅程',
+    description: '跟读 xopc Web Chat 从消息进入 Gateway 到模型、工具、实时回复和持久化的过程。',
+    content: `${header('User Message', '一条消息的旅程', '从点击发送到回复出现在聊天里，追踪一次 Run 中消息、状态和工具结果的去向。')}
+    ${showStory()}
+    <section class="section">${sectionHead('运行顺序', '跟着消息走一遍', '此处以 Web Chat 为入口，使用合成样例。')}
+    ${stepper('message', messageSteps)}</section>
+    <section class="section">${sectionHead('数据视角', '同一轮，对应三种记录')}
+    <div class="three-grid">
+      <article class="paper"><h3>会话输入</h3><p>说明用户说了什么、归属哪个会话，以及输入正在等待还是已经被处理。</p>${clip('POST /api/sessions/…/inputs\ncontent: 请把这项工作交给…\ndelivery: next')}</article>
+      <article class="paper"><h3>模型上下文</h3><p>会话历史经过投影，系统指令与工具定义也随模型请求送出。</p>${clip('system: 组装后的指令\nuser: 用户原文\nassistant / tool: 对话与工具回执')}</article>
+      <article class="paper"><h3>聊天呈现</h3><p>实时事件驱动增量显示，REST 与持久历史支撑刷新恢复。</p>${clip('subscribe: run:&lt;runId&gt;\n事件: 文本增量与执行事件\n持久记录: 会话历史与回执')}</article>
+    </div>
+    ${lab('刷新页面后，聊天怎样找回已经写下来的结果？', `<p>重新读取会话快照。实时 Run 主题用于持续输出，持久化记录为恢复提供依据。跟读 ${label('实时协议', 'realtime')} 和 ${label('模型历史投影', 'transcript')}，比较两者的职责。</p>`)}
+    <div class="chapter-links">${more('system-prompt', '继续看模型指令怎样组装')}${more('delivery', '继续看委派怎样执行')}</div></section>`,
+  },
+  'system-prompt': {
+    title: 'System Prompt 图谱',
+    description: '对照 xopc 当前运行时样本、双语历史图谱和实际构建源码。',
+    content: `${header('System Prompt', '系统指令怎么组成', '从 Agent 角色与档案出发，看每段文字为什么进入请求。展开源码，再读渲染后的中英对照。')}
+    <div class="chapter-links"><a class="button primary" href="./prompt-reference.html">打开完整中英双语图谱</a>${more('kv-cache', '了解 KV Cache')}</div>
+    <section class="section">${sectionHead('组装路径', '从角色到最终指令')}
+    <div class="build-rail">
+      <article><h3>确定角色</h3><p>会话和运行场景确定个人对话、执行 Agent 与语音等模式。Ada 的规则会随已注册工具投影。</p>${label('Ada 指令构建', 'ada')}</article>
+      <article><h3>注入档案和工具</h3><p>档案 Markdown 经过清理和预算裁剪。角色、工具概要与安全边界进入基础指令。</p>${label('档案裁剪', 'bootstrap')}</article>
+      <article><h3>稳定与动态分段</h3><p>档案、技能目录等进入前缀。当前项目和运行上下文进入后缀。</p>${label('SystemPromptBuilder', 'composition')}</article>
+      <article><h3>准备模型请求</h3><p>指令、会话历史与工具定义分别准备，再按 Provider 协议转换。</p>${label('请求准备', 'providerRequest')}</article>
+    </div></section>
+    <section class="section">${sectionHead('当前源码快照', '按 Agent 探索提示词', '用公开 xopc 提交的真实构建器和固定样例生成。中文沿用已有译文，新增英文保留原文。')}
+      <div class="explorer" id="prompt-explorer"><p role="status">正在加载提示词样本…</p></div>
+    </section>
+    <section class="section paper archive"><h2>完整中英双语图谱</h2><p>查看历史版本中的标准产品样例、组装与注入索引、独立模型调用，以及逐区块源码摘录。支持检索、复制和分享区块定位。</p><a class="button secondary" href="./prompt-reference.html">浏览双语图谱</a></section>`,
+  },
+  'kv-cache': {
+    title: 'KV Cache 与提示词缓存',
+    description: '通过真实构建器样本理解 xopc 稳定前缀、动态后缀、Provider 缓存和观测指标。',
+    content: `${header('KV Cache', '变化留在后缀，前缀可以复用', '模型处理输入时会计算注意力的键和值。Provider 可复用匹配前缀的中间状态，xopc 负责组织可复用的输入并按提供方协议发出请求。')}
+    <div class="cache-strip" aria-label="缓存前缀与后缀示意">
+      <div class="stable"><span>稳定前缀</span><strong>角色 · 通用规则 · 档案 · 技能目录</strong></div>
+      <div class="boundary"><span>边界</span><code>XOPC_CACHE_BOUNDARY</code></div>
+      <div class="dynamic"><span>动态后缀</span><strong>运行上下文 · 活跃项目 · 响应语言</strong></div>
+    </div>
+    <section class="section">${sectionHead('动手比较', '只改活跃项目，会发生什么？', '下方两个样本由当前 xopc 构建器生成。切换样本，比较前后缀的 SHA-256。')}
+      <div class="paper cache-lab" id="cache-lab"><p role="status">正在加载样本…</p></div>
+    </section>
+    <section class="section">${sectionHead('Provider 适配', '同一个边界，多种缓存机制')}
+      <div class="table-wrap"><table><thead><tr><th>路径</th><th>xopc 如何准备请求</th><th>关键条件</th></tr></thead><tbody>
+        <tr><th>OpenAI / Azure</th><td>官方路径可走隐式复用。兼容的 Responses 模型和凭据可启用显式缓存选项。</td><td>模型兼容标志、目标 API 与凭据能力</td></tr>
+        <tr><th>Anthropic / Bedrock</th><td>将稳定段和历史转换为原生缓存控制或缓存点。</td><td>模型支持、缓存策略与寿命</td></tr>
+        <tr><th>Google</th><td>可显式创建或复用 <code>cachedContents</code>，随后把资源名放入请求。</td><td>模型适配与稳定内容满足缓存条件</td></tr>
+        <tr><th>XOPC Cloud</th><td>发送哈希后的会话亲和标识与前缀边界提示。返回缓存读写计量时可据此观测。</td><td>当前路由资格和上游计量</td></tr>
+      </tbody></table></div>
+      <div class="source-strip">${label('边界处理', 'cacheBoundary')}${label('策略选择', 'cachePolicy')}${label('负载转换', 'cachePayload')}${label('Google 缓存', 'cacheGoogle')}${label('Cloud 亲和', 'cacheAffinity')}</div>
+    </section>
+    <section class="section">${sectionHead('观察与诊断', '从前缀指纹到计量')}
+      <div class="three-grid">
+        <article class="paper"><h3>看策略</h3><p><code>runtime.promptCache</code> 提供 <code>auto/off</code> 和 <code>short/long</code>。具体行为取决于提供方和模型能力。</p>${label('缓存配置说明', 'cacheDoc')}</article>
+        <article class="paper"><h3>比输入</h3><p>检查稳定前缀、模型、工具定义等。动态项目变化会反映在后缀，模型或工具变化也可能影响复用条件。</p>${label('缓存键', 'cacheKey')}</article>
+        <article class="paper"><h3>看回执</h3><p>结合同一提供方的缓存读写 token、总输入 token 和耗时判断。上游缺少缓存计量时保留未知。</p>${label('缓存观测', 'cacheMetrics')}</article>
+      </div>
+      ${lab('前缀指纹相同，能证明 Provider 已命中吗？', '<p>指纹证明样本中前缀一致。线上是否真正复用，还要结合原生请求条件和 Provider 的缓存读写回执。这个站只执行提示词构建，不调用模型。</p>')}
+    </section>`,
+  },
+  delivery: {
+    title: '从委派到交付',
+    description: '理解 xopc 中 Ada、宿主、Worker、验收、原聊天交付之间的边界。',
+    content: `${header('Task Lifecycle', '工作怎样回到聊天', '用一个数据分析案例区分前台确认、后台执行、宿主验收和结果回传。')}
+    ${showStory()}
+    <section class="section">${sectionHead('任务路径', '从 Ada 提交到原会话交付')}${stepper('delivery', deliverySteps)}</section>
+    <section class="section outcome-grid">
+      <article class="paper"><p class="eyebrow">合成输入</p><h2>sales.csv</h2>${clip('date,amount\n2026-01-01,100\n2026-01-15,50\n2026-02-01,120\n2026-02-15,90')}</article>
+      <article class="paper"><p class="eyebrow">预期聊天结果</p><h2>150 · 210 · +40%</h2><p>一月和二月总额分别为 150 和 210，环比为 (210 − 150) ÷ 150 = 40%。</p><p>在 GPT‑5.6 Sol 的两轮有效对照里，两版都两次交付了正确结果，宿主验收各通过一次。</p></article>
+    </section>
+    ${lab('聊天已收到正确结果，为什么任务还显示待验收？', `<p>交付回执记录结果是否进入原聊天。验收回执记录契约和证据检查是否通过。工具已读取源文件且数字正确时，仍可能缺少宿主验收所需的结构化证据。</p><p>可以先查 ${label('验收判定', 'verification')}，再对照 ${label('交付服务', 'delivery')}。</p>`)}
+    <div class="chapter-links">${more('message', '回到消息旅程')}${more('system-prompt', '比较 Ada 与 Worker 指令')}</div>`,
+  },
+  updates: {
+    title: '站点更新与源码版本',
+    description: '查看 xopc Atlas 当前源码版本、样本变更和定时更新方式。',
+    content: `${header('Snapshots', '站点更新与源码版本', '解说按主题维护，系统指令样本与源码定位随公开 xopc 主分支重新生成。')}
+    <section class="section paper" id="update-summary"><h2>当前快照</h2><p role="status">正在加载版本…</p></section>
+    <section class="section paper"><h2>更新怎么运行</h2><p>GitHub Actions 每天检查主分支，每周跑完整重建与对照。只在生成内容变化时提交快照。GitHub Pages 由同一条工作流发布。</p><p>每个源码链接固定到对应 xopc commit。译文未覆盖的新行会显示原文。历史图谱作为独立入口保留。</p></section>`,
+  },
+};

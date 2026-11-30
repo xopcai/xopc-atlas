@@ -17,7 +17,7 @@ for (const [id, page] of Object.entries(pages)) {
     assert(runtime.sources[name], `No source registered as ${name}`);
     return runtime.sources[name].url;
   });
-  const nav = navigation.map(([key, title]) => `<a href="./${key}.html"${id === key ? ' aria-current="page"' : ''}>${title}</a>`).join('');
+  const nav = navigation.map(([key, title]) => `<a href="./${key}.html"${id === key ? ' aria-current="page"' : page.navSection === key ? ' aria-current="location"' : ''}>${title}</a>`).join('');
   const html = `<!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
@@ -27,6 +27,7 @@ for (const [id, page] of Object.entries(pages)) {
 <title>${page.title}${id === 'index' ? '' : ' · xopc Atlas'}</title>
 <link href="./assets/atlas.css" rel="stylesheet">
 <script src="./assets/atlas.js" type="module"></script>
+${page.extraAssets ?? ''}
 </head><body>
 <a href="#main" class="skip">跳到正文</a>
 <header class="site-header"><div class="shell bar">
@@ -42,4 +43,4 @@ for (const [id, page] of Object.entries(pages)) {
   writeFileSync(`${dist}/${id}.html`, html);
 }
 writeFileSync(`${dist}/.nojekyll`, '');
-console.log(`Built ${Object.keys(pages).length + 1} pages in dist/.`);
+console.log(`Built ${Object.keys(pages).length} pages in dist/.`);

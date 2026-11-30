@@ -33,20 +33,11 @@ for (const agent of [...data.agents, ...data.special]) {
   }
 }
 
-const json = JSON.stringify(data).replaceAll('<', '\\u003c');
-const portable = input.replace(embedded[0], () => `<script type="application/json" id="report-data">${json}</script>`)
-  .replace('<div class="wordmark"><span class="mark" aria-hidden="true">x</span>xopc</div>',
-    '<a class="wordmark" href="./system-prompt.html"><span class="mark" aria-hidden="true">x</span>xopc Atlas · 系统提示词</a>')
-  .replace('按 Agent 查看系统提示词，中英对照，从每个区块追到配置来源和源码行。',
-    '归档版 · 按 Agent 查看系统提示词，中英对照，从每个区块追到配置来源和源码行。')
-  .replace("' · 含本地改动'", "' · 历史工作区快照'")
-  .replace('由仓库构建器生成的本地示例', '由仓库构建器生成的标准示例')
-  .replace('中文译文由本机生成。', '中文译文来自归档图谱。')
-  .replace('摘录与行号对应生成时的工作区。', '摘录与行号对应历史快照。有 GitHub 链接时可查看相应版本。');
-assert(!/\/Users\/|file:\/\/|\.xopc\/agents\/|xopc\.db · agents\.profile_json|personal-[a-f0-9]{12}/i.test(portable),
+const json = JSON.stringify(data);
+assert(!/\/Users\/|file:\/\/\/|\.xopc\/agents\/|xopc\.db · agents\.profile_json|personal-[a-f0-9]{12}/i.test(json),
   'Machine-specific information remains in the export.');
 const root = fileURLToPath(new URL('../', import.meta.url));
-writeFileSync(`${root}/site/prompt-reference.html`, portable);
+writeFileSync(`${root}/site/data/prompt-archive.json`, json + '\n');
 const headings = new Map();
 const translations = new Map();
 for (const agent of [...data.agents, ...data.special]) {

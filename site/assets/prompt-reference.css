@@ -1,0 +1,140 @@
+.reference-head { display: flex; gap: 28px; justify-content: space-between; align-items: end; padding-block: clamp(34px, 5.2vw, 70px) 32px; }
+.reference-head h1 { margin-block: 10px 12px; font-size: clamp(2.3rem, 5vw, 4.3rem); }
+.reference-back { display: inline-flex; align-items: center; min-height: 32px; }
+.reference-snapshot {
+  flex: none; min-width: 248px; padding: 16px 18px; border: 1px solid var(--edge);
+  border-radius: 14px; background: var(--surface); font-size: .875rem; color: var(--muted);
+}
+.reference-snapshot:empty { display: none; }
+.reference-snapshot .reference-stat { margin: 4px 0 5px; color: var(--ink); }
+.reference-snapshot strong { color: var(--accent-deep); font-size: 1.04rem; }
+.reference-workbench { border: 1px solid var(--edge); border-radius: var(--radius); background: var(--surface); }
+.reference-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: var(--radius) var(--radius) 0 0; }
+.reference-tabs button[aria-selected="true"] {
+  background: var(--surface); color: var(--accent-deep); border-color: var(--edge); font-weight: 720;
+}
+.reference-workspace { display: grid; grid-template-columns: 206px minmax(0, 1fr); min-height: 620px; }
+.reference-rail, .reference-reader { min-width: 0; }
+.reference-rail { border-right: 1px solid var(--edge); background: var(--paper); border-radius: 0 0 0 var(--radius); }
+.reference-choices {
+  position: sticky; top: 14px; max-height: calc(100dvh - 28px);
+  overflow: auto; padding: 19px 13px; scrollbar-width: thin;
+}
+.reference-choice-group + .reference-choice-group { margin-top: 16px; }
+.reference-choice-group h2 {
+  font-size: .82rem; line-height: 1.35; letter-spacing: .018em; color: var(--muted);
+  margin: 1px 9px 8px;
+}
+.reference-choice-group button, .reference-choice-group a {
+  display: flex; width: 100%; text-align: left; align-items: center; min-height: 42px;
+  border: 1px solid transparent; border-radius: 8px; padding: 7px 8px; background: none;
+  color: var(--ink); overflow-wrap: anywhere; text-decoration: none; font-size: .875rem; line-height: 1.35;
+}
+.reference-choice-group button:hover, .reference-choice-group a:hover, .reference-choice-group [aria-current="true"] {
+  color: var(--accent-deep); background: var(--accent-soft); border-color: var(--edge);
+}
+.reference-choice-group [aria-current="true"] { font-weight: 700; }
+.reference-mobile { display: none; }
+.reference-reader { padding: clamp(16px, 2.45vw, 32px); }
+.reference-intro { margin-bottom: 19px; }
+.reference-intro h2 { margin: 7px 0 8px; }
+.reference-intro p { color: var(--muted); }
+.reference-note { font-size: .9rem; margin-top: 6px; }
+.reference-tags, .reference-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.reference-pill {
+  display: inline-flex; width: fit-content; padding: 3px 9px; border: 1px solid var(--edge); border-radius: 6px;
+  background: var(--soft); color: var(--muted); font-size: .8rem; font-weight: 650; overflow-wrap: anywhere;
+}
+.reference-tools {
+  display: flex; align-items: end; flex-wrap: wrap; gap: 9px 12px; margin-bottom: 10px;
+}
+.reference-tools .field { max-width: 100%; min-width: 0; }
+.reference-search { flex: 1 1 236px; }
+.reference-command-bar { align-items: center; gap: 8px 11px; }
+.reference-command-bar .reference-actions { margin-inline-start: auto; }
+.reference-results { margin-top: 19px; border-top: 1px solid var(--edge); }
+.reference-results > .prompt-pair, .reference-results > pre { margin-top: 15px; }
+#reference-jump-control { max-width: 100%; }
+#reference-jump-control:empty { display: none; }
+.reference-stage { font-size: .85rem; margin: 21px 0 8px; color: var(--muted); }
+.reference-stage[data-stage="稳定前缀"] { color: var(--accent-deep); }
+.reference-stage[data-stage="动态后缀"] { color: #215560; }
+.reference-block, .reference-index-card {
+  position: relative; border: 1px solid var(--edge); border-radius: 12px;
+  padding: 0 13px; margin: 7px 0; scroll-margin-top: 20px; min-width: 0;
+}
+.reference-block:has(details[open]) { background: var(--paper); border-color: #b6cae7; }
+.reference-block summary {
+  display: flex; align-items: center; gap: 9px; list-style: none; min-height: 54px;
+  padding: 9px 102px 9px 0; font-weight: 680; overflow-wrap: anywhere;
+}
+.reference-block summary::-webkit-details-marker { display: none; }
+.reference-block summary::before { content: '›'; font-size: 1.23rem; color: var(--accent); line-height: 1; flex: 0 0 12px; }
+.reference-block details[open] > summary::before { transform: rotate(90deg); }
+.reference-source-button { color: var(--accent-deep); white-space: nowrap; }
+.reference-block > .reference-source-button { position: absolute; right: 9px; top: 5px; min-height: 43px; }
+.reference-block-body { padding: 4px 0 13px; }
+.reference-block-body > p { color: var(--muted); margin-bottom: 10px; }
+.reference-block-body > button { margin-top: 8px; }
+.reference-prompt-code { max-height: 450px; margin-bottom: 8px; font-size: .88rem; line-height: 1.65; }
+.reference-prompt-code[lang="zh-CN"] { font-family: inherit; font-size: .94rem; }
+.reference-index-card { display: flex; justify-content: space-between; align-items: start; gap: 13px; padding-block: 12px; }
+.reference-index-card:first-child { margin-top: 13px; }
+.reference-index-card > div { min-width: 0; }
+.reference-index-card h3 { margin: 6px 0; }
+.reference-index-card p, .reference-result-count { color: var(--muted); }
+.reference-result-count { margin-top: 11px; }
+.reference-dialog {
+  width: min(1040px, calc(100% - 32px)); height: min(750px, calc(100dvh - 32px)); max-height: none;
+  color: var(--ink); border: 1px solid var(--edge); border-radius: var(--radius); padding: 0;
+  background: var(--surface); box-shadow: 0 20px 60px #15274942;
+}
+.reference-dialog::backdrop { background: #17233c80; }
+.reference-dialog-layout { height: 100%; display: flex; flex-direction: column; }
+.reference-dialog header, .reference-dialog footer {
+  flex: none; display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 12px 17px;
+}
+.reference-dialog header { border-bottom: 1px solid var(--edge); }
+.reference-dialog h2 { font-size: clamp(1.15rem, 3vw, 1.55rem); }
+.reference-dialog footer { border-top: 1px solid var(--edge); color: var(--muted); font-size: .85rem; }
+.reference-dialog nav {
+  flex: none; display: flex; gap: 6px; overflow-x: auto; padding: 8px 17px;
+  border-bottom: 1px solid var(--edge); background: var(--paper);
+}
+.reference-dialog nav button { white-space: nowrap; }
+.reference-dialog-content { flex: 1; min-height: 0; overflow: auto; padding: 15px 17px; }
+.reference-source { border: 1px solid var(--edge); border-radius: 10px; overflow: hidden; }
+.reference-source + .reference-source { margin-top: 11px; }
+.reference-source-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+  background: var(--paper); padding: 9px 12px; border-bottom: 1px solid var(--edge);
+}
+.reference-path { font: .85rem var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.reference-listing { display: block; padding-block: 8px; color: #243b61; font-size: .84rem; line-height: 1.55; }
+.reference-code-line { display: grid; grid-template-columns: 4.1em minmax(0, 1fr); gap: 7px; padding-inline: 7px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.reference-code-line:hover { background: var(--accent-soft); }
+.reference-line-number { text-align: right; color: var(--muted); user-select: none; }
+.reference-toast:not(:empty) {
+  position: fixed; z-index: 5; inset: auto 16px 16px auto; background: #17233c; color: #fff;
+  border-radius: 9px; padding: 10px 15px; box-shadow: 0 4px 15px #17233c30;
+}
+@media (max-width: 900px) {
+  .reference-workspace { grid-template-columns: 170px minmax(0, 1fr); }
+  .reference-command-bar .reference-actions { margin-inline-start: 0; }
+}
+@media (max-width: 790px) {
+  .reference-workspace { display: block; }
+  .reference-choices { display: none; }
+  .reference-rail { border-right: 0; border-bottom: 1px solid var(--edge); border-radius: 0; padding: 12px 16px; }
+  .reference-mobile { display: grid; }
+}
+@media (max-width: 650px) {
+  .reference-head { display: grid; padding-bottom: 22px; gap: 15px; }
+  .reference-snapshot { min-width: 0; }
+  .reference-tabs { padding: 7px; gap: 4px; }
+  .reference-tabs button { font-size: .84rem; }
+  .reference-reader { padding: 13px; }
+  .reference-index-card { align-items: start; flex-direction: column; }
+  .reference-dialog header, .reference-dialog footer, .reference-dialog-content { padding-inline: 11px; }
+  .reference-code-line { grid-template-columns: 3.3em minmax(0, 1fr); }
+}

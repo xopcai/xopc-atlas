@@ -131,6 +131,42 @@ export const pages = {
     </section>
     <section class="section paper archive"><h2>完整中英双语图谱</h2><p>查看历史版本中的标准产品样例、组装与注入索引、独立模型调用，以及逐区块源码摘录。支持检索、复制和分享区块定位。</p><a class="button secondary" href="./prompt-reference.html">浏览双语图谱</a></section>`,
   },
+
+  'prompt-reference': {
+    title: '双语提示词图谱',
+    description: '按 Agent、构建阶段与独立模型调用探索 xopc 的双语提示词与逐段源码。',
+    navSection: 'system-prompt',
+    extraAssets: '<link href="./assets/prompt-reference.css" rel="stylesheet">\n<script src="./assets/prompt-reference.js" type="module"></script>',
+    content: `<header class="chapter-head reference-head">
+    <div>
+      <a class="text-link reference-back" href="./system-prompt.html">System Prompt</a>
+      <h1>双语提示词图谱</h1>
+      <p class="lede">按 Agent 读完整指令，沿每个区块追到拼装规则与源码。</p>
+    </div>
+    <div class="reference-snapshot" id="archive-snapshot" aria-label="归档快照"></div>
+  </header>
+  <section class="reference-workbench" aria-label="提示词图谱">
+    <div class="step-rail reference-tabs" role="tablist" aria-label="图谱视图">
+      <button id="tab-agents" data-tab="agents" type="button" role="tab" aria-selected="true" aria-controls="reference-panel">Agent 提示词</button>
+      <button id="tab-flow" data-tab="flow" type="button" role="tab" aria-selected="false" aria-controls="reference-panel" tabindex="-1">组装与注入</button>
+      <button id="tab-helpers" data-tab="helpers" type="button" role="tab" aria-selected="false" aria-controls="reference-panel" tabindex="-1">独立模型调用</button>
+    </div>
+    <div class="reference-workspace" id="reference-panel" role="tabpanel" aria-labelledby="tab-agents">
+      <nav class="reference-rail" id="reference-nav" aria-label="图谱导航"></nav>
+      <div id="reference-reader" class="reference-reader"><p role="status">正在加载归档样本…</p></div>
+    </div>
+  </section>
+  <dialog id="source-dialog" class="reference-dialog" aria-labelledby="source-title">
+    <div class="reference-dialog-layout">
+      <header><h2 id="source-title">源码</h2><form method="dialog"><button type="submit" class="plain">关闭</button></form></header>
+      <nav id="source-nav" aria-label="相关源码" hidden></nav>
+      <div class="reference-dialog-content" id="source-content" tabindex="0" role="region" aria-label="源码摘录"></div>
+      <footer><span>行号对应归档时的源码快照。</span><span id="source-status" role="status"></span></footer>
+    </div>
+  </dialog>
+  <div class="reference-toast" id="reference-toast" role="status"></div>
+  <noscript>查看双语文本与源码需要开启 JavaScript。</noscript>`,
+  },
   'kv-cache': {
     title: 'KV Cache 与提示词缓存',
     description: '通过真实构建器样本理解 xopc 稳定前缀、动态后缀、Provider 缓存和观测指标。',

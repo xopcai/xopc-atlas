@@ -35,7 +35,7 @@ button, summary { cursor: pointer; }
 .mark { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 9px; background: #153685; color: white; font: 750 22px var(--mono); }
 .nav { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
 .nav a { padding: 10px 12px; color: var(--muted); text-decoration: none; font-size: .9rem; border-radius: 9px; }
-.nav a:hover, .nav a[aria-current=page] { color: var(--accent-deep); background: var(--accent-soft); }
+.nav a:hover, .nav a[aria-current="page"], .nav a[aria-current="location"] { color: var(--accent-deep); background: var(--accent-soft); }
 .github-link { font-size: .88rem; white-space: nowrap; text-decoration: none; font-weight: 650; }
 main { min-height: 68vh; }
 h1, h2, h3, p { margin: 0; }

@@ -30,7 +30,7 @@ npm run build
 
 刷新脚本调用 xopc 的 SystemPromptBuilder，使用内存 SQLite 与合成输入。源码链接固定到生成样本时的 xopc 提交。已有中文按精确匹配复用，新增内容先显示原文。教学章节维护在 `scripts/pages.mjs`，翻译和区块索引维护在 `scripts/prompt-reference.json`。
 
-归档图谱保留标准产品样本。重新导入原 HTML 时使用 `node scripts/import-reference.mjs <html>`，脚本会移除本机档案分支、绝对路径和仅属于本机的源码引用。
+归档图谱保留标准产品样本。重新导入原 HTML 时使用 `node scripts/import-reference.mjs <html>`，脚本会移除本机档案分支、绝对路径和仅属于本机的源码引用，并把归档数据写入 `site/data/prompt-archive.json`。
 
 GitHub Actions 每天 08:17（北京时间）检查 xopc 主分支，每周一 09:43 完整重建。快照有变化才提交，站点由同一条工作流部署。也可以在 Actions 手动运行刷新。
 

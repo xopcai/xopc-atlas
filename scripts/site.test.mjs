@@ -9,7 +9,7 @@ import { pages } from './pages.mjs';
 const from = name => new URL(`../${name}`, import.meta.url);
 const read = name => readFileSync(from(name), 'utf8');
 const data = JSON.parse(read('site/data/runtime.json'));
-const archive = read('site/prompt-reference.html');
+const archive = read('site/data/prompt-archive.json');
 const revision = data.revision;
 const hash = text => createHash('sha256').update(text).digest('hex');
 const localData = /\/Users\/|file:\/\/\/|\.xopc\/agents\/|\/private\/tmp\/|personal-[a-f0-9]{12}/i;
@@ -44,9 +44,7 @@ test('the cache comparison changes the dynamic project and keeps the stable fing
 });
 
 test('the complete archive preserves bilingual samples and resolvable in-page sources', () => {
-  const embedded = /<script\b[^>]*\bid="report-data"[^>]*>([\s\S]*?)<\/script>/.exec(archive);
-  assert(embedded);
-  const snapshot = JSON.parse(embedded[1]);
+  const snapshot = JSON.parse(archive);
   const modes = [...snapshot.agents, ...snapshot.special].flatMap(agent => agent.modes);
   assert.equal(modes.length, 15);
   assert.equal(snapshot.flow.length, 15);
@@ -62,16 +60,23 @@ test('the complete archive preserves bilingual samples and resolvable in-page so
   assert(Object.values(snapshot.sources).every(source => !source.href && source.lines.length));
 });
 
-test('public build has no host paths and all relative page links resolve under a project path', () => {
+test('public build uses Atlas navigation, excludes host paths, and resolves project links', () => {
   assert(!localData.test(archive));
   assert(!localData.test(read('site/data/runtime.json')));
   execFileSync(process.execPath, [fileURLToPath(from('scripts/build.mjs'))]);
   for (const id of Object.keys(pages)) {
     const page = read(`dist/${id}.html`);
     assert(!page.includes('{{'));
-    assert.equal([...page.matchAll(/aria-current="page"/g)].length, id === 'updates' ? 0 : 1);
+    assert.equal([...page.matchAll(/aria-current="page"/g)].length, ['updates', 'prompt-reference'].includes(id) ? 0 : 1);
     for (const match of page.matchAll(/(?:href|src)="\.\/([^"#?]+)"/g)) {
       assert(existsSync(from(`dist/${match[1]}`)), `Missing link from ${id} to ${match[1]}`);
     }
   }
+  const page = read('dist/prompt-reference.html');
+  assert.match(page, /class="site-header"/);
+  assert.match(page, /href="\.\/system-prompt\.html" aria-current="location"/);
+  assert.match(page, /id="source-dialog"/);
+  assert.match(page, /src="\.\/assets\/prompt-reference\.js"/);
+  assert(!page.includes('id="report-data"'));
+  assert.equal(read('dist/data/prompt-archive.json'), archive);
 });

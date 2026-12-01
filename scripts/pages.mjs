@@ -2,6 +2,7 @@ import { handbookPages } from './handbook/index.mjs';
 import { salesRequest } from './course/content.mjs';
 import { courseIndex, journeyPage, promptDiagram } from './course/views.mjs';
 import { benchmarkPage, practicePage } from './course/practice.mjs';
+import { icon } from './course/icons.mjs';
 
 export const navigation = [
   ['index', '产品全景'], ['journey', '跟一条链路'], ['modules', '技术模块'], ['updates', '站点更新'],
@@ -45,14 +46,17 @@ const products = [
   ['automation', '自动化', '计划或事件触发后台运行，再进入执行与结果交付。', ['gateway', 'tasks', 'runtime', 'provider', 'storage'], './journey.html?case=automation#trigger'],
   ['connections', '连接与设备', '运行时依据会话权限和连接状态分派外部能力。', ['clients', 'channels', 'gateway', 'runtime', 'tasks', 'connector', 'device'], './journey.html?case=connections#discover'],
 ];
+const moduleIcons = { clients: 'screen', channels: 'terminal', gateway: 'gateway', session: 'queue', runtime: 'agent', tasks: 'task', provider: 'layers', storage: 'store', connector: 'link', device: 'device' };
 const map = () => `<div data-course-map>
   <fieldset class="course-products"><legend>选择产品能力</legend>${products.map(([id, name], index) => `<label><input type="radio" name="atlas-product" value="${id}"${index === 0 ? ' checked' : ''}> ${name}</label>`).join('')}</fieldset>
   ${products.map(([id, , summary, , href]) => `<p class="course-product-summary" data-product-detail="${id}">${summary}<a href="${href}">沿流程查看</a></p>`).join('')}
-  <div class="map" data-switcher>
+  <div class="atlas-map-workspace">
     <div class="map-grid" aria-label="xopc 模块导航">${architecture.map(({ name, nodes }) => `<div class="map-lane"><h3>${name}</h3>${nodes.map(([id, title, subtitle]) =>
-      `<button type="button" class="map-node" data-switch="${id}" data-map-products="${products.filter(([, , , members]) => members.includes(id)).map(([key]) => key).join(' ')}" aria-controls="module-${id}" aria-pressed="${id === 'gateway'}"><span><strong>${title}</strong><small>${subtitle}</small></span></button>`).join('')}</div>`).join('')}</div>
+      `<button type="button" class="map-node" data-switch="${id}" data-map-products="${products.filter(([, , , members]) => members.includes(id)).map(([key]) => key).join(' ')}" aria-controls="module-${id}" aria-pressed="${id === 'gateway'}">${icon(moduleIcons[id])}<span><strong>${title}</strong><small>${subtitle}</small></span></button>`).join('')}<div class="map-slot"></div></div>`).join('')}</div>
+    <aside class="map-inspector" aria-label="模块详情">
     ${architecture.flatMap(({ nodes }) => nodes).map(([id, title, , detail, page, source]) =>
-      `<section class="map-detail" id="module-${id}" data-panel="${id}"><div><h3 tabindex="-1">${title}</h3><p>${detail}</p></div><div class="detail-links">${more(page, '沿流程继续读')}${label('源码', source)}</div></section>`).join('')}
+      `<section class="map-detail" id="module-${id}" data-panel="${id}"><div>${icon(moduleIcons[id])}<h3 tabindex="-1">${title}</h3><p>${detail}</p></div><div class="detail-links">${more(page, '阅读实现')}${label('查看源码', source)}</div></section>`).join('')}
+    </aside>
   </div></div>`;
 
 const stepper = (name, steps) => `<div class="stepper" data-switcher>
@@ -99,26 +103,23 @@ export const pages = {
   index: {
     title: 'xopc Atlas · 工程架构图谱',
     description: '从产品全景到模块源码，探索 xopc 的实际实现。',
-    content: `<section class="hero">
+    content: `<section class="hero reading-hero">
       <div><p class="eyebrow">xopc / 工程架构图谱</p><h1>从一次对话，<br><em>读懂 xopc。</em></h1>
       <p class="lede">xopc 是一个能聊天、委派任务和调用工具的个人 AI。跟着一次请求，看到它如何把工作做完。</p>
-      <div class="hero-links"><a class="button primary" href="./journey.html">跟一次销售分析</a><a class="button secondary" href="#product-overview">探索产品全景</a></div></div>
-      <div class="hero-figure" aria-label="消息从用户发出，经过 Gateway 和 Agent，结果回到聊天">
-        <div class="hero-figure-label">聊天委派示例</div>
-        <div class="trace-chat">交给 Data Analyst 分析 CSV。</div>
-        <div class="trace-line"><span>Gateway 接收</span><span>Ada 分派</span><span>专家执行</span></div>
-        <div class="trace-result"><small>交付回到原聊天</small><strong>一月 150 <span>·</span> 二月 210 <span>·</span> 环比 +40%</strong></div>
-      </div>
+      <div class="hero-links"><a class="button primary" href="./journey.html">跟一次销售分析</a><a class="text-link" href="#product-overview">探索产品全景</a></div></div>
+      <figure class="reading-trace">
+        <figcaption>${icon('chat')} <span>用户请求</span><strong>交给 Data Analyst 分析 CSV</strong></figcaption>
+        <ol>
+          <li><a href="./journey.html#receive">${icon('gateway')}<span><strong>Gateway</strong><small>接收消息</small></span></a></li>
+          <li><a href="./journey.html#delegate">${icon('agent')}<span><strong>Ada</strong><small>分派任务</small></span></a></li>
+          <li><a href="./journey.html#execute">${icon('task')}<span><strong>Worker</strong><small>执行分析</small></span></a></li>
+        </ol>
+        <a class="reading-trace-result" href="./journey.html#deliver">${icon('receipt')}<span><small>结果回到原聊天</small><strong>一月 150 · 二月 210 · 环比 +40%</strong></span></a>
+      </figure>
     </section>
-    <section class="section" id="product-overview">${sectionHead('系统全景', '产品怎么连起来', '选择产品能力，沿高亮路径看哪些运行单元参与。')}${map()}</section>
-    <section class="section"><div class="section-head"><h2>从一个产品场景开始</h2><p>沿图读完整路径，再深入局部机制。</p></div>${courseIndex()}<div class="chapter-links">${more('learn', '按主题学习')}${more('practice', '做诊断练习')}${more('benchmark', '看 Ada A/B 案例')}</div></section>
-    <section class="section">${sectionHead('运行链路', '沿着同一个案例拆解')}
-    <div class="read-grid">
-      <a class="read-card" href="./message.html"><span>User Message</span><h3>一条消息的旅程</h3><p>从输入持久化到模型、工具和实时回复。</p></a>
-      <a class="read-card" href="./system-prompt.html"><span>System Prompt</span><h3>指令怎么组成</h3><p>浏览 Ada 与专家配置、双语样本和代码来源。</p></a>
-      <a class="read-card" href="./kv-cache.html"><span>KV Cache</span><h3>前缀怎样复用</h3><p>看见缓存边界，并动手比较两个模型输入样本。</p></a>
-      <a class="read-card" href="./delivery.html"><span>Task Lifecycle</span><h3>工作怎样交付</h3><p>区分专家分配、执行、验收和回到原聊天。</p></a>
-    </div></section>`,
+    <section class="reading-entry section"><div class="section-head"><h2>选择你想跟读的场景</h2><p>每条链路都有步骤、回执和源码。</p></div>${courseIndex()}</section>
+    <section class="section" id="product-overview">${sectionHead('系统全景', '产品怎么连起来', '选择产品能力看参与模块，再点开一个模块查看职责与实现。')}${map()}
+    <nav class="chapter-links" aria-label="继续学习">${more('modules', '查技术模块')}${more('learn', '按主题学习')}${more('practice', '做诊断练习')}${more('benchmark', '看 Ada A/B 案例')}</nav></section>`,
   },
   message: {
     navSection: 'learn',

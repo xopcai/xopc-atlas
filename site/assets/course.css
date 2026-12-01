@@ -4,7 +4,6 @@
 .course-menu > summary { display: none; }
 .course-request > summary { display: none; }
 .course-track-menu { position: sticky; top: .7rem; align-self: start; }
-.course-scenes-menu { margin-bottom: 1rem; }
 .course-tabs, .course-context ol, .course-links, .course-agent-switch { display: flex; gap: .55rem; flex-wrap: wrap; }
 .course-tabs a, .course-context ol a, .course-agent-switch button { padding: .65rem .85rem; border: 1px solid var(--edge); border-radius: .65rem; background: var(--surface); color: var(--ink); text-decoration: none; }
 :is(.course-tabs, .course-context) a[aria-current], .course-agent-switch button[aria-pressed="true"] { color: var(--accent-deep); background: var(--accent-soft); border-color: var(--accent); }
@@ -69,11 +68,7 @@
 .course-products label:has(:checked) { border-color: var(--accent); background: var(--accent-soft); }
 .course-product-summary { margin: 0 0 .95rem; color: var(--muted); }
 .course-product-summary a { margin-inline-start: .65rem; }
-.map-node.on-path { border-color: var(--accent); box-shadow: inset .18rem 0 0 var(--accent); }
 .course-tool-added { color: var(--accent-deep); font-weight: 700; }
-@media (min-width: 901px) {
-  [data-course-map] .map-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-}
 .course-quiz { padding: 1rem; margin-bottom: 1rem; }
 .course-quiz form { display: grid; gap: .75rem; }
 .course-quiz fieldset { border: 1px solid var(--edge); border-radius: .65rem; padding: .5rem .7rem; margin: 0; }
@@ -97,9 +92,6 @@
   .course-track, .course-catalog, .course-io, .course-measures, .course-prompt .prompt-pair, .handbook-diagram .step-io { grid-template-columns: minmax(0, 1fr); }
   .hero { padding-top: 2rem; gap: 1.05rem; }
   .hero h1 { font-size: clamp(2.35rem, 9vw, 3.3rem); }
-  .hero-figure-label { margin-bottom: .65rem; }
-  .trace-line { margin-block: .45rem; }
-  .trace-line span { padding-inline: .45rem; }
   .course-journey-head h1 { font-size: clamp(2rem, 8vw, 2.65rem); }
   .course-track-menu { position: static; }
   .course-scene .course-track-menu:not([open]) { position: sticky; top: 0; z-index: 2; }
@@ -121,8 +113,4 @@
   .course-evidence .course-code, .handbook-source .course-code { max-height: none; font-size: .86rem; }
   .handbook-step-menu > summary { margin: .6rem; }
   .handbook-diagram .step-panel { scroll-margin-top: 4.9rem; }
-  [data-course-map] .map-grid { grid-template-columns: minmax(0, 1fr); }
-  [data-course-map] .map-lane { grid-template: auto auto / repeat(2, minmax(0, 1fr)); }
-  [data-course-map] .map-lane h3 { grid-column: 1 / -1; }
-  [data-course-map] .map-lane::after { display: none; }
 }

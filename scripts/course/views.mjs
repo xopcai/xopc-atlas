@@ -1,18 +1,19 @@
 import { readFileSync } from 'node:fs';
 import { chapterPlaces, courseRevision, promptNodes, repository, scenarios, trackedChapters } from './content.mjs';
 import { reviewPromptBlocks } from '../prompt-translation.mjs';
+import { icon, sceneIcons } from './icons.mjs';
 
 export const baseline = JSON.parse(readFileSync(new URL('./baseline.json', import.meta.url), 'utf8'));
 export const sideEvidence = JSON.parse(readFileSync(new URL('./side-evidence.json', import.meta.url), 'utf8'));
 export const courseSources = { ...baseline.sources, ...sideEvidence.sources };
 reviewPromptBlocks(baseline.prompts);
-export const courseAssets = '<link rel="stylesheet" href="./assets/course.css">\n<script type="module" src="./assets/course.js"></script>';
+export const courseAssets = '<link rel="stylesheet" href="./assets/course.css">\n<link rel="stylesheet" href="./assets/reading.css">\n<script type="module" src="./assets/course.js"></script>';
 export const pinnedLessons = new Set(['skill-loading', 'tool-calling', 'session-recovery', 'automations', 'personal-report', 'connections', 'devices']);
 const revisionLink = (revision) => `<a href="${repository}/commit/${revision}"><code>${revision.slice(0, 9)}</code></a>`;
 export const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const snippet = value => `<pre class="course-code"><code>${escape(typeof value === 'string' ? value : JSON.stringify(value, null, 2))}</code></pre>`;
 const path = (scene, step) => `./journey.html${scene === 'sales' ? '' : `?case=${scene}`}#${step}`;
-const evidenceCard = (title, value, reading) => `<details class="course-evidence"><summary>${title}</summary>${reading ? `<p class="course-reading-note">${reading}</p>` : ''}${snippet(value)}</details>`;
+const evidenceCard = (title, value, reading) => `<details class="course-evidence"><summary class="reading-disclosure">${icon('receipt')}<span>${title}</span></summary>${reading ? `<p class="course-reading-note">${reading}</p>` : ''}${snippet(value)}</details>`;
 export const compactMenu = (summary, content, className = '') => `<details class="course-menu ${className}" data-compact-menu open><summary>${summary}</summary>${content}</details>`;
 
 function displayExcerpt(excerpt) {
@@ -23,7 +24,7 @@ function displayExcerpt(excerpt) {
 
 export function sourceDetails(title, source, className = 'course-evidence') {
   const filename = source.path.split('/').at(-1);
-  return `<details class="${className}"><summary><strong>${title}</strong><code>${escape(filename)}${source.line ? ` · L${source.line}` : ''}</code></summary>
+  return `<details class="${className}"><summary class="reading-disclosure">${icon('code')}<span><strong>${title}</strong><code>${escape(filename)}${source.line ? ` · L${source.line}` : ''}</code></span></summary>
     <div><p class="course-source-path"><code>${escape(source.path)}</code></p>${source.excerpt ? snippet(displayExcerpt(source.excerpt)) : ''}<a class="source-link" href="${source.url}">查看对应提交的文件</a></div></details>`;
 }
 
@@ -90,7 +91,7 @@ export function courseContext(page, title, revision) {
     if (!primary && !selected.links.some(([, href]) => href.split('.html')[0] === page)) return [];
     const position = scene.steps.indexOf(selected) + 1;
     return `<aside class="course-context" data-course-location="${scene.id}/${selected.id}"${primary ? ' data-default-location' : ' hidden'} aria-label="在运行链路中的位置">
-    <div class="course-context-head"><strong>${escape(title)}</strong><a href="${path(scene.id, selected.id)}" aria-label="回到${selected.title}">返回链路</a></div>
+    <div class="course-context-head"><strong>${escape(title)}</strong><a href="${path(scene.id, selected.id)}" aria-label="回到${selected.title}">${icon('back')}返回链路</a></div>
     <details class="course-context-menu"><summary>链路 ${position}/${scene.steps.length} · ${selected.title}</summary>
       <p>${scene.title}</p>
       <ol>${scene.steps.map(item => `<li><a href="${path(scene.id, item.id)}"${item === selected ? ' aria-current="step"' : ''}>${item.title}</a></li>`).join('')}</ol>
@@ -101,7 +102,8 @@ export function courseContext(page, title, revision) {
 }
 
 export function courseIndex() {
-  return `<div class="course-catalog">${scenarios.map(scene => `<article class="paper"><h3><a href="${path(scene.id, scene.steps[0].id)}">${scene.title}</a></h3><p>${scene.description}</p></article>`).join('')}</div>`;
+  return `<div class="course-catalog reading-catalog">${scenarios.map(scene => `<article><a href="${path(scene.id, scene.steps[0].id)}">
+    <span class="reading-catalog-icon">${icon(sceneIcons[scene.id])}</span><div><h3>${scene.title}</h3><p>${scene.description}</p></div>${icon('forward')}</a></article>`).join('')}</div>`;
 }
 
 function chapterPath(value, scene, step) {
@@ -112,9 +114,9 @@ function chapterPath(value, scene, step) {
 }
 
 function scenePanel(scene) {
-  const steps = `<nav class="course-track-nav" aria-label="${scene.title}的步骤"><ol>${scene.steps.map(({ id, title, actor }) => `<li><a href="#${id}" data-step-link="${id}"><small>${actor}</small><span>${title}</span></a></li>`).join('')}</ol></nav>`;
+  const steps = `<nav class="course-track-nav" aria-label="${scene.title}的步骤"><ol>${scene.steps.map(({ id, title, actor }, i) => `<li><a href="#${id}" data-step-link="${id}"><span class="reading-step-number" aria-hidden="true">${i + 1}</span><span><strong>${title}</strong><small>${actor}</small></span></a></li>`).join('')}</ol></nav>`;
   return `<section class="course-scene" data-scene="${scene.id}" data-scene-title="${scene.shortTitle}">
-    <header class="course-scene-heading"><div><h2>${scene.title}</h2><p>${scene.description}</p></div><p class="course-origin">解说核验 ${revisionLink(courseRevision)}</p></header>
+    <header class="course-scene-heading"><div><h2>${scene.title}</h2><p>${scene.description}</p></div></header>
     <details class="course-request" open data-compact-menu><summary>查看本例的用户请求</summary><blockquote>${scene.request}</blockquote></details>
     <div class="course-track" data-course-track>
       ${compactMenu('查看步骤', steps, 'course-track-menu')}
@@ -124,21 +126,26 @@ function scenePanel(scene) {
           <div class="course-panel-title"><p>第 ${i + 1}/${scene.steps.length} 步 · ${item.actor}</p><h3 tabindex="-1">${item.title}</h3></div>
           <p>${item.summary}</p>
           <dl class="course-io"><div><dt>输入</dt><dd>${item.input}</dd></div><div><dt>输出</dt><dd>${item.output}</dd></div></dl>
-          <div class="course-evidence-stack"><p class="course-origin">${origin}</p>${entries.map(([title, payload, reading]) => evidenceCard(title, payload, reading)).join('')}</div>
-          <div class="course-next-reading"><h4>放大这一步</h4><div class="course-links">${item.links.map(([name, href]) => `<a href="${chapterPath(href, scene.id, item.id)}">${name}</a>`).join('')}</div></div>
-          <div class="course-source-stack">${item.sources.map(key => ref(key, '查看源码片段')).join('')}</div>
-          <nav class="course-step-controls" aria-label="相邻步骤">${i ? `<a href="#${scene.steps[i - 1].id}" data-next-step>上一步 · ${scene.steps[i - 1].title}</a>` : ''}${scene.steps[i + 1] ? `<a href="#${scene.steps[i + 1].id}" data-next-step>下一步 · ${scene.steps[i + 1].title}</a>` : '<a href="./practice.html">做综合诊断题</a>'}</nav>
+          <nav class="course-step-controls" aria-label="本步操作">
+            ${scene.steps[i + 1] ? `<a class="button primary" href="#${scene.steps[i + 1].id}" data-next-step>下一步 · ${scene.steps[i + 1].title}${icon('forward')}</a>` : `<a class="button primary" href="./practice.html">做综合诊断题${icon('forward')}</a>`}
+            <a class="reading-action" href="#receipt-${item.id}" data-read-evidence>${icon('receipt')}看本步回执</a>
+            ${i ? `<a class="reading-action" href="#${scene.steps[i - 1].id}" data-next-step aria-label="上一步 · ${scene.steps[i - 1].title}">${icon('back')}上一步</a>` : ''}
+          </nav>
+          <section class="course-evidence-stack" id="receipt-${item.id}" aria-labelledby="receipt-title-${item.id}"><h4 id="receipt-title-${item.id}">本步回执</h4><p class="course-origin">${origin}</p>${entries.map(([title, payload, reading]) => evidenceCard(title, payload, reading)).join('')}</section>
+          <section class="course-next-reading"><h4>深入实现</h4><div class="course-links">${item.links.map(([name, href]) => `<a href="${chapterPath(href, scene.id, item.id)}">${name}${icon('forward')}</a>`).join('')}</div></section>
+          <section class="course-source-stack"><h4>对应源码</h4>${item.sources.map(key => ref(key, '查看源码片段')).join('')}</section>
           <div class="course-panel-footer">${feedbackLink('journey', item.id, '对此步骤提交问题', `${scene.id}/${item.evidence}`)}</div>
         </article>`;
       }).join('')}</div>
     </div>
+    <p class="course-origin reading-scene-revision">解说核验 ${revisionLink(courseRevision)}</p>
   </section>`;
 }
 
 export const journeyPage = {
   title: '跟一条运行链路', description: '用交互时序从一次销售分析追到 xopc 的模型请求、工具和交付。',
   content: `<header class="course-head course-journey-head"><h1>跟一条运行链路</h1><p class="lede">沿图看每一步做了什么，再读对应证据和源码。</p></header>
-    ${compactMenu('切换案例', `<nav class="course-tabs" aria-label="运行场景">${scenarios.map(scene => `<a href="${path(scene.id, scene.steps[0].id)}" data-scene-link="${scene.id}">${scene.title}</a>`).join('')}</nav>`, 'course-scenes-menu')}
+    <nav class="course-tabs reading-scenes" aria-label="运行场景">${scenarios.map(scene => `<a href="${path(scene.id, scene.steps[0].id)}" data-scene-link="${scene.id}">${icon(sceneIcons[scene.id])}${scene.shortTitle}</a>`).join('')}</nav>
     ${scenarios.map(scenePanel).join('')}`,
 };
 

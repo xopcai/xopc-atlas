@@ -149,10 +149,16 @@ test('the course connects every step to a real chapter anchor and bundled eviden
   assert.equal(baseline.revision, courseRevision);
   assert(!localData.test(read('scripts/course/baseline.json')));
   const journey = read('dist/journey.html');
+  const home = read('dist/index.html');
+  assert(home.indexOf('reading-catalog') < home.indexOf('id="product-overview"'));
+  assert.match(home, /<aside class="map-inspector" aria-label="模块详情">/);
   for (const { id, steps } of scenarios) {
-    assert(journey.includes(`data-scene="${id}"`));
+    assert(journey.includes(`data-scene-link="${id}"`));
     for (const step of steps) {
-      assert(journey.includes(`id="${step.id}" data-step-panel`));
+      const start = journey.indexOf(`id="${step.id}" data-step-panel`);
+      assert(start !== -1);
+      const panel = journey.slice(start, journey.indexOf('</article>', start));
+      assert.match(panel, new RegExp(`<nav class="course-step-controls"[\\s\\S]+href="#receipt-${step.id}" data-read-evidence[\\s\\S]+id="receipt-${step.id}"`));
       for (const [, href] of step.links) {
         const [file, anchor] = href.split('#');
         const target = read(`dist/${file}`);

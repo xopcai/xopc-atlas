@@ -18,7 +18,8 @@ if (locations.length) {
 }
 
 function showPosition() {
-  const target = anchors.find(panel => panel.id === readHash());
+  const hash = readHash();
+  const target = anchors.find(panel => panel.id === hash || `receipt-${panel.id}` === hash);
   const requestedScene = new URLSearchParams(location.search).get('case');
   const scene = target?.closest('[data-scene]') ?? scenes.find(section => section.dataset.scene === requestedScene) ?? scenes[0];
   for (const section of scenes) section.hidden = section !== scene;
@@ -42,18 +43,50 @@ function showPosition() {
 }
 
 const initial = showPosition();
-if (initial) requestAnimationFrame(() => initial.scrollIntoView({ block: 'nearest' }));
+if (initial) requestAnimationFrame(() => {
+  const receipt = initial.querySelector('.course-evidence-stack[id]');
+  if (receipt?.id === readHash()) {
+    receipt.querySelector('details').open = true;
+    receipt.scrollIntoView({ block: 'start' });
+  } else initial.scrollIntoView({ block: 'nearest' });
+});
 window.addEventListener('hashchange', showPosition);
+window.addEventListener('popstate', showPosition);
+const plainClick = event => event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
+
+for (const link of sceneLinks) {
+  link.addEventListener('click', (event) => {
+    if (!plainClick(event)) return;
+    event.preventDefault();
+    if (link.getAttribute('aria-current') === 'page') return;
+    history.pushState(null, '', link.href);
+    const panel = showPosition();
+    if (compact.matches) panel?.closest('.course-scene').querySelector('.course-track-menu').removeAttribute('open');
+  });
+}
+
 for (const link of document.querySelectorAll('[data-step-link], [data-next-step]')) {
   link.addEventListener('click', (event) => {
-    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!plainClick(event)) return;
     event.preventDefault();
     const hash = link.hash;
     if (location.hash !== hash) history.pushState(null, '', hash);
     const panel = showPosition();
     if (compact.matches) link.closest('.course-menu')?.removeAttribute('open');
-    if (panel && (compact.matches || link.hasAttribute('data-next-step'))) panel.scrollIntoView({ block: 'nearest' });
+    if (panel && (compact.matches || link.hasAttribute('data-next-step'))) panel.scrollIntoView({ block: 'start' });
     panel?.querySelector('h3').focus({ preventScroll: true });
+  });
+}
+
+for (const link of document.querySelectorAll('[data-read-evidence]')) {
+  link.addEventListener('click', (event) => {
+    if (!plainClick(event)) return;
+    event.preventDefault();
+    const receipt = document.getElementById(link.hash.slice(1));
+    const evidence = receipt.querySelector('details');
+    evidence.open = true;
+    receipt.scrollIntoView({ block: 'start' });
+    evidence.querySelector('summary').focus({ preventScroll: true });
   });
 }
 
@@ -104,18 +137,37 @@ if (archivedReturn) {
 for (const map of document.querySelectorAll('[data-course-map]')) {
   const radios = [...map.querySelectorAll('input[name="atlas-product"]')];
   const nodes = [...map.querySelectorAll('[data-map-products]')];
+  const inspector = map.querySelector('.map-inspector');
+  const panels = nodes.map(node => document.getElementById(node.getAttribute('aria-controls')));
+  const summaries = map.querySelectorAll('[data-product-detail]');
+  let active = nodes.find(node => node.getAttribute('aria-pressed') === 'true');
+
+  function show(node, reveal = false) {
+    active = node;
+    const panel = panels[nodes.indexOf(node)];
+    const target = compact.matches ? node.closest('.map-lane').querySelector('.map-slot') : inspector;
+    nodes.forEach((item, index) => {
+      item.setAttribute('aria-pressed', String(item === node));
+      panels[index].hidden = item !== node;
+    });
+    if (panel.parentElement !== target) target.append(panel);
+    if (reveal) {
+      const heading = panel.querySelector('h3');
+      if (compact.matches) heading.scrollIntoView({ block: 'nearest' });
+      heading.focus({ preventScroll: true });
+    }
+  }
+
   function paint() {
     const value = radios.find(radio => radio.checked)?.value;
-    for (const node of nodes) node.classList.toggle('on-path', node.dataset.mapProducts.split(' ').includes(value));
-    for (const detail of map.querySelectorAll('[data-product-detail]')) detail.hidden = detail.dataset.productDetail !== value;
+    const onPath = node => node.dataset.mapProducts.split(' ').includes(value);
+    for (const node of nodes) node.classList.toggle('on-path', onPath(node));
+    for (const detail of summaries) detail.hidden = detail.dataset.productDetail !== value;
+    show(onPath(active) ? active : nodes.find(onPath));
   }
   for (const radio of radios) radio.addEventListener('change', paint);
-  for (const node of nodes) node.addEventListener('click', () => {
-    const detail = document.getElementById(node.getAttribute('aria-controls'));
-    if (!detail) return;
-    if (compact.matches) detail.scrollIntoView({ block: 'nearest' });
-    detail.querySelector('h3').focus({ preventScroll: true });
-  });
+  for (const node of nodes) node.addEventListener('click', () => show(node, true));
+  compact.addEventListener('change', () => show(active));
   paint();
 }
 

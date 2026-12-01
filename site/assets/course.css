@@ -36,6 +36,8 @@
 .course-evidence summary { padding: .7rem .85rem; font-weight: 650; min-height: 2.75rem; }
 .course-evidence summary code { display: block; font-size: .83rem; font-weight: 400; color: var(--muted); overflow-wrap: anywhere; }
 .course-evidence > :not(summary) { margin: 0 .7rem .7rem; }
+.course-reading-note { color: var(--muted); }
+.course-source-path { margin: 0 0 .55rem; font-size: .83rem; color: var(--muted); overflow-wrap: anywhere; }
 .course-code { max-height: 25rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: .75rem; border-radius: .5rem; background: var(--soft); font-size: .87rem; }
 .course-links, .course-panel .source-strip { margin: .9rem 0; gap: .6rem 1rem; }
 .course-next-reading { margin: .9rem 0; }
@@ -100,6 +102,8 @@
   .trace-line span { padding-inline: .45rem; }
   .course-journey-head h1 { font-size: clamp(2rem, 8vw, 2.65rem); }
   .course-track-menu { position: static; }
+  .course-scene .course-track-menu:not([open]) { position: sticky; top: 0; z-index: 2; }
+  .course-scene .course-panel { scroll-margin-top: 3.35rem; }
   .course-track { gap: .65rem; }
   .course-menu > summary, .course-request > summary { display: list-item; padding: .55rem .7rem; border: 1px solid var(--edge); border-radius: .65rem; background: var(--surface); color: var(--accent-deep); min-height: 2.75rem; }
   .course-menu[open] > summary { margin-bottom: .5rem; }

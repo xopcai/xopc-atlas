@@ -9,7 +9,7 @@ import { lessonIds } from './handbook/index.mjs';
 import { deliveryLessons, deliveryRevision } from './handbook/lessons-delivery.mjs';
 import { courseRevision, promptNodes, scenarios } from './course/content.mjs';
 import { compareCourseImpact } from './course/impact.mjs';
-import { baseline, pinnedLessons } from './course/views.mjs';
+import { baseline, pinnedLessons, sideEvidence } from './course/views.mjs';
 import { reviewPromptArchive } from './prompt-translation.mjs';
 import { recomputeBenchmark } from './course/measure.mjs';
 
@@ -86,7 +86,7 @@ test('public build uses Atlas navigation, excludes host paths, and resolves proj
     }
     assert(lesson.includes('解说核验'));
     assert(lesson.includes('查看对应提交的文件'));
-    const sourceRevision = Object.hasOwn(deliveryLessons, id) ? deliveryRevision : pinnedLessons.has(id) ? courseRevision : revision;
+    const sourceRevision = pinnedLessons.has(id) ? courseRevision : Object.hasOwn(deliveryLessons, id) ? deliveryRevision : revision;
     assert((lesson.match(new RegExp(`/blob/${sourceRevision}/`, 'g')) ?? []).length >= 5);
   }
   const page = read('dist/prompt-reference.html');
@@ -201,6 +201,31 @@ test('the course and mechanism panels include source snippets and contextual ret
     assert.match(chapter, /class="course-menu handbook-step-menu"/);
     assert.match(chapter, /查看本步源码[\s\S]+<pre class="course-code">/);
   }
+});
+
+test('the branch receipts reflect the matching journey and anchored implementation', () => {
+  assert.equal(sideEvidence.revision, courseRevision);
+  assert(!localData.test(read('scripts/course/side-evidence.json')));
+  for (const { url } of Object.values(sideEvidence.sources)) assert(url.includes(`/blob/${courseRevision}/`));
+  assert.deepEqual(sideEvidence.chat.replay.frames.map(event => event.seq), [2, 3]);
+  assert.equal(sideEvidence.chat.gap.frames[0].kind, 'realtime.gap');
+  assert.equal(sideEvidence.automation.trigger.queuedStatus, 'queued');
+  assert(sideEvidence.automation.events.includes('run.completed'));
+  assert.equal(sideEvidence.automation.completion.status, 'succeeded');
+  assert.equal(sideEvidence.automation.completion.deliveryRecords, 0);
+  assert.equal(sideEvidence.automation.completion.nextRunScheduled, true);
+  assert.equal(sideEvidence.report.long.mimeType, 'text/html');
+  assert.equal(sideEvidence.accounts.ambiguous.selectedAccount, null);
+  assert.equal(sideEvidence.accounts.explicit.selectedAccount, 'account-b');
+  assert.equal(sideEvidence.accounts.missing.selectedAccount, null);
+  assert.equal(sideEvidence.artifact.received.sha256, sideEvidence.artifact.download.expectedSha256);
+  assert.equal(sideEvidence.artifact.received.size, sideEvidence.artifact.download.expectedSize);
+  const journey = read('dist/journey.html');
+  const report = journey.slice(journey.indexOf('id="report"'), journey.indexOf('data-scene="connections"'));
+  assert.match(report, /发布巡检完成/);
+  assert(!report.includes('二月 210'));
+  assert.match(read('dist/session-recovery.html'), /游标过旧的缺口回执/);
+  assert.match(read('dist/devices.html'), /产物上传与回读核验/);
 });
 
 test('course impact reports unrelated source changes separately from changed evidence', () => {

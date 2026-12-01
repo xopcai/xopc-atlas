@@ -1,0 +1,346 @@
+{
+  "revision": "28e6400a9ca7a882823c1d28103b8ef954c7abf7",
+  "sources": {
+    "journeyBroker": {
+      "path": "src/realtime/broker.ts",
+      "line": 172,
+      "excerpt": "  subscribe(\n    topic: string,\n    afterSeq: number | undefined,\n    listener: (event: RealtimeEvent) => void,\n  ): RealtimeSubscriptionHandle {\n    realtimeTopicSchema.parse(topic);\n    const state = this.ensureTopic(topic);\n    state.listeners.add(listener);\n    const initial = afterSeq === undefined ? [] : this.replayFrom(topic, state, afterSeq);\n    const gap = initial[0]?.kind === 'realtime.gap' ? initial[0] : undefined;\n    const currentSeq = state.nextSeq - 1;\n    return {\n      initial,",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/realtime/broker.ts#L172"
+    },
+    "journeyRecovery": {
+      "path": "web/src/features/gateway/gateway-realtime.ts",
+      "line": 164,
+      "excerpt": "    onGap: async (gap) => {\n      if (activeClient !== client) return;\n      const topicListeners = listeners.get(gap.topic);\n      const affected = [...(topicListeners ?? [])].filter(\n        (registration) =>\n          !gap.recoverable\n          || registration.cursor === undefined\n          || registration.cursor < gap.earliestSeq - 1,\n      );\n      window.dispatchEvent(new CustomEvent('realtime-gap', { detail: gap }));\n      const results = await Promise.allSettled(\n        affected.map((registration) => registration.listener.onGap?.(gap)),\n      );",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/web/src/features/gateway/gateway-realtime.ts#L164"
+    },
+    "journeySnapshot": {
+      "path": "web/src/features/chat/messages/agent-messages.ts",
+      "line": 235,
+      "excerpt": "export function reconcileSessionSnapshot(prev: Message[], loaded: Message[]): Message[] {\n  if (prev.some((message, index) => message.role === 'user' && message.agentReaction?.entryId !== loaded[index]?.agentReaction?.entryId)) return loaded;\n  if (prev.length === 0 || loaded.length === 0) return loaded;\n\n  const prevLastIdx = lastAssistantIndex(prev);\n  const loadedLastIdx = lastAssistantIndex(loaded);\n  if (prevLastIdx < 0 || loadedLastIdx < 0) return loaded;\n\n  const prevLast = prev[prevLastIdx];\n  const loadedLast = loaded[loadedLastIdx];\n  if (!prevLast || !loadedLast) return loaded;\n  // An authoritative history result can settle a stream whose terminal was lost.\n  if ((loadedLast.runStatus && loadedLast.runStatus !== prevLast.runStatus)",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/web/src/features/chat/messages/agent-messages.ts#L235"
+    },
+    "journeyAutomationDue": {
+      "path": "src/automations/service/automation-service.ts",
+      "line": 639,
+      "excerpt": "        type: 'automation.schedule.due',\n        source: 'scheduler',\n        subject: { kind: 'automation', id: automation.id },\n        correlationId: `schedule:${automation.id}:${automation.state.nextRunAtMs}`,\n        dedupeKey: `${automation.id}:${automation.state.nextRunAtMs}`,\n        trust: 'system',\n        payload: { automationId: automation.id, dueAtMs: automation.state.nextRunAtMs },\n        occurredAtMs: automation.state.nextRunAtMs,\n      })));\n    } finally {\n      this.runningScheduler = false;\n      this.armTimer();\n    }",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/automations/service/automation-service.ts#L639"
+    },
+    "journeyAutomationQueue": {
+      "path": "src/automations/service/automation-service.ts",
+      "line": 439,
+      "excerpt": "  dispatchQueuedRun(runId: string): void {\n    const claimed = runSqliteWriteTransaction(() => {\n      const run = getAutomationRun(runId);\n      if (!run || run.status !== 'queued') return null;\n      const current = getAutomation(run.automationId);\n      if (!current || current.state.runningRunId !== run.id) return null;\n      const automation = getAutomationRunRequest(run.id);\n      if (!automation) throw new Error(`Execution configuration is missing for run: ${run.id}`);\n      const now = Date.now();\n      const next: AutomationRun = { ...run, status: 'running', startedAtMs: now, currentPhase: 'action',\n        heartbeatAtMs: now, leaseOwner: this.leaseOwner, leaseExpiresAtMs: now + RUN_LEASE_DURATION_MS };\n      saveAutomationRun(next);\n      return { automation, run: next };",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/automations/service/automation-service.ts#L439"
+    },
+    "journeyAutomationReceipt": {
+      "path": "src/automations/service/automation-service.ts",
+      "line": 864,
+      "excerpt": "        this.appendRunEvent(run, 'run.completed', `Automation run ${status}`, { status, durationMs: run.durationMs, error });\n        this.finishAutomationRun(automation.id, run.id, status, error, endedAtMs);\n        this.deliveryRouter.enqueue(run, automation, artifacts);\n      });\n      this.refreshSchedule();\n      this.eventDispatcher.runCompleted(run);\n      this.deliveryRouter.dispatchInBackground();\n    }\n  }\n\n  private async recoverInterruptedRuns(): Promise<void> {\n    const recoverable = listUnfinishedAutomationRuns();\n    for (const run of recoverable) {",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/automations/service/automation-service.ts#L864"
+    },
+    "journeyAutomationDelivery": {
+      "path": "src/automations/delivery/delivery-router.ts",
+      "line": 189,
+      "excerpt": "  enqueue(run: AutomationRun, automation: Automation, suppliedArtifacts: AutomationArtifact[] = []): void {\n    const now = Date.now();\n    const artifacts = suppliedArtifacts.length > 0\n      ? suppliedArtifacts\n      : run.summary\n        ? [{ id: `summary:${run.id}`, kind: 'text' as const, text: run.summary, mediaType: 'text/plain' as const }]\n        : [];\n    const result = toResult(run, artifacts);\n    const destinations = [...automation.delivery.destinations];\n    if (automation.delivery.notificationPolicy !== 'none' && !destinations.some(destination => destination.kind === 'gateway_event')) {\n      let key = 'gateway_event';\n      while (destinations.some(destination => destination.key === key)) key = `_${key}`;\n      destinations.push({ key, kind: 'gateway_event' });",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/automations/delivery/delivery-router.ts#L189"
+    },
+    "journeyConnector": {
+      "path": "src/connectors/account-selection.ts",
+      "line": 7,
+      "excerpt": "export function selectConnectorAccount(input: {\n  installation: ConnectorInstallationPolicy;\n  agentId?: string;\n  conversationId?: string;\n  requestedAccountId?: string;\n  accept?: (connection: ReturnType<typeof listConnectorConnections>[number]) => boolean;\n}) {\n  const { installation } = input;\n  const candidates = currentAccountConnections(listConnectorConnections({ principalId: installation.principalId, connectorId: installation.connectorId })\n    .filter(connection => connection.status === 'active' && canAccessConnectorAccount(connection, installation, input.agentId) && (!input.accept || input.accept(connection))));\n  const bindings = input.conversationId ? connectionBindings(input.conversationId)\n    .filter(binding => binding.target.type === 'connector' && binding.target.connectorId === installation.connectorId) : [];\n  const requested = input.requestedAccountId ?? (bindings.length === 1 ? bindings[0]?.accountId : undefined);",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/connectors/account-selection.ts#L7"
+    },
+    "journeyPreflight": {
+      "path": "src/connectors/requirements-preflight.ts",
+      "line": 104,
+      "excerpt": "    if (active.length > 1) {\n      add(requirement, issue(requirement, 'account_selection_required', `${requirement.connectorId} has multiple available accounts. Select the intended account before unattended execution.`));\n      continue;\n    }\n    if (active.length === 1) { accounts[requirement.connectorId] = [active[0].accountId!]; continue; }\n    const needsAuthorization = selected.some((connection) => connection.status === 'expired' || connection.status === 'failed');\n    add(requirement, issue(\n      requirement,\n      needsAuthorization ? 'reauthorization_required' : 'connection_missing',\n      needsAuthorization\n        ? `${requirement.connectorId} needs to be reconnected.`\n        : `${requirement.connectorId} has no active account connection.`,\n    ));",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/connectors/requirements-preflight.ts#L104"
+    },
+    "journeyDeviceExport": {
+      "path": "src/agent/tools/endpoint-sandbox-tools.ts",
+      "line": 269,
+      "excerpt": "    name: 'endpoint_export_artifact',\n    label: 'Export Endpoint Artifact',\n    description: 'Export a file from an endpoint into an immutable artifact://sha256/<hex> handle managed by the Brain ArtifactBroker.',\n    parameters: ArtifactExportSchema,\n    async execute(toolCallId, raw, signal): Promise<AgentToolResult<EndpointSandboxToolDetails>> {\n      const params = raw as Static<typeof ArtifactExportSchema>;\n      const broker = resolveBroker(deps);\n      const targetEndpointId = resolveStepEndpointId(deps.runtime, deps.getConversationId(), params.endpointId);\n      const slot = await broker.createUploadSlot({ endpointId: targetEndpointId });\n      const { endpointId, endpointKind, payload } = await invokeStep(\n        toolCallId,\n        targetEndpointId,\n        (kindPrefix) => `${kindPrefix}.artifact.export`,",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/agent/tools/endpoint-sandbox-tools.ts#L269"
+    },
+    "journeyDeviceVerify": {
+      "path": "src/endpoint-tools/artifact-broker.ts",
+      "line": 210,
+      "excerpt": "  async finalizeUpload(\n    slotId: string,\n    reported: { artifactUri: string; sha256: string; size: number; mimeType: string },\n  ): Promise<ArtifactMetadata> {\n    const slot = this.uploadSlotsById.get(slotId);\n    this.uploadSlotsById.delete(slotId);\n    if (slot) this.uploadSlotsByToken.delete(slot.token);\n\n    if (!slot?.uploaded) {\n      if (slot) await unlink(slot.stagingPath).catch(() => {});\n      throw new ArtifactBrokerError('ARTIFACT_UPLOAD_INCOMPLETE', 'Endpoint did not upload bytes to the presigned slot');\n    }\n",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/endpoint-tools/artifact-broker.ts#L210"
+    },
+    "journeyDeviceDownload": {
+      "path": "src/endpoint-tools/artifact-broker.ts",
+      "line": 270,
+      "excerpt": "  async createDownloadGrant(\n    rawUri: string,\n    params?: { ttlMs?: number; endpointId?: string },\n  ): Promise<PresignedDownloadGrant> {\n    const now = Date.now();\n    this.pruneExpired(now);\n    const meta = await this.getMetadata(rawUri);\n    if (!meta) {\n      throw new ArtifactBrokerError('ARTIFACT_NOT_FOUND', `Unknown artifact handle: ${rawUri}`);\n    }\n    const token = randomBytes(32).toString('base64url');\n    const expiresAt = now + (params?.ttlMs ?? DEFAULT_PRESIGNED_TTL_MS);\n    this.downloadGrantsByToken.set(token, {",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/endpoint-tools/artifact-broker.ts#L270"
+    },
+    "journeyDeviceTest": {
+      "path": "src/endpoint-tools/__tests__/bridge-mobile-artifact-e2e.test.ts",
+      "line": 286,
+      "excerpt": "      const mobileImportRaw = await byName.get('endpoint_import_artifact')!.execute('mob-imp-1', {\n        artifactUri: sbExport.result.artifactUri,\n        relativePath: 'alerts/peak.json',\n        endpointId: mobileEndpointId,\n      });\n      expect(JSON.parse((mobileImportRaw.content[0] as { text: string }).text)).toMatchObject({\n        ok: true,\n        result: { relativePath: 'alerts/peak.json' },\n      });\n      expect(mobileConfirm).toHaveBeenCalledTimes(1);\n      expect(JSON.parse(readFileSync(join(mobileArtifactsDir, 'alerts/peak.json'), 'utf8'))).toEqual({\n        peakCelsius: 29,\n      });",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/endpoint-tools/__tests__/bridge-mobile-artifact-e2e.test.ts#L286"
+    },
+    "reportDelivery": {
+      "path": "src/tasks/task-result-delivery-service.ts",
+      "line": 95,
+      "excerpt": "            const reportText = delivery.text?.trim() || delivery.outcome.summary?.trim() || '';\n            const normalizedDeliverables = personal ? deliverables.map((item) => {\n              const isHtml = item.kind === 'site'\n                || item.mimeType?.split(';', 1)[0]?.trim().toLowerCase() === 'text/html'\n                || /\\.html?$/i.test(item.title);\n              if (!isHtml || item.availability !== 'available') return item;\n              const title = isGenericReportFileName(item.title)\n                ? resolvePersonalReportTitle({\n                  report: reportText,\n                  taskTitle: delivery.taskTitle,\n                  objective: currentTask.contract?.objective ?? delivery.taskTitle,\n                  zh,\n                }).fileName",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/tasks/task-result-delivery-service.ts#L95"
+    },
+    "reportPackaging": {
+      "path": "src/personal-agent/reply-result.ts",
+      "line": 38,
+      "excerpt": "export function isLongPersonalReport(report: string): boolean {\n  const charCount = report.length <= STRUCTURED_REPORT_LIMIT ? report.length : Array.from(report).length;\n  if (charCount > INLINE_REPORT_LIMIT) return true;\n  if (charCount <= STRUCTURED_REPORT_LIMIT) return false;\n  const headingCount = (report.match(/^#{2,6}\\s+\\S/gm) ?? []).length;\n  return headingCount >= 2 || MARKDOWN_TABLE_RE.test(report);\n}\n\nfunction isHtmlDeliverable(item: TurnOutcomeDeliverable): boolean {\n  const mime = item.mimeType?.split(';', 1)[0]?.trim().toLowerCase();\n  return item.kind === 'site' || mime === 'text/html' || /\\.html?$/i.test(item.title);\n}\n",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/personal-agent/reply-result.ts#L38"
+    },
+    "reportReuse": {
+      "path": "src/personal-agent/reply-result.ts",
+      "line": 71,
+      "excerpt": "export async function preparePersonalReplyResult(packet: PersonalReplyPacket): Promise<PersonalReplyResult | undefined> {\n  if (!isLongPersonalReport(packet.report)) return undefined;\n  const cleanReport = sanitizePersonalResultFileLinks(packet.report);\n  const rawBytes = Buffer.from(cleanReport, 'utf8');\n  if (!rawBytes.length) return undefined;\n\n  const zh = /[\\u3400-\\u9fff]/u.test(packet.objective) || /[\\u3400-\\u9fff]/u.test(cleanReport);\n  const { displayTitle, fileName } = resolvePersonalReportTitle({\n    report: cleanReport,\n    taskTitle: packet.delivery.taskTitle,\n    objective: packet.objective,\n    zh,\n  });",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/personal-agent/reply-result.ts#L71"
+    },
+    "reportTitle": {
+      "path": "src/personal-agent/reply-report-title.ts",
+      "line": 167,
+      "excerpt": "export function resolvePersonalReportTitle(input: PersonalReportTitleInput): PersonalReportTitle {\n  const fallback = input.zh ? '整理报告' : 'Summary report';\n\n  const candidates = [\n    extractMarkdownH1(input.report),\n    input.taskTitle ? sanitizeReportTitle(input.taskTitle, true) : undefined,\n    input.objective ? sanitizeReportTitle(input.objective, true) : undefined,\n  ];\n\n  const chosen = candidates.find(\n    (candidate): candidate is string =>\n      Boolean(candidate) && Array.from(candidate!).length >= 2 && !isGenericReportFileName(candidate!),\n  ) ?? fallback;",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/personal-agent/reply-report-title.ts#L167"
+    },
+    "reportRender": {
+      "path": "src/personal-agent/reply-report-html.ts",
+      "line": 472,
+      "excerpt": "export function renderPersonalReportHtml(input: RenderPersonalReportHtmlInput): RenderedPersonalReportHtml {\n  const { summary, body } = splitLeadingSections(input.markdown, input.title);\n  const headings: TocHeading[] = [];\n  const md = createReportMarkdownRenderer(headings);\n  const summaryHtml = summary\n    ? `<section class=\"summary-card\" aria-label=\"${input.zh ? '核心结论' : 'Summary'}\">${md.render(summary)}</section>`\n    : '';\n  const bodyHtml = md.render(body);\n  const tocHtml = renderTocHtml(headings, input.zh);\n  const noticeHtml = renderStatusNotice(input.status, input.zh);\n  const { countLabel, minutes } = estimateReadingMinutes(input.markdown, input.zh);\n  const readLabel = input.zh ? `约 ${minutes} 分钟阅读` : `${minutes} min read`;\n  const dateLabel = formatDateLabel(input.createdAt ?? Date.now(), input.zh);",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/personal-agent/reply-report-html.ts#L472"
+    },
+    "reportArchive": {
+      "path": "src/space/ingest.ts",
+      "line": 123,
+      "excerpt": "export function archiveSpaceTaskDelivery(db: DatabaseSync, delivery: TaskResultDelivery, entryId?: string): void {\n  const project = db.prepare('SELECT project_id FROM tasks WHERE task_id = ?').get(delivery.taskId);\n  const origin = {\n    kind: 'task' as const, conversationId: delivery.conversationId, transcriptId: delivery.originTranscriptId,\n    entryId, projectId: (project?.project_id as string | null) ?? undefined, taskId: delivery.taskId,\n    label: delivery.taskTitle, createdAt: delivery.createdAt,\n  };\n  for (const file of delivery.outcome.deliverables) {\n    archiveFile(db, { ...origin, key: `delivery:${delivery.deliveryId}:${file.artifactId}` }, file);\n  }\n  const body = (delivery.text ?? delivery.outcome.research?.finalText)?.trim();\n  if (body && body !== 'NO_REPLY') {\n    archiveSpaceContent(db, { ...origin, key: `delivery-body:${delivery.deliveryId}` }, `task-body:${delivery.taskId}`,",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/space/ingest.ts#L123"
+    },
+    "reportTest": {
+      "path": "src/personal-agent/__tests__/reply-result.test.ts",
+      "line": 69,
+      "excerpt": "  it('uses strict short-bubble thresholds so brief replies stay inline while long or structured reports become HTML pages', () => {\n    const shortPlain = '这是一段简短结论说明。'.repeat(20); // ~220 chars, no sections/tables\n    expect(isLongPersonalReport(shortPlain)).toBe(false);\n\n    const structured = [\n      '# 发布核对',\n      '## 指标',\n      '核心指标达标，崩溃率保持在阈值以下。'.repeat(8),\n      '## 风险',\n      'Android 离线恢复队列偶发超时，需要继续观察。'.repeat(8),\n    ].join('\\n\\n');\n    expect(structured.length).toBeGreaterThan(280);\n    expect(structured.length).toBeLessThan(450);",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/personal-agent/__tests__/reply-result.test.ts#L69"
+    },
+    "inputProtocol": {
+      "path": "docs/design/technical/session-input-control.md",
+      "line": 16,
+      "excerpt": "## Control protocol\n\n`POST /api/sessions/:conversationId/input-control` accepts an operation ID, transcript ID, expected control version, action (`stop`, `pause`, `resume`, `send`, `steer`) and optional input identity/version or turn identity.\n\nAutomatic empty-queue resumes include `onlyIfEmpty: true`. The server checks idle execution, pending inputs (including interrupted and system inputs), and single-input permissions in the control transaction. A concurrent enqueue or control change rejects the resume, preserving the pause. The console attempts cleanup once per observed revision without surfacing background conflicts as agent failures; reopening a conversation also reconciles historical empty pauses.\n\n`input-state` includes `control: { paused, version, phase, reviewRequired }`. REST responses and realtime snapshots use the same projection. The UI retains the operation ID for retries within an attempt; stop requests are retried only against their captured execution. An old completed stop cannot recapture a new run.\n\nThe control state and operation receipts are SQLite tables introduced by schema v262. The complete historical migration chain remains bundled. A restarted gateway clears orphaned execution ownership using existing recovery, preserving the pause and never replaying inputs whose delivery is unknown.\n\nThe queue claim transaction checks both the durable stop fence and pause. A single-input permission filters the claim to its exact input, is consumed atomically and disables coalescing. Input acceptance checks its control version and grants single execution in the same transaction as input/receipt insertion. Legacy appends can still enqueue, but cannot release a paused queue.\n\nStopping persists its captured run before asynchronous cancellation. Execution preflight checks the stop fence again before entering the agent. Finishing that run clears only its matching stop fence. Pausing follow-up editing atomically checks its row version and queued status, so a consumer either wins before editing or is blocked afterward.",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/docs/design/technical/session-input-control.md#L16"
+    },
+    "inputCoordinator": {
+      "path": "src/gateway/service/session-input-coordinator.ts",
+      "line": 156,
+      "excerpt": "export class SessionInputCoordinator {\n  private readonly pendingSubmissions = new Map<string, number>();\n  private readonly resumeAfter = new Map<string, number>();\n  private readonly draining = new Set<string>();\n  private readonly submissionTails = new Map<string, Promise<void>>();\n  private readonly pendingConnectionStops = new Set<string>();\n  private readonly activeRunSettlements = new Map<string, Promise<void>>();\n\n  constructor(private readonly deps: {\n    prioritizeInput?: (input: SubmitSessionInput) => boolean;\n    interrupt?: (conversationId: string, runId: string, reason?: 'connection_cancel' | 'user_stop') => Promise<void>;\n    coalesceWindowMs?: number;\n    onInputReceived?: (conversationId: string) => void;",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/gateway/service/session-input-coordinator.ts#L156"
+    },
+    "realtime": {
+      "path": "docs/design/technical/realtime.md",
+      "line": 16,
+      "excerpt": "## Topics\n\n| Topic | Purpose | Replay |\n|---|---|---|\n| `gateway` | Global configuration, channel, automation, extension, and system events | 1,000 events |\n| `sessions` | Cross-session lifecycle events | 1,000 events |\n| `session:<sessionKey>` | Conversation-scoped state | 200 events |\n| `run:<runId>` | Ordered agent-run stream | 8,000 events, removed after completion TTL |\n| `logs` | Live log entries | 500 events |\n\nEvery event has a topic-local monotonic sequence. Clients reconnect with their last applied cursor; the gateway replays newer events and suppresses duplicates. Subscription acknowledgements establish a cursor even before the first event arrives. If the cursor predates the replay window, the gateway emits a recoverable `realtime.gap`; chat clients reload the durable session snapshot and then consume the retained suffix. A missing or expired run topic emits a terminal gap and clients reconcile from REST only.\n\n## Endpoint tools",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/docs/design/technical/realtime.md#L16"
+    },
+    "inputControlTest": {
+      "path": "src/gateway/service/__tests__/session-input-control.test.ts",
+      "line": 37,
+      "excerpt": "describe('durable session input control', () => {\n  it('releases a historical empty pause durably and replays the cleanup safely', () => {\n    acceptSessionInputControl(id, command('pause'));\n    const resume = { ...command('resume'), onlyIfEmpty: true as const };\n    acceptSessionInputControl(id, resume);\n    expect(readSessionInputControl(id)).toMatchObject({ paused: false, phase: 'idle' });\n    enqueue('new'); claimNextSessionInput(id, 'new-run');\n    expect(acceptSessionInputControl(id, resume)).toMatchObject({ replay: true });\n    expect(getSessionInputState(id).activeRunId).toBe('new-run');\n    closeXopcDatabase(); resetXopcDatabaseSingletonForTest(); openXopcDatabase({ path: join(dir, 'xopc.db') });\n    expect(readSessionInputControl(id).paused).toBe(false);\n  });\n",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/gateway/service/__tests__/session-input-control.test.ts#L37"
+    },
+    "storageRecovery": {
+      "path": "docs/design/storage-architecture.md",
+      "line": 65,
+      "excerpt": "## Execution and restart semantics\n\nSQLite uses WAL, foreign keys, a bounded lock timeout and `synchronous=FULL`. Checkpoint code checks the returned busy flag rather than treating absence of an exception as success. Failed connection setup closes the connection and its timer.\n\nDetected NFS, SMB/CIFS and SSHFS mounts are rejected before creating a database file. Filesystem detection cannot certify every possible remote filesystem; the deployment contract remains local persistent storage.\n\nIPC watchers claim a message with a renewable lease. Only successful handling marks it processed. A failed handler releases the claim; an abandoned claim becomes eligible after expiry. A stale owner's acknowledgement cannot finish a newer claim. Polling observes writes made by other local processes without depending on filesystem-watch events.\n\nThis is **at-least-once processing**, not exactly-once external execution. If a process sends a message and crashes before acknowledgement, delivery may repeat. Receivers and external actions that support idempotency should use the durable message/action ID. Moving the queue into SQLite does not make an external API call and a database commit atomic.\n\nThe outbound queue retains its existing enqueue/send/ack behavior. It is scoped by Agent identity rather than an absolute internal directory. Gateway ownership must still ensure one outbound replay loop; this change does not introduce active-active Gateway replicas.\n\nCommand receipts do not resurrect OS processes. A receipt whose process ownership is missing is reported as interrupted; execution is not silently restarted.",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/docs/design/storage-architecture.md#L65"
+    },
+    "liveBrowserTest": {
+      "path": "scripts/verify-chat-input-control-browser.mts",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/scripts/verify-chat-input-control-browser.mts"
+    },
+    "automationGuide": {
+      "path": "docs/automations.md",
+      "line": 65,
+      "excerpt": "## Reliable schedules\n\n- Confirm the displayed time zone and next run time.\n- Give the action a clear success condition.\n- Set a realistic timeout.\n- Use limited retries for transient failures, not for invalid credentials or bad input.\n- Avoid overlapping runs when actions modify the same external data.\n- Review failures regularly; do not assume a schedule guarantees success.\n\n## Webhook safety\n\nTreat a webhook URL and secret as credentials. Do not put them in public repositories, screenshots, or logs. Validate any external input before allowing the action to write files, send messages, or change connected services.\n",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/docs/automations.md#L65"
+    },
+    "webhookTest": {
+      "path": "src/gateway/hono/routes/__tests__/automation-webhook.test.ts",
+      "line": 25,
+      "excerpt": "describe('automation webhook ingress', () => {\n  beforeEach(() => {\n    process.env.XOPC_AUTOMATION_WEBHOOK_SECRETS = JSON.stringify({ primary: 'secret-value-long' });\n  });\n  afterEach(() => {\n    delete process.env.XOPC_AUTOMATION_WEBHOOK_SECRETS;\n  });\n\n  it('authenticates and durably ingests a targeted event', async () => {\n    const { app, ingestAutomationEvent } = createApp();\n    const response = await app.request('/api/automation-hooks/automation-1', {\n      method: 'POST',\n      headers: {",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/gateway/hono/routes/__tests__/automation-webhook.test.ts#L25"
+    },
+    "modelGuide": {
+      "path": "docs/models.md",
+      "line": 108,
+      "excerpt": "## Default model and model intents\n\nThe global chat model is used when an Agent does not specify another model. Set it with:\n\n```bash\nxopc models set <provider>/<model>\n```\n\n\n## Verify and troubleshoot\n\n```bash\nxopc models status",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/docs/models.md#L108"
+    },
+    "channelRuntime": {
+      "path": "src/channels/manager.ts",
+      "line": 40,
+      "excerpt": "export class ChannelManager {\n  private config: Config;\n  private readonly registry = new ChannelPluginRegistry();\n  private readonly healthMonitor = new ChannelHealthMonitor();\n  private readonly lifecycle: ChannelLifecycleSupervisor;\n  private readonly heartbeat: ChannelHeartbeatScheduler;\n  private readonly outbound: ChannelOutboundSender;\n  private sessionModelHooks?: ChannelPluginSessionModelHooks;\n  private statusChangeListener?: () => void;\n\n  constructor(config: Config, private readonly bus: MessageBus) {\n    this.config = config;\n",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/channels/manager.ts#L40"
+    },
+    "connectorRecovery": {
+      "path": "src/connectors/connection-recovery-service.ts",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/connectors/connection-recovery-service.ts"
+    },
+    "channelGuide": {
+      "path": "docs/channels/index.md",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/docs/channels/index.md"
+    },
+    "skillGuide": {
+      "path": "docs/skills.md",
+      "line": 34,
+      "excerpt": "## Configure and verify\n\n```bash\nxopc skills config <skill-name>\nxopc skills audit <skill-name>\nxopc skills test <skill-name>\n```\n\nAfter enabling a Skill, start a new Session with the relevant Agent and make a small request that clearly matches the Skill. The Agent should identify the Skill's workflow and report any missing requirement.\n\n## Trust and security\n\nA Skill can instruct an Agent to use powerful tools or install dependencies. Before enabling a Skill from outside this repository:",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/docs/skills.md#L34"
+    },
+    "connectorGuide": {
+      "path": "docs/design/technical/connector-experience-and-multi-account.md",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/docs/design/technical/connector-experience-and-multi-account.md"
+    },
+    "mcpGuide": {
+      "path": "docs/mcp.md",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/docs/mcp.md"
+    },
+    "worktreeService": {
+      "path": "src/execution-environments/session-environment-service.ts",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/execution-environments/session-environment-service.ts"
+    },
+    "deviceStatus": {
+      "path": "docs/design/technical/device-capability-federation-implementation-status.md",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/docs/design/technical/device-capability-federation-implementation-status.md"
+    },
+    "deviceGuide": {
+      "path": "docs/design/technical/device-capability-federation.md",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/docs/design/technical/device-capability-federation.md"
+    },
+    "localEnvironmentAdr": {
+      "path": "docs/adr/0003-execution-environments.md",
+      "line": 9,
+      "excerpt": "## Decision\n\nA project session uses one local execution environment:\n\n- `local_checkout`: the user's existing directory, which may be shared by sessions. xopc never deletes its files.\n- `managed_worktree`: an isolated, detached, locked Git worktree owned by xopc and bound to at most one session.\n\nNew project conversations use the project's local checkout by default, including conversations in coding repositories. Implementation delegation provisions a separate managed worktree for the task. Existing session bindings and explicit Worktree requests retain their execution environment.\n\nTools use the bound local directory directly. This feature has no remote host registry, execution transport, cross-host handoff, or workspace snapshot format. Bindings belong to sessions, not hypothetical future run types.\n\n## Invariants\n",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/docs/adr/0003-execution-environments.md#L9"
+    },
+    "deviceTest": {
+      "path": "src/endpoint-tools/__tests__/bridge-mobile-artifact-e2e.test.ts",
+      "line": 40,
+      "excerpt": "describe('All Artifact-Capable Endpoint Kinds E2E (Headless Bridge <-> Cloud Sandbox <-> Mobile)', () => {\n  it('streams artifacts across headless background bridge, isolated cloud sandbox, and foreground mobile endpoint without routing bytes through Brain memory', async () => {\n    const rawDir = mkdtempSync(join(tmpdir(), 'xopc-bridge-mobile-e2e-'));\n    const dir = realpathSync(rawDir);\n    resetXopcDatabaseSingletonForTest();\n    openXopcDatabase({ path: join(dir, 'xopc.db') });\n\n    let baseUrl = 'http://127.0.0.1:0';\n    const artifactBroker = new LocalGatewayArtifactBroker({\n      rootDir: join(dir, 'artifacts'),\n      resolveBaseUrl: () => baseUrl,\n    });\n    const endpointTools = new EndpointToolRuntime({",
+      "url": "https://github.com/xopcai/xopc/blob/28e6400a9ca7a882823c1d28103b8ef954c7abf7/src/endpoint-tools/__tests__/bridge-mobile-artifact-e2e.test.ts#L40"
+    }
+  },
+  "chat": {
+    "topic": "run:atlas-chat",
+    "replay": {
+      "afterSeq": 1,
+      "frames": [
+        {
+          "kind": "realtime.event",
+          "seq": 2,
+          "event": "assistant.delta"
+        },
+        {
+          "kind": "realtime.event",
+          "seq": 3,
+          "event": "assistant.delta"
+        }
+      ]
+    },
+    "gap": {
+      "afterSeq": 0,
+      "frames": [
+        {
+          "kind": "realtime.gap",
+          "requestedSeq": 0,
+          "earliestSeq": 2,
+          "recoverable": true
+        },
+        {
+          "kind": "realtime.event",
+          "seq": 2,
+          "event": "assistant.delta"
+        },
+        {
+          "kind": "realtime.event",
+          "seq": 3,
+          "event": "assistant.delta"
+        }
+      ]
+    }
+  },
+  "automation": {
+    "trigger": {
+      "type": "automation.schedule.due",
+      "source": "scheduler",
+      "queuedStatus": "queued"
+    },
+    "events": [
+      "run.queued",
+      "run.started",
+      "action.started",
+      "run.deadline_resolved",
+      "action.completed",
+      "run.completed"
+    ],
+    "completion": {
+      "status": "succeeded",
+      "summary": "发布巡检完成。清单中没有新增阻塞，待办保留在下一轮复核。",
+      "notificationPolicy": "none",
+      "deliveryRecords": 0,
+      "scheduleEnabled": true,
+      "nextRunScheduled": true
+    }
+  },
+  "report": {
+    "short": {
+      "packaged": false
+    },
+    "long": {
+      "title": "发布巡检详报",
+      "kind": "site",
+      "mimeType": "text/html",
+      "capabilities": [
+        "preview",
+        "download"
+      ]
+    }
+  },
+  "accounts": {
+    "ambiguous": {
+      "candidateAccounts": [
+        "account-a",
+        "account-b"
+      ],
+      "selectedAccount": null
+    },
+    "explicit": {
+      "candidateAccounts": [
+        "account-a",
+        "account-b"
+      ],
+      "selectedAccount": "account-b"
+    },
+    "missing": {
+      "candidateAccounts": [
+        "account-a",
+        "account-b"
+      ],
+      "selectedAccount": null
+    }
+  },
+  "artifact": {
+    "received": {
+      "size": 43,
+      "sha256": "031a83772177acf6e1a13be2e87e654b3f7d939d3564e42332a78377b43d8b89"
+    },
+    "published": {
+      "artifactUri": "artifact://sha256/031a83772177acf6e1a13be2e87e654b3f7d939d3564e42332a78377b43d8b89",
+      "mimeType": "application/json"
+    },
+    "download": {
+      "expectedSize": 43,
+      "expectedSha256": "031a83772177acf6e1a13be2e87e654b3f7d939d3564e42332a78377b43d8b89",
+      "contents": {
+        "result": "release-check",
+        "newBlockers": 0
+      }
+    }
+  }
+}

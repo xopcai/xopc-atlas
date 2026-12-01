@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { deliveryRevision, deliverySources } from './handbook/lessons-delivery.mjs';
 import { navigation, pages } from './pages.mjs';
 import { chapterPlaces } from './course/content.mjs';
-import { baseline, courseAssets, courseContext, courseUpdates, pinnedLessons, sourceDetails, verifyCourseReferences } from './course/views.mjs';
+import { baseline, courseAssets, courseContext, courseSources, courseUpdates, pinnedLessons, sourceDetails, verifyCourseReferences } from './course/views.mjs';
 import { lessonRevision } from './handbook/index.mjs';
 import { reviewPromptArchive, reviewPromptBlocks } from './prompt-translation.mjs';
 
@@ -41,7 +41,7 @@ function renderSourceTrail(trail, pageSources) {
     <p>按运行步骤打开实现。每个链接指向固定提交。</p></div><div class="paper handbook-source-list">${entries}</div></section>`;
 }
 for (const [id, page] of Object.entries(pages)) {
-  const pageSources = pinnedLessons.has(id) ? { ...sources, ...baseline.sources } : sources;
+  const pageSources = pinnedLessons.has(id) ? { ...sources, ...courseSources } : sources;
   const linkedContent = page.content.replace(/\{\{(\w+)\}\}/g, (_, name) => {
     assert(pageSources[name], `No source registered as ${name}`);
     return pageSources[name].url;

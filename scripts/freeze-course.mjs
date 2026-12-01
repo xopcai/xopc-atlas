@@ -5,7 +5,9 @@ import { skillLessons } from './handbook/lessons-skills.mjs';
 import { toolLessons } from './handbook/lessons-tools.mjs';
 
 const current = JSON.parse(readFileSync(new URL('../site/data/runtime.json', import.meta.url), 'utf8'));
+const sideEvidence = JSON.parse(readFileSync(new URL('./course/side-evidence.json', import.meta.url), 'utf8'));
 assert.equal(current.revision, courseRevision, 'Update the reviewed course revision before freezing evidence.');
+assert.equal(sideEvidence.revision, courseRevision, 'Refresh the side-journey evidence at the reviewed commit before freezing.');
 const lessonRefs = Object.values({ ...skillLessons, ...toolLessons }).flatMap(lesson => [
   ...lesson.flow.map(step => step.at(-1)), ...lesson.decisions.map(step => step.at(-1)), lesson.exercise[2],
 ]);
@@ -13,7 +15,7 @@ const sources = new Set([
   ...Object.values(trackedChapters).flat(), ...scenarios.flatMap(scene => scene.steps.flatMap(step => step.sources)),
   ...promptNodes.map(node => node.source), ...lessonRefs,
 ]);
-for (const key of sources) assert(current.sources[key], `Missing source ${key}`);
+for (const key of sources) assert(current.sources[key] || sideEvidence.sources[key], `Missing source ${key}`);
 const labels = new Set(promptNodes.flatMap(node => node.labels));
 const { stablePrefixSha256, dynamicBeforeSha256, dynamicAfterSha256 } = current.cache;
 const result = {

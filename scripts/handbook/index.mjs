@@ -1,14 +1,14 @@
 import { coreLessons } from './lessons-core.mjs';
 import { platformLessons } from './lessons-platform.mjs';
 import { deliveryLessons, deliveryRevision } from './lessons-delivery.mjs';
-import { skillLessons, skillsRevision } from './lessons-skills.mjs';
-import { toolLessons, toolsRevision } from './lessons-tools.mjs';
-import { baseline, compactMenu, courseIndex } from '../course/views.mjs';
+import { skillLessons } from './lessons-skills.mjs';
+import { toolLessons } from './lessons-tools.mjs';
+import { baseline, compactMenu, courseIndex, pinnedLessons, renderLessonEvidence } from '../course/views.mjs';
+import { courseRevision } from '../course/content.mjs';
 
 const originalReview = '6efa9feb0842ef1e701e610c76097f9c401f7100';
 const lessons = { ...coreLessons, ...platformLessons, ...deliveryLessons, ...skillLessons, ...toolLessons };
-const reviewRevisions = { 'skill-loading': skillsRevision, 'tool-calling': toolsRevision, ...Object.fromEntries(Object.keys(deliveryLessons).map(id => [id, deliveryRevision])) };
-export const lessonRevision = id => reviewRevisions[id] ?? originalReview;
+export const lessonRevision = id => pinnedLessons.has(id) ? courseRevision : Object.hasOwn(deliveryLessons, id) ? deliveryRevision : originalReview;
 const existing = {
   message: '一条消息的旅程',
   'system-prompt': 'System Prompt',
@@ -40,6 +40,7 @@ function diagram(id, steps) {
     ${steps.map(([name, description, input, output, sourceId], i) => `<section class="step-panel" id="${id}-step-${i}" data-panel="${i}" tabindex="-1">
       <p class="handbook-step-position">第 ${i + 1}/${steps.length} 步</p><h3 tabindex="-1">${name}</h3><p>${description}</p>
       <dl class="step-io"><div><dt>输入</dt><dd>${input}</dd></div><div><dt>输出</dt><dd>${output}</dd></div></dl>
+      ${renderLessonEvidence(id, i)}
       <!--step-source:${sourceId}-->
       <nav class="course-step-controls" aria-label="相邻步骤">${i ? `<a href="#${id}-step-${i - 1}">上一步 · ${steps[i - 1][0]}</a>` : ''}${steps[i + 1] ? `<a href="#${id}-step-${i + 1}">下一步 · ${steps[i + 1][0]}</a>` : '<a href="#example">看输入与输出</a>'}</nav>
     </section>`).join('')}

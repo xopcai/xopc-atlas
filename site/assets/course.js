@@ -35,7 +35,8 @@ function showPosition() {
       else link.removeAttribute('aria-current');
     }
     const panelTitle = active.querySelector('h3').textContent;
-    track.querySelector('.course-track-menu > summary').textContent = `步骤 ${panels.indexOf(active) + 1}/${panels.length} · ${panelTitle}`;
+    const sceneTitle = track.closest('[data-scene]')?.dataset.sceneTitle;
+    track.querySelector('.course-track-menu > summary').textContent = `步骤 ${panels.indexOf(active) + 1}/${panels.length} · ${sceneTitle ?? panelTitle}`;
   }
   return target;
 }

@@ -8,7 +8,7 @@ const step = (id, title, actor, summary, input, output, sources, links, evidence
 
 export const scenarios = [
   {
-    id: 'sales', title: '一次销售分析怎么交付', description: '从聊天发出委派，沿 Gateway、Ada 和 Data Analyst 追到结果回流。', request: salesRequest,
+    id: 'sales', shortTitle: '销售分析', title: '一次销售分析怎么交付', description: '从聊天发出委派，沿 Gateway、Ada 和 Data Analyst 追到结果回流。', request: salesRequest,
     steps: [
       step('receive', '接收消息', '用户 · Gateway', 'Gateway 接收聊天输入，持久化后交给会话领取。输入 ID、会话 ID 和 Run ID 分别标识用户这次提交、持续聊天和一次执行。', '用户原文、附件引用、会话', '会话输入和接收回执', ['inputProtocol', 'inputCoordinator'], [['一条消息的旅程', 'message.html'], ['断线与恢复', 'session-recovery.html']], 'input'),
       step('delegate', 'Ada 委派', 'Ada · 任务调度', 'Ada 提交自包含任务，并保留用户明确点名的专家。宿主先找到符合条件的执行者，再启动 Worker。', '分析目标、显式专家、交付要求', '任务、执行者和 Run', ['taskTool', 'allocation'], [['委派与交付', 'delivery.html']], 'assignment'),
@@ -18,26 +18,28 @@ export const scenarios = [
     ],
   },
   {
-    id: 'conversation', title: '聊天中断后怎样接着看', description: '沿输入、实时事件与持久历史排查聊天断线。', request: '用户在 Ada 执行时关闭了聊天页面，重新打开后查看结果。',
+    id: 'conversation', shortTitle: '聊天恢复', title: '聊天中断后怎样接着看', description: '先核对消息是否已提交，再看能否补回断线期间的事件。', request: '用户让 Ada 检查发布清单。运行中关闭页面，重新打开后继续看结果。',
     steps: [
-      step('input', '记录输入', 'Gateway', '提交成功后可用持久输入状态检查是否已被领取。', '用户消息与会话', '持久输入记录', ['inputCoordinator'], [['会话输入', 'message.html']], 'input'),
-      step('history', '准备会话历史', 'Agent · 会话存储', '会话投影从持久记录恢复模型需要的历史，记忆另按本轮相关性和范围选择。', '会话与记忆数据', '投影后的模型历史和选中的记忆', ['transcript', 'memoryArchitecture'], [['模型历史', 'model-turn.html'], ['上下文与记忆', 'memory-context.html']], 'history'),
-      step('recover', '重新订阅与读取', '客户端 · Gateway', '客户端拉取持久会话快照，并用实时连接接收后续 Run 事件。', '会话 ID 和实时运行标识', '已写入的聊天记录和后续增量', ['realtime', 'storageRecovery'], [['会话恢复', 'session-recovery.html']], 'recovery'),
+      step('input', '确认输入已接收', '聊天客户端 · Gateway', '先确认发送动作是否被接收。Gateway 持久化会话输入，客户端可以按原来的消息标识核对，避免重连时重复提交。', '用户消息、会话与客户端消息标识', '可核对的输入记录', ['inputCoordinator'], [['查看输入持久化', 'session-recovery.html#session-recovery-step-0'], ['一条消息的旅程', 'message.html']], 'recoveryInput'),
+      step('history', '从游标补回事件', '客户端 · 实时事件缓冲区', '断线后用最后收到的事件序号重新订阅。缓冲区还留有后续事件时，服务端只发送游标之后的内容。', '运行主题和最后事件序号', '顺序回放的后续事件', ['journeyBroker'], [['查看按游标重连', 'session-recovery.html#session-recovery-step-2']], 'recoveryReplay'),
+      step('recover', '遇到回放缺口时读取快照', '客户端 · Gateway', '游标太旧时会收到回放缺口。客户端再用持久会话快照校准已经写入的消息，并接上剩余事件。', 'realtime.gap、会话 ID 和仍可用的事件', '恢复到与 Gateway 一致的聊天状态', ['journeyRecovery', 'journeySnapshot'], [['查看如何用快照校准', 'session-recovery.html#session-recovery-step-3']], 'recoveryGap'),
     ],
   },
   {
-    id: 'automation', title: '自动化怎样生成一份报告', description: '跟着触发、会话和交付拆解后台运行。', request: '定期整理项目进度，并在运行完成后查看报告。',
+    id: 'automation', shortTitle: '自动报告', title: '自动化怎样生成一份报告', description: '把计划触发、本次运行结果和通知回执分开看。', request: '每天检查发布清单，保留本次巡检摘要。示例将通知设为关闭，可以从运行记录打开结果。',
     steps: [
-      step('trigger', '触发运行', '自动化调度', '调度器接受计划或事件，派发一次独立运行。', '计划或事件', '可追踪的后台执行', ['automationDispatcher', 'automationEvent'], [['自动化', 'automations.html']], 'automation'),
-      step('gather', '选取工作证据', '执行 Agent', '运行按当前权限和目标获取项目证据，模型请求仍使用自身会话状态。', '目标、权限和相关项目', '引用与运行输出', ['workspaceGuide', 'modelRouting'], [['工作数据', 'workspace-data.html'], ['模型来源', 'providers.html']], 'history'),
-      step('report', '保存结果', '报告 · 交付', '运行结果通过报告或相应的交付入口变成用户能查看的对象。', '执行结果和输出约束', '报告和相关回执', ['automationGuide'], [['Ada 报告如何交付', 'personal-report.html'], ['任务产物', 'task-artifacts.html']], 'delivery'),
+      step('trigger', '计划到期并入队', '自动化调度', '计划到期产生触发事件。宿主把事件和本轮运行写入队列，后续按运行 ID 单独追踪。', '已启用的巡检计划和到期事件', '待执行的运行记录', ['journeyAutomationDue', 'journeyAutomationQueue'], [['查看触发如何被接受', 'automations.html#automations-step-1']], 'automationTrigger'),
+      step('gather', '领取并运行巡检', '执行 Agent', '宿主先领取队列中的运行，再把巡检指令交给 Agent。课程用固定执行输出，展示宿主怎样记录运行阶段。', '巡检指令和排队运行', '执行事件和固定巡检摘要', ['journeyAutomationQueue'], [['查看运行怎样保存', 'automations.html#automations-step-2'], ['工作数据', 'workspace-data.html']], 'automationRun'),
+      step('report', '查看摘要与通知记录', '运行记录 · 通知交付', '自动化成功后，摘要可从该次运行读取。通知有独立策略与回执。本例关闭通知，保留下一次计划。若是交还给 Ada 的长篇任务报告，还有单独的网页打包路径。', '本轮摘要、运行状态和通知策略', '可查看的巡检结果、通知记录与下一次计划', ['journeyAutomationReceipt', 'journeyAutomationDelivery'], [['查看通知和下一轮', 'automations.html#automations-step-3'], ['延伸阅读：Ada 长报告如何打包', 'personal-report.html#personal-report-step-1']], 'automationReport'),
     ],
   },
   {
-    id: 'connections', title: '从连接到跨端执行', description: '看连接、账号选择、设备与产物如何进入一次请求。', request: '从已连接的服务读取材料，必要时指定设备处理，再在聊天查看输出。',
+    id: 'connections', shortTitle: '连接与跨端', title: '从连接到跨端执行', description: '先确定服务账号，再看设备怎样执行并交回成果。', request: '从连接的服务读取发布材料，交给指定设备处理，再从聊天查看产物。账号选择和产物回传用独立样本演示。',
     steps: [
-      step('discover', '发现可用能力', 'Agent · Connector', '宿主按会话策略发现可用能力，并根据账号与连接状态决定是否需要用户操作。', '服务名、会话权限和账号', '工具引用、账号选择或连接提示', ['connectorPreflight', 'accountSelection'], [['外部连接与授权', 'connections.html'], ['Tool 发现', 'tool-calling.html#tool-calling-step-3']], 'connection'),
-      step('device', '选定执行端', 'Gateway · 设备', '运行时按设备能力和授权路由。设备产物通过受管入口回到聊天或项目。', '执行要求和设备能力', '设备回执和产物引用', ['deviceGuide', 'artifactBroker'], [['跨端与设备', 'devices.html'], ['文件与媒体', 'media-files.html'], ['实时与语音', 'realtime-media.html']], 'device'),
+      step('discover', '确认使用哪个账号', 'Agent · Connector', '宿主先检查连接与授权，再看当前目标是否能唯一确定账号。两个账号都可用时，会留下选择入口。', '目标服务、当前任务范围和候选账号', '已选账号，或仍待选择', ['journeyConnector', 'journeyPreflight'], [['查看账号怎样选择', 'connections.html#connections-step-1'], ['Tool 发现', 'tool-calling.html#tool-calling-step-3']], 'accountChoice'),
+      step('authorize', '核对账号能否使用', 'Connector · 授权', '选定账号后再检查它是否可用。指定账号缺失时，宿主保留该请求的账号限制，并提示恢复连接。', '指定账号、Agent 与操作权限', '可用账号，或需要恢复连接', ['journeyConnector', 'connectorRecovery'], [['查看调用前的授权检查', 'connections.html#connections-step-2']], 'accountCheck'),
+      step('device', '选定设备并执行', 'Gateway · 设备', 'Gateway 按工具和执行目标选择设备。设备前后台状态、当前授权和必要的用户确认，都会影响这次调用能否执行。', '所需工具、目标设备与授权', '设备执行回执', ['journeyDeviceExport', 'journeyDeviceTest'], [['查看设备执行步骤', 'devices.html#devices-step-2'], ['实时与语音', 'realtime-media.html']], 'deviceRun'),
+      step('artifact', '核验并取回产物', '设备 · Gateway 成果存储', '设备上传产物字节，Gateway 核对摘要和大小后给出产物引用。回读时可以用相同的摘要确认取回的是同一份数据。', '设备上报的摘要、文件大小与实际字节', '已核验的产物引用和下载记录', ['journeyDeviceVerify', 'journeyDeviceDownload'], [['查看产物回传步骤', 'devices.html#devices-step-3'], ['文件与媒体', 'media-files.html']], 'deviceArtifact'),
     ],
   },
 ];
@@ -48,7 +50,7 @@ export const chapterPlaces = Object.fromEntries([
   ['tool-calling', 'sales', 'execute'], ['task-artifacts', 'sales', 'deliver'],
   ['session-recovery', 'conversation', 'recover'], ['memory-context', 'conversation', 'history'],
   ['automations', 'automation', 'trigger'], ['personal-report', 'automation', 'report'],
-  ['connections', 'connections', 'discover'], ['devices', 'connections', 'device'], ['media-files', 'connections', 'device'],
+  ['connections', 'connections', 'discover'], ['devices', 'connections', 'device'], ['media-files', 'connections', 'artifact'],
   ['realtime-media', 'connections', 'device'], ['providers', 'sales', 'context'], ['agent-tools', 'sales', 'execute'],
   ['product-search', 'automation', 'gather'], ['workspace-data', 'automation', 'gather'],
 ].map(([page, scenario, stepId]) => [page, { scenario, stepId }]));
@@ -70,10 +72,11 @@ export const trackedChapters = {
   'tool-calling': ['toolAssembly', 'toolActivation', 'toolDiscovery', 'toolBeforeCall', 'toolProtection', 'toolEvents', 'executionPolicy'],
   'message': ['inputProtocol', 'inputCoordinator', 'gatewayRunner'],
   'delivery': ['taskTool', 'allocation', 'runDispatcher', 'verification', 'delivery'],
-  'session-recovery': ['storageRecovery', 'realtime', 'transcript'],
+  'session-recovery': ['storageRecovery', 'transcript', 'journeyBroker', 'journeyRecovery', 'journeySnapshot'],
   'memory-context': ['memoryArchitecture', 'memoryGuide', 'memoryLearning'],
   'kv-cache': ['cacheBoundary', 'cachePolicy', 'cachePayload'],
-  'automations': ['automationDispatcher', 'automationEvent'],
-  'connections': ['connectorPreflight', 'accountSelection', 'connectorRecovery'],
-  'devices': ['deviceGuide', 'artifactBroker', 'deviceTest'],
+  'automations': ['automationEvent', 'journeyAutomationQueue', 'journeyAutomationDelivery'],
+  'personal-report': ['reportPackaging', 'reportRender', 'reportArchive'],
+  'connections': ['journeyPreflight', 'journeyConnector', 'connectorRecovery'],
+  'devices': ['deviceGuide', 'journeyDeviceExport', 'journeyDeviceVerify', 'journeyDeviceTest'],
 };

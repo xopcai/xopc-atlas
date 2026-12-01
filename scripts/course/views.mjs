@@ -3,29 +3,38 @@ import { chapterPlaces, courseRevision, promptNodes, repository, scenarios, trac
 import { reviewPromptBlocks } from '../prompt-translation.mjs';
 
 export const baseline = JSON.parse(readFileSync(new URL('./baseline.json', import.meta.url), 'utf8'));
+export const sideEvidence = JSON.parse(readFileSync(new URL('./side-evidence.json', import.meta.url), 'utf8'));
+export const courseSources = { ...baseline.sources, ...sideEvidence.sources };
 reviewPromptBlocks(baseline.prompts);
 export const courseAssets = '<link rel="stylesheet" href="./assets/course.css">\n<script type="module" src="./assets/course.js"></script>';
-export const pinnedLessons = new Set(['skill-loading', 'tool-calling']);
+export const pinnedLessons = new Set(['skill-loading', 'tool-calling', 'session-recovery', 'automations', 'personal-report', 'connections', 'devices']);
 const revisionLink = (revision) => `<a href="${repository}/commit/${revision}"><code>${revision.slice(0, 9)}</code></a>`;
 export const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const snippet = value => `<pre class="course-code"><code>${escape(typeof value === 'string' ? value : JSON.stringify(value, null, 2))}</code></pre>`;
 const path = (scene, step) => `./journey.html${scene === 'sales' ? '' : `?case=${scene}`}#${step}`;
-const evidenceCard = (title, value) => `<details class="course-evidence"><summary>${title}</summary>${snippet(value)}</details>`;
+const evidenceCard = (title, value, reading) => `<details class="course-evidence"><summary>${title}</summary>${reading ? `<p class="course-reading-note">${reading}</p>` : ''}${snippet(value)}</details>`;
 export const compactMenu = (summary, content, className = '') => `<details class="course-menu ${className}" data-compact-menu open><summary>${summary}</summary>${content}</details>`;
 
+function displayExcerpt(excerpt) {
+  const lines = excerpt.split('\n');
+  const indentation = Math.min(...lines.filter(line => line.trim()).map(line => line.match(/^\s*/)[0].length));
+  return lines.map(line => line.slice(indentation)).join('\n');
+}
+
 export function sourceDetails(title, source, className = 'course-evidence') {
-  return `<details class="${className}"><summary><strong>${title}</strong><code>${escape(source.path)}${source.line ? ` · L${source.line}` : ''}</code></summary>
-    <div>${source.excerpt ? snippet(source.excerpt) : ''}<a class="source-link" href="${source.url}">查看对应提交的文件</a></div></details>`;
+  const filename = source.path.split('/').at(-1);
+  return `<details class="${className}"><summary><strong>${title}</strong><code>${escape(filename)}${source.line ? ` · L${source.line}` : ''}</code></summary>
+    <div><p class="course-source-path"><code>${escape(source.path)}</code></p>${source.excerpt ? snippet(displayExcerpt(source.excerpt)) : ''}<a class="source-link" href="${source.url}">查看对应提交的文件</a></div></details>`;
 }
 
 const ref = (key, title = '读源码') => {
-  const source = baseline.sources[key];
+  const source = courseSources[key];
   if (!source) throw new Error(`Missing reviewed course reference ${key}`);
   return sourceDetails(title, source);
 };
 
 function evidenceFor(key) {
-  const { modelTurn, skillLoading, toolCalling, cache } = baseline;
+  const { skillLoading, toolCalling, cache } = baseline;
   switch (key) {
     case 'context': return ['真实运行时样本 · 独立的 Skill 与 Prompt 构建实验', [
       ['技能目录', skillLoading.catalog], ['缓存边界的指纹对照', cache],
@@ -34,16 +43,37 @@ function evidenceFor(key) {
       ['调用与下一轮回执', { call: toolCalling.call, nextRequest: toolCalling.toolResult }],
       ['缺少 path 的分支', toolCalling.rejected.result],
     ]];
-    case 'history': return ['真实运行时样本 · 独立的会话投影实验', [['工具回流后的模型历史', modelTurn.continued]]];
     case 'input': return ['示意 · 输入协议节选', [['会话输入示例', 'POST /api/sessions/{conversationId}/inputs\n用户消息 · 附件引用 · 客户端消息标识']]];
     case 'assignment': return ['示意 · 委派要点', [['委派时保留的信息', '显式专家　data-analyst\n目标　计算 sales.csv 的月合计与环比\n交付　回到原聊天']]];
     case 'delivery': return ['示意 · 合成案例预期', [['预期结果和核对项', '一月 150 · 二月 210 · 环比 +40%\n核对　任务验收状态与原聊天交付回执']]];
-    case 'recovery': return ['示意 · 恢复的两条路径', [['恢复检查', '持久侧　获取会话快照\n实时侧　按 Run 订阅后续事件']]];
-    case 'automation': return ['示意 · 从触发到运行', [['检查触发记录', '时间计划或事件 → 后台 Run → 执行状态']]];
-    case 'connection': return ['示意 · Connector 发现', [['检查发现结果', '工具引用 / 账号选择 / 需要连接']]];
-    case 'device': return ['示意 · 端侧执行', [['检查产物来源', '执行设备　设备回执　产物引用　目标聊天或项目']]];
+    case 'recoveryInput': return ['协议示意 · 会话输入', [['核对原输入的标识', 'POST /api/sessions/{conversationId}/inputs\n原用户消息：检查发布清单\n核对对象：原会话与客户端消息标识', '重连时先检查这次提交对应的持久记录。']]];
+    case 'recoveryReplay': return ['真实运行时样本 · 实时事件缓冲区', [['游标仍有效的回放', { topic: sideEvidence.chat.topic, ...sideEvidence.chat.replay }, '客户端上次收到序号 1，重连后只补回 2、3。']]];
+    case 'recoveryGap': return ['真实运行时样本 · 同一缓冲区的回放缺口', [['游标过旧的缺口回执', { topic: sideEvidence.chat.topic, ...sideEvidence.chat.gap }, 'requestedSeq 是客户端请求的位置，earliestSeq 是服务端最早还保留的位置。先按回执识别缺口，再按客户端逻辑读取会话快照。']]];
+    case 'automationTrigger': return ['真实运行时样本 · 注入合成计划到期事件', [['计划到期和排队状态', sideEvidence.automation.trigger, '触发回执中的 queued 表示这次运行已经入队。']]];
+    case 'automationRun': return ['真实运行时样本 · 固定 Agent 输出', [['查看同一次巡检的执行事件', sideEvidence.automation.events, '这些事件来自同一个运行记录。宿主先领取作业，最后写入完成事件。']]];
+    case 'automationReport': return ['真实运行时样本 · 与上一步是同一巡检', [['本轮摘要、通知和下次计划', sideEvidence.automation.completion, 'succeeded 表示运行成功。通知为 none，所以投递记录数为 0。计划仍启用，下一次运行仍已安排。'], ['独立样本：长报告的网页附件', sideEvidence.report, 'Ada 接收长篇任务报告时，可以生成网页附件。这是另一条打包路径。']]];
+    case 'reportPackaging': return ['真实运行时样本 · Ada 个人任务报告打包', [['短摘要和长报告的两种结果', sideEvidence.report, '短摘要没有附件。结构化长报告通过打包条件后获得可预览、可下载的 HTML。']]];
+    case 'accountChoice': return ['真实运行时样本 · 合成账号存储', [['两个候选账号与明确选择', { ambiguous: sideEvidence.accounts.ambiguous, explicit: sideEvidence.accounts.explicit }, '两个账号都可用而没有指定时，selectedAccount 为空。明确选择 B 后，返回 B。']]];
+    case 'accountCheck': return ['真实运行时样本 · 指定的账号不可用', [['缺少指定账号时的结果', sideEvidence.accounts.missing, '候选里还有账号 A、B，但当前指定账号不可用，所以结果保持为空。']]];
+    case 'deviceRun': return ['源码对应的集成测试 · 模拟移动端', [['查看设备何时可以继续', '设备在后台：导入被拒绝。\n设备回到前台：提示确认后继续导入。', '这里列的是公开集成测试实际断言的两种结果。可展开下面的测试源码查看。']]];
+    case 'deviceArtifact': return ['真实运行时样本 · 合成文件的上传、核验和回读', [['产物上传与回读核验', sideEvidence.artifact, '上传摘要、产物引用里的摘要、下载时的期望摘要一致。回读内容也来自这份合成文件。']]];
     default: throw new Error(`Unknown course evidence ${key}`);
   }
+}
+
+const sideLessonEvidence = {
+  'session-recovery': { 2: 'recoveryReplay', 3: 'recoveryGap' },
+  automations: { 1: 'automationTrigger', 2: 'automationRun', 3: 'automationReport' },
+  'personal-report': { 1: 'reportPackaging' },
+  connections: { 1: 'accountChoice', 2: 'accountCheck' },
+  devices: { 2: 'deviceRun', 3: 'deviceArtifact' },
+};
+
+export function renderLessonEvidence(lesson, step) {
+  const sample = sideLessonEvidence[lesson]?.[step];
+  if (!sample) return '';
+  const [origin, entries] = evidenceFor(sample);
+  return `<div class="course-evidence-stack"><p class="course-origin">${origin}</p>${entries.map(([title, payload, reading]) => evidenceCard(title, payload, reading)).join('')}</div>`;
 }
 
 export function feedbackLink(page, node, label = '对此步骤提交问题', sample = node, revision = courseRevision) {
@@ -83,7 +113,7 @@ function chapterPath(value, scene, step) {
 
 function scenePanel(scene) {
   const steps = `<nav class="course-track-nav" aria-label="${scene.title}的步骤"><ol>${scene.steps.map(({ id, title, actor }) => `<li><a href="#${id}" data-step-link="${id}"><small>${actor}</small><span>${title}</span></a></li>`).join('')}</ol></nav>`;
-  return `<section class="course-scene" data-scene="${scene.id}">
+  return `<section class="course-scene" data-scene="${scene.id}" data-scene-title="${scene.shortTitle}">
     <header class="course-scene-heading"><div><h2>${scene.title}</h2><p>${scene.description}</p></div><p class="course-origin">解说核验 ${revisionLink(courseRevision)}</p></header>
     <details class="course-request" open data-compact-menu><summary>查看本例的用户请求</summary><blockquote>${scene.request}</blockquote></details>
     <div class="course-track" data-course-track>
@@ -94,7 +124,7 @@ function scenePanel(scene) {
           <div class="course-panel-title"><p>第 ${i + 1}/${scene.steps.length} 步 · ${item.actor}</p><h3 tabindex="-1">${item.title}</h3></div>
           <p>${item.summary}</p>
           <dl class="course-io"><div><dt>输入</dt><dd>${item.input}</dd></div><div><dt>输出</dt><dd>${item.output}</dd></div></dl>
-          <div class="course-evidence-stack"><p class="course-origin">${origin}</p>${entries.map(([title, payload]) => evidenceCard(title, payload)).join('')}</div>
+          <div class="course-evidence-stack"><p class="course-origin">${origin}</p>${entries.map(([title, payload, reading]) => evidenceCard(title, payload, reading)).join('')}</div>
           <div class="course-next-reading"><h4>放大这一步</h4><div class="course-links">${item.links.map(([name, href]) => `<a href="${chapterPath(href, scene.id, item.id)}">${name}</a>`).join('')}</div></div>
           <div class="course-source-stack">${item.sources.map(key => ref(key, '查看源码片段')).join('')}</div>
           <nav class="course-step-controls" aria-label="相邻步骤">${i ? `<a href="#${scene.steps[i - 1].id}" data-next-step>上一步 · ${scene.steps[i - 1].title}</a>` : ''}${scene.steps[i + 1] ? `<a href="#${scene.steps[i + 1].id}" data-next-step>下一步 · ${scene.steps[i + 1].title}</a>` : '<a href="./practice.html">做综合诊断题</a>'}</nav>
@@ -149,6 +179,7 @@ function impactLabel(id) {
 }
 
 export function verifyCourseReferences(pages) {
+  if (sideEvidence.revision !== courseRevision) throw new Error('Branch evidence must match the reviewed course revision.');
   const sceneIds = new Set();
   const stepIds = new Set();
   for (const scene of scenarios) {
@@ -157,6 +188,7 @@ export function verifyCourseReferences(pages) {
     for (const item of scene.steps) {
       if (stepIds.has(item.id)) throw new Error(`Duplicate course step ${item.id}`);
       stepIds.add(item.id);
+      for (const key of item.sources) ref(key);
       for (const [, href] of item.links) if (!Object.hasOwn(pages, href.split('.html')[0])) throw new Error(`Missing course page for ${href}`);
     }
   }

@@ -1,4 +1,5 @@
 import { courseRevision, promptNodes, trackedChapters } from './content.mjs';
+import sideEvidence from './side-evidence.json' with { type: 'json' };
 
 const promptLabels = new Set(promptNodes.flatMap(node => node.labels));
 const promptDraft = variants => variants.filter(sample => ['ada', 'data-analyst'].includes(sample.id)).map(({ id, blocks }) => [
@@ -20,7 +21,7 @@ export function compareCourseImpact(baseline, latest, changedFiles) {
   if (!changedFiles) return { status: 'unavailable', chapters: {} };
   const changed = new Set(changedFiles);
   const chapters = Object.entries(trackedChapters).flatMap(([id, dependencies]) => {
-    const relevant = [...dependencies.map(key => baseline.sources[key].path), ...(dependencyPaths[id] ?? [])];
+    const relevant = [...dependencies.map(key => (sideEvidence.sources[key] ?? baseline.sources[key]).path), ...(dependencyPaths[id] ?? [])];
     const paths = [...new Set(relevant.filter(path => changed.has(path)))].sort();
     const sample = samples[id];
     const fixtureChanged = !!sample && JSON.stringify(sample(baseline)) !== JSON.stringify(sample(latest));

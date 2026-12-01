@@ -3,6 +3,7 @@
 [xopc 技术架构图谱](https://xopcai.github.io/xopc-atlas) 从产品全景走到运行链路和模块源码。一个合成 CSV 委派案例串起消息、提示词、模型缓存、Worker 验收与交付。
 
 - **图解课程** 从首页产品地图选场景，再从 [运行链路](https://xopcai.github.io/xopc-atlas/journey.html) 点入机制章节。支持节点深链、返回原步骤、键盘操作和静态流程文字。
+- **分支回执** 聊天恢复、自动报告、连接与跨端使用固定源码版本的合成样本，由真实 xopc 组件生成。复验时在核验版本的 xopc checkout 中运行 `node_modules/.bin/tsx /path/to/xopc-atlas/scripts/course/render-side-evidence.mts .`。
 - **学习路径 / 技术模块** 从产品、运行时、模型请求、数据、任务、连接和多端展开到发布与运维。章节包含交互时序、输入输出、设计取舍、版本固定的源码入口与练习。
 - **模型请求实验** 在隔离工作区执行真实的 read_file，用上游会话投影函数生成首轮和带工具结果的历史。
 - **Skill 加载实验** 用隔离工作区复验同名来源覆盖、项目权限、工具门控、目录注入和按需读取。

@@ -3,7 +3,7 @@ import { platformLessons } from './lessons-platform.mjs';
 import { deliveryLessons, deliveryRevision } from './lessons-delivery.mjs';
 import { skillLessons, skillsRevision } from './lessons-skills.mjs';
 import { toolLessons, toolsRevision } from './lessons-tools.mjs';
-import { baseline, courseIndex } from '../course/views.mjs';
+import { baseline, compactMenu, courseIndex } from '../course/views.mjs';
 
 const originalReview = '6efa9feb0842ef1e701e610c76097f9c401f7100';
 const lessons = { ...coreLessons, ...platformLessons, ...deliveryLessons, ...skillLessons, ...toolLessons };
@@ -34,14 +34,14 @@ function head(tag, heading, summary, back, reviewed = deliveryRevision) {
 const section = (id, heading, body) => `<section class="section handbook-section" id="${id}"><div class="section-head"><h2>${heading}</h2></div>${body}</section>`;
 
 function diagram(id, steps) {
+  const rail = `<div class="step-rail handbook-flow" aria-label="运行步骤">${steps.map(([name], i) => `<button type="button" data-switch="${i}" aria-pressed="${i === 0}" aria-controls="${id}-step-${i}"><span>${String(i + 1).padStart(2, '0')}</span>${name}</button>`).join('')}</div>`;
   return `<div class="stepper handbook-diagram" data-switcher data-deep-steps>
-    <div class="step-rail handbook-flow" aria-label="运行步骤">
-      ${steps.map(([name], i) => `<button type="button" data-switch="${i}" aria-pressed="${i === 0}" aria-controls="${id}-step-${i}"><span>${String(i + 1).padStart(2, '0')}</span>${name}</button>`).join('')}
-    </div>
+    ${compactMenu('查看本章步骤', rail, 'handbook-step-menu')}
     ${steps.map(([name, description, input, output, sourceId], i) => `<section class="step-panel" id="${id}-step-${i}" data-panel="${i}" tabindex="-1">
-      <h3>${name}</h3><p>${description}</p>
+      <p class="handbook-step-position">第 ${i + 1}/${steps.length} 步</p><h3 tabindex="-1">${name}</h3><p>${description}</p>
       <dl class="step-io"><div><dt>输入</dt><dd>${input}</dd></div><div><dt>输出</dt><dd>${output}</dd></div></dl>
-      ${source(sourceId, '查看实现或协议')}
+      <!--step-source:${sourceId}-->
+      <nav class="course-step-controls" aria-label="相邻步骤">${i ? `<a href="#${id}-step-${i - 1}">上一步 · ${steps[i - 1][0]}</a>` : ''}${steps[i + 1] ? `<a href="#${id}-step-${i + 1}">下一步 · ${steps[i + 1][0]}</a>` : '<a href="#example">看输入与输出</a>'}</nav>
     </section>`).join('')}
   </div>`;
 }

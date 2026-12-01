@@ -63,6 +63,7 @@
   position: relative; border: 1px solid var(--edge); border-radius: 12px;
   padding: 0 13px; margin: 7px 0; scroll-margin-top: 20px; min-width: 0;
 }
+.reference-course-context:not([hidden]) ~ .reference-workbench :is(.reference-block, .reference-index-card) { scroll-margin-top: 4.5rem; }
 .reference-block:has(details[open]) { background: var(--paper); border-color: #b6cae7; }
 .reference-block summary {
   display: flex; align-items: center; gap: 9px; list-style: none; min-height: 54px;

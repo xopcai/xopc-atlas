@@ -1,17 +1,22 @@
 .course-head { padding: clamp(3rem, 7vw, 6rem) 0 1.7rem; }
 .course-head h1 { margin: .25em 0; font-size: clamp(2.4rem, 6vw, 5.25rem); }
+.course-journey-head { padding: clamp(1.45rem, 4.5vw, 4.5rem) 0 1rem; }
+.course-menu > summary { display: none; }
+.course-request > summary { display: none; }
+.course-track-menu { position: sticky; top: .7rem; align-self: start; }
+.course-scenes-menu { margin-bottom: 1rem; }
 .course-tabs, .course-context ol, .course-links, .course-agent-switch { display: flex; gap: .55rem; flex-wrap: wrap; }
 .course-tabs a, .course-context ol a, .course-agent-switch button { padding: .65rem .85rem; border: 1px solid var(--edge); border-radius: .65rem; background: var(--surface); color: var(--ink); text-decoration: none; }
 :is(.course-tabs, .course-context) a[aria-current], .course-agent-switch button[aria-pressed="true"] { color: var(--accent-deep); background: var(--accent-soft); border-color: var(--accent); }
 .course-tabs a:hover, .course-track-nav a:hover, .course-agent-switch button:hover { border-color: var(--accent); }
-.course-tabs { padding-bottom: 1.5rem; }
+.course-tabs { padding-bottom: .35rem; }
 .course-scene { padding: clamp(1.2rem, 3vw, 2.2rem); margin: 0 0 2rem; background: var(--surface); border: 1px solid var(--edge); border-radius: 1.25rem; }
 .course-scene-heading { display: flex; justify-content: space-between; gap: .8rem; flex-wrap: wrap; align-items: baseline; }
 .course-scene-heading p, .course-panel > p { margin-top: .4rem; color: var(--muted); }
 .course-scene blockquote { margin: 1.4rem 0; border-inline-start: 3px solid var(--accent); padding: .85rem 1rem; background: var(--paper); }
 .course-track { min-width: 0; display: grid; grid-template-columns: minmax(11rem, .38fr) minmax(0, 1fr); gap: 1rem; }
 .course-track-nav ol, .course-context ol { list-style: none; margin: 0; padding: 0; }
-.course-track-nav ol { display: grid; gap: .65rem; position: sticky; top: .7rem; }
+.course-track-nav ol { display: grid; gap: .65rem; }
 .course-track-nav li { position: relative; }
 .course-track-nav li + li::before { content: ''; position: absolute; width: 1px; height: .65rem; top: -.65rem; left: 1.2rem; background: var(--edge); }
 .course-track-nav a { display: block; min-height: 2.75rem; padding: .65rem .85rem; border: 1px solid var(--edge); border-radius: .65rem; background: var(--surface); color: var(--ink); text-decoration: none; }
@@ -19,6 +24,7 @@
 .course-track-nav small { display: block; color: var(--muted); }
 .course-panels { min-width: 0; }
 .course-panel { position: relative; margin-bottom: .7rem; min-width: 0; padding: clamp(1rem, 3vw, 1.7rem); border: 1px solid var(--edge); border-radius: 1rem; background: var(--paper); scroll-margin: 1rem; }
+.course-prompt .course-panel, .handbook-diagram .step-panel { scroll-margin-top: 6.7rem; }
 .course-panel h3 { font-size: 1.35rem; }
 .course-panel-title > p, .course-origin, .course-context-foot { font-size: .875rem; color: var(--muted); }
 .course-panel-title > p { margin-bottom: .35rem; }
@@ -28,19 +34,31 @@
 .course-io dd { margin: .2rem 0 0; }
 .course-evidence { margin: .65rem 0; background: var(--surface); border: 1px solid var(--edge); border-radius: .6rem; }
 .course-evidence summary { padding: .7rem .85rem; font-weight: 650; min-height: 2.75rem; }
+.course-evidence summary code { display: block; font-size: .83rem; font-weight: 400; color: var(--muted); overflow-wrap: anywhere; }
 .course-evidence > :not(summary) { margin: 0 .7rem .7rem; }
 .course-code { max-height: 25rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: .75rem; border-radius: .5rem; background: var(--soft); font-size: .87rem; }
 .course-links, .course-panel .source-strip { margin: .9rem 0; gap: .6rem 1rem; }
+.course-next-reading { margin: .9rem 0; }
+.course-next-reading h4 { margin: 0; font-size: .95rem; }
+.course-next-reading .course-links { margin: .35rem 0; }
 .course-panel-footer { border-top: 1px solid var(--edge); padding-top: .8rem; margin-top: .8rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .65rem; }
 .course-step-controls { display: flex; flex-wrap: wrap; gap: .65rem 1rem; margin-top: .9rem; }
 .course-step-controls a { display: inline-flex; align-items: center; min-height: 2.75rem; }
-.course-context { margin: 1.1rem 0; padding: .85rem 1rem; border: 1px solid var(--edge); border-radius: .75rem; background: var(--surface); }
-.course-context-head { display: flex; gap: .4rem 1rem; justify-content: space-between; flex-wrap: wrap; margin-bottom: .55rem; }
+.course-context { position: sticky; top: 0; z-index: 3; margin: .7rem 0; padding: .5rem .85rem; border: 1px solid var(--edge); border-radius: .75rem; background: var(--surface); }
+.course-context-head { display: flex; gap: .25rem .75rem; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.course-context-head a { display: inline-flex; align-items: center; min-height: 2rem; font-size: .875rem; }
+.course-context-menu { color: var(--muted); font-size: .875rem; }
+.course-context-menu > summary { padding: .16rem 0; }
+.course-context-menu[open] { padding-top: .2rem; }
+.course-context-menu[open] ol { margin-top: .35rem; }
 .course-context ol a { display: inline-block; padding: .45rem .65rem; font-size: .87rem; line-height: 1.4; }
 .course-context-foot { margin-top: .6rem; }
 .course-agent-samples h4 { margin: .6rem 0 .2rem; }
 .course-agent-samples .source-strip { padding-inline: 0; }
 .course-agent-switch { margin: .35rem 0 .75rem; }
+.course-prompt-archive { margin: .6rem 0; }
+.handbook-step-position { color: var(--muted); font-size: .87rem; }
+.handbook-source summary code { overflow-wrap: anywhere; }
 .course-catalog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
 .course-catalog p { margin-top: .45rem; color: var(--muted); }
 .course-products { display: flex; flex-wrap: wrap; gap: .55rem; padding: 0; border: 0; margin: 0 0 .95rem; }
@@ -74,9 +92,31 @@
 .course-search { margin: 1rem 0; }
 .course-search input { max-width: 100%; padding: .6rem .75rem; border: 1px solid var(--edge); border-radius: .6rem; font: inherit; }
 @media (max-width: 720px) {
-  .course-track, .course-catalog, .course-io, .course-measures { grid-template-columns: minmax(0, 1fr); }
-  .course-track-nav ol { position: static; }
+  .course-track, .course-catalog, .course-io, .course-measures, .course-prompt .prompt-pair, .handbook-diagram .step-io { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-top: 2rem; gap: 1.05rem; }
+  .hero h1 { font-size: clamp(2.35rem, 9vw, 3.3rem); }
+  .hero-figure-label { margin-bottom: .65rem; }
+  .trace-line { margin-block: .45rem; }
+  .trace-line span { padding-inline: .45rem; }
+  .course-journey-head h1 { font-size: clamp(2rem, 8vw, 2.65rem); }
+  .course-track-menu { position: static; }
+  .course-track { gap: .65rem; }
+  .course-menu > summary, .course-request > summary { display: list-item; padding: .55rem .7rem; border: 1px solid var(--edge); border-radius: .65rem; background: var(--surface); color: var(--accent-deep); min-height: 2.75rem; }
+  .course-menu[open] > summary { margin-bottom: .5rem; }
+  .course-track-nav ol { gap: .35rem; }
+  .course-track-nav li + li::before { display: none; }
+  .course-track-nav a { padding: .45rem .55rem; }
+  .course-tabs a { flex: 1 1 100%; min-height: 2.75rem; }
   .course-scene { padding: .8rem; }
+  .course-scene-heading { gap: .25rem; }
+  .course-scene-heading h2 { font-size: 1.38rem; }
+  .course-scene .course-request { margin-block: .65rem; }
+  .course-scene blockquote { margin: .35rem 0 0; }
+  .course-context { padding: .4rem .55rem; }
+  .course-context-head { font-size: .875rem; }
+  .course-evidence .course-code, .handbook-source .course-code { max-height: none; font-size: .86rem; }
+  .handbook-step-menu > summary { margin: .6rem; }
+  .handbook-diagram .step-panel { scroll-margin-top: 4.9rem; }
   [data-course-map] .map-grid { grid-template-columns: minmax(0, 1fr); }
   [data-course-map] .map-lane { grid-template: auto auto / repeat(2, minmax(0, 1fr)); }
   [data-course-map] .map-lane h3 { grid-column: 1 / -1; }

@@ -10,9 +10,14 @@ for (const group of document.querySelectorAll('[data-switcher]')) {
   const panels = [...group.querySelectorAll('[data-panel]')];
   const deep = group.hasAttribute('data-deep-steps');
   const initial = buttons.find(button => button.getAttribute('aria-pressed') === 'true') ?? buttons[0];
+  const menu = group.querySelector('.handbook-step-menu');
   const activate = (value) => {
     for (const button of buttons) button.setAttribute('aria-pressed', button.dataset.switch === value);
     for (const panel of panels) panel.hidden = panel.dataset.panel !== value;
+    if (menu) {
+      const index = panels.findIndex(panel => panel.dataset.panel === value);
+      menu.querySelector('summary').textContent = `步骤 ${index + 1}/${panels.length} · ${panels[index].querySelector('h3').textContent}`;
+    }
   };
   const activateFromLocation = () => {
     const target = deep && panels.find(panel => `#${panel.id}` === location.hash);
@@ -21,11 +26,19 @@ for (const group of document.querySelectorAll('[data-switcher]')) {
   };
   const target = activateFromLocation();
   if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'nearest' }));
-  if (deep) window.addEventListener('hashchange', activateFromLocation);
+  if (deep) window.addEventListener('hashchange', () => {
+    const panel = activateFromLocation();
+    if (panel?.getBoundingClientRect().top < 90) panel.scrollIntoView({ block: 'start' });
+  });
   for (const button of buttons) button.addEventListener('click', () => {
     activate(button.dataset.switch);
     const target = panels.find(panel => panel.dataset.panel === button.dataset.switch);
     if (deep && `#${target.id}` !== location.hash) history.pushState(null, '', `#${target.id}`);
+    if (menu && matchMedia('(max-width: 720px)').matches) {
+      menu.open = false;
+      target.scrollIntoView({ block: 'nearest' });
+      target.querySelector('h3').focus({ preventScroll: true });
+    }
   });
 }
 
@@ -75,9 +88,10 @@ function renderExplorer(target, data) {
   target.replaceChildren(controls, metadata, results);
   const selected = () => data.variants.find(item => item.id === pick.value);
   function updateQuery() {
-    query.set('agent', pick.value);
-    query.set('lang', language);
-    history.replaceState(null, '', `?${query}${location.hash}`);
+    const target = new URL(location.href);
+    target.searchParams.set('agent', pick.value);
+    target.searchParams.set('lang', language);
+    history.replaceState(history.state, '', target);
   }
   function panes(text, translation) {
     const wrap = node('div', '', { class: language === 'both' ? 'prompt-pair' : '' });

@@ -241,8 +241,8 @@ function promptPanes(text, zh) {
   if (state.language === 'zh') return code(zh, 'zh-CN');
   if (state.language === 'source') return code(text, 'en');
   return el('div', { class: 'prompt-pair' }, [
-    el('figure', {}, [el('figcaption', {}, '原文'), code(text, 'en')]),
     el('figure', {}, [el('figcaption', {}, '简体中文译文'), code(zh, 'zh-CN')]),
+    el('figure', {}, [el('figcaption', {}, '原文'), code(text, 'en')]),
   ]);
 }
 

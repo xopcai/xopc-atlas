@@ -2,6 +2,13 @@ const anchors = [...document.querySelectorAll('[data-step-panel]')];
 const readHash = () => location.hash.slice(1);
 const scenes = [...document.querySelectorAll('[data-scene]')];
 const sceneLinks = [...document.querySelectorAll('[data-scene-link]')];
+const compact = matchMedia('(max-width: 720px)');
+const menus = document.querySelectorAll('[data-compact-menu]');
+function syncMenus() {
+  for (const menu of menus) menu.open = !compact.matches;
+}
+syncMenus();
+compact.addEventListener('change', syncMenus);
 const locations = [...document.querySelectorAll('[data-course-location]')];
 if (locations.length) {
   const query = new URLSearchParams(location.search);
@@ -27,6 +34,8 @@ function showPosition() {
       if (link.dataset.stepLink === active.id) link.setAttribute('aria-current', 'step');
       else link.removeAttribute('aria-current');
     }
+    const panelTitle = active.querySelector('h3').textContent;
+    track.querySelector('.course-track-menu > summary').textContent = `步骤 ${panels.indexOf(active) + 1}/${panels.length} · ${panelTitle}`;
   }
   return target;
 }
@@ -40,11 +49,16 @@ for (const link of document.querySelectorAll('[data-step-link], [data-next-step]
     event.preventDefault();
     const hash = link.hash;
     if (location.hash !== hash) history.pushState(null, '', hash);
-    showPosition()?.focus({ preventScroll: !link.hasAttribute('data-next-step') });
+    const panel = showPosition();
+    if (compact.matches) link.closest('.course-menu')?.removeAttribute('open');
+    if (panel && (compact.matches || link.hasAttribute('data-next-step'))) panel.scrollIntoView({ block: 'nearest' });
+    panel?.querySelector('h3').focus({ preventScroll: true });
   });
 }
 
-for (const group of document.querySelectorAll('[data-agent-samples]')) {
+const agentGroups = [...document.querySelectorAll('[data-agent-samples]')];
+const courseAgentQuery = new URLSearchParams(location.search).get('courseAgent');
+for (const group of agentGroups) {
   const samples = [...group.querySelectorAll('[data-agent-sample]')];
   const controls = group.querySelector('[data-agent-switch]');
   controls.hidden = false;
@@ -54,17 +68,36 @@ for (const group of document.querySelectorAll('[data-agent-samples]')) {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = sample.dataset.agentLabel;
-    button.addEventListener('click', () => choose(sample));
+    button.addEventListener('click', () => {
+      const id = sample.dataset.agentSample;
+      const url = new URL(location.href);
+      url.searchParams.set('courseAgent', id);
+      history.replaceState(history.state, '', url);
+      for (const panel of agentGroups) panel.dispatchEvent(new CustomEvent('course-agent-change', { detail: id }));
+    });
     controls.append(button);
     return button;
   });
-  function choose(selected) {
+  function choose(id) {
+    const selected = samples.find(sample => sample.dataset.agentSample === id) ?? samples[0];
     samples.forEach((sample, index) => {
       sample.hidden = sample !== selected;
       buttons[index].setAttribute('aria-pressed', String(sample === selected));
     });
   }
-  choose(samples[0]);
+  group.addEventListener('course-agent-change', event => choose(event.detail));
+  choose(courseAgentQuery);
+}
+
+const archivedReturn = document.querySelector('[data-course-archive-back]');
+if (archivedReturn) {
+  const query = new URLSearchParams(location.search);
+  const step = query.get('courseStep');
+  if (['prompt-role', 'prompt-tools', 'prompt-boundary', 'prompt-runtime'].includes(step)) {
+    const agent = query.get('courseAgent') === 'data-analyst' ? 'data-analyst' : 'ada';
+    archivedReturn.querySelector('a').href = `./system-prompt.html?courseAgent=${agent}#${step}`;
+    archivedReturn.hidden = false;
+  }
 }
 
 for (const map of document.querySelectorAll('[data-course-map]')) {
@@ -76,6 +109,12 @@ for (const map of document.querySelectorAll('[data-course-map]')) {
     for (const detail of map.querySelectorAll('[data-product-detail]')) detail.hidden = detail.dataset.productDetail !== value;
   }
   for (const radio of radios) radio.addEventListener('change', paint);
+  for (const node of nodes) node.addEventListener('click', () => {
+    const detail = document.getElementById(node.getAttribute('aria-controls'));
+    if (!detail) return;
+    if (compact.matches) detail.scrollIntoView({ block: 'nearest' });
+    detail.querySelector('h3').focus({ preventScroll: true });
+  });
   paint();
 }
 

@@ -4,13 +4,15 @@ import { fileURLToPath } from 'node:url';
 import { deliveryRevision, deliverySources } from './handbook/lessons-delivery.mjs';
 import { navigation, pages } from './pages.mjs';
 import { chapterPlaces } from './course/content.mjs';
-import { baseline, courseAssets, courseContext, courseUpdates, pinnedLessons, verifyCourseReferences } from './course/views.mjs';
+import { baseline, courseAssets, courseContext, courseUpdates, pinnedLessons, sourceDetails, verifyCourseReferences } from './course/views.mjs';
 import { lessonRevision } from './handbook/index.mjs';
+import { reviewPromptArchive, reviewPromptBlocks } from './prompt-translation.mjs';
 
 const here = fileURLToPath(new URL('../', import.meta.url));
 const site = `${here}/site`;
 const dist = `${here}/dist`;
 const runtime = JSON.parse(readFileSync(`${site}/data/runtime.json`, 'utf8'));
+reviewPromptBlocks(runtime.variants);
 const editorialSources = Object.fromEntries(Object.entries(deliverySources).map(([key, [path, line]]) => [
   key,
   { path, line, url: `${runtime.repository}/blob/${deliveryRevision}/${path}#L${line}` },
@@ -21,19 +23,19 @@ const repo = 'https://github.com/xopcai/xopc-atlas';
 
 mkdirSync(dist, { recursive: true });
 cpSync(site, dist, { recursive: true });
+const archive = reviewPromptArchive(JSON.parse(readFileSync(`${site}/data/prompt-archive.json`, 'utf8')));
+writeFileSync(`${dist}/data/prompt-archive.json`, `${JSON.stringify(archive)}\n`);
+writeFileSync(`${dist}/data/runtime.json`, `${JSON.stringify(runtime)}\n`);
 cpSync(`${here}/LICENSE`, `${dist}/LICENSE`);
 mkdirSync(`${dist}/data/course`, { recursive: true });
 for (const [name, sample] of [['skill-loading', { skillLoading: baseline.skillLoading }], ['tool-calling', { toolCalling: baseline.toolCalling }]]) {
   writeFileSync(`${dist}/data/course/${name}.json`, JSON.stringify({ revision: baseline.revision, ...sample }));
 }
-const htmlText = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 function renderSourceTrail(trail, pageSources) {
   const entries = trail.map(([label, key]) => {
     const source = pageSources[key];
     assert(source, `Missing handbook source ${key}`);
-    return `<details class="handbook-source"><summary><strong>${label}</strong><code>${htmlText(source.path)}${source.line ? ` · L${source.line}` : ''}</code></summary>
-      <div>${source.excerpt ? `<pre class="prompt-text"><code>${htmlText(source.excerpt)}</code></pre>` : ''}
-      <a href="${source.url}" class="source-link">查看对应提交的文件</a></div></details>`;
+    return sourceDetails(label, source, 'handbook-source');
   }).join('');
   return `<section class="section handbook-section" id="source-reading"><div class="section-head"><h2>源码阅读顺序</h2>
     <p>按运行步骤打开实现。每个链接指向固定提交。</p></div><div class="paper handbook-source-list">${entries}</div></section>`;
@@ -43,9 +45,12 @@ for (const [id, page] of Object.entries(pages)) {
   const linkedContent = page.content.replace(/\{\{(\w+)\}\}/g, (_, name) => {
     assert(pageSources[name], `No source registered as ${name}`);
     return pageSources[name].url;
+  }).replace(/<!--step-source:(\w+)-->/g, (_, key) => {
+    assert(pageSources[key], `Missing step source ${key}`);
+    return sourceDetails('查看本步源码', pageSources[key]);
   });
   const sourced = page.sourceTrail ? linkedContent.replace('<!--source-reading-->', () => renderSourceTrail(page.sourceTrail, pageSources)) : linkedContent;
-  const context = courseContext(id, id === 'system-prompt' ? baseline.revision : page.sourceTrail ? lessonRevision(id) : runtime.revision);
+  const context = courseContext(id, page.title, id === 'system-prompt' ? baseline.revision : page.sourceTrail ? lessonRevision(id) : runtime.revision);
   const content = id === 'updates' ? sourced.replace('<!--course-updates-->', () => courseUpdates(runtime)) : sourced.replace('</header>', `</header>${context}`);
   const section = page.navSection === 'learn' || id === 'learn' ? 'journey' : chapterPlaces[id] || id === 'prompt-reference' ? 'modules' : page.navSection;
   const nav = navigation.map(([key, title]) => `<a href="./${key}.html"${id === key ? ' aria-current="page"' : section === key ? ' aria-current="location"' : ''}>${title}</a>`).join('');

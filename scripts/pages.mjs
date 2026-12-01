@@ -52,7 +52,7 @@ const map = () => `<div data-course-map>
     <div class="map-grid" aria-label="xopc 模块导航">${architecture.map(({ name, nodes }) => `<div class="map-lane"><h3>${name}</h3>${nodes.map(([id, title, subtitle]) =>
       `<button type="button" class="map-node" data-switch="${id}" data-map-products="${products.filter(([, , , members]) => members.includes(id)).map(([key]) => key).join(' ')}" aria-controls="module-${id}" aria-pressed="${id === 'gateway'}"><span><strong>${title}</strong><small>${subtitle}</small></span></button>`).join('')}</div>`).join('')}</div>
     ${architecture.flatMap(({ nodes }) => nodes).map(([id, title, , detail, page, source]) =>
-      `<section class="map-detail" id="module-${id}" data-panel="${id}"><div><h3>${title}</h3><p>${detail}</p></div><div class="detail-links">${more(page, '沿流程继续读')}${label('源码', source)}</div></section>`).join('')}
+      `<section class="map-detail" id="module-${id}" data-panel="${id}"><div><h3 tabindex="-1">${title}</h3><p>${detail}</p></div><div class="detail-links">${more(page, '沿流程继续读')}${label('源码', source)}</div></section>`).join('')}
   </div></div>`;
 
 const stepper = (name, steps) => `<div class="stepper" data-switcher>
@@ -101,12 +101,12 @@ export const pages = {
     description: '从产品全景到模块源码，探索 xopc 的实际实现。',
     content: `<section class="hero">
       <div><p class="eyebrow">xopc / 工程架构图谱</p><h1>从一次对话，<br><em>读懂 xopc。</em></h1>
-      <p class="lede">从产品全景走进运行链路，沿着消息、指令、工具和回执，找到每一步的实现。</p>
+      <p class="lede">xopc 是一个能聊天、委派任务和调用工具的个人 AI。跟着一次请求，看到它如何把工作做完。</p>
       <div class="hero-links"><a class="button primary" href="./journey.html">跟一次销售分析</a><a class="button secondary" href="#product-overview">探索产品全景</a></div></div>
       <div class="hero-figure" aria-label="消息从用户发出，经过 Gateway 和 Agent，结果回到聊天">
-        <div class="hero-figure-label"><span class="sync-dot"></span>Web Chat</div>
+        <div class="hero-figure-label">聊天委派示例</div>
         <div class="trace-chat">交给 Data Analyst 分析 CSV。</div>
-        <div class="trace-line"><span>Gateway</span><span>Agent</span><span>Worker</span></div>
+        <div class="trace-line"><span>Gateway 接收</span><span>Ada 分派</span><span>专家执行</span></div>
         <div class="trace-result"><small>交付回到原聊天</small><strong>一月 150 <span>·</span> 二月 210 <span>·</span> 环比 +40%</strong></div>
       </div>
     </section>
@@ -162,6 +162,7 @@ export const pages = {
     </div>
     <div class="reference-snapshot" id="archive-snapshot" aria-label="归档快照"></div>
   </header>
+  <aside class="course-context reference-course-context" data-course-archive-back hidden><div class="course-context-head"><strong>双语提示词归档</strong><a href="./system-prompt.html">回到课程区块</a></div></aside>
   <section class="reference-workbench" aria-label="提示词图谱">
     <div class="step-rail reference-tabs" role="tablist" aria-label="图谱视图">
       <button id="tab-agents" data-tab="agents" type="button" role="tab" aria-selected="true" aria-controls="reference-panel">Agent 提示词</button>

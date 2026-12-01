@@ -7,9 +7,10 @@ import { test } from 'node:test';
 import { navigation, pages } from './pages.mjs';
 import { lessonIds } from './handbook/index.mjs';
 import { deliveryLessons, deliveryRevision } from './handbook/lessons-delivery.mjs';
-import { courseRevision, scenarios } from './course/content.mjs';
+import { courseRevision, promptNodes, scenarios } from './course/content.mjs';
 import { compareCourseImpact } from './course/impact.mjs';
 import { baseline, pinnedLessons } from './course/views.mjs';
+import { reviewPromptArchive } from './prompt-translation.mjs';
 import { recomputeBenchmark } from './course/measure.mjs';
 
 const from = name => new URL(`../${name}`, import.meta.url);
@@ -94,7 +95,7 @@ test('public build uses Atlas navigation, excludes host paths, and resolves proj
   assert.match(page, /id="source-dialog"/);
   assert.match(page, /src="\.\/assets\/prompt-reference\.js"/);
   assert(!page.includes('id="report-data"'));
-  assert.equal(read('dist/data/prompt-archive.json'), archive);
+  assert.deepEqual(JSON.parse(read('dist/data/prompt-archive.json')), reviewPromptArchive(JSON.parse(archive)));
 });
 
 test('the model turn fixture uses a real tool and keeps only paired model history', () => {
@@ -167,6 +168,38 @@ test('the course connects every step to a real chapter anchor and bundled eviden
     const fixture = JSON.parse(read(`dist/data/course/${page}.json`));
     assert.equal(fixture.revision, courseRevision);
     assert.deepEqual(fixture[key], baseline[key]);
+  }
+});
+
+test('course Prompt links land on the chosen Agent block, and reviewed Chinese preserves the original', () => {
+  const published = JSON.parse(read('dist/data/prompt-archive.json'));
+  const original = JSON.parse(archive);
+  const page = read('dist/system-prompt.html');
+  for (const node of promptNodes) {
+    for (const [id, hash] of Object.entries(node.archive)) {
+      const query = new URLSearchParams(hash);
+      const agent = published.agents.find(item => item.key === query.get('agent'));
+      assert(agent.modes[0].standard.blocks.some(block => block.id === query.get('section')));
+      assert(page.includes(`courseStep=prompt-${node.id}&amp;courseAgent=${id}#${hash.replaceAll('&', '&amp;')}`));
+    }
+  }
+  const executionBlock = snapshot => snapshot.agents.find(agent => agent.key === 'data-analyst').modes[0].standard.blocks.find(block => block.id === 'exec');
+  assert.equal(executionBlock(published).text, executionBlock(original).text);
+  assert.match(executionBlock(published).zh, /## 执行倾向/);
+  assert(!read('dist/data/runtime.json').includes('死刑偏见'));
+  assert(!page.includes('死刑偏见'));
+});
+
+test('the course and mechanism panels include source snippets and contextual return links', () => {
+  const journey = read('dist/journey.html');
+  const step = journey.slice(journey.indexOf('id="execute"'), journey.indexOf('id="deliver"'));
+  assert.match(step, /查看源码片段[\s\S]+beforeToolCall/);
+  assert.match(step, /src\/agent\/embedded\/run-turn\.ts#L913/);
+  for (const name of ['tool-calling', 'skill-loading']) {
+    const chapter = read(`dist/${name}.html`);
+    assert.match(chapter, /class="course-context"/);
+    assert.match(chapter, /class="course-menu handbook-step-menu"/);
+    assert.match(chapter, /查看本步源码[\s\S]+<pre class="course-code">/);
   }
 });
 

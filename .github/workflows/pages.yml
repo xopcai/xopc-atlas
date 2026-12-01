@@ -40,6 +40,7 @@ jobs:
           repository: xopcai/xopc
           ref: main
           path: upstream
+          fetch-depth: 0
           persist-credentials: false
       - name: Decide whether to regenerate
         if: github.event_name == 'schedule' || inputs.refresh
@@ -97,3 +98,27 @@ jobs:
     steps:
       - id: pages
         uses: actions/deploy-pages@v5
+      - name: Verify published course entrances
+        env:
+          PAGE_URL: ${{ steps.pages.outputs.page_url }}
+        run: |
+          set -o pipefail
+          verify() {
+            local attempt
+            for attempt in {1..6}; do
+              if curl --max-time 15 -fsSL "${PAGE_URL%/}/$1?rev=$GITHUB_SHA" | grep -F "$2" >/dev/null; then
+                return 0
+              fi
+              sleep 3
+            done
+            echo "Published page verification failed for $1" >&2
+            return 1
+          }
+          verify index.html 'id="product-overview"'
+          verify journey.html 'data-scene="sales"'
+          verify system-prompt.html 'id="prompt-assembly"'
+          verify prompt-reference.html 'id="source-dialog"'
+          verify tool-calling.html 'id="tool-calling-lab"'
+          verify skill-loading.html 'id="skill-loading-lab"'
+          verify practice.html 'data-course-question'
+          verify updates.html 'id="course-revisions"'

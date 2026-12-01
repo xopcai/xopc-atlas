@@ -6,6 +6,8 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sourceIndex } from './source-index.mjs';
+import { courseRevision } from './course/content.mjs';
+import { compareCourseImpact } from './course/impact.mjs';
 
 const project = fileURLToPath(new URL('../', import.meta.url));
 const source = resolve(process.argv[2] ?? '../xopc');
@@ -18,6 +20,7 @@ const date = git('show', '-s', '--format=%cs', 'HEAD');
 const repository = 'https://github.com/xopcai/xopc';
 const out = join(project, 'site/data/runtime.json');
 const old = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : null;
+const courseBaseline = JSON.parse(readFileSync(join(project, 'scripts/course/baseline.json'), 'utf8'));
 const reference = JSON.parse(readFileSync(join(project, 'scripts/prompt-reference.json'), 'utf8'));
 const scratch = mkdtempSync(join(tmpdir(), 'atlas-render-'));
 const tsx = join(source, 'node_modules/.bin/tsx');
@@ -108,6 +111,15 @@ try {
       dynamicAfterSha256: sha(generated.cache.dynamicAfter),
     },
   };
+  let changedFiles;
+  if (courseRevision !== revision) {
+    try {
+      changedFiles = gitOutput('diff', '--name-only', '--no-renames', '-z', courseRevision, revision).split('\0');
+    } catch {
+      console.warn('Course impact unavailable. Fetch the reviewed xopc commit to compare dependencies.');
+    }
+  }
+  data.courseImpact = compareCourseImpact(courseBaseline, data, changedFiles);
   const json = JSON.stringify(data, null, 2) + '\n';
   assert(!/\/Users\/|file:\/\/\/|\.xopc\/agents\/|\/private\/tmp\/|personal-[a-f0-9]{12}/i.test(json),
     'A host path or profile ID escaped the synthetic fixture.');

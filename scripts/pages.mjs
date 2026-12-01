@@ -1,8 +1,10 @@
 import { handbookPages } from './handbook/index.mjs';
+import { salesRequest } from './course/content.mjs';
+import { courseIndex, journeyPage, promptDiagram } from './course/views.mjs';
+import { benchmarkPage, practicePage } from './course/practice.mjs';
 
 export const navigation = [
-  ['index', '全景'], ['learn', '学习路径'], ['modules', '技术模块'],
-  ['system-prompt', 'System Prompt'], ['kv-cache', 'KV Cache'],
+  ['index', '产品全景'], ['journey', '跟一条链路'], ['modules', '技术模块'], ['updates', '站点更新'],
 ];
 
 const code = value => `<code>${value}</code>`;
@@ -12,8 +14,7 @@ const header = (tag, title, text) => `<header class="chapter-head"><p class="eye
 const sectionHead = (tag, title, text = '') => `<div class="section-head"><p class="eyebrow">${tag}</p><h2>${title}</h2>${text ? `<p>${text}</p>` : ''}</div>`;
 const lab = (question, answer) => `<details class="lab"><summary><span>动手验证</span>${question}</summary><div>${answer}</div></details>`;
 const clip = content => `<pre class="example"><code>${content}</code></pre>`;
-const story = '请把这项工作交给 Data Analyst（data-analyst），读取工作区中的 sales.csv，计算一月和二月销售额及二月环比，完成后在当前聊天用纯文本交付。';
-const showStory = () => `<aside class="case"><div class="case-icon" aria-hidden="true">◈</div><div><p class="eyebrow">贯穿案例</p><p>${story}</p></div></aside>`;
+const showStory = () => `<aside class="case"><div><p class="eyebrow">贯穿案例</p><p>${salesRequest}</p></div></aside>`;
 
 const architecture = [
   { name: '入口', nodes: [
@@ -32,13 +33,27 @@ const architecture = [
     ['provider', '模型与缓存', '模型协议、前缀复用', 'xopc 为适配器准备前缀与负载，实际 KV 复用由提供方实现；缓存计量来自提供方响应。', 'kv-cache', 'cachePayload'],
     ['storage', 'SQLite', '会话、任务、回执', '持久记录支撑恢复、审计和界面重载。构建模型上下文时只选取该轮需要的会话内容。', 'message', 'schema'],
   ] },
+  { name: '外部能力', nodes: [
+    ['connector', 'Connector', '外部服务与账号', '连接层管理账号与连接状态，并在执行前核对工具所需的授权。', 'connections', 'connectorPreflight'],
+    ['device', '设备能力', '跨端执行与产物回传', 'Gateway 根据已登记的能力和执行策略选择设备，产物由受管入口回到聊天或项目。', 'devices', 'deviceGuide'],
+  ] },
 ];
-const map = () => `<div class="map" data-switcher>
-  <div class="map-grid" aria-label="xopc 模块导航">${architecture.map(({ name, nodes }) => `<div class="map-lane"><h3>${name}</h3>${nodes.map(([id, title, subtitle], i) =>
-    `<button type="button" class="map-node" data-switch="${id}" aria-controls="module-${id}" aria-pressed="${id === 'gateway'}"><span class="node-glyph" aria-hidden="true">${i ? '◇' : '◈'}</span><span><strong>${title}</strong><small>${subtitle}</small></span></button>`).join('')}</div>`).join('')}</div>
-  ${architecture.flatMap(({ nodes }) => nodes).map(([id, title, , detail, page, source]) =>
-    `<section class="map-detail" id="module-${id}" data-panel="${id}" ${id !== 'gateway' ? 'hidden' : ''}><div><p class="eyebrow">模块职责</p><h3>${title}</h3><p>${detail}</p></div><div class="detail-links">${more(page, '沿流程继续读')}${label('源码', source)}</div></section>`).join('')}
-</div>`;
+const products = [
+  ['chat', '聊天', '一条输入连接客户端、会话、Agent 与模型。', ['clients', 'channels', 'gateway', 'session', 'runtime', 'provider', 'storage'], './journey.html?case=conversation#input'],
+  ['project', '项目', '项目材料为 Agent 提供上下文，并由存储层维持边界。', ['clients', 'gateway', 'runtime', 'provider', 'storage'], './workspace-data.html'],
+  ['task', '任务', 'Ada 分配专家，Worker 执行，验收结果回到用户。', ['clients', 'gateway', 'runtime', 'tasks', 'provider', 'storage'], './journey.html#delegate'],
+  ['automation', '自动化', '计划或事件触发后台运行，再进入执行与结果交付。', ['gateway', 'tasks', 'runtime', 'provider', 'storage'], './journey.html?case=automation#trigger'],
+  ['connections', '连接与设备', '运行时依据会话权限和连接状态分派外部能力。', ['clients', 'channels', 'gateway', 'runtime', 'tasks', 'connector', 'device'], './journey.html?case=connections#discover'],
+];
+const map = () => `<div data-course-map>
+  <fieldset class="course-products"><legend>选择产品能力</legend>${products.map(([id, name], index) => `<label><input type="radio" name="atlas-product" value="${id}"${index === 0 ? ' checked' : ''}> ${name}</label>`).join('')}</fieldset>
+  ${products.map(([id, , summary, , href]) => `<p class="course-product-summary" data-product-detail="${id}">${summary}<a href="${href}">沿流程查看</a></p>`).join('')}
+  <div class="map" data-switcher>
+    <div class="map-grid" aria-label="xopc 模块导航">${architecture.map(({ name, nodes }) => `<div class="map-lane"><h3>${name}</h3>${nodes.map(([id, title, subtitle]) =>
+      `<button type="button" class="map-node" data-switch="${id}" data-map-products="${products.filter(([, , , members]) => members.includes(id)).map(([key]) => key).join(' ')}" aria-controls="module-${id}" aria-pressed="${id === 'gateway'}"><span><strong>${title}</strong><small>${subtitle}</small></span></button>`).join('')}</div>`).join('')}</div>
+    ${architecture.flatMap(({ nodes }) => nodes).map(([id, title, , detail, page, source]) =>
+      `<section class="map-detail" id="module-${id}" data-panel="${id}"><div><h3>${title}</h3><p>${detail}</p></div><div class="detail-links">${more(page, '沿流程继续读')}${label('源码', source)}</div></section>`).join('')}
+  </div></div>`;
 
 const stepper = (name, steps) => `<div class="stepper" data-switcher>
   <div class="step-rail" aria-label="${name}">
@@ -78,13 +93,16 @@ const deliverySteps = [
 
 export const pages = {
   ...handbookPages,
+  journey: journeyPage,
+  practice: practicePage,
+  benchmark: benchmarkPage,
   index: {
     title: 'xopc Atlas · 工程架构图谱',
     description: '从产品全景到模块源码，探索 xopc 的实际实现。',
     content: `<section class="hero">
       <div><p class="eyebrow">xopc / 工程架构图谱</p><h1>从一次对话，<br><em>读懂 xopc。</em></h1>
       <p class="lede">从产品全景走进运行链路，沿着消息、指令、工具和回执，找到每一步的实现。</p>
-      <div class="hero-links"><a class="button primary" href="./learn.html">开始学习</a><a class="button secondary" href="./modules.html#product-map">查看产品地图</a></div></div>
+      <div class="hero-links"><a class="button primary" href="./journey.html">跟一次销售分析</a><a class="button secondary" href="#product-overview">探索产品全景</a></div></div>
       <div class="hero-figure" aria-label="消息从用户发出，经过 Gateway 和 Agent，结果回到聊天">
         <div class="hero-figure-label"><span class="sync-dot"></span>Web Chat</div>
         <div class="trace-chat">交给 Data Analyst 分析 CSV。</div>
@@ -92,7 +110,8 @@ export const pages = {
         <div class="trace-result"><small>交付回到原聊天</small><strong>一月 150 <span>·</span> 二月 210 <span>·</span> 环比 +40%</strong></div>
       </div>
     </section>
-    <section class="section">${sectionHead('系统全景', '产品怎么连起来', '点击模块，查看职责、运行链路和源码入口。')}${map()}</section>
+    <section class="section" id="product-overview">${sectionHead('系统全景', '产品怎么连起来', '选择产品能力，沿高亮路径看哪些运行单元参与。')}${map()}</section>
+    <section class="section"><div class="section-head"><h2>从一个产品场景开始</h2><p>沿图读完整路径，再深入局部机制。</p></div>${courseIndex()}<div class="chapter-links">${more('learn', '按主题学习')}${more('practice', '做诊断练习')}${more('benchmark', '看 Ada A/B 案例')}</div></section>
     <section class="section">${sectionHead('运行链路', '沿着同一个案例拆解')}
     <div class="read-grid">
       <a class="read-card" href="./message.html"><span>User Message</span><h3>一条消息的旅程</h3><p>从输入持久化到模型、工具和实时回复。</p></a>
@@ -123,13 +142,7 @@ export const pages = {
     description: '对照 xopc 当前运行时样本、双语历史图谱和实际构建源码。',
     content: `${header('System Prompt', '系统指令怎么组成', '从 Agent 角色与档案出发，看每段文字为什么进入请求。展开源码，再读渲染后的中英对照。')}
     <div class="chapter-links"><a class="button primary" href="./prompt-reference.html">打开完整中英双语图谱</a>${more('model-turn', '查看模型请求全貌')}${more('skill-loading', '查看 Skill 如何加载')}${more('kv-cache', '了解 KV Cache')}${more('product-search', '查看 Ada 如何查找对象')}</div>
-    <section class="section">${sectionHead('组装路径', '从角色到最终指令')}
-    <div class="build-rail">
-      <article><h3>确定角色</h3><p>会话和运行场景确定个人对话、执行 Agent 与语音等模式。Ada 的规则会随已注册工具投影。</p>${label('Ada 指令构建', 'ada')}</article>
-      <article><h3>注入档案和工具</h3><p>档案 Markdown 经过清理和预算裁剪。角色、工具概要与安全边界进入基础指令。</p>${label('档案裁剪', 'bootstrap')}</article>
-      <article><h3>稳定与动态分段</h3><p>档案、技能目录等进入前缀。当前项目和运行上下文进入后缀。</p>${label('SystemPromptBuilder', 'composition')}</article>
-      <article><h3>准备模型请求</h3><p>指令、会话历史与工具定义分别准备，再按 Provider 协议转换。</p>${label('请求准备', 'providerRequest')}</article>
-    </div></section>
+    ${promptDiagram()}
     <section class="section">${sectionHead('当前源码快照', '按 Agent 探索提示词', '用公开 xopc 提交的真实构建器和固定样例生成。中文沿用已有译文，新增英文保留原文。')}
       <div class="explorer" id="prompt-explorer"><p role="status">正在加载提示词样本…</p></div>
     </section>
@@ -221,6 +234,7 @@ export const pages = {
     description: '查看 xopc Atlas 当前源码版本、样本变更和定时更新方式。',
     content: `${header('Snapshots', '站点更新与源码版本', '解说按主题维护，系统指令样本与源码定位随公开 xopc 主分支重新生成。')}
     <section class="section paper" id="update-summary"><h2>当前快照</h2><p role="status">正在加载版本…</p></section>
+    <!--course-updates-->
     <section class="section paper"><h2>更新怎么运行</h2><p>GitHub Actions 每天检查主分支，每周跑完整重建与对照。只在生成内容变化时提交快照。GitHub Pages 由同一条工作流发布。</p><p>每个源码链接固定到对应 xopc commit。译文未覆盖的新行会显示原文。历史图谱作为独立入口保留。</p></section>`,
   },
 };

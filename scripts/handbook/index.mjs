@@ -3,6 +3,7 @@ import { platformLessons } from './lessons-platform.mjs';
 import { deliveryLessons, deliveryRevision } from './lessons-delivery.mjs';
 import { skillLessons, skillsRevision } from './lessons-skills.mjs';
 import { toolLessons, toolsRevision } from './lessons-tools.mjs';
+import { baseline, courseIndex } from '../course/views.mjs';
 
 const originalReview = '6efa9feb0842ef1e701e610c76097f9c401f7100';
 const lessons = { ...coreLessons, ...platformLessons, ...deliveryLessons, ...skillLessons, ...toolLessons };
@@ -33,11 +34,11 @@ function head(tag, heading, summary, back, reviewed = deliveryRevision) {
 const section = (id, heading, body) => `<section class="section handbook-section" id="${id}"><div class="section-head"><h2>${heading}</h2></div>${body}</section>`;
 
 function diagram(id, steps) {
-  return `<div class="stepper handbook-diagram" data-switcher>
+  return `<div class="stepper handbook-diagram" data-switcher data-deep-steps>
     <div class="step-rail handbook-flow" aria-label="运行步骤">
       ${steps.map(([name], i) => `<button type="button" data-switch="${i}" aria-pressed="${i === 0}" aria-controls="${id}-step-${i}"><span>${String(i + 1).padStart(2, '0')}</span>${name}</button>`).join('')}
     </div>
-    ${steps.map(([name, description, input, output, sourceId], i) => `<section class="step-panel" id="${id}-step-${i}" data-panel="${i}"${i > 0 ? ' hidden' : ''}>
+    ${steps.map(([name, description, input, output, sourceId], i) => `<section class="step-panel" id="${id}-step-${i}" data-panel="${i}" tabindex="-1">
       <h3>${name}</h3><p>${description}</p>
       <dl class="step-io"><div><dt>输入</dt><dd>${input}</dd></div><div><dt>输出</dt><dd>${output}</dd></div></dl>
       ${source(sourceId, '查看实现或协议')}
@@ -68,6 +69,17 @@ const lessonNav = `<nav class="handbook-jumps" aria-label="本页章节">
 </nav>`;
 
 const labTitles = { 'model-turn': '模型历史投影实验', 'skill-loading': 'Skill 加载实验', 'tool-calling': 'Tool 调用实验' };
+const labFallbacks = {
+  'skill-loading': ['真实运行时目录与读取结果', `${baseline.skillLoading.catalog}\n\n${baseline.skillLoading.markdown}`],
+  'tool-calling': ['真实运行时调用与下一轮回执', JSON.stringify({ call: baseline.toolCalling.call, result: baseline.toolCalling.toolResult }, null, 2)],
+};
+
+function renderLab(id) {
+  if (!id) return '';
+  const [title, evidence] = labFallbacks[id] ?? [];
+  const fallback = title ? `<details class="lab"><summary>${title}</summary>${code(evidence)}</details>` : '<p role="status">正在加载合成样本…</p>';
+  return `<div id="${id}-lab" class="paper handbook-lab" aria-label="${labTitles[id]}"><h3>${labTitles[id]}</h3>${fallback}</div>`;
+}
 
 function lessonPage(id, item) {
   return {
@@ -81,7 +93,7 @@ function lessonPage(id, item) {
     ${cover(item.question)}
     ${lessonNav}
     ${section('flow', '运行过程', diagram(id, item.flow))}
-    ${section('example', '输入与输出', renderExample(item.example) + (item.lab ? `<div id="${item.lab}-lab" class="paper handbook-lab" aria-label="${labTitles[item.lab]}"><h3>${labTitles[item.lab]}</h3><p role="status">正在加载合成样本…</p></div>` : ''))}
+    ${section('example', '输入与输出', renderExample(item.example) + renderLab(item.lab))}
     ${section('decisions', '设计取舍', decisions(item.decisions))}
     <!--source-reading-->
     ${section('exercise', '动手验证', exercise(item.exercise))}
@@ -127,9 +139,10 @@ const learn = {
   description: '按任务、对话、跨端运行和工程维护理解 xopc，从产品到代码。',
   extraAssets: assets,
   content: `${head('学习路径', '从使用 xopc 到理解实现', '选择你关注的场景，依次读图、看输入输出、找代码，再做一次能验证理解的练习。')}
+    ${section('cases', '从运行场景出发', courseIndex())}
     ${section('routes', '选择一条学习路径', `<div class="handbook-paths">${paths.map(([name, summary, ids]) => `<article class="paper handbook-path"><h3>${name}</h3><p>${summary}</p><ol>${ids.map(id => `<li>${link(id)}</li>`).join('')}</ol></article>`).join('')}</div>`)}
     ${section('questions', '从一个问题查起', `<div class="handbook-paths">${learningQuestions.map(([question, id, answer]) => `<article class="paper"><h3>${link(id, question)}</h3><p>${answer}</p></article>`).join('')}</div>`)}
-    <div class="handbook-related">${link('modules', '查看产品与技术模块地图')}${source('productGuide', 'xopc 产品使用手册')}</div>`,
+    <div class="handbook-related">${link('modules', '查看产品与技术模块地图')}${link('practice', '诊断练习与贡献')}${link('benchmark', 'Ada A/B 教学案例')}${source('productGuide', 'xopc 产品使用手册')}</div>`,
 };
 
 const modules = {
@@ -139,7 +152,7 @@ const modules = {
   content: `${head('产品与实现', '从功能找到技术模块', '先按用户能做的事定位，再沿架构模块读到实现、设计理由和验证。')}
   <nav class="handbook-jumps" aria-label="地图索引"><a href="#product-map">产品地图</a><a href="#module-map">运行时模块</a><a href="#glossary">常见概念</a>${link('learn', '学习路径')}</nav>
   ${section('product-map', '产品地图', `<div class="handbook-paths">${productGroups.map(([heading, summary, ref, ids]) => `<article class="paper handbook-product"><h3>${heading}</h3><p>${summary}</p>${relatedLinks(ids)}${source(ref, '产品说明')}</article>`).join('')}</div>`)}
-  ${section('module-map', '运行时模块', `<div class="paper handbook-module-list">${moduleGroups.map(([heading, ids, paths]) => `<article><div><h3>${heading}</h3><p>${paths.map(path => `<code>${path}</code>`).join(' ')}</p></div>${relatedLinks(ids)}</article>`).join('')}</div>`)}
+  ${section('module-map', '运行时模块', `<div class="course-search" data-course-search hidden><label for="course-module-search">查找技术模块</label> <input type="search" id="course-module-search" placeholder="例如 Tool、SQLite、Gateway"> <span role="status"></span></div><div class="paper handbook-module-list">${moduleGroups.map(([heading, ids, paths]) => `<article data-module-entry="${ids.join(' ')}"><div><h3>${heading}</h3><p>${paths.map(path => `<code>${path}</code>`).join(' ')}</p></div>${relatedLinks(ids)}</article>`).join('')}</div>`)}
   ${section('glossary', '容易混淆的概念', `<div class="handbook-paths">
     <article class="paper"><h3>Conversation 与 Transcript</h3><p>Conversation 表示持续存在的聊天身份，Transcript 是其中一段会话记录。重置可切换记录，同一会话仍保留身份。</p>${link('workspace-data')}</article>
     <article class="paper"><h3>Task 与 Run</h3><p>Task 保存目标、要求与状态。Run 表示一次实际执行。验收和交付以各自的回执核对。</p>${link('task-artifacts')}</article>

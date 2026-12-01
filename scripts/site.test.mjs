@@ -7,6 +7,10 @@ import { test } from 'node:test';
 import { navigation, pages } from './pages.mjs';
 import { lessonIds } from './handbook/index.mjs';
 import { deliveryLessons, deliveryRevision } from './handbook/lessons-delivery.mjs';
+import { courseRevision, scenarios } from './course/content.mjs';
+import { compareCourseImpact } from './course/impact.mjs';
+import { baseline, pinnedLessons } from './course/views.mjs';
+import { recomputeBenchmark } from './course/measure.mjs';
 
 const from = name => new URL(`../${name}`, import.meta.url);
 const read = name => readFileSync(from(name), 'utf8');
@@ -81,12 +85,12 @@ test('public build uses Atlas navigation, excludes host paths, and resolves proj
     }
     assert(lesson.includes('解说核验'));
     assert(lesson.includes('查看对应提交的文件'));
-    const sourceRevision = Object.hasOwn(deliveryLessons, id) ? deliveryRevision : revision;
+    const sourceRevision = Object.hasOwn(deliveryLessons, id) ? deliveryRevision : pinnedLessons.has(id) ? courseRevision : revision;
     assert((lesson.match(new RegExp(`/blob/${sourceRevision}/`, 'g')) ?? []).length >= 5);
   }
   const page = read('dist/prompt-reference.html');
   assert.match(page, /class="site-header"/);
-  assert.match(page, /href="\.\/system-prompt\.html" aria-current="location"/);
+  assert.match(page, /href="\.\/modules\.html" aria-current="location"/);
   assert.match(page, /id="source-dialog"/);
   assert.match(page, /src="\.\/assets\/prompt-reference\.js"/);
   assert(!page.includes('id="report-data"'));
@@ -138,4 +142,61 @@ test('Tool lesson captures deferred activation, the paired Provider result, and 
   assert.equal(rejected.result.call_id, rejected.call.call_id);
   assert.match(rejected.result.output, /path: missing/);
   assert(rejected.events.some(event => event.type === 'tool_execution_end' && event.isError === true));
+});
+
+test('the course connects every step to a real chapter anchor and bundled evidence', () => {
+  assert.equal(baseline.revision, courseRevision);
+  assert(!localData.test(read('scripts/course/baseline.json')));
+  const journey = read('dist/journey.html');
+  for (const { id, steps } of scenarios) {
+    assert(journey.includes(`data-scene="${id}"`));
+    for (const step of steps) {
+      assert(journey.includes(`id="${step.id}" data-step-panel`));
+      for (const [, href] of step.links) {
+        const [file, anchor] = href.split('#');
+        const target = read(`dist/${file}`);
+        if (anchor) assert(target.includes(`id="${anchor}"`), href);
+      }
+    }
+  }
+  assert.match(journey, /真实运行时样本 · 脚本化模型响应/);
+  assert.match(journey, /示意 · 合成案例预期/);
+  assert.match(read('dist/tool-calling.html'), /data-course-location="connections\/discover"/);
+  assert.match(read('dist/system-prompt.html'), /section=coord/);
+  for (const [page, key] of [['skill-loading', 'skillLoading'], ['tool-calling', 'toolCalling']]) {
+    const fixture = JSON.parse(read(`dist/data/course/${page}.json`));
+    assert.equal(fixture.revision, courseRevision);
+    assert.deepEqual(fixture[key], baseline[key]);
+  }
+});
+
+test('course impact reports unrelated source changes separately from changed evidence', () => {
+  const latest = structuredClone({ ...baseline, revision: '1'.repeat(40) });
+  const connectorPath = baseline.sources.connectorPreflight.path;
+  latest.toolCalling.answer = 'A changed fixture';
+  const result = compareCourseImpact(baseline, latest, [connectorPath, 'unrelated.txt']);
+  assert.deepEqual(result, { status: 'compared', chapters: {
+    'tool-calling': { paths: [], fixtureChanged: true },
+    connections: { paths: [connectorPath], fixtureChanged: false },
+  } });
+  assert.equal(compareCourseImpact(baseline, latest).status, 'unavailable');
+});
+
+test('the public A/B example includes historical metrics and separate delivery criteria', () => {
+  const ab = JSON.parse(read('site/data/ada-ab-summary.json'));
+  assert.equal(ab.fixtureCases.length * 2, ab.pairs);
+  const recomputed = recomputeBenchmark(ab.samples);
+  assert.equal(recomputed.pairs, ab.pairs);
+  assert.equal(recomputed.pairedForegroundMsDeltaMedian, ab.pairedForegroundMsDeltaMedian);
+  for (const arm of ['A', 'B']) {
+    for (const [key, result] of Object.entries(recomputed.arms[arm])) assert.equal(result, ab.arms[arm][key], `${arm} ${key}`);
+  }
+  assert(ab.arms.B.overallTokens < ab.arms.A.overallTokens);
+  assert.equal(ab.delivery.length, 2);
+  for (const { arms } of ab.delivery) {
+    assert(arms.every(arm => arm.deliveredCorrectValues));
+    assert.equal(arms.filter(arm => arm.hostVerificationPassed).length, 1);
+  }
+  assert.match(read('dist/practice.html'), /data-copy-study="coach-brief"/);
+  assert.match(read('dist/benchmark.html'), /下载公开教学数据 JSON/);
 });

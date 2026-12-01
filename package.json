@@ -6,7 +6,8 @@
     "build": "node scripts/build.mjs",
     "check": "node --test scripts/site.test.mjs",
     "dev": "node scripts/serve.mjs",
-    "refresh": "node scripts/refresh.mjs"
+    "refresh": "node scripts/refresh.mjs",
+    "course:freeze": "node scripts/freeze-course.mjs"
   },
   "engines": {
     "node": ">=26.12.1"

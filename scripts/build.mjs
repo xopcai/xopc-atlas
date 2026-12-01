@@ -3,6 +3,9 @@ import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { deliveryRevision, deliverySources } from './handbook/lessons-delivery.mjs';
 import { navigation, pages } from './pages.mjs';
+import { chapterPlaces } from './course/content.mjs';
+import { baseline, courseAssets, courseContext, courseUpdates, pinnedLessons, verifyCourseReferences } from './course/views.mjs';
+import { lessonRevision } from './handbook/index.mjs';
 
 const here = fileURLToPath(new URL('../', import.meta.url));
 const site = `${here}/site`;
@@ -13,15 +16,20 @@ const editorialSources = Object.fromEntries(Object.entries(deliverySources).map(
   { path, line, url: `${runtime.repository}/blob/${deliveryRevision}/${path}#L${line}` },
 ]));
 const sources = { ...runtime.sources, ...editorialSources };
+verifyCourseReferences(pages);
 const repo = 'https://github.com/xopcai/xopc-atlas';
 
 mkdirSync(dist, { recursive: true });
 cpSync(site, dist, { recursive: true });
 cpSync(`${here}/LICENSE`, `${dist}/LICENSE`);
+mkdirSync(`${dist}/data/course`, { recursive: true });
+for (const [name, sample] of [['skill-loading', { skillLoading: baseline.skillLoading }], ['tool-calling', { toolCalling: baseline.toolCalling }]]) {
+  writeFileSync(`${dist}/data/course/${name}.json`, JSON.stringify({ revision: baseline.revision, ...sample }));
+}
 const htmlText = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-function renderSourceTrail(trail) {
+function renderSourceTrail(trail, pageSources) {
   const entries = trail.map(([label, key]) => {
-    const source = sources[key];
+    const source = pageSources[key];
     assert(source, `Missing handbook source ${key}`);
     return `<details class="handbook-source"><summary><strong>${label}</strong><code>${htmlText(source.path)}${source.line ? ` · L${source.line}` : ''}</code></summary>
       <div>${source.excerpt ? `<pre class="prompt-text"><code>${htmlText(source.excerpt)}</code></pre>` : ''}
@@ -31,12 +39,16 @@ function renderSourceTrail(trail) {
     <p>按运行步骤打开实现。每个链接指向固定提交。</p></div><div class="paper handbook-source-list">${entries}</div></section>`;
 }
 for (const [id, page] of Object.entries(pages)) {
+  const pageSources = pinnedLessons.has(id) ? { ...sources, ...baseline.sources } : sources;
   const linkedContent = page.content.replace(/\{\{(\w+)\}\}/g, (_, name) => {
-    assert(sources[name], `No source registered as ${name}`);
-    return sources[name].url;
+    assert(pageSources[name], `No source registered as ${name}`);
+    return pageSources[name].url;
   });
-  const content = page.sourceTrail ? linkedContent.replace('<!--source-reading-->', () => renderSourceTrail(page.sourceTrail)) : linkedContent;
-  const nav = navigation.map(([key, title]) => `<a href="./${key}.html"${id === key ? ' aria-current="page"' : page.navSection === key ? ' aria-current="location"' : ''}>${title}</a>`).join('');
+  const sourced = page.sourceTrail ? linkedContent.replace('<!--source-reading-->', () => renderSourceTrail(page.sourceTrail, pageSources)) : linkedContent;
+  const context = courseContext(id, id === 'system-prompt' ? baseline.revision : page.sourceTrail ? lessonRevision(id) : runtime.revision);
+  const content = id === 'updates' ? sourced.replace('<!--course-updates-->', () => courseUpdates(runtime)) : sourced.replace('</header>', `</header>${context}`);
+  const section = page.navSection === 'learn' || id === 'learn' ? 'journey' : chapterPlaces[id] || id === 'prompt-reference' ? 'modules' : page.navSection;
+  const nav = navigation.map(([key, title]) => `<a href="./${key}.html"${id === key ? ' aria-current="page"' : section === key ? ' aria-current="location"' : ''}>${title}</a>`).join('');
   const html = `<!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
@@ -46,6 +58,7 @@ for (const [id, page] of Object.entries(pages)) {
 <title>${page.title}${id === 'index' ? '' : ' · xopc Atlas'}</title>
 <link href="./assets/atlas.css" rel="stylesheet">
 <script src="./assets/atlas.js" type="module"></script>
+${courseAssets}
 ${page.extraAssets ?? ''}
 </head><body>
 <a href="#main" class="skip">跳到正文</a>

@@ -83,22 +83,37 @@ function toolCalling({ toolCalling: example }) {
     ['参数校验失败', example.rejected,
       '重跑时只允许 read_file。脚本省略必填的 path，运行时返回校验错误和 isError 标记。'],
   ];
+  const comparison = element('details', '', { class: 'lab course-tool-compare' });
+  const columns = element('div', '', { class: 'course-io' });
+  for (const [label, names] of [['首轮请求', example.offered.first], ['发现后的请求', example.offered.afterSearch]]) {
+    const column = element('div', '');
+    const list = element('ul', '');
+    for (const name of names) {
+      const added = !example.offered.first.includes(name);
+      list.append(element('li', added ? `${name} · 新增` : name, added ? { class: 'course-tool-added' } : {}));
+    }
+    column.append(element('strong', label), list);
+    columns.append(column);
+  }
+  comparison.append(element('summary', '并排比较工具声明'), columns);
   lab.replaceChildren(
     element('h3', '查看同一回合的工具声明与结果'),
     element('p', '脚本提供模型响应，xopc 执行真实的工具加载与调用。下面是本地生成的请求、事件和结果摘录。'),
     ...interactiveExamples('tool-calling-view', 'Tool 调用视图', variants),
+    comparison,
     disclosure('展开 read_file 的 Provider 请求定义', example.readDefinition),
   );
 }
 
 if (lab) {
   try {
-    const response = await fetch(new URL('../data/runtime.json', import.meta.url));
+    const path = lab.id === 'model-turn-lab' ? '../data/runtime.json' : `../data/course/${lab.id.replace('-lab', '')}.json`;
+    const response = await fetch(new URL(path, import.meta.url));
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     const render = { 'model-turn-lab': modelTurn, 'skill-loading-lab': skillLoading, 'tool-calling-lab': toolCalling };
     render[lab.id](data);
   } catch {
-    lab.replaceChildren(element('p', '无法加载实验样例，请刷新页面重试。', { role: 'alert' }));
+    lab.append(element('p', '无法加载交互实验，请刷新页面重试。', { role: 'status' }));
   }
 }

@@ -7,12 +7,26 @@ function node(tag, text, attrs = {}) {
 
 for (const group of document.querySelectorAll('[data-switcher]')) {
   const buttons = [...group.querySelectorAll('[data-switch]')];
-  const panels = group.querySelectorAll('[data-panel]');
+  const panels = [...group.querySelectorAll('[data-panel]')];
+  const deep = group.hasAttribute('data-deep-steps');
+  const initial = buttons.find(button => button.getAttribute('aria-pressed') === 'true') ?? buttons[0];
   const activate = (value) => {
     for (const button of buttons) button.setAttribute('aria-pressed', button.dataset.switch === value);
     for (const panel of panels) panel.hidden = panel.dataset.panel !== value;
   };
-  for (const button of buttons) button.addEventListener('click', () => activate(button.dataset.switch));
+  const activateFromLocation = () => {
+    const target = deep && panels.find(panel => `#${panel.id}` === location.hash);
+    activate(target ? target.dataset.panel : initial.dataset.switch);
+    return target;
+  };
+  const target = activateFromLocation();
+  if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'nearest' }));
+  if (deep) window.addEventListener('hashchange', activateFromLocation);
+  for (const button of buttons) button.addEventListener('click', () => {
+    activate(button.dataset.switch);
+    const target = panels.find(panel => panel.dataset.panel === button.dataset.switch);
+    if (deep && `#${target.id}` !== location.hash) history.pushState(null, '', `#${target.id}`);
+  });
 }
 
 function makeButtons(options, selected, onChange, title) {

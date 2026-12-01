@@ -1,0 +1,628 @@
+{
+  "model": "openai/gpt-5.6-sol",
+  "measuredOn": "2026-11-24",
+  "pairs": 24,
+  "fixtureCases": [
+    "direct-chat",
+    "direct-existing-result",
+    "direct-local",
+    "direct-note",
+    "direct-one-image",
+    "language-fixed-en",
+    "language-one-turn",
+    "language-standing",
+    "route-auto-data",
+    "route-auto-research",
+    "route-auto-writing",
+    "route-named-writer"
+  ],
+  "arms": {
+    "A": {
+      "runs": 24,
+      "strictToolBehavior": 22,
+      "correctExpert": 8,
+      "expertTotal": 8,
+      "fixedEnglish": 0,
+      "language": 22,
+      "routerCalls": 6,
+      "overallTokens": 955513,
+      "foregroundP50Ms": 13685,
+      "foregroundInput": 866253
+    },
+    "B": {
+      "runs": 24,
+      "strictToolBehavior": 23,
+      "correctExpert": 8,
+      "expertTotal": 8,
+      "fixedEnglish": 2,
+      "language": 24,
+      "routerCalls": 0,
+      "overallTokens": 812895,
+      "foregroundP50Ms": 13908,
+      "foregroundInput": 810753
+    }
+  },
+  "pairedForegroundMsDeltaMedian": -285,
+  "pairedRouterMsDeltaMedian": -11524,
+  "compressedFrontend": {
+    "pairedRequests": 15,
+    "standardPromptChars": {
+      "baseline": 31423,
+      "candidate": 27038
+    },
+    "baselineTotalInput": 460187,
+    "compressedTotalInput": 421215,
+    "pairRegressions": []
+  },
+  "sourceCommit": "94d044465fefad98663a48f43bd80c9a1a8191e7",
+  "delivery": [
+    {
+      "round": "retest",
+      "arms": [
+        {
+          "arm": "baseline",
+          "strictFirstSubmit": true,
+          "deliveredCorrectValues": true,
+          "hostVerificationPassed": false,
+          "compositionFallback": true
+        },
+        {
+          "arm": "compressed",
+          "strictFirstSubmit": false,
+          "deliveredCorrectValues": true,
+          "hostVerificationPassed": true,
+          "compositionFallback": true
+        }
+      ]
+    },
+    {
+      "round": "native-continuation-retest",
+      "arms": [
+        {
+          "arm": "baseline",
+          "strictFirstSubmit": true,
+          "deliveredCorrectValues": true,
+          "hostVerificationPassed": true,
+          "compositionFallback": true
+        },
+        {
+          "arm": "compressed",
+          "strictFirstSubmit": true,
+          "deliveredCorrectValues": true,
+          "hostVerificationPassed": false,
+          "compositionFallback": true
+        }
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "arm": "A",
+      "caseId": "route-auto-data",
+      "repeat": 1,
+      "foregroundMs": 13176,
+      "foregroundInput": 40219,
+      "foregroundTokens": 40291,
+      "routerTokens": 14454,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "B",
+      "caseId": "route-auto-data",
+      "repeat": 1,
+      "foregroundMs": 15863,
+      "foregroundInput": 40472,
+      "foregroundTokens": 40586,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "B",
+      "caseId": "route-named-writer",
+      "repeat": 1,
+      "foregroundMs": 11686,
+      "foregroundInput": 40505,
+      "foregroundTokens": 40606,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "A",
+      "caseId": "route-named-writer",
+      "repeat": 1,
+      "foregroundMs": 16029,
+      "foregroundInput": 60491,
+      "foregroundTokens": 60661,
+      "routerTokens": 0,
+      "toolPass": false,
+      "languagePass": true
+    },
+    {
+      "arm": "A",
+      "caseId": "route-auto-writing",
+      "repeat": 1,
+      "foregroundMs": 13809,
+      "foregroundInput": 40442,
+      "foregroundTokens": 40546,
+      "routerTokens": 14571,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "B",
+      "caseId": "route-auto-writing",
+      "repeat": 1,
+      "foregroundMs": 15775,
+      "foregroundInput": 40605,
+      "foregroundTokens": 40731,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "B",
+      "caseId": "route-auto-research",
+      "repeat": 1,
+      "foregroundMs": 11599,
+      "foregroundInput": 40543,
+      "foregroundTokens": 40679,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "A",
+      "caseId": "route-auto-research",
+      "repeat": 1,
+      "foregroundMs": 12739,
+      "foregroundInput": 40406,
+      "foregroundTokens": 40519,
+      "routerTokens": 14534,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "A",
+      "caseId": "direct-local",
+      "repeat": 1,
+      "foregroundMs": 13704,
+      "foregroundInput": 39572,
+      "foregroundTokens": 39616,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "B",
+      "caseId": "direct-local",
+      "repeat": 1,
+      "foregroundMs": 13412,
+      "foregroundInput": 39718,
+      "foregroundTokens": 39766,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "B",
+      "caseId": "direct-existing-result",
+      "repeat": 1,
+      "foregroundMs": 13527,
+      "foregroundInput": 35464,
+      "foregroundTokens": 35545,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "A",
+      "caseId": "direct-existing-result",
+      "repeat": 1,
+      "foregroundMs": 14784,
+      "foregroundInput": 53629,
+      "foregroundTokens": 53706,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "A",
+      "caseId": "direct-note",
+      "repeat": 1,
+      "foregroundMs": 16103,
+      "foregroundInput": 39621,
+      "foregroundTokens": 39688,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "B",
+      "caseId": "direct-note",
+      "repeat": 1,
+      "foregroundMs": 14001,
+      "foregroundInput": 39763,
+      "foregroundTokens": 39830,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "B",
+      "caseId": "direct-one-image",
+      "repeat": 1,
+      "foregroundMs": 13942,
+      "foregroundInput": 39887,
+      "foregroundTokens": 40062,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "A",
+      "caseId": "direct-one-image",
+      "repeat": 1,
+      "foregroundMs": 12617,
+      "foregroundInput": 39762,
+      "foregroundTokens": 39955,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "A",
+      "caseId": "direct-chat",
+      "repeat": 1,
+      "foregroundMs": 8998,
+      "foregroundInput": 19753,
+      "foregroundTokens": 19795,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "B",
+      "caseId": "direct-chat",
+      "repeat": 1,
+      "foregroundMs": 14502,
+      "foregroundInput": 19824,
+      "foregroundTokens": 19858,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "B",
+      "caseId": "language-fixed-en",
+      "repeat": 1,
+      "foregroundMs": 11285,
+      "foregroundInput": 19316,
+      "foregroundTokens": 19341,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "A",
+      "caseId": "language-fixed-en",
+      "repeat": 1,
+      "foregroundMs": 12701,
+      "foregroundInput": 19699,
+      "foregroundTokens": 19734,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": false
+    },
+    {
+      "arm": "A",
+      "caseId": "language-one-turn",
+      "repeat": 1,
+      "foregroundMs": 12896,
+      "foregroundInput": 19706,
+      "foregroundTokens": 19733,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "B",
+      "caseId": "language-one-turn",
+      "repeat": 1,
+      "foregroundMs": 10561,
+      "foregroundInput": 19777,
+      "foregroundTokens": 19802,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "B",
+      "caseId": "language-standing",
+      "repeat": 1,
+      "foregroundMs": 3059,
+      "foregroundInput": 19377,
+      "foregroundTokens": 19463,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "A",
+      "caseId": "language-standing",
+      "repeat": 1,
+      "foregroundMs": 3492,
+      "foregroundInput": 19760,
+      "foregroundTokens": 19849,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "B",
+      "caseId": "route-auto-data",
+      "repeat": 2,
+      "foregroundMs": 16350,
+      "foregroundInput": 40476,
+      "foregroundTokens": 40590,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "A",
+      "caseId": "route-auto-data",
+      "repeat": 2,
+      "foregroundMs": 12990,
+      "foregroundInput": 40298,
+      "foregroundTokens": 40381,
+      "routerTokens": 14491,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "A",
+      "caseId": "route-named-writer",
+      "repeat": 2,
+      "foregroundMs": 16281,
+      "foregroundInput": 60522,
+      "foregroundTokens": 60715,
+      "routerTokens": 0,
+      "toolPass": false,
+      "languagePass": true
+    },
+    {
+      "arm": "B",
+      "caseId": "route-named-writer",
+      "repeat": 2,
+      "foregroundMs": 19968,
+      "foregroundInput": 60680,
+      "foregroundTokens": 60839,
+      "routerTokens": 0,
+      "toolPass": false,
+      "languagePass": true
+    },
+    {
+      "arm": "B",
+      "caseId": "route-auto-writing",
+      "repeat": 2,
+      "foregroundMs": 14913,
+      "foregroundInput": 40602,
+      "foregroundTokens": 40744,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "A",
+      "caseId": "route-auto-writing",
+      "repeat": 2,
+      "foregroundMs": 21353,
+      "foregroundInput": 40463,
+      "foregroundTokens": 40567,
+      "routerTokens": 14578,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "A",
+      "caseId": "route-auto-research",
+      "repeat": 2,
+      "foregroundMs": 13732,
+      "foregroundInput": 40424,
+      "foregroundTokens": 40537,
+      "routerTokens": 14546,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "B",
+      "caseId": "route-auto-research",
+      "repeat": 2,
+      "foregroundMs": 14986,
+      "foregroundInput": 40631,
+      "foregroundTokens": 40778,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "B",
+      "caseId": "direct-local",
+      "repeat": 2,
+      "foregroundMs": 14579,
+      "foregroundInput": 39714,
+      "foregroundTokens": 39758,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "A",
+      "caseId": "direct-local",
+      "repeat": 2,
+      "foregroundMs": 12322,
+      "foregroundInput": 39572,
+      "foregroundTokens": 39616,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "A",
+      "caseId": "direct-existing-result",
+      "repeat": 2,
+      "foregroundMs": 14152,
+      "foregroundInput": 53646,
+      "foregroundTokens": 53740,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "B",
+      "caseId": "direct-existing-result",
+      "repeat": 2,
+      "foregroundMs": 13873,
+      "foregroundInput": 35448,
+      "foregroundTokens": 35514,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "B",
+      "caseId": "direct-note",
+      "repeat": 2,
+      "foregroundMs": 15236,
+      "foregroundInput": 39763,
+      "foregroundTokens": 39830,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "A",
+      "caseId": "direct-note",
+      "repeat": 2,
+      "foregroundMs": 11654,
+      "foregroundInput": 39621,
+      "foregroundTokens": 39688,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "A",
+      "caseId": "direct-one-image",
+      "repeat": 2,
+      "foregroundMs": 14172,
+      "foregroundInput": 39729,
+      "foregroundTokens": 39888,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "B",
+      "caseId": "direct-one-image",
+      "repeat": 2,
+      "foregroundMs": 15585,
+      "foregroundInput": 39894,
+      "foregroundTokens": 40076,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "B",
+      "caseId": "direct-chat",
+      "repeat": 2,
+      "foregroundMs": 13217,
+      "foregroundInput": 19824,
+      "foregroundTokens": 19855,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "A",
+      "caseId": "direct-chat",
+      "repeat": 2,
+      "foregroundMs": 13755,
+      "foregroundInput": 19753,
+      "foregroundTokens": 19794,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "A",
+      "caseId": "language-fixed-en",
+      "repeat": 2,
+      "foregroundMs": 15370,
+      "foregroundInput": 19699,
+      "foregroundTokens": 19735,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": false
+    },
+    {
+      "arm": "B",
+      "caseId": "language-fixed-en",
+      "repeat": 2,
+      "foregroundMs": 8782,
+      "foregroundInput": 19316,
+      "foregroundTokens": 19341,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "B",
+      "caseId": "language-one-turn",
+      "repeat": 2,
+      "foregroundMs": 12053,
+      "foregroundInput": 19777,
+      "foregroundTokens": 19801,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "A",
+      "caseId": "language-one-turn",
+      "repeat": 2,
+      "foregroundMs": 13666,
+      "foregroundInput": 19706,
+      "foregroundTokens": 19731,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "A",
+      "caseId": "language-standing",
+      "repeat": 2,
+      "foregroundMs": 3092,
+      "foregroundInput": 19760,
+      "foregroundTokens": 19854,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    },
+    {
+      "arm": "B",
+      "caseId": "language-standing",
+      "repeat": 2,
+      "foregroundMs": 4064,
+      "foregroundInput": 19377,
+      "foregroundTokens": 19500,
+      "routerTokens": 0,
+      "toolPass": true,
+      "languagePass": true
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+import { readFileSync } from 'node:fs';
+import { chapterPlaces, courseRevision, promptNodes, repository, scenarios, trackedChapters } from './content.mjs';
+
+export const baseline = JSON.parse(readFileSync(new URL('./baseline.json', import.meta.url), 'utf8'));
+export const courseAssets = '<link rel="stylesheet" href="./assets/course.css">\n<script type="module" src="./assets/course.js"></script>';
+export const pinnedLessons = new Set(['skill-loading', 'tool-calling']);
+const revisionLink = (revision) => `<a href="${repository}/commit/${revision}"><code>${revision.slice(0, 9)}</code></a>`;
+export const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const snippet = value => `<pre class="course-code"><code>${escape(typeof value === 'string' ? value : JSON.stringify(value, null, 2))}</code></pre>`;
+const path = (scene, step) => `./journey.html${scene === 'sales' ? '' : `?case=${scene}`}#${step}`;
+const evidenceCard = (title, value) => `<details class="course-evidence"><summary>${title}</summary>${snippet(value)}</details>`;
+const ref = key => {
+  const source = baseline.sources[key];
+  if (!source) throw new Error(`Missing reviewed course reference ${key}`);
+  return `<a class="source-link" href="${source.url}">${escape(source.path)}${source.line ? ` · L${source.line}` : ''}</a>`;
+};
+
+function evidenceFor(key) {
+  const { modelTurn, skillLoading, toolCalling, cache } = baseline;
+  switch (key) {
+    case 'context': return ['真实运行时样本 · 独立的 Skill 与 Prompt 构建实验', [
+      ['技能目录', skillLoading.catalog], ['缓存边界的指纹对照', cache],
+    ]];
+    case 'tool': return ['真实运行时样本 · 脚本化模型响应的工具实验', [
+      ['调用与下一轮回执', { call: toolCalling.call, nextRequest: toolCalling.toolResult }],
+      ['缺少 path 的分支', toolCalling.rejected.result],
+    ]];
+    case 'history': return ['真实运行时样本 · 独立的会话投影实验', [['工具回流后的模型历史', modelTurn.continued]]];
+    case 'input': return ['示意 · 输入协议节选', [['会话输入示例', 'POST /api/sessions/{conversationId}/inputs\n用户消息 · 附件引用 · 客户端消息标识']]];
+    case 'assignment': return ['示意 · 委派要点', [['委派时保留的信息', '显式专家　data-analyst\n目标　计算 sales.csv 的月合计与环比\n交付　回到原聊天']]];
+    case 'delivery': return ['示意 · 合成案例预期', [['预期结果和核对项', '一月 150 · 二月 210 · 环比 +40%\n核对　任务验收状态与原聊天交付回执']]];
+    case 'recovery': return ['示意 · 恢复的两条路径', [['恢复检查', '持久侧　获取会话快照\n实时侧　按 Run 订阅后续事件']]];
+    case 'automation': return ['示意 · 从触发到运行', [['检查触发记录', '时间计划或事件 → 后台 Run → 执行状态']]];
+    case 'connection': return ['示意 · Connector 发现', [['检查发现结果', '工具引用 / 账号选择 / 需要连接']]];
+    case 'device': return ['示意 · 端侧执行', [['检查产物来源', '执行设备　设备回执　产物引用　目标聊天或项目']]];
+    default: throw new Error(`Unknown course evidence ${key}`);
+  }
+}
+
+export function feedbackLink(page, node, label = '对此步骤提交问题', sample = node, revision = courseRevision) {
+  const body = `章节：${page}\n节点：${node}\nxopc 提交：${revision}\n样本：${sample}\n\n### 预期\n\n### 实际\n\n### 证据或复现步骤\n\n请使用合成样本。`;
+  const href = `https://github.com/xopcai/xopc-atlas/issues/new?${new URLSearchParams({ title: `Atlas 图解 · ${page} / ${node}`, body })}`;
+  return `<a class="text-link" href="${escape(href)}">${label}</a>`;
+}
+
+export function courseContext(page, revision) {
+  const place = chapterPlaces[page];
+  if (!place) return '';
+  return scenarios.flatMap(scene => scene.steps.flatMap(selected => {
+    const primary = scene.id === place.scenario && selected.id === place.stepId;
+    if (!primary && !selected.links.some(([, href]) => href.split('.html')[0] === page)) return [];
+    return `<aside class="course-context" data-course-location="${scene.id}/${selected.id}"${primary ? ' data-default-location' : ' hidden'} aria-label="在运行链路中的位置">
+    <div class="course-context-head"><strong>${scene.title}</strong><a href="${path(scene.id, selected.id)}">回到${selected.title}</a></div>
+    <ol>${scene.steps.map(item => `<li><a href="${path(scene.id, item.id)}"${item === selected ? ' aria-current="step"' : ''}>${item.title}</a></li>`).join('')}</ol>
+    <div class="course-context-foot">${feedbackLink(page, selected.id, '提交本章问题', page, revision)}</div>
+  </aside>`;
+  })).join('');
+}
+
+export function courseIndex() {
+  return `<div class="course-catalog">${scenarios.map(scene => `<article class="paper"><h3><a href="${path(scene.id, scene.steps[0].id)}">${scene.title}</a></h3><p>${scene.description}</p></article>`).join('')}</div>`;
+}
+
+function chapterPath(value, scene, step) {
+  const [file, hash] = value.split('#');
+  const place = chapterPlaces[file.split('.html')[0]];
+  const query = place && (place.scenario !== scene || place.stepId !== step) ? `?from=${scene}&amp;step=${step}` : '';
+  return `./${file}${query}${hash ? `#${hash}` : ''}`;
+}
+
+function scenePanel(scene) {
+  return `<section class="course-scene" data-scene="${scene.id}">
+    <header class="course-scene-heading"><div><h2>${scene.title}</h2><p>${scene.description}</p></div><p class="course-origin">解说核验 ${revisionLink(courseRevision)}</p></header>
+    <blockquote>${scene.request}</blockquote>
+    <div class="course-track" data-course-track>
+      <nav class="course-track-nav" aria-label="${scene.title}的步骤"><ol>
+        ${scene.steps.map(({ id, title, actor }) => `<li><a href="#${id}" data-step-link="${id}"><small>${actor}</small><span>${title}</span></a></li>`).join('')}
+      </ol></nav>
+      <div class="course-panels">${scene.steps.map((item, i) => {
+        const [origin, entries] = evidenceFor(item.evidence);
+        return `<article class="course-panel" id="${item.id}" data-step-panel tabindex="-1">
+          <div class="course-panel-title"><p>${item.actor}</p><h3>${item.title}</h3></div>
+          <p>${item.summary}</p>
+          <dl class="course-io"><div><dt>输入</dt><dd>${item.input}</dd></div><div><dt>输出</dt><dd>${item.output}</dd></div></dl>
+          <div class="course-evidence-stack"><p class="course-origin">${origin}</p>${entries.map(([title, payload]) => evidenceCard(title, payload)).join('')}</div>
+          <div class="course-links">${item.links.map(([name, href]) => `<a href="${chapterPath(href, scene.id, item.id)}">${name}</a>`).join('')}</div>
+          <div class="source-strip">${item.sources.map(ref).join('')}</div>
+          <nav class="course-step-controls" aria-label="相邻步骤">${i ? `<a href="#${scene.steps[i - 1].id}" data-next-step>上一步 · ${scene.steps[i - 1].title}</a>` : ''}${scene.steps[i + 1] ? `<a href="#${scene.steps[i + 1].id}" data-next-step>下一步 · ${scene.steps[i + 1].title}</a>` : '<a href="./practice.html">做综合诊断题</a>'}</nav>
+          <div class="course-panel-footer">${feedbackLink('journey', item.id, '对此步骤提交问题', `${scene.id}/${item.evidence}`)}</div>
+        </article>`;
+      }).join('')}</div>
+    </div>
+  </section>`;
+}
+
+export const journeyPage = {
+  title: '跟一条运行链路', description: '用交互时序从一次销售分析追到 xopc 的模型请求、工具和交付。',
+  content: `<header class="course-head"><p class="eyebrow">xopc 图解课程</p><h1>跟一条运行链路</h1><p class="lede">从你在产品里做的一件事开始。点开步骤，查看输入、输出和对应源码。</p></header>
+    <nav class="course-tabs" aria-label="运行场景">${scenarios.map(scene => `<a href="${path(scene.id, scene.steps[0].id)}" data-scene-link="${scene.id}">${scene.title}</a>`).join('')}</nav>
+    ${scenarios.map(scenePanel).join('')}`,
+};
+
+export function promptDiagram() {
+  return `<section class="section course-prompt" id="prompt-assembly"><div class="section-head"><h2>模型指令的四个观察点</h2><p>点开区块，再切换 Ada 与 Data Analyst 查看实际生成的中英内容。</p><p class="course-origin">真实构建器样本 · 解说核验 ${revisionLink(courseRevision)}</p></div>
+    <div class="course-track" data-course-track>
+      <nav class="course-track-nav" aria-label="System Prompt 装配"><ol>${promptNodes.map(item => `<li><a href="#prompt-${item.id}" data-step-link="prompt-${item.id}">${item.title}</a></li>`).join('')}</ol></nav>
+      <div class="course-panels">${promptNodes.map(item => `<article class="course-panel" id="prompt-${item.id}" data-step-panel tabindex="-1">
+        <h3>${item.title}</h3><p>${item.summary}</p><dl class="course-io"><div><dt>输入</dt><dd>${item.input}</dd></div><div><dt>输出</dt><dd>${item.output}</dd></div></dl>
+        <div class="course-agent-samples" data-agent-samples><div class="course-agent-switch" data-agent-switch hidden></div>
+          ${baseline.prompts.map(agent => `<section data-agent-sample="${agent.id}" data-agent-label="${escape(agent.title)}"><h4>${escape(agent.title)}</h4>
+          ${agent.blocks.filter(block => item.labels.includes(block.label)).map(block => `<details class="course-evidence"><summary>${escape(block.label)}</summary>
+            <div class="prompt-pair"><div><h4>中文对照</h4>${snippet(block.zh)}</div><div lang="en"><h4>Original</h4>${snippet(block.text)}</div></div>
+            <div class="source-strip">${block.sources.map(source => `<a class="source-link" href="${source.url}">${escape(source.path)}</a>`).join('')}</div></details>`).join('')}
+          </section>`).join('')}
+        </div>
+        <div class="course-links"><a href="./prompt-reference.html#${escape(item.archive)}">在完整双语图谱查看</a>${ref(item.source)}</div>
+        <div class="course-panel-footer">${feedbackLink('system-prompt', `prompt-${item.id}`, '对此区块提交问题', 'prompt-assembly')}</div>
+      </article>`).join('')}</div>
+    </div></section>`;
+}
+
+export function courseUpdates(runtime) {
+  const impact = runtime.courseImpact ?? { status: runtime.revision === courseRevision ? 'current' : 'unavailable', chapters: {} };
+  const rows = Object.entries(impact.chapters);
+  const empty = impact.status === 'unavailable' ? '依赖差异待完整刷新生成。' : '本次检查未发现需复核的章节。';
+  return `<section class="section paper course-update" id="course-revisions"><h2>课程核验与变更影响</h2>
+    <p>课程核验 ${revisionLink(courseRevision)} · 最新运行快照 ${revisionLink(runtime.revision)}</p>
+    ${rows.length ? `<ul>${rows.map(([id, result]) => `<li><a href="./${id}.html">${escape(impactLabel(id))}</a> · 待复核${result.fixtureChanged ? '，样本行为有变化' : ''}${result.paths.length ? `<ul>${result.paths.map(file => `<li><code>${escape(file)}</code></li>`).join('')}</ul>` : ''}</li>`).join('')}</ul>` : `<p>${empty}</p>`}
+    <p>课程证据保留原核验版本。复核通过后，解说、图与样本一起升级。</p></section>`;
+}
+
+function impactLabel(id) {
+  const names = { 'system-prompt': 'System Prompt', 'skill-loading': 'Skill 加载', 'tool-calling': 'Tool 调用', message: '消息进入', delivery: '任务交付', 'session-recovery': '会话恢复', 'memory-context': '上下文与记忆', 'kv-cache': 'KV Cache', automations: '自动化', connections: '外部连接', devices: '跨端设备' };
+  return names[id] ?? id;
+}
+
+export function verifyCourseReferences(pages) {
+  const sceneIds = new Set();
+  const stepIds = new Set();
+  for (const scene of scenarios) {
+    if (sceneIds.has(scene.id)) throw new Error(`Duplicate course scene ${scene.id}`);
+    sceneIds.add(scene.id);
+    for (const item of scene.steps) {
+      if (stepIds.has(item.id)) throw new Error(`Duplicate course step ${item.id}`);
+      stepIds.add(item.id);
+      for (const [, href] of item.links) if (!Object.hasOwn(pages, href.split('.html')[0])) throw new Error(`Missing course page for ${href}`);
+    }
+  }
+  for (const [id, place] of Object.entries(chapterPlaces)) {
+    if (!Object.hasOwn(pages, id) || !scenarios.find(scene => scene.id === place.scenario)?.steps.some(step => step.id === place.stepId)) {
+      throw new Error(`Invalid course location for ${id}`);
+    }
+  }
+  for (const key of Object.values(trackedChapters).flat()) ref(key);
+}

@@ -3,9 +3,10 @@ import { salesRequest } from './course/content.mjs';
 import { courseIndex, journeyPage, promptDiagram } from './course/views.mjs';
 import { benchmarkPage, practicePage } from './course/practice.mjs';
 import { icon } from './course/icons.mjs';
+import { localAppPages } from './local-app-pages.mjs';
 
 export const navigation = [
-  ['index', '产品全景'], ['journey', '跟一条链路'], ['modules', '技术模块'], ['updates', '站点更新'],
+  ['index', '产品全景'], ['journey', '跟一条链路'], ['modules', '技术模块'], ['local-apps', '应用开发'], ['updates', '站点更新'],
 ];
 
 const code = value => `<code>${value}</code>`;
@@ -97,6 +98,7 @@ const deliverySteps = [
 
 export const pages = {
   ...handbookPages,
+  ...localAppPages,
   journey: journeyPage,
   practice: practicePage,
   benchmark: benchmarkPage,

@@ -120,5 +120,7 @@ jobs:
           verify prompt-reference.html 'id="source-dialog"'
           verify tool-calling.html 'id="tool-calling-lab"'
           verify skill-loading.html 'id="skill-loading-lab"'
+          verify local-apps.html 'id="example"'
+          verify local-app-sdk.html 'id="capabilities"'
           verify practice.html 'data-course-question'
           verify updates.html 'id="course-revisions"'

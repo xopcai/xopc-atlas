@@ -15,6 +15,8 @@ const existing = {
   'prompt-reference': '双语提示词图谱',
   'kv-cache': 'KV Cache',
   delivery: '从委派到交付',
+  'local-apps': '开发第一个 Local App',
+  'local-app-sdk': 'Local App SDK 能力手册',
 };
 const title = id => lessons[id]?.title ?? existing[id];
 const link = (id, text = title(id)) => `<a class="text-link" href="./${id}.html">${text}</a>`;
@@ -107,6 +109,7 @@ const paths = [
   ['理解 Ada 的一次回答', '把角色、记忆、系统指令、工具与 Provider 请求串起来。', ['agent-tools', 'tool-calling', 'skill-loading', 'memory-context', 'model-turn', 'system-prompt', 'providers', 'kv-cache']],
   ['把工作做到可交付', '跟着任务从用户委派走到可访问成果，再看什么时候需要重试。', ['delivery', 'task-artifacts', 'personal-report', 'connections', 'automations']],
   ['走到跨端运营和开发', '按执行端、设备、实时链路、观测和代码交付看工程边界。', ['realtime-media', 'media-files', 'devices', 'reliability', 'engineering']],
+  ['开发自己的应用', '从应用工坊创建阅读清单，验证预览，再选择 SDK 能力。', ['local-apps', 'local-app-sdk']],
 ];
 
 const productGroups = [
@@ -124,6 +127,7 @@ const moduleGroups = [
   ['Agent 与推理上下文', ['agent-tools', 'tool-calling', 'skill-loading', 'model-turn', 'system-prompt', 'prompt-reference', 'providers', 'kv-cache'], ['src/agent', 'src/agent-catalog', 'src/agent-config', 'src/providers']],
   ['会话、工作与知识数据', ['workspace-data', 'product-search', 'memory-context', 'delivery', 'task-artifacts', 'personal-report'], ['src/session', 'src/storage', 'src/tasks', 'src/projects', 'src/user-model', 'src/notes']],
   ['外部连接与执行能力', ['connections', 'automations', 'realtime-media', 'media-files', 'devices'], ['src/connectors', 'src/mcp', 'src/extensions', 'src/voice', 'src/media', 'src/endpoint-tools', 'src/execution-environments']],
+  ['Local App 与 UI SDK', ['local-apps', 'local-app-sdk'], ['src/local-apps', 'packages/extension-ui-sdk', 'catalog/apps']],
   ['稳定性与发布', ['reliability', 'engineering'], ['src/observability', 'src/usage', '.github/workflows', 'electron']],
 ];
 

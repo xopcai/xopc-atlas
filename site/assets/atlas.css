@@ -170,6 +170,9 @@ tbody td { min-width: 155px; color: var(--muted); }
   .explorer-controls { align-items: stretch; gap: 8px; }
   .field { min-width: 0; }
 }
+@media (max-width: 370px) {
+  .nav a { padding-inline: 2px; font-size: .75rem; }
+}
 @media (prefers-reduced-motion: no-preference) {
   a, button { transition: color .15s ease, background-color .15s ease, border-color .15s ease; }
 }

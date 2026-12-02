@@ -1,0 +1,15 @@
+:root { color-scheme: light dark; font: 100%/1.6 system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main {
+  max-width: 38rem;
+  margin-inline: auto;
+  padding: calc(1rem + var(--xopc-safe-top, 0px)) 1rem
+    calc(1rem + var(--xopc-safe-bottom, 0px) + var(--xopc-tabbar-inset, 0px));
+}
+label { display: block; }
+input, button { min-height: 44px; font: inherit; }
+input { width: 100%; margin-block: .3rem .7rem; padding-inline: .5rem; }
+button { padding-inline: .9rem; }
+:focus-visible { outline: 2px solid #427df2; outline-offset: 3px; }
+li { overflow-wrap: anywhere; }

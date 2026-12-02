@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的阅读清单</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main>
+    <h1>我的阅读清单</h1>
+    <label for="title">文章标题</label>
+    <input id="title" data-xopc-test-id="article-title" maxlength="160" disabled>
+    <button id="save" data-xopc-test-id="save-article" type="button" disabled>加入清单</button>
+    <p id="status" role="status">正在连接应用宿主…</p>
+    <ul id="articles" aria-label="阅读条目"></ul>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

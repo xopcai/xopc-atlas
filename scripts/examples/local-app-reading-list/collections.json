@@ -1,0 +1,10 @@
+[
+  {
+    "name": "articles",
+    "title": "阅读条目",
+    "fields": [
+      { "key": "title", "type": "string", "required": true },
+      { "key": "status", "type": "enum", "values": ["todo", "reading", "done"], "default": "todo" }
+    ]
+  }
+]

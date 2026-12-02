@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "scenarios": [
+    {
+      "id": "add-article",
+      "name": "新增阅读条目并确认回执",
+      "steps": [
+        { "action": "fill", "target": "article-title", "value": "第一篇文章" },
+        { "action": "click", "target": "save-article" },
+        { "assert": "text_visible", "text": "第一篇文章" },
+        { "assert": "text_visible", "text": "已加入阅读清单" },
+        { "assert": "value_equals", "target": "article-title", "value": "" }
+      ]
+    }
+  ]
+}

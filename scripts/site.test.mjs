@@ -9,7 +9,8 @@ import { lessonIds } from './handbook/index.mjs';
 import { deliveryLessons, deliveryRevision } from './handbook/lessons-delivery.mjs';
 import { courseRevision, promptNodes, scenarios } from './course/content.mjs';
 import { compareCourseImpact } from './course/impact.mjs';
-import { baseline, pinnedLessons, sideEvidence } from './course/views.mjs';
+import { baseline, escape, pinnedLessons, sideEvidence } from './course/views.mjs';
+import { localAppRevision } from './local-app-pages.mjs';
 import { reviewPromptArchive } from './prompt-translation.mjs';
 import { recomputeBenchmark } from './course/measure.mjs';
 
@@ -96,6 +97,28 @@ test('public build uses Atlas navigation, excludes host paths, and resolves proj
   assert.match(page, /src="\.\/assets\/prompt-reference\.js"/);
   assert(!page.includes('id="report-data"'));
   assert.deepEqual(JSON.parse(read('dist/data/prompt-archive.json')), reviewPromptArchive(JSON.parse(archive)));
+});
+
+test('Local App docs publish the same runnable example files and pinned SDK references', () => {
+  const guide = read('dist/local-apps.html');
+  const sdk = read('dist/local-app-sdk.html');
+  const example = file => read(`scripts/examples/local-app-reading-list/${file}`);
+  for (const file of ['collections.json', 'index.html', 'app.js', 'styles.css', 'acceptance.json']) {
+    assert(guide.includes(`<code>${escape(example(file).trimEnd())}</code>`), file);
+  }
+  const [{ name }] = JSON.parse(example('collections.json'));
+  assert(example('app.js').includes(`client.records.upsert('${name}'`));
+  for (const { steps } of JSON.parse(example('acceptance.json')).scenarios) {
+    for (const { target } of steps.filter(step => step.target)) {
+      assert(example('index.html').includes(`data-xopc-test-id="${target}"`), target);
+    }
+  }
+  assert(sdk.includes(`/blob/${localAppRevision}/packages/extension-ui-sdk/src/types.ts#L82`));
+  for (const [page, crossLink, anchor] of [[guide, 'local-app-sdk', 'capabilities'], [sdk, 'local-apps', 'example']]) {
+    assert(page.includes(`href="./${crossLink}.html#${anchor}"`));
+    assert(read(`dist/${crossLink}.html`).includes(`id="${anchor}"`));
+  }
+  assert.match(read('dist/index.html'), /href="\.\/local-apps\.html">应用开发/);
 });
 
 test('the model turn fixture uses a real tool and keeps only paired model history', () => {

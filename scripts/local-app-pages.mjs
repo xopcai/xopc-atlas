@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { escape } from './course/views.mjs';
 import { icon } from './course/icons.mjs';
+import { platformRecoveryRevision } from './handbook/lessons-platform.mjs';
 
 export const localAppRevision = '97902d3b8271afdcbd7498b62238a9b59be1995a';
 const repository = 'https://github.com/xopcai/xopc';
@@ -13,6 +14,8 @@ const sources = {
   preview: ['src/local-apps/preview-sessions.ts', 42],
   publish: ['src/local-apps/service.ts', 887],
   rollback: ['src/local-apps/service.ts', 940],
+  recovery: ['src/local-apps/service.ts', 279, platformRecoveryRevision],
+  recoveryTest: ['src/local-apps/__tests__/store-apps-lifecycle.test.ts', 266, platformRecoveryRevision],
   acceptance: ['src/local-apps/acceptance.ts', 71],
   catalog: [`${readingList}/xopc.extension.json`, 24],
   catalogUi: [`${readingList}/ui/app.js`, 65],
@@ -38,8 +41,8 @@ const sources = {
 };
 
 function source(key, label) {
-  const [file, line] = sources[key];
-  return `<a class="source-link" href="${repository}/blob/${localAppRevision}/${file}${line ? `#L${line}` : ''}">${label}</a>`;
+  const [file, line, revision = localAppRevision] = sources[key];
+  return `<a class="source-link" href="${repository}/blob/${revision}/${file}${line ? `#L${line}` : ''}">${label}</a>`;
 }
 
 const example = filename => readFileSync(new URL(`./examples/local-app-reading-list/${filename}`, import.meta.url), 'utf8').trimEnd();
@@ -135,6 +138,10 @@ const guide = page('开发第一个 Local App', '从应用工坊创建一份阅�
       <li><p>继续编辑草稿后用「发布更新」。发布页可以选择保留版本回滚；业务记录与发布产物分别管理，回滚后应核对旧界面能否读取当前数据格式。</p></li>
     </ol>
     ${refLinks([source('publish', '安装与激活源码'), source('rollback', '回滚源码')])}
+    <h3 id="release-recovery">发布中断后怎样恢复</h3>
+    <p>发布变更持有发布锁，并在修改前写入恢复标记。恢复时以已提交的应用安装记录为准。对仍处于安装状态的应用，宿主先校验当前版本包的目录及哈希，再重建扩展目录、同步启用状态。已有包文件却没有发布记录的中断产物会被移到保留目录，供后续检查。</p>
+    <p>扩展目录与配置协调完成后才移除恢复标记。回归测试分别模拟应用商店安装失败后协调成功，以及协调再次失败后保留应用记录和标记。</p>
+    ${refLinks([source('recovery', '中断恢复实现'), source('recoveryTest', '发布恢复回归测试')])}
     <p class="app-doc-next"><a class="button primary" href="./local-app-sdk.html">查 SDK 能力与授权 ${icon('forward')}</a></p>`)}
 `);
 

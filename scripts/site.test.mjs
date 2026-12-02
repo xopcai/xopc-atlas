@@ -7,6 +7,7 @@ import { test } from 'node:test';
 import { navigation, pages } from './pages.mjs';
 import { lessonIds } from './handbook/index.mjs';
 import { deliveryLessons, deliveryRevision } from './handbook/lessons-delivery.mjs';
+import { platformRecoveryRevision } from './handbook/lessons-platform.mjs';
 import { courseRevision, promptNodes, scenarios } from './course/content.mjs';
 import { compareCourseImpact } from './course/impact.mjs';
 import { baseline, escape, pinnedLessons, sideEvidence } from './course/views.mjs';
@@ -87,7 +88,9 @@ test('public build uses Atlas navigation, excludes host paths, and resolves proj
     }
     assert(lesson.includes('解说核验'));
     assert(lesson.includes('查看对应提交的文件'));
-    const sourceRevision = pinnedLessons.has(id) ? courseRevision : Object.hasOwn(deliveryLessons, id) ? deliveryRevision : revision;
+    const sourceRevision = id === 'reliability' || id === 'discussion-recording' ? platformRecoveryRevision
+      : pinnedLessons.has(id) ? courseRevision
+        : Object.hasOwn(deliveryLessons, id) ? deliveryRevision : revision;
     assert((lesson.match(new RegExp(`/blob/${sourceRevision}/`, 'g')) ?? []).length >= 5);
   }
   const page = read('dist/prompt-reference.html');

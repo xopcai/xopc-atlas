@@ -1,3 +1,17 @@
+export const platformRecoveryRevision = '33e462f59d13015839404d87e1d66c09aa578386';
+export const platformRecoverySources = {
+  turnRecoveryPolicy: ['src/agent/embedded/run-turn.ts', 1054],
+  turnRecovery: ['src/agent/orchestration/llm-turn-retry.ts', 146],
+  turnRecoveryTest: ['src/agent/orchestration/__tests__/llm-turn-retry.test.ts', 270],
+  runnerEviction: ['src/agent/embedded/session-runner.ts', 208],
+  runnerEvictionTest: ['src/agent/embedded/__tests__/session-runner.test.ts', 147],
+  discussionCapture: ['web/src/features/discussions/global-discussion-capture.tsx', 91],
+  discussionStream: ['src/discussions/live-stream-gateway.ts', 244],
+  discussionSeal: ['src/discussions/sealer.ts', 174],
+  discussionStreamingTest: ['src/discussions/__tests__/phase2-streaming.test.ts', 135],
+  discussionRecoveryTest: ['src/discussions/__tests__/processing-recovery.integration.test.ts', 85],
+};
+
 export const platformLessons = {
   'task-artifacts': {
     tag: '任务与成果',
@@ -78,7 +92,7 @@ export const platformLessons = {
       ['多端共享消费规则', '客户端表现可以不同，恢复仍需遵循 Gateway 的版本、事件游标和持久快照约定。', 'realtime'],
     ],
     exercise: ['查找打断后哪条消息会被投影', '打开语音投影测试。将已确认与中断输出分别标注，检查角色和过滤结果。', 'voiceTest', 'pnpm exec vitest run src/session/__tests__/session-context-for-llm.test.ts'],
-    related: ['session-recovery', 'model-turn', 'media-files', 'devices'],
+    related: ['session-recovery', 'model-turn', 'discussion-recording', 'media-files', 'devices'],
   },
   'media-files': {
     tag: '附件与媒体成果',
@@ -129,16 +143,37 @@ export const platformLessons = {
       ['核对输入接收', '按会话、客户端消息标识和 Run 查提交是否已确认，区分本地等待、Gateway 接收或排队。', '客户端消息标识和会话', '接受、待执行或不可确认的输入', 'inputCoordinator'],
       ['测量模型与工具', '观察同一 Run 的模型请求、流式进度、工具调用数与结果，区分排队时间、模型响应与工具耗时。', '运行标识、模型与工具记录', '可分段的用量与时延', 'observability'],
       ['验证结果与投递', '检查执行是否完成、是否有产物、验收是否通过，以及原聊天的交付回执。', 'Run、Task、结果和交付引用', '失败位置、待核对项或已投递状态', 'delivery'],
-      ['选择可恢复动作', '重连优先读取快照和有效事件，运行重试关注幂等边界及已发生的外部影响。', '错误类别、已完成动作与当前状态', '可解释的补做、人工确认或恢复结果', 'reliability'],
+      ['判断本轮能否继续', '网络瞬断与 Provider 提前结束可进入模型恢复。Provider 提前结束时，宿主必须确认 Run 仍在继续。最新工具批次的副作用不明时，自动恢复停在这里。', '错误类别、宿主取消信号和工具回执', '带退避的同轮继续，或保留原失败等待核对', 'turnRecovery'],
+      ['确认 Runner 何时回收', '活跃轮次持有 Runner 租约。MCP 配置重载时会等租约释放后回收，显式淘汰等指定原因仍可立即执行。', 'Runner 租约与失效原因', '延迟回收标记或立即淘汰', 'runnerEviction'],
     ],
-    example: ['把一次合成事件拆开看', '输入已接受 · 模型调用完成 · Worker 文件存在 · 聊天暂时未显示。', '先查原会话的交付回执和回放游标。\n若尚未投递，查成果、验收及恢复状态。\n若已投递，查客户端恢复快照与显示。', '定位示意。以实际记录判断，避免把模型用量与客户端延迟混成同一指标。'],
+    example: ['合成 CSV 案例中的两次中断', 'Ada 在读取 sales.csv 后遇到模型流中断，宿主 Run 仍有效。\n另一次在提交发布操作后断流，最新工具批次留下结果不明的写入。', '读取场景可在核对工具记录后继续同一轮。\n发布场景停止自动恢复，先查成果及投递回执。', '合成示例。测试覆盖只读工具失败、尚未开始执行的工具调用，以及副作用工具失败阻止恢复。'],
     decisions: [
       ['耗时按阶段拆开', '端到端时间同时包含调度、推理、工具和回传。用时间线定位瓶颈，比较指标前核对每个计时边界。', 'usage'],
       ['缓存命中看实际用量', '同前缀只表明复用的条件之一。Provider 报告的缓存读写量和请求模型才支撑实际分析。', 'cacheMetrics'],
       ['恢复从持久回执开始', '治理未知结果时优先确认已发生的事。测试与日志都需要能说明执行、验收、投递各自留下什么。', 'storageRecovery'],
+      ['重试预算针对连续失败', '嵌入式 Run 对 Provider 提前结束最多继续三次。模型成功结束或进入工具调用后，连续失败计数清零。用户取消可以打断退避。', 'turnRecoveryPolicy'],
+      ['Runner 回收有独立回归测试', '测试持有租约时触发常规失效，确认释放前 Runner 仍在池里，释放后才回收。', 'runnerEvictionTest'],
     ],
-    exercise: ['给一次问题填写四栏证据', '依次填「输入接收」「Run 运行」「结果验收」「聊天交付」，每栏附状态及来源。再用 realtime 测试确认事件缺口如何回到持久快照。', 'brokerTest', 'pnpm exec vitest run src/realtime/__tests__/broker.test.ts src/gateway/service/__tests__/session-input-control.test.ts'],
+    exercise: ['比对继续本轮与停止恢复', '在重试测试里比对只读失败和未确认的副作用。再看 Runner 测试中，活跃租约释放前后何时真正回收。', 'turnRecoveryTest', 'pnpm exec vitest run src/agent/orchestration/__tests__/llm-turn-retry.test.ts src/agent/embedded/__tests__/session-runner.test.ts'],
     related: ['session-recovery', 'kv-cache', 'delivery', 'engineering'],
+  },
+  'discussion-recording': {
+    tag: '录音与文字稿',
+    title: '讨论录音怎样变成可恢复的文字稿',
+    summary: '沿 Web 录音、流式确认和结束后的补转写，区分实时屏幕上的文字与能在重启后找回的进度。',
+    question: '团队口头核对 sales.csv 时断网了一分钟。哪些字已保存，哪些内容要等录音结束后补齐？',
+    flow: [
+      ['在 Web 端采集录音', '客户端独立维护录音草稿。具备实时能力时推送音频，断网时可先本地录音并在恢复连接后处理待上传内容。', '麦克风及可用的系统音频', '本地录音、网络状态和实时音频帧', 'discussionCapture'],
+      ['区分临时字与确认段', 'Gateway 转发临时转写供界面更新。收到最终转写时，先保存带时间范围与音轨的片段，再发出带文字稿修订号的事件。', '流式语音识别事件', '临时文字或持久化的确认片段', 'discussionStream'],
+      ['结束后补写遗漏区间', '封存任务结合已确认片段与录音覆盖范围找出缺口，按音频区间补转写。成功的区间写入检查点，后续失败可从已有进度继续。', '已确认片段和录音音频', '补齐的片段或可恢复的进度', 'discussionSeal'],
+    ],
+    example: ['合成录音中的缺口', '已确认前一分钟的片段。随后断网，客户端继续录音。', '实时页面可能暂时缺字。\n录音上传后，封存阶段对照原音频和已确认区间补写。\n若之后的处理失败，已保存的片段仍可用于恢复。', '音频和时间范围为教学示例。'],
+    decisions: [
+      ['实时事件承载两个状态', '临时文本用于即时反馈。带片段序号和文字稿修订号的最终事件对应已保存的确认片段。', 'discussionStreamingTest'],
+      ['恢复按音频区间推进', '测试让较晚区间失败并重启 Gateway，再确认前面的成功区间从持久进度恢复。', 'discussionRecoveryTest'],
+    ],
+    exercise: ['核对双音轨确认和转写续跑', '先跟读双音轨测试中最终事件与持久片段的断言，再比较恢复测试中重启前后提交给转写服务的音频区间。', 'discussionRecoveryTest', 'pnpm exec vitest run src/discussions/__tests__/phase2-streaming.test.ts src/discussions/__tests__/processing-recovery.integration.test.ts'],
+    related: ['realtime-media', 'media-files', 'workspace-data', 'reliability'],
   },
   engineering: {
     tag: '工程实践',

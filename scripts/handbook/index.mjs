@@ -1,5 +1,5 @@
 import { coreLessons } from './lessons-core.mjs';
-import { platformLessons } from './lessons-platform.mjs';
+import { platformLessons, platformRecoveryRevision } from './lessons-platform.mjs';
 import { deliveryLessons, deliveryRevision } from './lessons-delivery.mjs';
 import { skillLessons } from './lessons-skills.mjs';
 import { toolLessons } from './lessons-tools.mjs';
@@ -8,7 +8,12 @@ import { courseRevision } from '../course/content.mjs';
 
 const originalReview = '6efa9feb0842ef1e701e610c76097f9c401f7100';
 const lessons = { ...coreLessons, ...platformLessons, ...deliveryLessons, ...skillLessons, ...toolLessons };
-export const lessonRevision = id => pinnedLessons.has(id) ? courseRevision : Object.hasOwn(deliveryLessons, id) ? deliveryRevision : originalReview;
+export function lessonRevision(id) {
+  if (pinnedLessons.has(id)) return courseRevision;
+  if (Object.hasOwn(deliveryLessons, id)) return deliveryRevision;
+  if (id === 'reliability' || id === 'discussion-recording') return platformRecoveryRevision;
+  return originalReview;
+}
 const existing = {
   message: '一条消息的旅程',
   'system-prompt': 'System Prompt',
@@ -108,7 +113,7 @@ const paths = [
   ['第一次认识 xopc', '从产品入口理解系统职责，再跟一条消息看真实运行。', ['topology', 'message', 'workspace-data', 'product-search', 'session-recovery']],
   ['理解 Ada 的一次回答', '把角色、记忆、系统指令、工具与 Provider 请求串起来。', ['agent-tools', 'tool-calling', 'skill-loading', 'memory-context', 'model-turn', 'system-prompt', 'providers', 'kv-cache']],
   ['把工作做到可交付', '跟着任务从用户委派走到可访问成果，再看什么时候需要重试。', ['delivery', 'task-artifacts', 'personal-report', 'connections', 'automations']],
-  ['走到跨端运营和开发', '按执行端、设备、实时链路、观测和代码交付看工程边界。', ['realtime-media', 'media-files', 'devices', 'reliability', 'engineering']],
+  ['走到跨端运营和开发', '按执行端、设备、实时链路、观测和代码交付看工程边界。', ['realtime-media', 'discussion-recording', 'media-files', 'devices', 'reliability', 'engineering']],
   ['开发自己的应用', '从应用工坊创建阅读清单，验证预览，再选择 SDK 能力。', ['local-apps', 'local-app-sdk']],
 ];
 
@@ -118,7 +123,7 @@ const productGroups = [
   ['记忆与个性化', 'Ada 从哪些来源学习？哪些信息会影响这轮协作？', 'memoryGuide', ['memory-context', 'system-prompt']],
   ['定时与持续工作', '怎样让一次检查按计划或事件触发，结果如何记录与通知？', 'automationGuide', ['automations']],
   ['渠道、连接与扩展', '从别的应用发来请求，以及在会话里访问外部服务，分别怎样接入？', 'channelGuide', ['connections', 'agent-tools', 'skill-loading']],
-  ['语音、媒体与设备', '音频、图片和设备工具怎样进入 Chat、工具循环和持久层？', 'voiceGuide', ['realtime-media', 'media-files', 'devices']],
+  ['语音、媒体与设备', '音频、图片和设备工具怎样进入 Chat、工具循环和持久层？', 'voiceGuide', ['realtime-media', 'discussion-recording', 'media-files', 'devices']],
   ['部署、恢复与维护', '怎样访问自己的 Gateway？运行出错时从哪里开始查？', 'gatewayGuide', ['topology', 'session-recovery', 'reliability', 'engineering']],
 ];
 
@@ -126,7 +131,7 @@ const moduleGroups = [
   ['入口与 Gateway', ['topology', 'message', 'session-recovery'], ['src/gateway', 'src/realtime', 'src/channels', 'web', 'apps']],
   ['Agent 与推理上下文', ['agent-tools', 'tool-calling', 'skill-loading', 'model-turn', 'system-prompt', 'prompt-reference', 'providers', 'kv-cache'], ['src/agent', 'src/agent-catalog', 'src/agent-config', 'src/providers']],
   ['会话、工作与知识数据', ['workspace-data', 'product-search', 'memory-context', 'delivery', 'task-artifacts', 'personal-report'], ['src/session', 'src/storage', 'src/tasks', 'src/projects', 'src/user-model', 'src/notes']],
-  ['外部连接与执行能力', ['connections', 'automations', 'realtime-media', 'media-files', 'devices'], ['src/connectors', 'src/mcp', 'src/extensions', 'src/voice', 'src/media', 'src/endpoint-tools', 'src/execution-environments']],
+  ['外部连接与执行能力', ['connections', 'automations', 'realtime-media', 'discussion-recording', 'media-files', 'devices'], ['src/connectors', 'src/mcp', 'src/extensions', 'src/voice', 'src/discussions', 'src/media', 'src/endpoint-tools', 'src/execution-environments']],
   ['Local App 与 UI SDK', ['local-apps', 'local-app-sdk'], ['src/local-apps', 'packages/extension-ui-sdk', 'catalog/apps']],
   ['稳定性与发布', ['reliability', 'engineering'], ['src/observability', 'src/usage', '.github/workflows', 'electron']],
 ];

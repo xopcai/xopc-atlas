@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { deliveryRevision, deliverySources } from './handbook/lessons-delivery.mjs';
+import { platformRecoveryRevision, platformRecoverySources } from './handbook/lessons-platform.mjs';
 import { navigation, pages } from './pages.mjs';
 import { chapterPlaces } from './course/content.mjs';
 import { baseline, courseAssets, courseContext, courseSources, courseUpdates, pinnedLessons, sourceDetails, verifyCourseReferences } from './course/views.mjs';
@@ -13,9 +14,9 @@ const site = `${here}/site`;
 const dist = `${here}/dist`;
 const runtime = JSON.parse(readFileSync(`${site}/data/runtime.json`, 'utf8'));
 reviewPromptBlocks(runtime.variants);
-const editorialSources = Object.fromEntries(Object.entries(deliverySources).map(([key, [path, line]]) => [
+const editorialSources = Object.fromEntries(Object.entries({ ...deliverySources, ...platformRecoverySources }).map(([key, [path, line]]) => [
   key,
-  { path, line, url: `${runtime.repository}/blob/${deliveryRevision}/${path}#L${line}` },
+  { path, line, url: `${runtime.repository}/blob/${Object.hasOwn(platformRecoverySources, key) ? platformRecoveryRevision : deliveryRevision}/${path}#L${line}` },
 ]));
 const sources = { ...runtime.sources, ...editorialSources };
 verifyCourseReferences(pages);

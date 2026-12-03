@@ -175,7 +175,7 @@ export function courseUpdates(runtime) {
   const rows = Object.entries(impact.chapters);
   const empty = impact.status === 'unavailable' ? '依赖差异待完整刷新生成。' : '本次检查未发现需复核的章节。';
   return `<section class="section paper course-update" id="course-revisions"><h2>课程核验与变更影响</h2>
-    <p>课程核验 ${revisionLink(courseRevision)} · 最新运行快照 ${revisionLink(runtime.revision)}</p>
+    <p>课程核验 ${revisionLink(courseRevision)} · 最新运行快照 ${runtime.localPreview ? `<code>${runtime.revision.slice(0, 9)}</code>` : revisionLink(runtime.revision)}</p>
     ${rows.length ? `<ul>${rows.map(([id, result]) => `<li><a href="./${id}.html">${escape(impactLabel(id))}</a> · 待复核${result.fixtureChanged ? '，样本行为有变化' : ''}${result.paths.length ? `<ul>${result.paths.map(file => `<li><code>${escape(file)}</code></li>`).join('')}</ul>` : ''}</li>`).join('')}</ul>` : `<p>${empty}</p>`}
     <p>课程证据保留原核验版本。复核通过后，解说、图与样本一起升级。</p></section>`;
 }

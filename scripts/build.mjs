@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
+import { renderArchitectureRefresh, renderPersonalAgent, renderPromptFallback, snapshotLabel } from './architecture-refresh.mjs';
 import { deliveryRevision, deliverySources } from './handbook/lessons-delivery.mjs';
 import { platformRecoveryRevision, platformRecoverySources } from './handbook/lessons-platform.mjs';
 import { navigation, pages } from './pages.mjs';
@@ -11,8 +13,10 @@ import { reviewPromptArchive, reviewPromptBlocks } from './prompt-translation.mj
 
 const here = fileURLToPath(new URL('../', import.meta.url));
 const site = `${here}/site`;
-const dist = `${here}/dist`;
-const runtime = JSON.parse(readFileSync(`${site}/data/runtime.json`, 'utf8'));
+const preview = process.env.ATLAS_PREVIEW_DIR;
+const dist = preview ? resolve(preview) : `${here}/dist`;
+const runtime = JSON.parse(readFileSync(`${preview ? dist : site}/data/runtime.json`, 'utf8'));
+assert(Boolean(preview) === Boolean(runtime.localPreview), 'Use the matching public snapshot or local preview directory.');
 reviewPromptBlocks(runtime.variants);
 const editorialSources = Object.fromEntries(Object.entries({ ...deliverySources, ...platformRecoverySources }).map(([key, [path, line]]) => [
   key,
@@ -52,7 +56,11 @@ for (const [id, page] of Object.entries(pages)) {
   });
   const sourced = page.sourceTrail ? linkedContent.replace('<!--source-reading-->', () => renderSourceTrail(page.sourceTrail, pageSources)) : linkedContent;
   const context = courseContext(id, page.title, id === 'system-prompt' ? baseline.revision : page.sourceTrail ? lessonRevision(id) : runtime.revision);
-  const content = id === 'updates' ? sourced.replace('<!--course-updates-->', () => courseUpdates(runtime)) : sourced.replace('</header>', `</header>${context}`);
+  const content = sourced.replace('<!--course-updates-->', () => courseUpdates(runtime))
+    .replace('<!--current-personal-agent-->', () => renderPersonalAgent(runtime))
+    .replace('<!--prompt-explorer-fallback-->', () => renderPromptFallback(runtime))
+    .replace('<!--architecture-refresh-->', () => renderArchitectureRefresh(runtime))
+    .replace('</header>', `</header>${context}`);
   const section = page.navSection === 'learn' || id === 'learn' ? 'journey' : chapterPlaces[id] || id === 'prompt-reference' ? 'modules' : page.navSection;
   const nav = navigation.map(([key, title]) => `<a href="./${key}.html"${id === key ? ' aria-current="page"' : section === key ? ' aria-current="location"' : ''}>${title}</a>`).join('');
   const html = `<!doctype html>
@@ -75,10 +83,10 @@ ${page.extraAssets ?? ''}
 </div></header>
 <main id="main" class="shell">${content}</main>
 <footer class="site-footer"><div class="shell foot">
-<span>xopc Atlas · 源码快照 <a href="${runtime.repository}/commit/${runtime.revision}"><code>${runtime.revision.slice(0, 9)}</code></a> · ${runtime.date}</span>
+<span>xopc Atlas · ${snapshotLabel(runtime)} · ${runtime.date}</span>
 <div><a href="./updates.html">站点更新</a><a href="${repo}">站点源码</a><a href="${runtime.repository}">xopc 源码</a><a href="./LICENSE">MIT</a></div>
 </div></footer></body></html>\n`;
   writeFileSync(`${dist}/${id}.html`, html);
 }
 writeFileSync(`${dist}/.nojekyll`, '');
-console.log(`Built ${Object.keys(pages).length} pages in dist/.`);
+console.log(`Built ${Object.keys(pages).length} pages ${preview ? 'for the local preview' : 'in dist/'}.`);

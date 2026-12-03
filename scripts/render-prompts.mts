@@ -13,12 +13,12 @@ const workspace = '/workspace/atlas-demo';
 const [
   { SystemPromptBuilder }, { openXopcDatabase, closeXopcDatabase },
   { createConversation }, { personalAgentId }, { STARTER_AGENTS },
-  { PERSONAL_MAIN_TOOL_IDS, PERSONAL_TOOL_DESCRIPTIONS }, { stripFrontMatter },
+  { buildPersonalAssistantSection }, { stripFrontMatter },
   { splitPromptCacheBoundary }, { buildSessionContextForLlm }, { createReadFileTool },
 ] = await Promise.all([
   load('agent/prompt/service-prompt-builder.ts'), load('storage/sqlite/index.ts'),
   load('storage/sqlite/conversation-repository.ts'), load('personal-agent/repository.ts'),
-  load('agent/starter-agents.ts'), load('personal-agent/policy.ts'),
+  load('agent/starter-agents.ts'), load('personal-agent/prompts.ts'),
   load('agent/context/workspace.ts'), load('agent/prompt/cache-boundary.ts'),
   load('session/session-context-for-llm.ts'), load('agent/tools/read.ts'),
 ]);
@@ -37,6 +37,8 @@ const defaults = ['AGENTS.md', 'SOUL.md', 'TOOLS.md'].map((name) => file(name, r
 const toolFixture = ['read_file', 'list_dir', 'exec_command', 'web_search', 'web_fetch', 'publish_task_result', 'task_collaboration', 'skills_list'];
 const catalog = STARTER_AGENTS.filter((agent: { purpose?: string }) => agent.purpose !== 'task_dispatcher');
 const personal = personalAgentId('atlas-synthetic-owner');
+const unified = typeof buildPersonalAssistantSection === 'function';
+const voicePrompt = /['"]voice['"]/.test(readFileSync(join(root, 'src/agent/prompt/types.ts'), 'utf8').match(/type PromptMode[^;]+/)?.[0] ?? '');
 
 openXopcDatabase({ path: ':memory:' });
 try {
@@ -59,9 +61,33 @@ try {
       ...options,
     });
   };
+  let personalTools;
+  if (unified) {
+    const [{ AgentToolsFactory }, { PERSONAL_ONLY_TOOL_IDS, resolveExecutionToolPolicy }] = await Promise.all([
+      load('agent/tools/factory.ts'), load('agent/embedded/execution-tool-policy.ts'),
+    ]);
+    const factory = new AgentToolsFactory({
+      workspace,
+      bus: {},
+      getCurrentContext: () => null,
+      getNotesService: () => undefined,
+      getProactiveHubService: () => undefined,
+    });
+    const policy = resolveExecutionToolPolicy(chat);
+    assert(policy.personalConversation);
+    const tools = factory.createAllTools({ conversationId: chat, agentId: personal, inspectOnly: true });
+    const names = tools.map((tool: { name: string }) => tool.name);
+    assert(names.includes('xopc_use') && names.includes('read_file'));
+    assert([...PERSONAL_ONLY_TOOL_IDS].every(name => names.includes(name)));
+    personalTools = { registeredToolNames: names, exclusiveTools: [...PERSONAL_ONLY_TOOL_IDS] };
+  } else {
+    const { PERSONAL_MAIN_TOOL_IDS, PERSONAL_TOOL_DESCRIPTIONS } = await load('personal-agent/policy.ts');
+    personalTools = { registeredToolNames: PERSONAL_MAIN_TOOL_IDS, toolSummaries: PERSONAL_TOOL_DESCRIPTIONS };
+  }
+  const { exclusiveTools, ...toolOptions } = personalTools;
   const baseOptions = {
     agentId: personal, conversationId: chat, agentProfile: { name: 'Ada', language: 'zh', description: 'Personal assistant' },
-    registeredToolNames: PERSONAL_MAIN_TOOL_IDS, toolSummaries: PERSONAL_TOOL_DESCRIPTIONS,
+    ...toolOptions,
   };
   const ada = render(defaults, baseOptions);
   const next = render(defaults, { ...baseOptions, activeProjectContext: fixture.projectB });
@@ -70,11 +96,11 @@ try {
   assert(a?.stablePrefix && b?.stablePrefix);
   assert.equal(a.stablePrefix, b.stablePrefix, 'Changing only the active project must preserve the stable prefix.');
   assert.notEqual(a.dynamicSuffix, b.dynamicSuffix);
-  assert(ada.includes('## Personal Coordination'), 'Ada fixture must use the personal role.');
+  assert(ada.includes(unified ? '## Personal Assistant' : '## Personal Coordination'), 'Ada fixture must use the personal role.');
   const variants = [
     { id: 'ada', title: 'Ada', kind: '个人对话', prompt: ada },
     { id: 'ada-en', title: 'Ada · 固定英文', kind: '个人对话', prompt: render(defaults, baseOptions, true) },
-    { id: 'ada-voice', title: 'Ada · 语音', kind: '语音模式', prompt: render(defaults, { ...baseOptions, promptMode: 'voice' }) },
+    ...(voicePrompt ? [{ id: 'ada-voice', title: 'Ada · 语音', kind: '语音模式', prompt: render(defaults, { ...baseOptions, promptMode: 'voice' }) }] : []),
     ...catalog.map((agent: { id: string; profile: { name: string; instructions?: string }; profileFiles: Record<string, string>; toolAllowlist?: string[] }) => {
       const files = new Map(defaults.map((entry) => [entry.path, entry]));
       for (const [name, content] of Object.entries(agent.profileFiles)) {
@@ -125,6 +151,10 @@ try {
     modelTurn: { rows, first, continued, tool },
     skillLoading: await renderSkillLoading(root, isolatedWorkspace),
     toolCalling: await renderToolCalling(root, isolatedWorkspace),
+    personalAgent: {
+      mode: unified ? 'unified' : 'coordination',
+      ...(exclusiveTools ? { exclusiveTools } : {}),
+    },
     variants: variants.map(({ prompt, ...variant }) => ({ ...variant, prompt: stable(prompt) })),
     cache: { stablePrefix: stable(a.stablePrefix), dynamicBefore: stable(a.dynamicSuffix), dynamicAfter: stable(b.dynamicSuffix) },
   }));

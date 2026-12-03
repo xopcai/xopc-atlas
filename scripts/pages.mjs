@@ -121,7 +121,7 @@ export const pages = {
     </section>
     <section class="reading-entry section"><div class="section-head"><h2>选择你想跟读的场景</h2><p>每条链路都有步骤、回执和源码。</p></div>${courseIndex()}</section>
     <section class="section" id="product-overview">${sectionHead('系统全景', '产品怎么连起来', '选择产品能力看参与模块，再点开一个模块查看职责与实现。')}${map()}
-    <nav class="chapter-links" aria-label="继续学习">${more('modules', '查技术模块')}${more('learn', '按主题学习')}${more('practice', '做诊断练习')}${more('benchmark', '看 Ada A/B 案例')}</nav></section>`,
+    <nav class="chapter-links" aria-label="继续学习">${more('modules', '查技术模块')}${more('architecture-latest', '近期架构变化')}${more('learn', '按主题学习')}${more('practice', '做诊断练习')}${more('benchmark', '看 Ada A/B 案例')}</nav></section>`,
   },
   message: {
     navSection: 'learn',
@@ -144,24 +144,33 @@ export const pages = {
     title: 'System Prompt 图谱',
     description: '对照 xopc 当前运行时样本、双语历史图谱和实际构建源码。',
     content: `${header('System Prompt', '系统指令怎么组成', '从 Agent 角色与档案出发，看每段文字为什么进入请求。展开源码，再读渲染后的中英对照。')}
-    <div class="chapter-links"><a class="button primary" href="./prompt-reference.html">打开完整中英双语图谱</a>${more('model-turn', '查看模型请求全貌')}${more('skill-loading', '查看 Skill 如何加载')}${more('kv-cache', '了解 KV Cache')}${more('product-search', '查看 Ada 如何查找对象')}</div>
-    ${promptDiagram()}
-    <section class="section">${sectionHead('当前源码快照', '按 Agent 探索提示词', '用公开 xopc 提交的真实构建器和固定样例生成。中文沿用已有译文，新增英文保留原文。')}
-      <div class="explorer" id="prompt-explorer"><p role="status">正在加载提示词样本…</p></div>
+    <div class="chapter-links"><a class="button primary" href="#current-ada">查看当前 Ada</a><a class="text-link" href="#prompt-explorer">按 Agent 查看完整提示词</a>${more('prompt-reference', '历史双语图谱')}${more('model-turn', '查看模型请求全貌')}${more('kv-cache', '了解 KV Cache')}</div>
+    <!--current-personal-agent-->
+    <section class="section">${sectionHead('当前源码快照', '按 Agent 探索提示词', '使用对应源码版本的真实构建器和固定样例。缺少译文的行保留原文。')}
+      <div class="explorer" id="prompt-explorer"><!--prompt-explorer-fallback--></div>
     </section>
+    ${promptDiagram()}
     <section class="section paper archive"><h2>完整中英双语图谱</h2><p>查看历史版本中的标准产品样例、组装与注入索引、独立模型调用，以及逐区块源码摘录。支持检索、复制和分享区块定位。</p><a class="button secondary" href="./prompt-reference.html">浏览双语图谱</a></section>`,
+  },
+  'architecture-latest': {
+    title: '近期架构变化',
+    description: '跟读 Agent Store、日历、项目上下文与嵌入浏览器的新路径。',
+    navSection: 'modules',
+    content: `${header('Architecture', '近期架构变化', '从用户操作沿图找到宿主职责、运行路径和对应源码。')}
+    <!--architecture-refresh-->
+    <nav class="chapter-links" aria-label="深入阅读"><a class="button primary" href="./system-prompt.html#current-ada">查看当前 Ada</a>${more('modules', '浏览完整技术模块')}</nav>`,
   },
 
   'prompt-reference': {
     title: '双语提示词图谱',
-    description: '按 Agent、构建阶段与独立模型调用探索 xopc 的双语提示词与逐段源码。',
+    description: '按 Agent、构建阶段与独立模型调用探索 xopc 的历史双语提示词与逐段源码。',
     navSection: 'system-prompt',
     extraAssets: '<link href="./assets/prompt-reference.css" rel="stylesheet">\n<script src="./assets/prompt-reference.js" type="module"></script>',
     content: `<header class="chapter-head reference-head">
     <div>
       <a class="text-link reference-back" href="./system-prompt.html">System Prompt</a>
       <h1>双语提示词图谱</h1>
-      <p class="lede">按 Agent 读完整指令，沿每个区块追到拼装规则与源码。</p>
+      <p class="lede">按 Agent 阅读归档版本，并追到当时的拼装规则与源码。</p>
     </div>
     <div class="reference-snapshot" id="archive-snapshot" aria-label="归档快照"></div>
   </header>
@@ -238,6 +247,7 @@ export const pages = {
     description: '查看 xopc Atlas 当前源码版本、样本变更和定时更新方式。',
     content: `${header('Snapshots', '站点更新与源码版本', '解说按主题维护，系统指令样本与源码定位随公开 xopc 主分支重新生成。')}
     <section class="section paper" id="update-summary"><h2>当前快照</h2><p role="status">正在加载版本…</p></section>
+    <nav class="chapter-links" aria-label="本次更新">${more('architecture-latest', '近期架构变化')}<a class="text-link" href="./system-prompt.html#current-ada">当前 Ada 系统指令</a></nav>
     <!--course-updates-->
     <section class="section paper"><h2>更新怎么运行</h2><p>GitHub Actions 每天检查主分支，每周跑完整重建与对照。只在生成内容变化时提交快照。GitHub Pages 由同一条工作流发布。</p><p>每个源码链接固定到对应 xopc commit。译文未覆盖的新行会显示原文。历史图谱作为独立入口保留。</p></section>`,
   },

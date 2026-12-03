@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sourceIndex } from './source-index.mjs';
+import { optionalSources, sourceIndex } from './source-index.mjs';
 import { courseRevision } from './course/content.mjs';
 import { compareCourseImpact } from './course/impact.mjs';
+import { escape } from './course/views.mjs';
 
 const project = fileURLToPath(new URL('../', import.meta.url));
 const source = resolve(process.argv[2] ?? '../xopc');
@@ -18,21 +19,39 @@ assert(/^[a-f0-9]{40}$/.test(revision));
 assert(!git('status', '--porcelain', '--untracked-files=no'), 'Use a clean upstream checkout so every source link identifies the rendered code.');
 const date = git('show', '-s', '--format=%cs', 'HEAD');
 const repository = 'https://github.com/xopcai/xopc';
-const out = join(project, 'site/data/runtime.json');
-const old = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : null;
+const preview = process.env.ATLAS_PREVIEW_DIR;
+const published = join(project, 'site/data/runtime.json');
+const out = preview ? resolve(preview, 'data/runtime.json') : published;
+const old = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : JSON.parse(readFileSync(published, 'utf8'));
 const courseBaseline = JSON.parse(readFileSync(join(project, 'scripts/course/baseline.json'), 'utf8'));
 const reference = JSON.parse(readFileSync(join(project, 'scripts/prompt-reference.json'), 'utf8'));
+const previewTranslations = preview && resolve(preview, 'prompt-draft-translations.json');
+if (previewTranslations && existsSync(previewTranslations)) {
+  Object.assign(reference.translations, JSON.parse(readFileSync(previewTranslations, 'utf8')));
+}
 const scratch = mkdtempSync(join(tmpdir(), 'atlas-render-'));
 const tsx = join(source, 'node_modules/.bin/tsx');
 assert(existsSync(tsx), 'Install the xopc dependency workspace before refreshing.');
+const previewSources = new Set();
 const sourceFile = (path, marker) => {
   const content = gitOutput('show', `HEAD:${path}`);
   const lines = content.split('\n');
-  const from = marker ? lines.findIndex(line => line.includes(marker)) : -1;
+  const markers = [].concat(marker ?? []);
+  const from = lines.findIndex(line => markers.some(needle => line.includes(needle)));
+  const relative = `data/upstream/${path}.html`;
+  if (preview && !previewSources.has(path)) {
+    previewSources.add(path);
+    const output = resolve(preview, relative);
+    mkdirSync(dirname(output), { recursive: true });
+    const rows = lines.map((line, i) => `<span id="L${i + 1}"><a href="#L${i + 1}">${i + 1}</a> ${escape(line)}</span>`).join('\n');
+    writeFileSync(output, `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${escape(path)} · xopc</title><style>body{color:#17233c;margin:1rem;font:1rem system-ui}pre{overflow:auto;padding:.8rem;background:#f2f5fa;line-height:1.55}pre span:target{background:#fff3a1}a{color:#123caa}</style>
+<h1>${escape(path)}</h1><p>本地源码快照 <code>${revision}</code></p><pre>${rows}</pre></html>`);
+  }
   return {
     path,
     ...(from >= 0 ? { line: from + 1, excerpt: lines.slice(from, from + 13).join('\n') } : {}),
-    url: `${repository}/blob/${revision}/${path}${from >= 0 ? `#L${from + 1}` : ''}`,
+    url: `${preview ? `./${relative}` : `${repository}/blob/${revision}/${path}`}${from >= 0 ? `#L${from + 1}` : ''}`,
   };
 };
 
@@ -101,8 +120,13 @@ try {
   };
   const data = {
     revision, date, repository, variants, delta, modelTurn: generated.modelTurn,
+    personalAgent: generated.personalAgent,
+    ...(preview ? { localPreview: true } : {}),
     skillLoading: generated.skillLoading, toolCalling: generated.toolCalling,
-    sources: Object.fromEntries(Object.entries(sourceIndex).map(([name, args]) => [name, getSource(...args)])),
+    sources: Object.fromEntries([
+      ...Object.entries(sourceIndex),
+      ...Object.entries(optionalSources).filter(([, [file]]) => existsSync(join(source, file))),
+    ].map(([name, args]) => [name, getSource(...args)])),
     cache: {
       ...generated.cache,
       stablePrefixSha256: sha(generated.cache.stablePrefix),
@@ -123,6 +147,7 @@ try {
   const json = JSON.stringify(data, null, 2) + '\n';
   assert(!/\/Users\/|file:\/\/\/|\.xopc\/agents\/|\/private\/tmp\/|personal-[a-f0-9]{12}/i.test(json),
     'A host path or profile ID escaped the synthetic fixture.');
+  mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, json);
   console.log(`xopc ${revision.slice(0, 9)} · ${variants.length} runtime samples · ${delta.variants.length} changed`);
 } finally {

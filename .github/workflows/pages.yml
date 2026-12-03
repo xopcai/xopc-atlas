@@ -117,6 +117,8 @@ jobs:
           verify index.html 'id="product-overview"'
           verify journey.html 'data-scene="sales"'
           verify system-prompt.html 'id="prompt-assembly"'
+          verify system-prompt.html 'id="current-ada"'
+          verify architecture-latest.html 'id="project-context"'
           verify prompt-reference.html 'id="source-dialog"'
           verify tool-calling.html 'id="tool-calling-lab"'
           verify skill-loading.html 'id="skill-loading-lab"'

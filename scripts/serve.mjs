@@ -5,7 +5,9 @@ import { readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const dist = fileURLToPath(new URL('../dist', import.meta.url));
+const dist = process.env.ATLAS_PREVIEW_DIR
+  ? resolve(process.env.ATLAS_PREVIEW_DIR)
+  : fileURLToPath(new URL('../dist', import.meta.url));
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
 const port = Number(process.env.ATLAS_PORT ?? 4173);
 const server = createServer(async (request, response) => {

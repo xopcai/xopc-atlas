@@ -182,3 +182,11 @@ details[open] > .reading-disclosure::after { transform: rotate(225deg); }
   .reading-trace a, .reading-catalog a, .reading-scenes a, .course-track-nav a, .map-node { transition: background-color 130ms, border-color 130ms; }
   .reading-disclosure::after { transition: transform 130ms; }
 }
+
+.snapshot-flow {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: .45rem; margin: .75rem 0; padding-inline-start: 0; list-style-position: inside;
+}
+.snapshot-flow li { padding: .65rem .8rem; color: var(--ink); border: 1px solid var(--edge); border-radius: .55rem; background: var(--surface); }
+.snapshot-flow li::marker { color: var(--accent-deep); font-weight: 700; }
+.snapshot-branches { margin-block: 1rem; }

@@ -13,7 +13,16 @@ export const sourceIndex = {
   promptDoc: ['docs/design/technical/concepts/system-prompt.md', '## Structure'],
   composition: ['src/agent/prompt/service-prompt-builder.ts', 'export class SystemPromptBuilder'],
   systemPrompt: ['src/agent/prompt/system-prompt.ts', 'export function buildSystemPrompt('],
-  ada: ['src/personal-agent/prompts.ts', 'function renderPersonalInstructions('],
+  ada: ['src/personal-agent/prompts.ts', ['function renderPersonalInstructions(', 'export function buildPersonalAssistantSection(']],
+  personalIdentity: ['src/personal-agent/repository.ts', 'export function personalConversationId('],
+  personalResult: ['src/agent/tools/personal-result-tool.ts', 'export function createPersonalResultTool('],
+  agentStore: ['src/agent-catalog/store-service.ts', 'export class AgentStoreService'],
+  calendarRuntime: ['src/calendar/service.ts', 'export class CalendarService'],
+  calendarContract: ['packages/gateway-contract/src/calendar.ts'],
+  projectContextItems: ['src/projects/project-context-repository.ts', 'export class ProjectContextRepository'],
+  projectSessionBind: ['src/projects/session-bind.ts', 'export function moveSessionToProject('],
+  embeddedBrowser: ['src/browser/embedded/runtime.ts', 'export class EmbeddedTabBrowserRuntime'],
+  embeddedBrowserContract: ['packages/browser-control-contract/src/embedded.ts'],
   bootstrap: ['src/agent/bootstrap/bootstrap-context.ts', 'export function buildBootstrapContextFiles('],
   specialist: ['src/agent/starter-agents.ts', "id: 'data-analyst'"],
   cacheDoc: ['docs/design/technical/concepts/system-prompt.md', '## Prompt caching'],
@@ -32,4 +41,8 @@ export const sourceIndex = {
   compositionReply: ['src/personal-agent/reply-composer.ts', 'export class PersonalReplyComposer'],
   taskTest: ['src/tasks/__tests__/personal-delivery-benchmark.test.ts', 'describe('],
   schema: ['src/storage/sqlite/schema.sql', 'CREATE TABLE transcript_entries'],
+};
+
+export const optionalSources = {
+  personalMigration: ['src/storage/sqlite/upgrades/299_personal_agent_unification.sql', 'UPDATE agents'],
 };

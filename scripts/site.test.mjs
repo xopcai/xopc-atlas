@@ -35,7 +35,11 @@ test('runtime snapshot has reconstructed prompts with commit-pinned source links
       for (const ref of block.sources) assert(ref.url.includes(`/blob/${revision}/`));
     }
   }
-  assert(data.variants.find(sample => sample.id === 'ada').prompt.includes('## Personal Coordination'));
+  const ada = data.variants.find(sample => sample.id === 'ada');
+  const unified = data.personalAgent?.mode === 'unified';
+  assert(ada.prompt.includes(unified ? '## Personal Assistant' : '## Personal Coordination'));
+  assert(ada.blocks.find(block => block.label === (unified ? '个人助理' : '自定义指令')).sources.some(source => source.path === 'src/personal-agent/prompts.ts'));
+  assert(!data.localPreview);
   assert(data.variants.find(sample => sample.id === 'data-analyst').prompt.includes('## Execution Bias'));
   assert(data.variants.find(sample => sample.id === 'ada-en').prompt.includes('fixed English'));
   for (const source of Object.values(data.sources)) assert(source.url.includes(`/blob/${revision}/`));
@@ -100,6 +104,17 @@ test('public build uses Atlas navigation, excludes host paths, and resolves proj
   assert.match(page, /src="\.\/assets\/prompt-reference\.js"/);
   assert(!page.includes('id="report-data"'));
   assert.deepEqual(JSON.parse(read('dist/data/prompt-archive.json')), reviewPromptArchive(JSON.parse(archive)));
+});
+
+test('current Personal Agent and recent architecture open their matching source snapshot', () => {
+  const prompt = read('dist/system-prompt.html');
+  assert(prompt.indexOf('id="current-ada"') < prompt.indexOf('id="prompt-assembly"'));
+  assert(prompt.includes(data.sources.ada.url));
+  const architecture = read('dist/architecture-latest.html');
+  for (const [id, key] of [['catalog', 'agentStore'], ['calendar', 'calendarRuntime'], ['project-context', 'projectContextItems'], ['browser-tab', 'embeddedBrowser']]) {
+    assert(architecture.includes(`id="${id}"`));
+    assert(architecture.includes(data.sources[key].url));
+  }
 });
 
 test('Local App docs publish the same runnable example files and pinned SDK references', () => {

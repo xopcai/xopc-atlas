@@ -22,6 +22,7 @@ const existing = {
   delivery: '从委派到交付',
   'local-apps': '开发第一个 Local App',
   'local-app-sdk': 'Local App SDK 能力手册',
+  'architecture-latest': '近期架构变化',
 };
 const title = id => lessons[id]?.title ?? existing[id];
 const link = (id, text = title(id)) => `<a class="text-link" href="./${id}.html">${text}</a>`;
@@ -160,7 +161,7 @@ const modules = {
   description: '从产品功能找到对应模块，从运行时模块追到领域数据、接口、源码和验证。',
   extraAssets: assets,
   content: `${head('产品与实现', '从功能找到技术模块', '先按用户能做的事定位，再沿架构模块读到实现、设计理由和验证。')}
-  <nav class="handbook-jumps" aria-label="地图索引"><a href="#product-map">产品地图</a><a href="#module-map">运行时模块</a><a href="#glossary">常见概念</a>${link('learn', '学习路径')}</nav>
+  <nav class="handbook-jumps" aria-label="地图索引"><a href="#product-map">产品地图</a><a href="#module-map">运行时模块</a><a href="#glossary">常见概念</a>${link('architecture-latest')}${link('learn', '学习路径')}</nav>
   ${section('product-map', '产品地图', `<div class="handbook-paths">${productGroups.map(([heading, summary, ref, ids]) => `<article class="paper handbook-product"><h3>${heading}</h3><p>${summary}</p>${relatedLinks(ids)}${source(ref, '产品说明')}</article>`).join('')}</div>`)}
   ${section('module-map', '运行时模块', `<div class="course-search" data-course-search hidden><label for="course-module-search">查找技术模块</label> <input type="search" id="course-module-search" placeholder="例如 Tool、SQLite、Gateway"> <span role="status"></span></div><div class="paper handbook-module-list">${moduleGroups.map(([heading, ids, paths]) => `<article data-module-entry="${ids.join(' ')}"><div><h3>${heading}</h3><p>${paths.map(path => `<code>${path}</code>`).join(' ')}</p></div>${relatedLinks(ids)}</article>`).join('')}</div>`)}
   ${section('glossary', '容易混淆的概念', `<div class="handbook-paths">

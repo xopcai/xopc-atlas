@@ -60,7 +60,7 @@ const archiveSections = (ada, worker = ada) => Object.fromEntries([
 ].map(([key, agent, section]) => [key, `view=agents&agent=${agent}&lang=both&section=${section}`]));
 
 export const promptNodes = [
-  { id: 'role', title: '角色与规则', summary: '角色、协调规则和执行倾向定义本轮 Agent 的职责。', input: 'Agent 角色和档案', output: '基础指令', source: 'composition', labels: ['产品身份', '个人协调', '执行倾向'], archive: archiveSections('coord', 'exec') },
+  { id: 'role', title: '角色与规则', summary: '角色、协调规则和执行倾向定义本轮 Agent 的职责。', input: 'Agent 角色和档案', output: '基础指令', source: 'composition', labels: ['产品身份', '个人协调', '个人助理', '执行倾向'], archive: archiveSections('coord', 'exec') },
   { id: 'tools', title: '工具与技能', summary: '工具概要可以写入系统指令。工具的参数声明和 Skill 正文有各自的加载路径。', input: '已注册工具与可见 Skill', output: '指令中的目录和操作指引', source: 'skillCatalog', labels: ['工具概览', '可用技能索引'], archive: archiveSections('tooling', 'skills-list') },
   { id: 'boundary', title: '缓存边界', summary: '稳定段与运行时变化分开。最终能否命中缓存取决于 Provider 和请求条件。', input: '稳定指令与会话上下文', output: '带缓存边界的系统指令', source: 'cacheBoundary', labels: ['缓存分界'], archive: archiveSections('boundary') },
   { id: 'runtime', title: '动态上下文', summary: '把当前会话、角色身份和响应语言等信息带到本轮。历史、当前输入与函数声明分别进入模型请求。', input: '当前运行信息与用户设置', output: '完整请求的系统指令部分', source: 'providerRequest', labels: ['运行时信息', '当前 Agent 身份', '响应语言'], archive: archiveSections('runtime') },

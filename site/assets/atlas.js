@@ -167,8 +167,10 @@ function renderCache(target, { cache }) {
 }
 
 function renderUpdates(target, data) {
-  const link = node('a', data.revision.slice(0, 9), { href: `${data.repository}/commit/${data.revision}` });
-  const commit = node('p', 'xopc 提交 ');
+  const link = data.localPreview
+    ? node('code', data.revision.slice(0, 9))
+    : node('a', data.revision.slice(0, 9), { href: `${data.repository}/commit/${data.revision}` });
+  const commit = node('p', data.localPreview ? 'xopc 本地提交 ' : 'xopc 提交 ');
   commit.append(link, document.createTextNode(` · ${data.date} · ${data.variants.length} 个运行时样本`));
   const summary = node('p', data.delta.from ? `对比上一个版本 ${data.delta.from.slice(0, 9)}` : '首次记录当前版本。');
   target.replaceChildren(node('h2', '当前快照'), commit, summary);

@@ -39,6 +39,10 @@ test('runtime snapshot has reconstructed prompts with commit-pinned source links
   const unified = data.personalAgent?.mode === 'unified';
   assert(ada.prompt.includes(unified ? '## Personal Assistant' : '## Personal Coordination'));
   assert(ada.blocks.find(block => block.label === (unified ? '个人助理' : '自定义指令')).sources.some(source => source.path === 'src/personal-agent/prompts.ts'));
+  const snapshot = ada.blocks.find(block => block.label === '个人会话动态快照');
+  assert.equal(snapshot.phase, 'dynamic');
+  assert.match(snapshot.text, /Specialists[^\n]+data-analyst/);
+  assert(data.cache.dynamicBefore.includes(snapshot.text.trim()));
   assert(!data.localPreview);
   assert(data.variants.find(sample => sample.id === 'data-analyst').prompt.includes('## Execution Bias'));
   assert(data.variants.find(sample => sample.id === 'ada-en').prompt.includes('fixed English'));
@@ -115,6 +119,10 @@ test('current Personal Agent and recent architecture open their matching source 
     assert(architecture.includes(`id="${id}"`));
     assert(architecture.includes(data.sources[key].url));
   }
+  const report = read('dist/personal-report.html');
+  assert(report.includes('id="current-report"'));
+  assert(report.includes(data.sources.personalReplyResult.url));
+  assert(report.includes(`<strong>${data.personalAgent.report.inlineLimit}</strong>`));
 });
 
 test('Local App docs publish the same runnable example files and pinned SDK references', () => {

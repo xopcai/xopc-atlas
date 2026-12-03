@@ -56,6 +56,11 @@ const sourceFile = (path, marker) => {
 };
 
 const knownSources = new Map();
+const personalContextLabels = new Map([
+  ['User', '用户'], ['Project', '项目'], ['Specialists (reference data)', '专家（参考数据）'],
+  ['Specialists (available teammates for background delegation)', '专家（可接收后台委派）'],
+  ['Connected apps', '已连接应用'], ['Delegated tasks', '已委派任务'], ['Work results', '工作结果'],
+]);
 function getSource(path, marker) {
   const key = JSON.stringify([path, marker]);
   if (!knownSources.has(key)) knownSources.set(key, sourceFile(path, marker));
@@ -86,17 +91,23 @@ function segment(prompt) {
     if (line === '</custom_instructions>') custom = false;
   }
   push();
-  return blocks.map(({ lines, paths, ...block }) => ({
-    ...block, text: lines.join('\n'),
-    zh: lines.map(line => reference.translations[line] ?? line).join('\n'),
-    untranslated: lines.filter(line => /[a-z]{4}/i.test(line) && !reference.translations[line]).length,
-    sources: paths.filter(path => /^[a-zA-Z0-9_.\/-]+$/.test(path)).filter(path => existsSync(join(source, path)))
-      .map(path => {
-        const match = Object.values(sourceIndex).find(([file]) => file === path);
-        const { url, line } = getSource(path, match?.[1]);
-        return { path, url, ...(line ? { line } : {}) };
-      }),
-  }));
+  return blocks.map(({ lines, paths, ...block }) => {
+    const localize = line => reference.translations[line] ?? (block.label === '个人会话动态快照'
+      ? line.replace(/^([^:]+): (?=\{)/, (match, label) => personalContextLabels.has(label) ? `${personalContextLabels.get(label)}：` : match)
+      : line);
+    const translated = lines.map(localize);
+    return {
+      ...block, text: lines.join('\n'),
+      zh: translated.join('\n'),
+      untranslated: lines.filter((line, index) => /[a-z]{4}/i.test(line) && line === translated[index] && !reference.translations[line]).length,
+      sources: paths.filter(path => /^[a-zA-Z0-9_.\/-]+$/.test(path)).filter(path => existsSync(join(source, path)))
+        .map(path => {
+          const match = Object.values(sourceIndex).find(([file]) => file === path);
+          const { url, line } = getSource(path, match?.[1]);
+          return { path, url, ...(line ? { line } : {}) };
+        }),
+    };
+  });
 }
 
 try {

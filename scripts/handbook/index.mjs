@@ -100,6 +100,7 @@ function lessonPage(id, item) {
     content: `
     ${head(item.tag, item.title, item.summary, 'modules', lessonRevision(id))}
     ${cover(item.question)}
+    ${id === 'personal-report' ? '<!--current-report-->' : ''}
     ${lessonNav}
     ${section('flow', '运行过程', diagram(id, item.flow))}
     ${section('example', '输入与输出', renderExample(item.example) + renderLab(item.lab))}

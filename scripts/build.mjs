@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
-import { renderArchitectureRefresh, renderPersonalAgent, renderPromptFallback, snapshotLabel } from './architecture-refresh.mjs';
+import { renderArchitectureRefresh, renderCurrentReport, renderPersonalAgent, renderPromptFallback, snapshotLabel } from './architecture-refresh.mjs';
 import { deliveryRevision, deliverySources } from './handbook/lessons-delivery.mjs';
 import { platformRecoveryRevision, platformRecoverySources } from './handbook/lessons-platform.mjs';
 import { navigation, pages } from './pages.mjs';
@@ -60,6 +60,7 @@ for (const [id, page] of Object.entries(pages)) {
     .replace('<!--current-personal-agent-->', () => renderPersonalAgent(runtime))
     .replace('<!--prompt-explorer-fallback-->', () => renderPromptFallback(runtime))
     .replace('<!--architecture-refresh-->', () => renderArchitectureRefresh(runtime))
+    .replace('<!--current-report-->', () => renderCurrentReport(runtime))
     .replace('</header>', `</header>${context}`);
   const section = page.navSection === 'learn' || id === 'learn' ? 'journey' : chapterPlaces[id] || id === 'prompt-reference' ? 'modules' : page.navSection;
   const nav = navigation.map(([key, title]) => `<a href="./${key}.html"${id === key ? ' aria-current="page"' : section === key ? ' aria-current="location"' : ''}>${title}</a>`).join('');

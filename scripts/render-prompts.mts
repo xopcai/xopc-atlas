@@ -42,11 +42,47 @@ const voicePrompt = /['"]voice['"]/.test(readFileSync(join(root, 'src/agent/prom
 
 openXopcDatabase({ path: ':memory:' });
 try {
+  const [{ seedTestAgentCatalog }, { PersonalPromptContext }, { selectDeterministicExecutor }, replyResult] = await Promise.all([
+    load('agent-catalog/test-support.ts'), load('personal-agent/prompt-context.ts'), load('tasks/task-allocation-service.ts'),
+    load('personal-agent/reply-result.ts'),
+  ]);
+  const sampleAgents = catalog.filter((agent: { id: string }) => ['main', 'data-analyst', 'researcher'].includes(agent.id));
+  seedTestAgentCatalog({
+    agents: sampleAgents.map(({ id, profile, specialistProfile }) => ({ id, profile, specialistProfile, enabled: true })),
+  });
   const chat = createConversation({
     agentId: personal,
+    sourceChannel: 'webchat',
+    sessionType: 'chat',
     customData: { personalAgent: true, ownerId: 'atlas-synthetic-owner' },
     routing: { agentId: personal, source: 'webchat', accountId: 'atlas', peerKind: 'direct', peerId: 'atlas-synthetic-owner' },
   }, workspace, '11111111-1111-4111-8111-111111111111').key;
+  const personalContext = new PersonalPromptContext().build({ userContext: { enabled: false } }, chat);
+  assert(personalContext?.includes('Specialists') && personalContext.includes('data-analyst'));
+  const projectWithPersonalContext = (project: string) => `${project}\n\n${personalContext}`;
+  let routing;
+  if (typeof selectDeterministicExecutor === 'function') {
+    // Feed prequalified candidates to the host's selection function. Availability is checked upstream.
+    const candidates = sampleAgents.map(({ id, profile, specialistProfile }) => ({
+      id, name: profile.name, profileSource: specialistProfile ? 'declared' : 'absent',
+      specialistProfile, matched: [], missing: [],
+    }));
+    routing = [
+      { id: 'suggested', requirements: { requestedAgentId: 'researcher' }, eligible: candidates.filter(item => item.id === 'researcher'), expected: 'researcher' },
+      { id: 'domain', requirements: { domain: 'data' }, eligible: candidates, expected: 'data-analyst' },
+      { id: 'general', requirements: {}, eligible: candidates, expected: 'main' },
+      { id: 'blocked', requirements: { requestedAgentId: 'researcher' }, eligible: [], expected: null },
+    ].map(({ id, requirements, eligible, expected }) => {
+      const selected = selectDeterministicExecutor(eligible, requirements, [], true);
+      const agentId = selected?.agent.id ?? null;
+      assert.equal(agentId, expected, id);
+      return { id, agentId, reason: selected?.reason ?? null };
+    });
+  }
+  const { INLINE_REPORT_LIMIT: inlineLimit, STRUCTURED_REPORT_LIMIT: structuredLimit, isLongPersonalReport } = replyResult;
+  const structured = '## Summary\n\n## Details\n\n';
+  assert(!isLongPersonalReport('字'.repeat(inlineLimit)) && isLongPersonalReport('字'.repeat(inlineLimit + 1)));
+  assert(!isLongPersonalReport(structured.padEnd(structuredLimit, '字')) && isLongPersonalReport(structured.padEnd(structuredLimit + 1, '字')));
   const render = (files: ProfileFile[], options: Record<string, unknown>, en = false) => {
     const builder = new SystemPromptBuilder({
       workspace,
@@ -79,6 +115,7 @@ try {
     const names = tools.map((tool: { name: string }) => tool.name);
     assert(names.includes('xopc_use') && names.includes('read_file'));
     assert([...PERSONAL_ONLY_TOOL_IDS].every(name => names.includes(name)));
+    if (routing) assert(['image_generation', 'music_generation', 'video_draft'].every(name => names.includes(name)));
     personalTools = { registeredToolNames: names, exclusiveTools: [...PERSONAL_ONLY_TOOL_IDS] };
   } else {
     const { PERSONAL_MAIN_TOOL_IDS, PERSONAL_TOOL_DESCRIPTIONS } = await load('personal-agent/policy.ts');
@@ -87,15 +124,17 @@ try {
   const { exclusiveTools, ...toolOptions } = personalTools;
   const baseOptions = {
     agentId: personal, conversationId: chat, agentProfile: { name: 'Ada', language: 'zh', description: 'Personal assistant' },
+    activeProjectContext: projectWithPersonalContext(fixture.projectA),
     ...toolOptions,
   };
   const ada = render(defaults, baseOptions);
-  const next = render(defaults, { ...baseOptions, activeProjectContext: fixture.projectB });
+  const next = render(defaults, { ...baseOptions, activeProjectContext: projectWithPersonalContext(fixture.projectB) });
   const a = splitPromptCacheBoundary(ada);
   const b = splitPromptCacheBoundary(next);
   assert(a?.stablePrefix && b?.stablePrefix);
   assert.equal(a.stablePrefix, b.stablePrefix, 'Changing only the active project must preserve the stable prefix.');
   assert.notEqual(a.dynamicSuffix, b.dynamicSuffix);
+  assert(a.dynamicSuffix.includes(personalContext), 'The live specialist snapshot belongs after the cache boundary.');
   assert(ada.includes(unified ? '## Personal Assistant' : '## Personal Coordination'), 'Ada fixture must use the personal role.');
   const variants = [
     { id: 'ada', title: 'Ada', kind: '个人对话', prompt: ada },
@@ -154,6 +193,8 @@ try {
     personalAgent: {
       mode: unified ? 'unified' : 'coordination',
       ...(exclusiveTools ? { exclusiveTools } : {}),
+      ...(routing ? { routing } : {}),
+      report: { inlineLimit, structuredLimit },
     },
     variants: variants.map(({ prompt, ...variant }) => ({ ...variant, prompt: stable(prompt) })),
     cache: { stablePrefix: stable(a.stablePrefix), dynamicBefore: stable(a.dynamicSuffix), dynamicAfter: stable(b.dynamicSuffix) },

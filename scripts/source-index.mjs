@@ -15,6 +15,10 @@ export const sourceIndex = {
   systemPrompt: ['src/agent/prompt/system-prompt.ts', 'export function buildSystemPrompt('],
   ada: ['src/personal-agent/prompts.ts', ['function renderPersonalInstructions(', 'export function buildPersonalAssistantSection(']],
   personalIdentity: ['src/personal-agent/repository.ts', 'export function personalConversationId('],
+  personalContext: ['src/personal-agent/prompt-context.ts', 'export class PersonalPromptContext'],
+  personalContextInjection: ['src/agent/agent-manager.ts', 'private buildExecutionScopeContext('],
+  personalReplyStyle: ['src/personal-agent/reply-style.ts', 'export const PERSONAL_REPLY_STYLE_RULES'],
+  personalReplyResult: ['src/personal-agent/reply-result.ts', 'export async function preparePersonalReplyResult('],
   personalResult: ['src/agent/tools/personal-result-tool.ts', 'export function createPersonalResultTool('],
   agentStore: ['src/agent-catalog/store-service.ts', 'export class AgentStoreService'],
   calendarRuntime: ['src/calendar/service.ts', 'export class CalendarService'],
@@ -35,6 +39,7 @@ export const sourceIndex = {
   cacheAffinity: ['src/agent/embedded/xopc-stream-bridge.ts', 'export function wrapStreamFnForXopcExtensions('],
   taskTool: ['src/agent/tools/personal-task-tool.ts', 'export function createPersonalTaskTool('],
   allocation: ['src/tasks/task-allocation-service.ts', 'export class TaskAllocationDispatcher'],
+  routingSelection: ['src/tasks/task-allocation-service.ts', 'export function selectDeterministicExecutor('],
   runDispatcher: ['src/tasks/task-run-dispatcher.ts', 'export class TaskRunDispatcher'],
   verification: ['src/tasks/task-run-coordinator.ts', 'const lightweightComplete'],
   delivery: ['src/tasks/task-result-delivery-service.ts', 'export class TaskResultDeliveryService'],
@@ -45,4 +50,5 @@ export const sourceIndex = {
 
 export const optionalSources = {
   personalMigration: ['src/storage/sqlite/upgrades/299_personal_agent_unification.sql', 'UPDATE agents'],
+  taskRouterMigration: ['src/storage/sqlite/upgrades/300_retire_task_router.sql', 'UPDATE agents'],
 };

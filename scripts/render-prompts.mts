@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -9,16 +9,17 @@ import { renderToolCalling } from './render-tool-calling.mts';
 const root = process.argv[2];
 assert(root);
 const load = (path: string) => import(pathToFileURL(join(root, 'src', path)).href);
+const assistantModule = existsSync(join(root, 'src/assistant/prompts.ts')) ? 'assistant' : 'personal-agent';
 const workspace = '/workspace/atlas-demo';
 const [
   { SystemPromptBuilder }, { openXopcDatabase, closeXopcDatabase },
-  { createConversation }, { personalAgentId }, { STARTER_AGENTS },
-  { buildPersonalAssistantSection }, { stripFrontMatter },
+  { createConversation }, identity, { STARTER_AGENTS },
+  assistantPrompt, { stripFrontMatter },
   { splitPromptCacheBoundary }, { buildSessionContextForLlm }, { createReadFileTool },
 ] = await Promise.all([
   load('agent/prompt/service-prompt-builder.ts'), load('storage/sqlite/index.ts'),
-  load('storage/sqlite/conversation-repository.ts'), load('personal-agent/repository.ts'),
-  load('agent/starter-agents.ts'), load('personal-agent/prompts.ts'),
+  load('storage/sqlite/conversation-repository.ts'), load(`${assistantModule}/repository.ts`),
+  load('agent/starter-agents.ts'), load(`${assistantModule}/prompts.ts`),
   load('agent/context/workspace.ts'), load('agent/prompt/cache-boundary.ts'),
   load('session/session-context-for-llm.ts'), load('agent/tools/read.ts'),
 ]);
@@ -36,15 +37,15 @@ const file = (name: string, content: string): ProfileFile => ({
 const defaults = ['AGENTS.md', 'SOUL.md', 'TOOLS.md'].map((name) => file(name, readFileSync(join(root, 'docs/reference/templates', name), 'utf8')));
 const toolFixture = ['read_file', 'list_dir', 'exec_command', 'web_search', 'web_fetch', 'publish_task_result', 'task_collaboration', 'skills_list'];
 const catalog = STARTER_AGENTS.filter((agent: { purpose?: string }) => agent.purpose !== 'task_dispatcher');
-const personal = personalAgentId('atlas-synthetic-owner');
-const unified = typeof buildPersonalAssistantSection === 'function';
+const personal = (identity.assistantAgentId ?? identity.personalAgentId)('atlas-synthetic-owner');
+const unified = typeof (assistantPrompt.buildAssistantPromptSection ?? assistantPrompt.buildPersonalAssistantSection) === 'function';
 const voicePrompt = /['"]voice['"]/.test(readFileSync(join(root, 'src/agent/prompt/types.ts'), 'utf8').match(/type PromptMode[^;]+/)?.[0] ?? '');
 
 openXopcDatabase({ path: ':memory:' });
 try {
-  const [{ seedTestAgentCatalog }, { PersonalPromptContext }, { selectDeterministicExecutor }, replyResult] = await Promise.all([
-    load('agent-catalog/test-support.ts'), load('personal-agent/prompt-context.ts'), load('tasks/task-allocation-service.ts'),
-    load('personal-agent/reply-result.ts'),
+  const [{ seedTestAgentCatalog }, assistantContextModule, { selectDeterministicExecutor }, replyResult] = await Promise.all([
+    load('agent-catalog/test-support.ts'), load(`${assistantModule}/prompt-context.ts`), load('tasks/task-allocation-service.ts'),
+    load(`${assistantModule}/reply-result.ts`),
   ]);
   const sampleAgents = catalog.filter((agent: { id: string }) => ['main', 'data-analyst', 'researcher'].includes(agent.id));
   seedTestAgentCatalog({
@@ -54,10 +55,14 @@ try {
     agentId: personal,
     sourceChannel: 'webchat',
     sessionType: 'chat',
-    customData: { personalAgent: true, ownerId: 'atlas-synthetic-owner' },
+    customData: {
+      ...(identity.assistantAgentId ? { assistant: true } : { personalAgent: true }),
+      ownerId: 'atlas-synthetic-owner',
+    },
     routing: { agentId: personal, source: 'webchat', accountId: 'atlas', peerKind: 'direct', peerId: 'atlas-synthetic-owner' },
   }, workspace, '11111111-1111-4111-8111-111111111111').key;
-  const personalContext = new PersonalPromptContext().build({ userContext: { enabled: false } }, chat);
+  const PromptContext = assistantContextModule.AssistantPromptContext ?? assistantContextModule.PersonalPromptContext;
+  const personalContext = new PromptContext().build({ userContext: { enabled: false } }, chat);
   assert(personalContext?.includes('Specialists') && personalContext.includes('data-analyst'));
   const projectWithPersonalContext = (project: string) => `${project}\n\n${personalContext}`;
   let routing;
@@ -79,10 +84,11 @@ try {
       return { id, agentId, reason: selected?.reason ?? null };
     });
   }
-  const { INLINE_REPORT_LIMIT: inlineLimit, STRUCTURED_REPORT_LIMIT: structuredLimit, isLongPersonalReport } = replyResult;
+  const { INLINE_REPORT_LIMIT: inlineLimit, STRUCTURED_REPORT_LIMIT: structuredLimit } = replyResult;
+  const isLongReport = replyResult.isLongAssistantReport ?? replyResult.isLongPersonalReport;
   const structured = '## Summary\n\n## Details\n\n';
-  assert(!isLongPersonalReport('字'.repeat(inlineLimit)) && isLongPersonalReport('字'.repeat(inlineLimit + 1)));
-  assert(!isLongPersonalReport(structured.padEnd(structuredLimit, '字')) && isLongPersonalReport(structured.padEnd(structuredLimit + 1, '字')));
+  assert(!isLongReport('字'.repeat(inlineLimit)) && isLongReport('字'.repeat(inlineLimit + 1)));
+  assert(!isLongReport(structured.padEnd(structuredLimit, '字')) && isLongReport(structured.padEnd(structuredLimit + 1, '字')));
   const render = (files: ProfileFile[], options: Record<string, unknown>, en = false) => {
     const builder = new SystemPromptBuilder({
       workspace,
@@ -99,7 +105,7 @@ try {
   };
   let personalTools;
   if (unified) {
-    const [{ AgentToolsFactory }, { PERSONAL_ONLY_TOOL_IDS, resolveExecutionToolPolicy }] = await Promise.all([
+    const [{ AgentToolsFactory }, toolPolicy] = await Promise.all([
       load('agent/tools/factory.ts'), load('agent/embedded/execution-tool-policy.ts'),
     ]);
     const factory = new AgentToolsFactory({
@@ -109,14 +115,15 @@ try {
       getNotesService: () => undefined,
       getProactiveHubService: () => undefined,
     });
-    const policy = resolveExecutionToolPolicy(chat);
-    assert(policy.personalConversation);
+    const policy = toolPolicy.resolveExecutionToolPolicy(chat);
+    const exclusiveTools = [...(toolPolicy.ASSISTANT_ONLY_TOOL_IDS ?? toolPolicy.PERSONAL_ONLY_TOOL_IDS)];
+    assert(policy.assistantConversation ?? policy.personalConversation);
     const tools = factory.createAllTools({ conversationId: chat, agentId: personal, inspectOnly: true });
     const names = tools.map((tool: { name: string }) => tool.name);
     assert(names.includes('xopc_use') && names.includes('read_file'));
-    assert([...PERSONAL_ONLY_TOOL_IDS].every(name => names.includes(name)));
+    assert(exclusiveTools.every(name => names.includes(name)));
     if (routing) assert(['image_generation', 'music_generation', 'video_draft'].every(name => names.includes(name)));
-    personalTools = { registeredToolNames: names, exclusiveTools: [...PERSONAL_ONLY_TOOL_IDS] };
+    personalTools = { registeredToolNames: names, exclusiveTools };
   } else {
     const { PERSONAL_MAIN_TOOL_IDS, PERSONAL_TOOL_DESCRIPTIONS } = await load('personal-agent/policy.ts');
     personalTools = { registeredToolNames: PERSONAL_MAIN_TOOL_IDS, toolSummaries: PERSONAL_TOOL_DESCRIPTIONS };

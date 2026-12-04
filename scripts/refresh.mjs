@@ -23,6 +23,19 @@ const preview = process.env.ATLAS_PREVIEW_DIR;
 const published = join(project, 'site/data/runtime.json');
 const out = preview ? resolve(preview, 'data/runtime.json') : published;
 const old = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : JSON.parse(readFileSync(published, 'utf8'));
+const assistantSources = {
+  ada: ['src/assistant/prompts.ts', 'export function buildAssistantPromptSection('],
+  personalIdentity: ['src/assistant/repository.ts', 'export function assistantConversationId('],
+  personalContext: ['src/assistant/prompt-context.ts', 'export class AssistantPromptContext'],
+  personalReplyStyle: ['src/assistant/reply-style.ts', 'export const PERSONAL_REPLY_STYLE_RULES'],
+  personalReplyResult: ['src/assistant/reply-result.ts', 'export async function prepareAssistantReplyResult('],
+  personalResult: ['src/agent/tools/read-task-result-tool.ts', 'export function createReadTaskResultTool('],
+  taskTool: ['src/agent/tools/delegate-task-tool.ts', 'export function createDelegateTaskTool('],
+  compositionReply: ['src/assistant/reply-composer.ts', 'export class AssistantReplyComposer'],
+  taskTest: ['src/tasks/__tests__/assistant-delivery-benchmark.test.ts', 'describe('],
+};
+const assistantRenamed = existsSync(join(source, assistantSources.ada[0]));
+const currentSources = assistantRenamed ? { ...sourceIndex, ...assistantSources } : sourceIndex;
 const courseBaseline = JSON.parse(readFileSync(join(project, 'scripts/course/baseline.json'), 'utf8'));
 const reference = JSON.parse(readFileSync(join(project, 'scripts/prompt-reference.json'), 'utf8'));
 const previewTranslations = preview && resolve(preview, 'prompt-draft-translations.json');
@@ -100,9 +113,10 @@ function segment(prompt) {
       ...block, text: lines.join('\n'),
       zh: translated.join('\n'),
       untranslated: lines.filter((line, index) => /[a-z]{4}/i.test(line) && line === translated[index] && !reference.translations[line]).length,
-      sources: paths.filter(path => /^[a-zA-Z0-9_.\/-]+$/.test(path)).filter(path => existsSync(join(source, path)))
+      sources: paths.map(path => assistantRenamed ? path.replace(/^src\/personal-agent\//, 'src/assistant/') : path)
+        .filter(path => /^[a-zA-Z0-9_.\/-]+$/.test(path)).filter(path => existsSync(join(source, path)))
         .map(path => {
-          const match = Object.values(sourceIndex).find(([file]) => file === path);
+          const match = Object.values(currentSources).find(([file]) => file === path);
           const { url, line } = getSource(path, match?.[1]);
           return { path, url, ...(line ? { line } : {}) };
         }),
@@ -135,7 +149,7 @@ try {
     ...(preview ? { localPreview: true } : {}),
     skillLoading: generated.skillLoading, toolCalling: generated.toolCalling,
     sources: Object.fromEntries([
-      ...Object.entries(sourceIndex),
+      ...Object.entries(currentSources),
       ...Object.entries(optionalSources).filter(([, [file]]) => existsSync(join(source, file))),
     ].map(([name, args]) => [name, getSource(...args)])),
     cache: {
@@ -156,7 +170,7 @@ try {
   }
   data.courseImpact = compareCourseImpact(courseBaseline, data, changedFiles);
   const json = JSON.stringify(data, null, 2) + '\n';
-  assert(!/\/Users\/|file:\/\/\/|\.xopc\/agents\/|\/private\/tmp\/|personal-[a-f0-9]{12}/i.test(json),
+  assert(!/\/Users\/|file:\/\/\/|\.xopc\/agents\/|\/private\/tmp\/|(?:personal|assistant)-[a-f0-9]{12}/i.test(json),
     'A host path or profile ID escaped the synthetic fixture.');
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, json);

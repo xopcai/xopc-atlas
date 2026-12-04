@@ -3,6 +3,7 @@ import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { renderArchitectureRefresh, renderCurrentReport, renderPersonalAgent, renderPromptFallback, snapshotLabel } from './architecture-refresh.mjs';
+import { chatWorkRevision, chatWorkSources } from './handbook/lessons-chat-work.mjs';
 import { deliveryRevision, deliverySources } from './handbook/lessons-delivery.mjs';
 import { platformRecoveryRevision, platformRecoverySources } from './handbook/lessons-platform.mjs';
 import { navigation, pages } from './pages.mjs';
@@ -18,10 +19,14 @@ const dist = preview ? resolve(preview) : `${here}/dist`;
 const runtime = JSON.parse(readFileSync(`${preview ? dist : site}/data/runtime.json`, 'utf8'));
 assert(Boolean(preview) === Boolean(runtime.localPreview), 'Use the matching public snapshot or local preview directory.');
 reviewPromptBlocks(runtime.variants);
-const editorialSources = Object.fromEntries(Object.entries({ ...deliverySources, ...platformRecoverySources }).map(([key, [path, line]]) => [
+const editorialSources = Object.fromEntries([
+  [deliveryRevision, deliverySources],
+  [platformRecoveryRevision, platformRecoverySources],
+  [chatWorkRevision, chatWorkSources],
+].flatMap(([revision, references]) => Object.entries(references).map(([key, [path, line]]) => [
   key,
-  { path, line, url: `${runtime.repository}/blob/${Object.hasOwn(platformRecoverySources, key) ? platformRecoveryRevision : deliveryRevision}/${path}#L${line}` },
-]));
+  { path, line, url: `${runtime.repository}/blob/${revision}/${path}#L${line}` },
+])));
 const sources = { ...runtime.sources, ...editorialSources };
 verifyCourseReferences(pages);
 const repo = 'https://github.com/xopcai/xopc-atlas';

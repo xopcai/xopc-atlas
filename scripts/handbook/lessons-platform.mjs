@@ -52,7 +52,7 @@ export const platformLessons = {
       ['背景调用独立考虑资源策略', '背景模型选择和使用范围可能不同于当前聊天。排查超时和成本时按运行面区分。', 'modelGuide'],
     ],
     exercise: ['检查 Webhook 接收的正反路径', '单测覆盖请求进入 Gateway 的配置和校验行为。结合本页时序，找出触发确认与实际执行之间的边界。', 'webhookTest', 'pnpm exec vitest run src/gateway/hono/routes/__tests__/automation-webhook.test.ts'],
-    related: ['workspace-data', 'connections', 'reliability'],
+    related: ['calendar', 'workspace-data', 'connections', 'reliability'],
   },
   connections: {
     tag: '连接与扩展',
@@ -112,7 +112,7 @@ export const platformLessons = {
       ['清理要考虑仍然存在的引用', '同一对象可能从会话、工具结果或任务成果可达。发现还有引用时应保留材料。', 'mediaTests'],
     ],
     exercise: ['核对媒体引用和生成文件入库', '运行媒体引用测试与产物保存测试。画出原始附件、生成任务、文件落盘及聊天引用各自对应的数据。', 'mediaArtifactTest', 'pnpm exec vitest run src/media/__tests__/session-references.test.ts src/media/__tests__/generated-artifact-sync.test.ts'],
-    related: ['realtime-media', 'task-artifacts', 'workspace-data'],
+    related: ['async-media', 'realtime-media', 'task-artifacts', 'workspace-data'],
   },
   devices: {
     tag: '执行环境',

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { navigation, pages } from './pages.mjs';
 import { lessonIds } from './handbook/index.mjs';
+import { chatWorkLessons, chatWorkRevision } from './handbook/lessons-chat-work.mjs';
 import { deliveryLessons, deliveryRevision } from './handbook/lessons-delivery.mjs';
 import { platformRecoveryRevision } from './handbook/lessons-platform.mjs';
 import { courseRevision, promptNodes, scenarios } from './course/content.mjs';
@@ -21,7 +22,7 @@ const data = JSON.parse(read('site/data/runtime.json'));
 const archive = read('site/data/prompt-archive.json');
 const revision = data.revision;
 const hash = text => createHash('sha256').update(text).digest('hex');
-const localData = /\/Users\/|file:\/\/\/|\.xopc\/agents\/|\/private\/tmp\/|personal-[a-f0-9]{12}/i;
+const localData = /\/Users\/|file:\/\/\/|\.xopc\/agents\/|\/private\/tmp\/|(?:personal|assistant)-[a-f0-9]{12}/i;
 
 test('runtime snapshot has reconstructed prompts with commit-pinned source links', () => {
   assert.match(revision, /^[a-f0-9]{40}$/);
@@ -38,14 +39,14 @@ test('runtime snapshot has reconstructed prompts with commit-pinned source links
   const ada = data.variants.find(sample => sample.id === 'ada');
   const unified = data.personalAgent?.mode === 'unified';
   assert(ada.prompt.includes(unified ? '## Personal Assistant' : '## Personal Coordination'));
-  assert(ada.blocks.find(block => block.label === (unified ? '个人助理' : '自定义指令')).sources.some(source => source.path === 'src/personal-agent/prompts.ts'));
+  assert(ada.blocks.find(block => block.label === (unified ? '个人助理' : '自定义指令')).sources.some(source => /^src\/(?:personal-agent|assistant)\/prompts\.ts$/.test(source.path)));
   const snapshot = ada.blocks.find(block => block.label === '个人会话动态快照');
   assert.equal(snapshot.phase, 'dynamic');
   assert.match(snapshot.text, /Specialists[^\n]+data-analyst/);
   assert(data.cache.dynamicBefore.includes(snapshot.text.trim()));
   assert(!data.localPreview);
   assert(data.variants.find(sample => sample.id === 'data-analyst').prompt.includes('## Execution Bias'));
-  assert(data.variants.find(sample => sample.id === 'ada-en').prompt.includes('fixed English'));
+  assert.match(data.variants.find(sample => sample.id === 'ada-en').prompt, /Write all user-facing prose in English\./);
   for (const source of Object.values(data.sources)) assert(source.url.includes(`/blob/${revision}/`));
 });
 
@@ -97,8 +98,9 @@ test('public build uses Atlas navigation, excludes host paths, and resolves proj
     assert(lesson.includes('解说核验'));
     assert(lesson.includes('查看对应提交的文件'));
     const sourceRevision = id === 'reliability' || id === 'discussion-recording' ? platformRecoveryRevision
-      : pinnedLessons.has(id) ? courseRevision
-        : Object.hasOwn(deliveryLessons, id) ? deliveryRevision : revision;
+      : Object.hasOwn(chatWorkLessons, id) ? chatWorkRevision
+        : pinnedLessons.has(id) ? courseRevision
+          : Object.hasOwn(deliveryLessons, id) ? deliveryRevision : revision;
     assert((lesson.match(new RegExp(`/blob/${sourceRevision}/`, 'g')) ?? []).length >= 5);
   }
   const page = read('dist/prompt-reference.html');

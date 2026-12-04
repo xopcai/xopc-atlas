@@ -17,6 +17,7 @@ export function renderPersonalAgent(runtime) {
   const ada = runtime.variants.find(sample => sample.id === 'ada');
   const unified = runtime.personalAgent?.mode === 'unified';
   const directRouting = Boolean(runtime.personalAgent?.routing);
+  const delegationTool = ada.prompt.includes('`delegate_task(') ? 'delegate_task' : 'personal_task';
   const keyBlocks = ada.blocks.filter(block => (unified ? ['个人助理'] : ['自定义指令', '个人协调']).includes(block.label));
   const context = ada.blocks.find(block => block.label === '个人会话动态快照');
   const currentVariants = runtime.variants.filter(sample => sample.id.startsWith('ada'));
@@ -28,7 +29,7 @@ export function renderPersonalAgent(runtime) {
     <div class="section-head"><p class="eyebrow">Personal Agent · 当前样本</p><h2>Ada 的系统指令与执行入口</h2>
     <p>${snapshotLabel(runtime)} · 固定合成会话</p></div>
     <p>${unified ? '个人会话使用标准 Agent 的构建器和工具装配。Personal Assistant 区块补充个人对话行为、任务交接和结果回执规则。会话策略保留个人会话专属工具。' : '当前版本由个人会话身份选中 Ada 的协调规则。构建器将当前可用能力及个人指令组装在稳定前缀中，然后附加会话、项目和语言等运行时信息。'}</p>
-    ${directRouting ? '<p>新版提示词让 Ada 把能在 0–2 次快速工具调用内完成的请求留在当前会话，并通过 <code>personal_task</code> 异步提交慢任务、多步工作或专家领域的请求。前台和后台共用回复风格规则，状态表述根据提交、执行和交付回执确定。 <a href="./architecture-latest.html#personal-routing">查看专家选择与宿主分配</a></p>' : ''}
+    ${directRouting ? `<p>新版提示词让 Ada 把能在 0–2 次快速工具调用内完成的请求留在当前会话，并通过 <code>${delegationTool}</code> 异步提交慢任务、多步工作或专家领域的请求。前台和后台共用回复风格规则，状态表述根据提交、执行和交付回执确定。 <a href="./architecture-latest.html#personal-routing">查看专家选择与宿主分配</a></p>` : ''}
     ${unified ? `<p>本快照中的专属工具 ${runtime.personalAgent.exclusiveTools.map(name => `<code>${escape(name)}</code>`).join(' · ')}</p>` : ''}
     <div class="three-grid snapshot-branches">${branchRows.map(([title, description, key]) =>
       `<article class="paper"><h3>${title}</h3><p>${description}</p><a class="source-link" href="${runtime.sources[key].url}">对应源码</a></article>`).join('')}</div>
@@ -98,6 +99,7 @@ export function renderArchitectureRefresh(runtime) {
     ${id === 'personal-routing' ? `<p>以下结果来自同版本的宿主选择函数，输入使用合成候选和已完成的资格筛选。</p>
       <ul>${routing.map(item => `<li><strong>${caseLabels[item.id]}</strong> · ${item.agentId ? `<code>${escape(item.agentId)}</code> · ${escape(item.reason)}` : '没有可分配的候选'}</li>`).join('')}</ul>
       <p><a class="text-link" href="./personal-report.html#current-report">继续看后台报告怎样打包</a></p>` : ''}
+    ${id === 'calendar' ? '<p><a class="text-link" href="./calendar.html">继续看重复日程和单次改期</a></p>' : ''}
     ${sources.map(([name, key]) => source(runtime, name, key)).join('')}
   </section>`).join('')}`;
 }

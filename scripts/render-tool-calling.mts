@@ -3,6 +3,26 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+export const fixtureModel = {
+  id: 'gpt-4.1', name: 'Atlas fixture', provider: 'openai', api: 'openai-responses',
+  baseUrl: 'https://atlas-fixture.invalid/v1', input: ['text'], reasoning: false, contextWindow: 128000, maxTokens: 4096,
+  cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+};
+
+export const fixtureFinal = (text: string) => ({ type: 'message', id: 'msg_atlas', role: 'assistant', status: 'completed',
+  content: [{ type: 'output_text', text, annotations: [] }] });
+
+export function fixtureResponse(item: object) {
+  const events = [
+    { type: 'response.output_item.done', output_index: 0, item },
+    { type: 'response.completed', response: { id: 'resp_atlas', status: 'completed', output: [item],
+      usage: { input_tokens: 10, output_tokens: 5, total_tokens: 15 } } },
+  ];
+  return new Response(events.map(event => `event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`).join(''), {
+    headers: { 'content-type': 'text/event-stream' },
+  });
+}
+
 export async function renderToolCalling(root: string, workspace: string) {
   assert(workspace && process.env.XOPC_STATE_DIR === workspace);
   const load = (path: string) => import(pathToFileURL(join(root, 'src', path)).href);
@@ -10,11 +30,7 @@ export async function renderToolCalling(root: string, workspace: string) {
     load('agent/tools/factory.ts'), load('agent/embedded/tool-metadata.ts'), load('agent/embedded/run-turn.ts'),
     load('agent/embedded/transcript-runtime.ts'), load('agent/embedded/session-runner.ts'), load('agent-catalog/test-support.ts'),
   ]);
-  const model = {
-    id: 'gpt-4.1', name: 'Atlas fixture', provider: 'openai', api: 'openai-responses',
-    baseUrl: 'https://atlas-fixture.invalid/v1', input: ['text'], reasoning: false, contextWindow: 128000, maxTokens: 4096,
-    cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
-  };
+  const model = fixtureModel;
   seedTestAgentCatalog({ agents: [{ id: 'main', enabled: true, workspace }] });
   writeFileSync(join(workspace, 'tool-fixture.txt'), 'January report is ready.\n');
   const factory = new AgentToolsFactory({ workspace, bus: {}, getCurrentContext: () => null });
@@ -24,21 +40,9 @@ export async function renderToolCalling(root: string, workspace: string) {
   const read = call('atlas-read', 'read_file', { path: 'tool-fixture.txt' });
   const readFailure = call('atlas-invalid', 'read_file', { offset: 1 });
   const search = call('atlas-search', 'tool_search', { query: 'data_batch', limit: 1 });
-  const final = (text: string) => ({ type: 'message', id: 'msg_atlas', role: 'assistant', status: 'completed',
-    content: [{ type: 'output_text', text, annotations: [] }] });
-  const response = (item: ReturnType<typeof call> | ReturnType<typeof final>) => {
-    const events = [
-      { type: 'response.output_item.done', output_index: 0, item },
-      { type: 'response.completed', response: { id: 'resp_atlas', status: 'completed', output: [item],
-        usage: { input_tokens: 10, output_tokens: 5, total_tokens: 15 } } },
-    ];
-    return new Response(events.map(event => `event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`).join(''), {
-      headers: { 'content-type': 'text/event-stream' },
-    });
-  };
   const nativeFetch = globalThis.fetch;
   const savedKey = process.env.OPENAI_API_KEY;
-  const run = async (toolAllowlist: string[], scripted: Parameters<typeof response>[0][]) => {
+  const run = async (toolAllowlist: string[], scripted: (ReturnType<typeof call> | ReturnType<typeof fixtureFinal>)[]) => {
     const conversationId = crypto.randomUUID();
     const runtime = new InMemoryTranscriptRuntime({ runtimeId: conversationId, cwd: workspace });
     const tools = factory.createAllTools({ conversationId, agentId: 'main', toolAllowlist });
@@ -51,7 +55,7 @@ export async function renderToolCalling(root: string, workspace: string) {
       const next = scripted[requests.length];
       assert(next, 'Unexpected model request from the Atlas tool fixture');
       requests.push(await request.json());
-      return response(next);
+      return fixtureResponse(next);
     };
     try {
       const result = await runXopcEmbeddedTurn({
@@ -76,8 +80,8 @@ export async function renderToolCalling(root: string, workspace: string) {
   };
   process.env.OPENAI_API_KEY = 'atlas-offline-fixture';
   try {
-    const success = await run(['read_file', 'data_batch'], [search, read, final('January report is ready.')]);
-    const rejected = await run(['read_file'], [readFailure, final('The required path argument is missing.')]);
+    const success = await run(['read_file', 'data_batch'], [search, read, fixtureFinal('January report is ready.')]);
+    const rejected = await run(['read_file'], [readFailure, fixtureFinal('The required path argument is missing.')]);
     const names = ({ tools }: (typeof success.requests)[number]) => (tools ?? []).map(tool => tool.name);
     const [first, afterSearch, afterRead] = success.requests;
     const offered = { first: names(first), afterSearch: names(afterSearch) };

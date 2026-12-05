@@ -4,7 +4,8 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import { renderSkillLoading } from './render-skill-loading.mts';
-import { renderToolCalling } from './render-tool-calling.mts';
+import { fixtureModel, renderToolCalling } from './render-tool-calling.mts';
+import { createAgentToolInspector } from './render-agent-tools.mts';
 
 const root = process.argv[2];
 assert(root);
@@ -35,7 +36,6 @@ const file = (name: string, content: string): ProfileFile => ({
   content: stripFrontMatter(content),
 });
 const defaults = ['AGENTS.md', 'SOUL.md', 'TOOLS.md'].map((name) => file(name, readFileSync(join(root, 'docs/reference/templates', name), 'utf8')));
-const toolFixture = ['read_file', 'list_dir', 'exec_command', 'web_search', 'web_fetch', 'publish_task_result', 'task_collaboration', 'skills_list'];
 const catalog = STARTER_AGENTS.filter((agent: { purpose?: string }) => agent.purpose !== 'task_dispatcher');
 const personal = (identity.assistantAgentId ?? identity.personalAgentId)('atlas-synthetic-owner');
 const unified = typeof (assistantPrompt.buildAssistantPromptSection ?? assistantPrompt.buildPersonalAssistantSection) === 'function';
@@ -43,13 +43,17 @@ const voicePrompt = /['"]voice['"]/.test(readFileSync(join(root, 'src/agent/prom
 
 openXopcDatabase({ path: ':memory:' });
 try {
+  const isolatedWorkspace = process.env.XOPC_WORKSPACE;
+  assert(isolatedWorkspace, 'Expected an isolated xopc workspace.');
   const [{ seedTestAgentCatalog }, assistantContextModule, { selectDeterministicExecutor }, replyResult] = await Promise.all([
     load('agent-catalog/test-support.ts'), load(`${assistantModule}/prompt-context.ts`), load('tasks/task-allocation-service.ts'),
     load(`${assistantModule}/reply-result.ts`),
   ]);
   const sampleAgents = catalog.filter((agent: { id: string }) => ['main', 'data-analyst', 'researcher'].includes(agent.id));
   seedTestAgentCatalog({
-    agents: sampleAgents.map(({ id, profile, specialistProfile }) => ({ id, profile, specialistProfile, enabled: true })),
+    agents: [...catalog.map(({ id, profile, specialistProfile, toolAllowlist }) => ({
+      id, profile, specialistProfile, toolAllowlist, enabled: true, workspace: isolatedWorkspace,
+    })), { id: personal, profile: { name: 'Ada', language: 'zh', description: 'Personal assistant' }, enabled: true, workspace: isolatedWorkspace }],
   });
   const chat = createConversation({
     agentId: personal,
@@ -103,23 +107,36 @@ try {
       ...options,
     });
   };
+  const [{ AgentToolsFactory }, toolPolicy, { ConfigSchema }, { resolveEffectiveAgentConfigForAgent }] = await Promise.all([
+    load('agent/tools/factory.ts'), load('agent/embedded/execution-tool-policy.ts'),
+    load('config/schema.ts'), load('config/agent-profile.ts'),
+  ]);
+  const toolConfig = ConfigSchema.parse({ userContext: { enabled: false } });
+  const factory = new AgentToolsFactory({
+    workspace: isolatedWorkspace,
+    bus: {},
+    getConfig: () => toolConfig,
+    getCurrentContext: () => null,
+    getNotesService: () => undefined,
+    getAutomationService: () => undefined,
+    getProactiveHubService: () => undefined,
+    getPrimaryModel: () => fixtureModel,
+  });
+  const inspect = await createAgentToolInspector(load, isolatedWorkspace);
+  const inspectTools = (agentId: string, conversationId: string, toolAllowlist?: string[]) => {
+    const config = resolveEffectiveAgentConfigForAgent(agentId).config;
+    const policies = Object.entries(config.tools as Record<string, { mode: string }>);
+    const disabledTools = new Set(policies.filter(([, policy]) => policy.mode === 'deny').map(([name]) => name));
+    return factory.createAllTools({ agentId, conversationId, toolAllowlist: toolAllowlist ?? config.toolAllowlist, disabledTools, inspectOnly: true });
+  };
   let personalTools;
+  let adaTools;
   if (unified) {
-    const [{ AgentToolsFactory }, toolPolicy] = await Promise.all([
-      load('agent/tools/factory.ts'), load('agent/embedded/execution-tool-policy.ts'),
-    ]);
-    const factory = new AgentToolsFactory({
-      workspace,
-      bus: {},
-      getCurrentContext: () => null,
-      getNotesService: () => undefined,
-      getProactiveHubService: () => undefined,
-    });
     const policy = toolPolicy.resolveExecutionToolPolicy(chat);
     const exclusiveTools = [...(toolPolicy.ASSISTANT_ONLY_TOOL_IDS ?? toolPolicy.PERSONAL_ONLY_TOOL_IDS)];
     assert(policy.assistantConversation ?? policy.personalConversation);
-    const tools = factory.createAllTools({ conversationId: chat, agentId: personal, inspectOnly: true });
-    const names = tools.map((tool: { name: string }) => tool.name);
+    adaTools = inspectTools(personal, chat);
+    const names = adaTools.map((tool: { name: string }) => tool.name);
     assert(names.includes('xopc_use') && names.includes('read_file'));
     assert(exclusiveTools.every(name => names.includes(name)));
     if (routing) assert(['image_generation', 'music_generation', 'video_draft'].every(name => names.includes(name)));
@@ -143,24 +160,41 @@ try {
   assert.notEqual(a.dynamicSuffix, b.dynamicSuffix);
   assert(a.dynamicSuffix.includes(personalContext), 'The live specialist snapshot belongs after the cache boundary.');
   assert(ada.includes(unified ? '## Personal Assistant' : '## Personal Coordination'), 'Ada fixture must use the personal role.');
+  const builtinAgents = [];
+  if (adaTools) {
+    builtinAgents.push({
+      id: 'ada', title: 'Ada', kind: 'assistant', variants: voicePrompt ? ['ada', 'ada-en', 'ada-voice'] : ['ada', 'ada-en'],
+      tools: await inspect(chat, ada, adaTools),
+    });
+  }
+  const starterVariants = [];
+  for (const [index, agent] of catalog.entries()) {
+    const files = new Map(defaults.map(entry => [entry.path, entry]));
+    for (const [name, content] of Object.entries(agent.profileFiles) as [string, string][]) {
+      const entry = file(name, content);
+      files.set(entry.path, entry);
+    }
+    const conversationId = createConversation({
+      agentId: agent.id, sourceChannel: 'webchat', sessionType: 'chat',
+    }, workspace, `22222222-2222-4222-8222-${String(index + 1).padStart(12, '0')}`).key;
+    const tools = inspectTools(agent.id, conversationId, agent.toolAllowlist);
+    const prompt = render([...files.values()], {
+      agentId: agent.id, conversationId, agentProfile: agent.profile, customInstructions: agent.profile.instructions,
+      registeredToolNames: tools.map((tool: { name: string }) => tool.name),
+    });
+    const title = agent.profile.name;
+    starterVariants.push({ id: agent.id, title, kind: '执行 Agent', prompt });
+    builtinAgents.push({ id: agent.id, title, kind: 'starter', variants: [agent.id],
+      description: agent.profile.description, domains: agent.specialistProfile?.domains ?? [],
+      ...(agent.toolAllowlist ? { allowlist: agent.toolAllowlist } : {}),
+      tools: await inspect(conversationId, prompt, tools),
+    });
+  }
   const variants = [
     { id: 'ada', title: 'Ada', kind: '个人对话', prompt: ada },
     { id: 'ada-en', title: 'Ada · 固定英文', kind: '个人对话', prompt: render(defaults, baseOptions, true) },
     ...(voicePrompt ? [{ id: 'ada-voice', title: 'Ada · 语音', kind: '语音模式', prompt: render(defaults, { ...baseOptions, promptMode: 'voice' }) }] : []),
-    ...catalog.map((agent: { id: string; profile: { name: string; instructions?: string }; profileFiles: Record<string, string>; toolAllowlist?: string[] }) => {
-      const files = new Map(defaults.map((entry) => [entry.path, entry]));
-      for (const [name, content] of Object.entries(agent.profileFiles)) {
-        const entry = file(name, content);
-        files.set(entry.path, entry);
-      }
-      return {
-        id: agent.id, title: agent.profile.name, kind: '执行 Agent',
-        prompt: render([...files.values()], {
-          agentId: agent.id, agentProfile: agent.profile, customInstructions: agent.profile.instructions,
-          registeredToolNames: agent.toolAllowlist ?? toolFixture,
-        }),
-      };
-    }),
+    ...starterVariants,
     { id: 'subagent', title: 'Subagent · 最小模式', kind: '合成场景', prompt: render([], { agentId: 'data-analyst', promptMode: 'minimal', registeredToolNames: ['read_file'] }) },
     { id: 'automation', title: 'Automation · 最小模式', kind: '合成场景', prompt: render([], { agentId: 'main', promptMode: 'minimal', registeredToolNames: ['read_file'] }) },
   ];
@@ -173,8 +207,6 @@ try {
       { type: 'toolCall', id: 'atlas-unfinished', name: 'list_dir', arguments: { path: '.' } },
     ],
   };
-  const isolatedWorkspace = process.env.XOPC_WORKSPACE;
-  assert(isolatedWorkspace, 'Expected an isolated xopc workspace.');
   writeFileSync(join(isolatedWorkspace, 'sales.csv'), 'date,amount\n2026-01-01,100\n2026-01-15,50\n');
   const read = createReadFileTool(isolatedWorkspace, { allowOutsideWorkspace: false });
   const toolOutput = await read.execute('atlas-read-1', { path: 'sales.csv' });
@@ -197,6 +229,7 @@ try {
     modelTurn: { rows, first, continued, tool },
     skillLoading: await renderSkillLoading(root, isolatedWorkspace),
     toolCalling: await renderToolCalling(root, isolatedWorkspace),
+    builtinAgents,
     personalAgent: {
       mode: unified ? 'unified' : 'coordination',
       ...(exclusiveTools ? { exclusiveTools } : {}),

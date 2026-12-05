@@ -25,6 +25,7 @@ const existing = {
   'local-apps': '开发第一个 Local App',
   'local-app-sdk': 'Local App SDK 能力手册',
   'architecture-latest': '近期架构变化',
+  agents: '内置 Agent 与工具',
 };
 const title = id => lessons[id]?.title ?? existing[id];
 const link = (id, text = title(id)) => `<a class="text-link" href="./${id}.html">${text}</a>`;
@@ -122,7 +123,7 @@ const paths = [
 ];
 
 const productGroups = [
-  ['Ada、聊天与专家', '一次对话为什么可以直接回答，也可以委派、追问或等工具回执？', 'productAda', ['message', 'agent-tools', 'model-turn']],
+  ['Ada、聊天与专家', '一次对话为什么可以直接回答，也可以委派、追问或等工具回执？', 'productAda', ['agents', 'message', 'agent-tools', 'model-turn']],
   ['项目、任务、笔记与文件', '对话之外有哪些持久对象？结果怎样进项目或回到聊天？', 'workObjects', ['workspace-data', 'calendar', 'product-search', 'delivery', 'task-artifacts', 'personal-report']],
   ['记忆与个性化', 'Ada 从哪些来源学习？哪些信息会影响这轮协作？', 'memoryGuide', ['memory-context', 'system-prompt']],
   ['定时与持续工作', '怎样让一次检查按计划或事件触发，结果如何记录与通知？', 'automationGuide', ['automations']],
@@ -133,7 +134,7 @@ const productGroups = [
 
 const moduleGroups = [
   ['入口与 Gateway', ['topology', 'message', 'session-recovery'], ['src/gateway', 'src/realtime', 'src/channels', 'web', 'apps']],
-  ['Agent 与推理上下文', ['agent-tools', 'tool-calling', 'skill-loading', 'model-turn', 'system-prompt', 'prompt-reference', 'providers', 'kv-cache'], ['src/agent', 'src/agent-catalog', 'src/agent-config', 'src/providers']],
+  ['Agent 与推理上下文', ['agents', 'agent-tools', 'tool-calling', 'skill-loading', 'model-turn', 'system-prompt', 'prompt-reference', 'providers', 'kv-cache'], ['src/agent', 'src/agent-catalog', 'src/agent-config', 'src/providers']],
   ['会话、工作与知识数据', ['workspace-data', 'calendar', 'product-search', 'memory-context', 'delivery', 'task-artifacts', 'personal-report'], ['src/session', 'src/storage', 'src/tasks', 'src/projects', 'src/calendar', 'src/user-model', 'src/notes']],
   ['外部连接与执行能力', ['connections', 'automations', 'realtime-media', 'discussion-recording', 'media-files', 'async-media', 'devices'], ['src/connectors', 'src/mcp', 'src/extensions', 'src/voice', 'src/discussions', 'src/media', 'src/endpoint-tools', 'src/execution-environments']],
   ['Local App 与 UI SDK', ['local-apps', 'local-app-sdk'], ['src/local-apps', 'packages/extension-ui-sdk', 'catalog/apps']],

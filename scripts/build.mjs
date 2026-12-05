@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
+import { agentPages } from './agent-pages.mjs';
 import { renderArchitectureRefresh, renderCurrentReport, renderPersonalAgent, renderPromptFallback, snapshotLabel } from './architecture-refresh.mjs';
 import { chatWorkRevision, chatWorkSources } from './handbook/lessons-chat-work.mjs';
 import { deliveryRevision, deliverySources } from './handbook/lessons-delivery.mjs';
@@ -50,7 +51,8 @@ function renderSourceTrail(trail, pageSources) {
   return `<section class="section handbook-section" id="source-reading"><div class="section-head"><h2>源码阅读顺序</h2>
     <p>按运行步骤打开实现。每个链接指向固定提交。</p></div><div class="paper handbook-source-list">${entries}</div></section>`;
 }
-for (const [id, page] of Object.entries(pages)) {
+const allPages = { ...pages, ...agentPages(runtime) };
+for (const [id, page] of Object.entries(allPages)) {
   const pageSources = pinnedLessons.has(id) ? { ...sources, ...courseSources } : sources;
   const linkedContent = page.content.replace(/\{\{(\w+)\}\}/g, (_, name) => {
     assert(pageSources[name], `No source registered as ${name}`);
@@ -95,4 +97,4 @@ ${page.extraAssets ?? ''}
   writeFileSync(`${dist}/${id}.html`, html);
 }
 writeFileSync(`${dist}/.nojekyll`, '');
-console.log(`Built ${Object.keys(pages).length} pages ${preview ? 'for the local preview' : 'in dist/'}.`);
+console.log(`Built ${Object.keys(allPages).length} pages ${preview ? 'for the local preview' : 'in dist/'}.`);

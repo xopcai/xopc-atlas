@@ -6,7 +6,7 @@ import { icon } from './course/icons.mjs';
 import { localAppPages } from './local-app-pages.mjs';
 
 export const navigation = [
-  ['index', '产品全景'], ['journey', '跟一条链路'], ['modules', '技术模块'], ['local-apps', '应用开发'], ['updates', '站点更新'],
+  ['index', '产品全景'], ['journey', '跟一条链路'], ['agents', '内置 Agent'], ['modules', '技术模块'], ['local-apps', '应用开发'], ['updates', '站点更新'],
 ];
 
 const code = value => `<code>${value}</code>`;
@@ -28,7 +28,7 @@ const architecture = [
     ['session', 'Session Input', '排队、领取、停止', '宿主为输入分配交付状态，将输入绑定到会话，执行前依据当前控制状态领取。', 'message', 'inputCoordinator'],
   ] },
   { name: '执行', nodes: [
-    ['runtime', 'Agent Runtime', '上下文、模型、工具循环', '运行时准备 System Prompt、历史与工具定义，消费模型事件并把工具回执接回对话。', 'system-prompt', 'runTurn'],
+    ['runtime', 'Agent Runtime', '上下文、模型、工具循环', '运行时准备 System Prompt、历史与工具定义，消费模型事件并把工具回执接回对话。', 'agents', 'runTurn'],
     ['tasks', 'Tasks / Workers', '分配、执行、验收、回传', '委派创建独立任务与执行记录。Worker 返回结果后，宿主按契约检查证据，并把可交付内容写回原聊天。', 'delivery', 'runDispatcher'],
   ] },
   { name: '基础能力', nodes: [
@@ -108,7 +108,7 @@ export const pages = {
     content: `<section class="hero reading-hero">
       <div><p class="eyebrow">xopc / 工程架构图谱</p><h1>从一次对话，<br><em>读懂 xopc。</em></h1>
       <p class="lede">xopc 是一个能聊天、委派任务和调用工具的个人 AI。跟着一次请求，看到它如何把工作做完。</p>
-      <div class="hero-links"><a class="button primary" href="./journey.html">跟一次销售分析</a><a class="text-link" href="#product-overview">探索产品全景</a></div></div>
+      <div class="hero-links"><a class="button primary" href="./journey.html">跟一次销售分析</a><a class="text-link" href="./agents.html">查看内置 Agent 与工具</a><a class="text-link" href="#product-overview">探索产品全景</a></div></div>
       <figure class="reading-trace">
         <figcaption>${icon('chat')} <span>用户请求</span><strong>交给 Data Analyst 分析 CSV</strong></figcaption>
         <ol>
@@ -144,7 +144,7 @@ export const pages = {
     title: 'System Prompt 图谱',
     description: '对照 xopc 当前运行时样本、双语历史图谱和实际构建源码。',
     content: `${header('System Prompt', '系统指令怎么组成', '从 Agent 角色与档案出发，看每段文字为什么进入请求。展开源码，再读渲染后的中英对照。')}
-    <div class="chapter-links"><a class="button primary" href="#current-ada">查看当前 Ada</a><a class="text-link" href="#prompt-explorer">按 Agent 查看完整提示词</a>${more('prompt-reference', '历史双语图谱')}${more('model-turn', '查看模型请求全貌')}${more('kv-cache', '了解 KV Cache')}</div>
+    <div class="chapter-links"><a class="button primary" href="./agents.html">逐个查看 Agent 与工具</a><a class="text-link" href="#current-ada">查看当前 Ada</a><a class="text-link" href="#prompt-explorer">检索全部提示词样本</a>${more('prompt-reference', '历史双语图谱')}${more('model-turn', '查看模型请求全貌')}${more('kv-cache', '了解 KV Cache')}</div>
     <!--current-personal-agent-->
     <section class="section">${sectionHead('当前源码快照', '按 Agent 探索提示词', '使用对应源码版本的真实构建器和固定样例。缺少译文的行保留原文。')}
       <div class="explorer" id="prompt-explorer"><!--prompt-explorer-fallback--></div>

@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { navigation, pages } from './pages.mjs';
+import { agentPages } from './agent-pages.mjs';
 import { lessonIds } from './handbook/index.mjs';
 import { chatWorkLessons, chatWorkRevision } from './handbook/lessons-chat-work.mjs';
 import { deliveryLessons, deliveryRevision } from './handbook/lessons-delivery.mjs';
@@ -82,7 +83,7 @@ test('public build uses Atlas navigation, excludes host paths, and resolves proj
   assert(!localData.test(archive));
   assert(!localData.test(read('site/data/runtime.json')));
   execFileSync(process.execPath, [fileURLToPath(from('scripts/build.mjs'))]);
-  for (const id of Object.keys(pages)) {
+  for (const id of Object.keys({ ...pages, ...agentPages(data) })) {
     const page = read(`dist/${id}.html`);
     assert(!page.includes('{{'));
     assert.equal([...page.matchAll(/aria-current="page"/g)].length, navigation.some(([key]) => key === id) ? 1 : 0);
@@ -110,6 +111,29 @@ test('public build uses Atlas navigation, excludes host paths, and resolves proj
   assert.match(page, /src="\.\/assets\/prompt-reference\.js"/);
   assert(!page.includes('id="report-data"'));
   assert.deepEqual(JSON.parse(read('dist/data/prompt-archive.json')), reviewPromptArchive(JSON.parse(archive)));
+});
+
+test('the built-in Agent directory pairs each prompt with observed tool phases and preset sources', () => {
+  const agents = data.builtinAgents;
+  assert(agents.some(agent => agent.kind === 'assistant'));
+  assert(agents.some(agent => agent.kind === 'starter'));
+  const directory = read('dist/agents.html');
+  for (const agent of agents) {
+    const page = read(`dist/agent-${agent.id}.html`);
+    assert(directory.includes(`agent-${agent.id}.html#tools`));
+    assert(page.includes(agent.source.url));
+    assert.equal(new Set(agent.tools.map(tool => tool.name)).size, agent.tools.length);
+    assert(agent.tools.some(tool => tool.phase === 'first'));
+    assert.equal((page.match(/data-agent-tool>/g) ?? []).length, agent.tools.length);
+    for (const name of agent.variants) assert(data.variants.some(variant => variant.id === name));
+    if (agent.kind === 'starter') {
+      const prompt = data.variants.find(variant => variant.id === agent.id);
+      assert(prompt.blocks.find(block => block.label.includes('SOUL.md')).sources.some(ref => ref.url === agent.source.url));
+    }
+  }
+  const ada = agents.find(agent => agent.kind === 'assistant');
+  assert(data.personalAgent.exclusiveTools.every(name => ada.tools.some(tool => tool.name === name)));
+  assert(ada.tools.some(tool => tool.name === 'tool_search' && tool.phase === 'first'));
 });
 
 test('current Personal Agent and recent architecture open their matching source snapshot', () => {

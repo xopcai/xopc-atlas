@@ -80,7 +80,7 @@ function getSource(path, marker) {
   return knownSources.get(key);
 }
 
-function segment(prompt) {
+function segment(prompt, agentPreset) {
   const blocks = [];
   let current = { label: '产品身份', phase: 'stable', lines: [], paths: [sourceIndex.systemPrompt[0]] };
   const push = () => {
@@ -89,7 +89,11 @@ function segment(prompt) {
   let custom = false;
   for (const line of prompt.split('\n')) {
     if (line === '<custom_instructions>') custom = true;
-    const heading = reference.headings[line.trim()];
+    const profileFile = line.match(/^## \/[^\n]+\/(AGENTS|SOUL|TOOLS)\.md$/)?.[1];
+    const heading = reference.headings[line.trim()] ?? (profileFile && {
+      title: { AGENTS: '工作规则 · AGENTS.md', SOUL: '角色与风格 · SOUL.md', TOOLS: '工具指引 · TOOLS.md' }[profileFile],
+      paths: [profileFile !== 'AGENTS' && agentPreset ? 'src/agent/starter-agents.ts' : `docs/reference/templates/${profileFile}.md`],
+    });
     const topLevel = heading && !line.startsWith('###') && (!custom || line === '<custom_instructions>');
     if (topLevel || line.includes('XOPC_CACHE_BOUNDARY')) {
       push();
@@ -117,7 +121,8 @@ function segment(prompt) {
         .filter(path => /^[a-zA-Z0-9_.\/-]+$/.test(path)).filter(path => existsSync(join(source, path)))
         .map(path => {
           const match = Object.values(currentSources).find(([file]) => file === path);
-          const { url, line } = getSource(path, match?.[1]);
+          const marker = path === 'src/agent/starter-agents.ts' && agentPreset ? `id: '${agentPreset}'` : match?.[1];
+          const { url, line } = getSource(path, marker);
           return { path, url, ...(line ? { line } : {}) };
         }),
     };
@@ -132,8 +137,10 @@ try {
       XOPC_LOG_CONSOLE: 'false' },
   }));
   const sha = value => createHash('sha256').update(value).digest('hex');
+  const presets = new Set(generated.builtinAgents.filter(agent => agent.kind === 'starter').map(agent => agent.id));
   const variants = generated.variants.map(variant => ({
-    ...variant, sha256: sha(variant.prompt), chars: variant.prompt.length, blocks: segment(variant.prompt),
+    ...variant, sha256: sha(variant.prompt), chars: variant.prompt.length,
+    blocks: segment(variant.prompt, presets.has(variant.id) ? variant.id : undefined),
   }));
   const delta = old?.revision === revision ? old.delta : {
     from: old?.revision ?? null,
@@ -146,6 +153,11 @@ try {
   const data = {
     revision, date, repository, variants, delta, modelTurn: generated.modelTurn,
     personalAgent: generated.personalAgent,
+    builtinAgents: generated.builtinAgents.map(agent => ({
+      ...agent,
+      source: agent.kind === 'assistant' ? getSource(...currentSources.ada)
+        : getSource('src/agent/starter-agents.ts', `id: '${agent.id}'`),
+    })),
     ...(preview ? { localPreview: true } : {}),
     skillLoading: generated.skillLoading, toolCalling: generated.toolCalling,
     sources: Object.fromEntries([

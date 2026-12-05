@@ -4,9 +4,10 @@
 .agent-scope { color: var(--muted); max-width: 76ch; margin: .8rem 0 1rem; }
 .agent-comparison { padding:.85rem 1rem; margin-bottom:1rem; border-inline-start:3px solid var(--accent); border-radius:.3rem .65rem .65rem .3rem; background:var(--accent-soft); }
 .agent-comparison p { color:var(--muted); margin-top:.22rem; overflow-wrap:anywhere; }
-.agent-catalog { display:grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:.8rem; }
-.agent-card { min-width:0; display:grid; align-content:start; gap:.7rem; padding:1rem; border:1px solid var(--edge); border-radius:.9rem; background:var(--surface); }
+.agent-catalog { display:grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:.9rem; }
+.agent-card { min-width:0; display:grid; align-content:start; gap:.7rem; padding:clamp(1rem,1.55vw,1.45rem); border:1px solid var(--edge); border-radius:var(--radius); background:var(--surface); }
 .agent-card-heading { display:flex; gap:.6rem; align-items:center; }
+.agent-card:hover { border-color:#9eb3dc; }
 .agent-card-heading .atlas-icon { color:var(--accent-deep); font-size:1.3rem; }
 .agent-card h2 { font-size:1.22rem; letter-spacing:normal; }
 .agent-card p { color:var(--muted); }
@@ -56,3 +57,7 @@
   .agent-detail-layout { grid-template-columns:minmax(0,1fr); }
   .agent-prompt-block > summary small { display:inline-block; }
 }
+.agent-compare-link { padding-inline:.7rem; background:var(--accent-soft); border-radius:.5rem; }
+.agent-tool-refs { display:flex; flex-wrap:wrap; gap:.15rem .8rem; align-items:center; font-size:.84rem; }
+.agent-tool-refs a { display:inline-flex; min-height:44px; align-items:center; overflow-wrap:anywhere; }
+.agent-tool:target { background:var(--accent-soft); scroll-margin-top:4.2rem; }

@@ -13,7 +13,7 @@
 .course-scene-heading { display: flex; justify-content: space-between; gap: .8rem; flex-wrap: wrap; align-items: baseline; }
 .course-scene-heading p, .course-panel > p { margin-top: .4rem; color: var(--muted); }
 .course-scene blockquote { margin: 1.4rem 0; border-inline-start: 3px solid var(--accent); padding: .85rem 1rem; background: var(--paper); }
-.course-track { min-width: 0; display: grid; grid-template-columns: minmax(11rem, .38fr) minmax(0, 1fr); gap: 1rem; }
+.course-track { min-width: 0; display: grid; grid-template-columns: clamp(13.5rem, 23vw, 19rem) minmax(0, 1fr); gap: 1rem; }
 .course-track-nav ol, .course-context ol { list-style: none; margin: 0; padding: 0; }
 .course-track-nav ol { display: grid; gap: .65rem; }
 .course-track-nav li { position: relative; }
@@ -25,6 +25,7 @@
 .course-panel { position: relative; margin-bottom: .7rem; min-width: 0; padding: clamp(1rem, 3vw, 1.7rem); border: 1px solid var(--edge); border-radius: 1rem; background: var(--paper); scroll-margin: 1rem; }
 .course-prompt .course-panel, .handbook-diagram .step-panel { scroll-margin-top: 6.7rem; }
 .course-panel h3 { font-size: 1.35rem; }
+.course-panel > p, .course-scene blockquote > p, .course-reading-note, .course-evidence p { max-width: var(--measure); }
 .course-panel-title > p, .course-origin, .course-context-foot { font-size: .875rem; color: var(--muted); }
 .course-panel-title > p { margin-bottom: .35rem; }
 .course-io { margin: 1rem 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }

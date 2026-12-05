@@ -76,7 +76,7 @@ for (const [id, page] of Object.entries(allPages)) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${page.description}">
-<meta name="theme-color" content="#fafbfe">
+<meta name="theme-color" content="#f7f8fa">
 <title>${page.title}${id === 'index' ? '' : ' · xopc Atlas'}</title>
 <link href="./assets/atlas.css" rel="stylesheet">
 <script src="./assets/atlas.js" type="module"></script>

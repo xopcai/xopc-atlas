@@ -136,6 +136,28 @@ test('the built-in Agent directory pairs each prompt with observed tool phases a
   assert(ada.tools.some(tool => tool.name === 'tool_search' && tool.phase === 'first'));
 });
 
+test('Agent comparison exports both agents’ prompt blocks and precise tool source anchors', () => {
+  const page = read('dist/agent-compare.html');
+  assert.match(page, /href="\.\/agents\.html" aria-current="location"/);
+  const payload = JSON.parse(page.match(/id="compare-data">([^<]*)<\/script>/)[1]);
+  assert.deepEqual(payload.agents.map(agent => agent.id), data.builtinAgents.map(agent => agent.id));
+  for (const agent of payload.agents) {
+    assert.match(read(`dist/agent-${agent.id}.html`), /agent-compare\.html\?left=/);
+    for (const block of agent.blocks) assert(block.text && block.zh && Array.isArray(block.sources));
+    for (const tool of agent.tools) assert(Object.hasOwn(payload.sources, tool.name));
+  }
+  for (const [name, tools] of Object.entries(payload.sources)) {
+    for (const ref of Object.values(tools)) {
+      assert(ref.line > 0, name);
+      assert.equal(ref.url, `${data.repository}/blob/${revision}/${ref.path}#L${ref.line}`);
+    }
+  }
+  assert.equal(payload.sources.read_file.definition.path, 'src/agent/tools/read.ts');
+  assert.equal(payload.sources.delegate_task.assembly.path, 'src/agent/tools/factory.ts');
+  assert.equal(payload.sources.tool_search.assembly.path, 'src/agent/embedded/session-runner.ts');
+  assert.equal(payload.sources.xopc_tool_execute.definition.path, 'src/agent/external-tools/gateway-tools.ts');
+});
+
 test('current Personal Agent and recent architecture open their matching source snapshot', () => {
   const prompt = read('dist/system-prompt.html');
   assert(prompt.indexOf('id="current-ada"') < prompt.indexOf('id="prompt-assembly"'));

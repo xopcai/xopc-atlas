@@ -11625,6 +11625,632 @@
       }
     }
   ],
+  "toolSources": {
+    "apply_patch": {
+      "definition": {
+        "path": "src/agent/tools/apply-patch.ts",
+        "line": 312,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/apply-patch.ts#L312"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 715,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L715"
+      }
+    },
+    "automation": {
+      "definition": {
+        "path": "src/agent/tools/automation-tool.ts",
+        "line": 158,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/automation-tool.ts#L158"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 1045,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L1045"
+      }
+    },
+    "browser_use": {
+      "definition": {
+        "path": "src/agent/tools/browser/tool/browser-use-tool.ts",
+        "line": 23,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/browser/tool/browser-use-tool.ts#L23"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 1124,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L1124"
+      }
+    },
+    "capability_catalog": {
+      "definition": {
+        "path": "src/agent/tools/capability-catalog-tool.ts",
+        "line": 16,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/capability-catalog-tool.ts#L16"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 773,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L773"
+      }
+    },
+    "clarify": {
+      "definition": {
+        "path": "src/agent/tools/clarify-tool.ts",
+        "line": 86,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/clarify-tool.ts#L86"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 784,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L784"
+      }
+    },
+    "create_share": {
+      "definition": {
+        "path": "src/agent/tools/create-share-tool.ts",
+        "line": 118,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/create-share-tool.ts#L118"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 930,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L930"
+      }
+    },
+    "data_batch": {
+      "definition": {
+        "path": "src/agent/tools/dataBatch.ts",
+        "line": 24,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/dataBatch.ts#L24"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 1205,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L1205"
+      }
+    },
+    "delegate_subagent": {
+      "definition": {
+        "path": "src/agent/tools/delegate-tool.ts",
+        "line": 81,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/delegate-tool.ts#L81"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 1141,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L1141"
+      }
+    },
+    "delegate_task": {
+      "definition": {
+        "path": "src/agent/tools/delegate-task-tool.ts",
+        "line": 180,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/delegate-task-tool.ts#L180"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 1074,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L1074"
+      }
+    },
+    "exec_command": {
+      "definition": {
+        "path": "src/agent/tools/exec-command.ts",
+        "line": 168,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/exec-command.ts#L168"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 879,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L879"
+      }
+    },
+    "find": {
+      "definition": {
+        "path": "src/agent/tools/find.ts",
+        "line": 16,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/find.ts#L16"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 718,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L718"
+      }
+    },
+    "follow_up": {
+      "definition": {
+        "path": "src/agent/tools/follow-up-tool.ts",
+        "line": 40,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/follow-up-tool.ts#L40"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 1076,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L1076"
+      }
+    },
+    "grep": {
+      "definition": {
+        "path": "src/agent/tools/grep.ts",
+        "line": 20,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/grep.ts#L20"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 717,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L717"
+      }
+    },
+    "image_generation": {
+      "definition": {
+        "path": "src/agent/tools/image-generation-tool.ts",
+        "line": 45,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/image-generation-tool.ts#L45"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 695,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L695"
+      }
+    },
+    "inbox": {
+      "definition": {
+        "path": "src/agent/tools/inbox-tool.ts",
+        "line": 166,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/inbox-tool.ts#L166"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 1082,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L1082"
+      }
+    },
+    "knowledge_get": {
+      "definition": {
+        "path": "src/agent/tools/knowledge-memory-tool.ts",
+        "line": 81,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/knowledge-memory-tool.ts#L81"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 975,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L975"
+      }
+    },
+    "knowledge_search": {
+      "definition": {
+        "path": "src/agent/tools/knowledge-memory-tool.ts",
+        "line": 58,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/knowledge-memory-tool.ts#L58"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 964,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L964"
+      }
+    },
+    "knowledge_write": {
+      "definition": {
+        "path": "src/agent/tools/knowledge-memory-tool.ts",
+        "line": 103,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/knowledge-memory-tool.ts#L103"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 986,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L986"
+      }
+    },
+    "language_diagnostics": {
+      "definition": {
+        "path": "src/agent/tools/language-diagnostics.ts",
+        "line": 26,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/language-diagnostics.ts#L26"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 887,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L887"
+      }
+    },
+    "list_dir": {
+      "definition": {
+        "path": "src/agent/tools/list-dir.ts",
+        "line": 16,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/list-dir.ts#L16"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 716,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L716"
+      }
+    },
+    "managed_job": {
+      "definition": {
+        "path": "src/agent/tools/managed-job-tool.ts",
+        "line": 36,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/managed-job-tool.ts#L36"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 888,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L888"
+      }
+    },
+    "music_generation": {
+      "definition": {
+        "path": "src/agent/tools/music-generation-tool.ts",
+        "line": 19,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/music-generation-tool.ts#L19"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 694,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L694"
+      }
+    },
+    "publish_artifacts": {
+      "definition": {
+        "path": "src/agent/tools/publish-artifacts.ts",
+        "line": 101,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/publish-artifacts.ts#L101"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 922,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L922"
+      }
+    },
+    "read_file": {
+      "definition": {
+        "path": "src/agent/tools/read.ts",
+        "line": 44,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/read.ts#L44"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 707,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L707"
+      }
+    },
+    "read_media": {
+      "definition": {
+        "path": "src/agent/tools/media-read-tool.ts",
+        "line": 38,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/media-read-tool.ts#L38"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 927,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L927"
+      }
+    },
+    "read_task_result": {
+      "definition": {
+        "path": "src/agent/tools/read-task-result-tool.ts",
+        "line": 23,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/read-task-result-tool.ts#L23"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 1075,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L1075"
+      }
+    },
+    "request_secret": {
+      "definition": {
+        "path": "src/agent/tools/request-secret-tool.ts",
+        "line": 124,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/request-secret-tool.ts#L124"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 800,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L800"
+      }
+    },
+    "review_workspace": {
+      "definition": {
+        "path": "src/agent/tools/review-workspace.ts",
+        "line": 16,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/review-workspace.ts#L16"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 886,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L886"
+      }
+    },
+    "send_media": {
+      "definition": {
+        "path": "src/agent/tools/send-media.ts",
+        "line": 46,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/send-media.ts#L46"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 921,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L921"
+      }
+    },
+    "send_message": {
+      "definition": {
+        "path": "src/agent/tools/communication.ts",
+        "line": 94,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/communication.ts#L94"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 901,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L901"
+      }
+    },
+    "session_status": {
+      "definition": {
+        "path": "src/agent/tools/session-status-tool.ts",
+        "line": 57,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/session-status-tool.ts#L57"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 771,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L771"
+      }
+    },
+    "skills_marketplace_search": {
+      "definition": {
+        "path": "src/agent/tools/skills-marketplace-search-tool.ts",
+        "line": 49,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/skills-marketplace-search-tool.ts#L49"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 862,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L862"
+      }
+    },
+    "text_to_speech": {
+      "definition": {
+        "path": "src/agent/tools/tts-tool.ts",
+        "line": 41,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/tts-tool.ts#L41"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 914,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L914"
+      }
+    },
+    "todo": {
+      "definition": {
+        "path": "src/agent/tools/todo-tool.ts",
+        "line": 169,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/todo-tool.ts#L169"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 829,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L829"
+      }
+    },
+    "tool_manual": {
+      "definition": {
+        "path": "src/agent/tools/tool-manual-tool.ts",
+        "line": 14,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/tool-manual-tool.ts#L14"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 772,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L772"
+      }
+    },
+    "tool_search": {
+      "definition": {
+        "path": "src/agent/embedded/tool-search-extension.ts",
+        "line": 36,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/embedded/tool-search-extension.ts#L36"
+      },
+      "assembly": {
+        "path": "src/agent/embedded/session-runner.ts",
+        "line": 421,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/embedded/session-runner.ts#L421"
+      }
+    },
+    "update_plan": {
+      "definition": {
+        "path": "src/agent/tools/update-plan-tool.ts",
+        "line": 70,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/update-plan-tool.ts#L70"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 839,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L839"
+      }
+    },
+    "user_context_get": {
+      "definition": {
+        "path": "src/agent/tools/user-context-tool.ts",
+        "line": 99,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/user-context-tool.ts#L99"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 944,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L944"
+      }
+    },
+    "user_context_search": {
+      "definition": {
+        "path": "src/agent/tools/user-context-tool.ts",
+        "line": 55,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/user-context-tool.ts#L55"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 936,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L936"
+      }
+    },
+    "user_context_update": {
+      "definition": {
+        "path": "src/agent/tools/user-context-tool.ts",
+        "line": 128,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/user-context-tool.ts#L128"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 952,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L952"
+      }
+    },
+    "video_draft": {
+      "definition": {
+        "path": "src/agent/tools/video-draft-tool.ts",
+        "line": 22,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/video-draft-tool.ts#L22"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 693,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L693"
+      }
+    },
+    "web_extract": {
+      "definition": {
+        "path": "src/agent/tools/web-extract.ts",
+        "line": 398,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/web-extract.ts#L398"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 898,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L898"
+      }
+    },
+    "web_fetch": {
+      "definition": {
+        "path": "src/agent/tools/web.ts",
+        "line": 133,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/web.ts#L133"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 897,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L897"
+      }
+    },
+    "web_search": {
+      "definition": {
+        "path": "src/agent/tools/web.ts",
+        "line": 60,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/web.ts#L60"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 896,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L896"
+      }
+    },
+    "workbook_edit": {
+      "definition": {
+        "path": "src/agent/tools/workbook-tools.ts",
+        "line": 63,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/workbook-tools.ts#L63"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 704,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L704"
+      }
+    },
+    "workbook_read": {
+      "definition": {
+        "path": "src/agent/tools/workbook-tools.ts",
+        "line": 44,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/workbook-tools.ts#L44"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 704,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L704"
+      }
+    },
+    "write_file": {
+      "definition": {
+        "path": "src/agent/tools/write.ts",
+        "line": 40,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/write.ts#L40"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 711,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L711"
+      }
+    },
+    "xopc_require_connection": {
+      "definition": {
+        "path": "src/agent/external-tools/gateway-tools.ts",
+        "line": 146,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/external-tools/gateway-tools.ts#L146"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 659,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L659"
+      }
+    },
+    "xopc_tool_describe": {
+      "definition": {
+        "path": "src/agent/external-tools/gateway-tools.ts",
+        "line": 92,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/external-tools/gateway-tools.ts#L92"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 659,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L659"
+      }
+    },
+    "xopc_tool_execute": {
+      "definition": {
+        "path": "src/agent/external-tools/gateway-tools.ts",
+        "line": 104,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/external-tools/gateway-tools.ts#L104"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 659,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L659"
+      }
+    },
+    "xopc_update_connection_objective": {
+      "definition": {
+        "path": "src/agent/external-tools/gateway-tools.ts",
+        "line": 249,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/external-tools/gateway-tools.ts#L249"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 659,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L659"
+      }
+    },
+    "xopc_use": {
+      "definition": {
+        "path": "src/agent/tools/xopc-use-tool.ts",
+        "line": 71,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/xopc-use-tool.ts#L71"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 1071,
+        "url": "https://github.com/xopcai/xopc/blob/4008b457510ac1a76fef90722c79ab784f48e633/src/agent/tools/factory.ts#L1071"
+      }
+    }
+  },
   "skillLoading": {
     "skill": "atlas-csv-check",
     "untrusted": {

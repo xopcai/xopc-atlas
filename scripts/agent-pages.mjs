@@ -1,3 +1,4 @@
+import { agentComparePage } from './agent-compare-page.mjs';
 import { escape } from './course/views.mjs';
 import { icon } from './course/icons.mjs';
 import { snapshotLabel } from './architecture-refresh.mjs';
@@ -26,7 +27,7 @@ const count = (agent, phase) => agent.tools.filter(tool => tool.phase === phase)
 const source = (ref, label) => `<a class="source-link" href="${ref.url}">${escape(label ?? ref.path)}</a>`;
 const code = value => `<pre><code>${escape(value)}</code></pre>`;
 const pathLinks = (items) => `<div class="source-strip">${items.map(ref => source(ref)).join('')}</div>`;
-const assets = '<link href="./assets/agents.css" rel="stylesheet"><script src="./assets/agents.js" type="module"></script>';
+const assets = '<link href="./assets/agents.css" rel="stylesheet"><script src="./assets/agents.js" defer></script>';
 const scope = '工具数据来自默认配置的合成 Web Chat。首轮声明通过离线 OpenAI Responses 请求采集。任务会话、连接、设备、模型和策略变化会影响实际工具面。';
 
 function counts(agent) {
@@ -47,7 +48,7 @@ function directory(runtime) {
       <p class="lede">选一个 Agent 看它的 System Prompt、首轮模型收到的工具，以及随后可发现的能力。</p>
       <p class="course-origin">${snapshotLabel(runtime)}</p>
     </header>
-    <nav class="agent-directory-jumps" aria-label="目录索引"><a href="#shared-tools">比较共享与专属工具</a><a href="#runtime-presets">看运行场景与装配</a></nav>
+    <nav class="agent-directory-jumps" aria-label="目录索引"><a class="agent-compare-link" href="./agent-compare.html">并排对比 Agent ${icon('forward')}</a><a href="#shared-tools">共享与专属工具</a><a href="#runtime-presets">看运行场景与装配</a></nav>
     ${agents.length ? `<section class="agent-catalog" aria-label="内置 Agent">${agents.map(agent => `<article class="agent-card">
       <div class="agent-card-heading">${icon('agent')}<div><h2><a href="./${filename(agent.id)}">${escape(nameOf(agent.id))}</a></h2><p class="agent-id">${escape(agent.title)} · <code>${escape(agent.id)}</code></p></div></div>
       <p>${escape(roles[agent.id]?.[1] ?? agent.description ?? '')}</p>
@@ -78,13 +79,17 @@ function promptBlocks(sample) {
   </details>`).join('');
 }
 
-function toolCard(tool) {
-  return `<article class="agent-tool" data-agent-tool>
+function toolCard(tool, sources) {
+  const refs = Object.entries(sources ?? {}).map(([kind, ref]) =>
+    source(ref, kind === 'definition' ? '工具定义' : '装配源码'));
+
+  return `<article class="agent-tool" id="tool-${escape(tool.name)}" data-agent-tool>
     <h4><code>${escape(tool.name)}</code></h4>
     ${tool.label !== tool.name ? `<small>${escape(tool.label)}</small>` : ''}
     ${tool.summary ? `<p class="agent-tool-description" lang="en">${escape(tool.summary)}</p>` : ''}
     ${tool.arguments?.length ? `<details><summary>参数 ${tool.arguments.length}</summary><div class="agent-tool-names">${tool.arguments.map(arg =>
       `<code>${escape(arg)}</code>${tool.required.includes(arg) ? '<small>必填</small>' : ''}`).join('')}</div></details>` : ''}
+    ${refs.length ? `<div class="agent-tool-refs">${refs.join('')}</div>` : ''}
     ${tool.registered ? '' : '<small>由运行扩展加入首轮</small>'}
   </article>`;
 }
@@ -107,7 +112,7 @@ function detail(runtime, agent) {
       <p class="lede">${escape(roles[agent.id]?.[1] ?? agent.description ?? '')}</p>
       <p class="course-origin"><code>${escape(agent.id)}</code> · ${snapshotLabel(runtime)}</p>
     </header>
-    <nav class="agent-jumps" aria-label="本页章节"><a href="#prompt">System Prompt</a><a href="#tools">工具清单</a><a href="#sources">源码</a></nav>
+    <nav class="agent-jumps" aria-label="本页章节"><a href="#prompt">System Prompt</a><a href="#tools">工具清单</a><a href="#sources">源码</a><a href="./agent-compare.html?left=${escape(agent.id)}">对比此 Agent</a></nav>
     <div class="agent-detail-layout">
       <section id="prompt" aria-labelledby="agent-prompt-title">
         <div class="section-head"><h2 id="agent-prompt-title">System Prompt</h2>
@@ -128,7 +133,7 @@ function detail(runtime, agent) {
           const items = agent.tools.filter(tool => tool.phase === phase).sort((a, b) => a.name.localeCompare(b.name));
           return items.length ? `<details class="agent-tool-group" data-agent-tool-group${phase === 'first' ? ' open' : ''}>
             <summary><strong>${title}</strong><small>${items.length} 个</small></summary><p>${description}</p>
-            <div class="agent-tools">${items.map(toolCard).join('')}</div></details>` : '';
+            <div class="agent-tools">${items.map(tool => toolCard(tool, runtime.toolSources?.[tool.name])).join('')}</div></details>` : '';
         }).join('')}
       </section>
     </div>
@@ -142,6 +147,7 @@ export function agentPages(runtime) {
   const agents = runtime.builtinAgents ?? [];
   return {
     agents: { title: '内置 Agent 与工具', description: '逐个查看 xopc 内置 Agent 的系统指令和工具清单。', extraAssets: assets, content: directory(runtime) },
+    'agent-compare': agentComparePage(runtime, agents, nameOf, scope),
     ...Object.fromEntries(agents.map(agent => [`agent-${agent.id}`, {
       title: `${agent.title} · System Prompt 与工具`, description: '查看该 Agent 的提示词、首轮工具与装配源码。',
       navSection: 'agents', extraAssets: assets, content: detail(runtime, agent),

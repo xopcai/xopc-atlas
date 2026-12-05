@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildToolSources } from './tool-sources.mjs';
 import { optionalSources, sourceIndex } from './source-index.mjs';
 import { courseRevision } from './course/content.mjs';
 import { compareCourseImpact } from './course/impact.mjs';
@@ -158,6 +159,8 @@ try {
       source: agent.kind === 'assistant' ? getSource(...currentSources.ada)
         : getSource('src/agent/starter-agents.ts', `id: '${agent.id}'`),
     })),
+    toolSources: buildToolSources(generated.builtinAgents, (path, marker) =>
+      existsSync(join(source, path)) ? getSource(path, marker) : undefined),
     ...(preview ? { localPreview: true } : {}),
     skillLoading: generated.skillLoading, toolCalling: generated.toolCalling,
     sources: Object.fromEntries([

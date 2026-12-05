@@ -13,7 +13,7 @@
 .reference-tabs button[aria-selected="true"] {
   background: var(--surface); color: var(--accent-deep); border-color: var(--edge); font-weight: 720;
 }
-.reference-workspace { display: grid; grid-template-columns: 206px minmax(0, 1fr); min-height: 620px; }
+.reference-workspace { display: grid; grid-template-columns: clamp(12.8rem, 17vw, 16rem) minmax(0, 1fr); min-height: 620px; }
 .reference-rail, .reference-reader { min-width: 0; }
 .reference-rail { border-right: 1px solid var(--edge); background: var(--paper); border-radius: 0 0 0 var(--radius); }
 .reference-choices {

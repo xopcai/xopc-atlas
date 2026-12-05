@@ -1,12 +1,19 @@
-function revealPromptBlock() {
+function revealLinkedBlock() {
   const id = location.hash.slice(1);
   const block = document.getElementById(id);
-  if (!block?.classList.contains('agent-prompt-block')) return;
-  block.open = true;
+  if (block?.classList.contains('agent-prompt-block')) {
+    block.open = true;
+    return;
+  }
+  const group = block?.closest('[data-agent-tool-group]');
+  if (group) {
+    group.open = true;
+    block.scrollIntoView();
+  }
 }
 
-revealPromptBlock();
-window.addEventListener('hashchange', revealPromptBlock);
+revealLinkedBlock();
+window.addEventListener('hashchange', revealLinkedBlock);
 
 for (const toolset of document.querySelectorAll('[data-agent-toolset]')) {
   const filter = toolset.querySelector('[data-agent-filter]');

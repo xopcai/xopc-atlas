@@ -106,9 +106,9 @@ export const pages = {
     title: 'xopc Atlas · 工程架构图谱',
     description: '从产品全景到模块源码，探索 xopc 的实际实现。',
     content: `<section class="hero reading-hero">
-      <div><p class="eyebrow">xopc / 工程架构图谱</p><h1>从一次对话，<br><em>读懂 xopc。</em></h1>
-      <p class="lede">xopc 是一个能聊天、委派任务和调用工具的个人 AI。跟着一次请求，看到它如何把工作做完。</p>
-      <div class="hero-links"><a class="button primary" href="./journey.html">跟一次销售分析</a><a class="text-link" href="./agents.html">查看内置 Agent 与工具</a><a class="text-link" href="#product-overview">探索产品全景</a></div></div>
+      <div><p class="eyebrow">xopc 工程架构图谱</p><h1>从一次对话，<br>读懂 <em>xopc</em>。</h1>
+      <p class="lede">xopc 是一个能聊天、委派任务和调用工具的个人 AI。跟着一次请求，从界面读到执行过程和源码。</p>
+      <div class="hero-links"><a class="button primary" href="./journey.html">跟一次销售分析 ${icon('forward')}</a><a class="text-link" href="#product-overview">探索产品全景 ${icon('forward')}</a></div></div>
       <figure class="reading-trace">
         <figcaption>${icon('chat')} <span>用户请求</span><strong>交给 Data Analyst 分析 CSV</strong></figcaption>
         <ol>
@@ -119,7 +119,10 @@ export const pages = {
         <a class="reading-trace-result" href="./journey.html#deliver">${icon('receipt')}<span><small>结果回到原聊天</small><strong>一月 150 · 二月 210 · 环比 +40%</strong></span></a>
       </figure>
     </section>
-    <section class="reading-entry section"><div class="section-head"><h2>选择你想跟读的场景</h2><p>每条链路都有步骤、回执和源码。</p></div>${courseIndex()}</section>
+    <section class="reading-entry section" aria-labelledby="reading-entry-title">
+      <div class="reading-section-head"><div><h2 id="reading-entry-title">从你关心的场景开始</h2><p>按步骤看运行、查回执、读源码。</p></div>
+        <a class="reading-action text-link" href="./agent-compare.html">${icon('agent')}并排对比 Agent ${icon('forward')}</a></div>
+      ${courseIndex()}</section>
     <section class="section" id="product-overview">${sectionHead('系统全景', '产品怎么连起来', '选择产品能力看参与模块，再点开一个模块查看职责与实现。')}${map()}
     <nav class="chapter-links" aria-label="继续学习">${more('modules', '查技术模块')}${more('architecture-latest', '近期架构变化')}${more('learn', '按主题学习')}${more('practice', '做诊断练习')}${more('benchmark', '看 Ada A/B 案例')}</nav></section>`,
   },

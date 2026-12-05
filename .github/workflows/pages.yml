@@ -119,6 +119,7 @@ jobs:
           verify system-prompt.html 'id="prompt-assembly"'
           verify system-prompt.html 'id="current-ada"'
           verify agents.html 'id="shared-tools"'
+          verify agent-compare.html 'id="compare-data"'
           verify agent-ada.html 'id="tools"'
           verify architecture-latest.html 'id="project-context"'
           verify prompt-reference.html 'id="source-dialog"'

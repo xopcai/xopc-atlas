@@ -3,7 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>xopc Atlas</title>
+  <meta name="description" content="按 Agent 查看 xopc 的系统提示词、KV Cache 分界和工具清单。">
+  <title>xopc Atlas · Agent 技术方案</title>
+  <link rel="stylesheet" href="./atlas.css">
+  <script src="./snapshot.js" defer></script>
+  <script src="./atlas.js" defer></script>
 </head>
-<body></body>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="mast">
+    <div class="wrap">
+      <div class="mast-bar">
+        <a class="brand" href="./"><span class="mark" aria-hidden="true">x</span> xopc <span>Atlas</span></a>
+        <a class="snapshot" id="snapshot" href="https://github.com/xopcai/xopc"></a>
+      </div>
+      <div class="hero">
+        <h1>Agent 技术方案</h1>
+        <p>逐个查看内置 Agent 发送给模型的系统提示词、KV Cache 分界和可用工具。</p>
+      </div>
+    </div>
+  </header>
+  <div class="wrap layout">
+    <nav class="sidebar" aria-label="内置 Agent" id="agents"></nav>
+    <main id="main" tabindex="-1">
+      <header class="agent-head" id="agent-head"></header>
+      <nav class="views" id="views" aria-label="Agent 技术内容"></nav>
+      <section id="prompt-panel" aria-label="System Prompt">
+        <div class="cache" id="cache"></div>
+        <div class="controls">
+          <label>阅读语言
+            <select id="language"><option value="zh">中文</option><option value="en">原文</option><option value="both">中英对照</option></select>
+          </label>
+          <label id="variant-control" hidden>请求样本 <select id="variant"></select></label>
+          <label class="search">搜索区块 <input id="prompt-search" type="search" placeholder="例如 SOUL.md、语言"></label>
+          <button id="expand" type="button">展开全部</button>
+          <button id="copy" type="button">复制完整原文</button>
+        </div>
+        <p class="feedback" id="prompt-status" role="status"></p>
+        <div class="reader">
+          <div id="blocks"></div>
+          <nav id="toc" aria-label="提示词区块"></nav>
+        </div>
+      </section>
+      <section id="tools-panel" aria-label="工具清单" hidden>
+        <p class="tool-note">按合成会话中的声明状态查看。会话策略、设备和连接状态会影响实际可用工具。</p>
+        <div class="controls">
+          <label>声明状态 <select id="phase"></select></label>
+          <label class="search">搜索工具 <input id="tool-search" type="search" placeholder="例如 read_file、search"></label>
+        </div>
+        <p class="feedback" id="tool-status" role="status"></p>
+        <div id="tools"></div>
+      </section>
+    </main>
+  </div>
+  <noscript><p class="wrap">请启用 JavaScript 查看 Agent 样本。</p></noscript>
+</body>
 </html>

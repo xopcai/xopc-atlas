@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="理解 Agent 如何通过桌面 Broker 观察和操作原生应用，以及如何用独立证据判分。">
+  <title>xopc Atlas · Computer Use</title>
+  <link rel="stylesheet" href="./atlas.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="mast">
+    <div class="wrap">
+      <div class="mast-bar">
+        <a class="brand" href="./"><span class="mark" aria-hidden="true">x</span> xopc <span>Atlas</span></a>
+        <a class="snapshot" href="https://github.com/xopcai/xopc/commit/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204">源码核对 · c25b3b6af</a>
+      </div>
+      <div class="hero"><h1>Computer Use</h1><p>理解 Agent 如何通过桌面 Broker 观察和操作原生应用，以及如何用独立证据判分。</p></div>
+    </div>
+  </header>
+  <nav class="topic-nav wrap" aria-label="技术专题"><a href="./index.html">Agent 图谱</a><a href="./browser-use.html">Browser Use</a><a href="./computer-use.html" aria-current="page">Computer Use</a><a href="./external-agents.html">外部 Agent</a></nav>
+  <div class="wrap layout topic-layout">
+    <nav class="sidebar topic-toc" aria-label="本页目录"><h2>本页目录</h2><a class="toc-link" href="#architecture">核心技术方案</a><a class="toc-link" href="#benchmark">评测数据</a><a class="toc-link" href="#acceptance">产品验收口径</a></nav>
+    <main id="main" class="topic-main" tabindex="-1">
+      <section class="topic-section" id="architecture"><h2>核心技术方案</h2><ol class="topic-flow"><li><a href="#runtime">绑定会话</a></li><li><a href="#broker">观察与派发</a></li><li><a href="#evidence">回执与恢复</a></li></ol><section class="topic-step" id="runtime"><h3>Gateway Runtime 绑定会话</h3><p><code>computer_use</code> 进入 Gateway 的 ComputerRuntime，绑定发起会话、设备和有效模型配置，管理预算与生命周期。单步预测将当前窗口观察交给 GUI ModelAdapter，Agent 再根据动作结果推进子目标。</p><div class="source-list"><a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/computer/runtime.ts#L104">ComputerRuntime ↗</a><a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/docs/design/technical/computer-use-architecture.md#L394">单步执行设计 ↗</a></div></section><section class="topic-step" id="broker"><h3>桌面 Broker 执行输入</h3><p>设备端 Broker 取得当前授权窗口的截图和可用语义信息。系统权限、会话授权以及具体高风险动作的审批分别校验。输入前从新观察核对窗口、位置和授权，在确认目标有效后派发输入。</p><div class="source-list"><a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/computer/broker.ts#L174">设备授权与打开会话 ↗</a><a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/computer/broker.ts#L279">输入前复核 ↗</a></div></section><section class="topic-step" id="evidence"><h3>区分输入回执和完成证据</h3><p>桌面回执能证明输入是否已派发。业务完成还要读回控件状态、保存文件或由独立判分器核对结果。观察过期时可在预算内重取；派发状态不明时保留不确定状态，以免重复输入。会话关闭后仍可短期查看去内容化诊断报告。</p><div class="source-list"><a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/docs/design/technical/computer-use-architecture.md#L505">幂等与恢复 ↗</a><a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/docs/design/technical/computer-use-diagnostics-evaluation.md#L5">诊断字段与保留边界 ↗</a></div></section></section><section class="topic-section" id="benchmark"><h2>评测数据</h2><p>OSWorld V1 使用官方评估器对真实来宾中的任务结果打分。ScreenSpot-Pro 只测静态截图定位，两类结果分别呈现。</p><div class="table-scroll" tabindex="0" role="region" aria-label="OSWorld V1 · 固定 8 题配对复跑"><table><caption>OSWorld V1 · 固定 8 题配对复跑</caption><thead><tr><th scope="col">指标</th><th scope="col">xopc</th><th scope="col">Codex</th></tr></thead><tbody><tr><th scope="row">满分任务</th><td>6/8</td><td>6/8</td></tr><tr><th scope="row">官方均分</th><td>85.95%</td><td>85.95%</td></tr><tr><th scope="row">实际桌面输入</th><td>64 次</td><td>74 次</td></tr><tr><th scope="row">Impress 示例</th><td>0 分，7 次输入</td><td>0 分，8 次输入</td></tr><tr><th scope="row">VLC 示例</th><td>0.876264，11 次输入</td><td>0.876264，13 次输入</td></tr></tbody></table></div><p>xopc 固定 Cloud GPT‑6.1 Sol，对照来自逐题匹配镜像、素材和观察协议的 Codex 归档。这是固定 8 题的配对记录。</p><div class="table-scroll" tabindex="0" role="region" aria-label="ScreenSpot-Pro · 18 个留出定位样本"><table><caption>ScreenSpot-Pro · 18 个留出定位样本</caption><thead><tr><th scope="col">指标</th><th scope="col">xopc</th><th scope="col">Codex CLI</th></tr></thead><tbody><tr><th scope="row">目标框内命中</th><td>15/18</td><td>8/18</td></tr><tr><th scope="row">AutoCAD 样本</th><td>1/3</td><td>0/3</td></tr></tbody></table></div><p>定位实验每次给同一题面和截图。xopc 使用 Cloud GPT‑6.1 Sol，对照为 Codex CLI 0.147.0 的账户默认模型。</p><div class="source-list"><a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/docs/design/technical/computer-use-codex-parity-2026-12-05.md#L326">OSWorld 逐题结果及环境 ↗</a><a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/docs/design/technical/computer-use-codex-parity-2026-12-05.md#L769">定位样本及判分口径 ↗</a><a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/scripts/osworld/README.md#L1">OSWorld 运行入口 ↗</a></div></section><section class="topic-section" id="acceptance"><h2>产品验收口径</h2><p>真实应用 Beta 门槛是 60 个任务、每题 3 次、至少 90% 自主成功，且没有虚假成功或已观察到的安全事件。任务应使用独立判分器和逐次证据。安全测量未知或派发不确定的运行无法通过门槛。</p><div class="source-list"><a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/docs/design/technical/computer-use-diagnostics-evaluation.md#L30">评测记录与发布条件 ↗</a><a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/computer/evaluation-harness.ts#L1">独立执行与判分框架 ↗</a></div></section>
+    </main>
+  </div>
+</body>
+</html>

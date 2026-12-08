@@ -116,3 +116,34 @@ figcaption, .argument-label { font-size: 12px; font-weight: 650; margin-bottom: 
   .cache-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .feedback textarea { display: block; width: 100%; margin-block: 5px; font: 12px var(--mono); }
+
+.topic-nav { display: flex; flex-wrap: wrap; column-gap: 24px; border-bottom: 1px solid var(--line); }
+.topic-nav a { padding: 10px 0 8px; border-bottom: 2px solid transparent; text-decoration: none; font-weight: 650; }
+.topic-nav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); }
+.topic-main { min-width: 0; max-width: 1010px; display: grid; gap: 16px; }
+.topic-section { padding: clamp(14px, 2.5vw, 23px); border: 1px solid var(--line); border-radius: 10px; background: var(--surface); scroll-margin-top: 16px; }
+.topic-section h2 { font-size: clamp(21px, 3vw, 28px); letter-spacing: -.035em; line-height: 1.3; margin-bottom: 12px; }
+.topic-section p { max-width: 78ch; margin-bottom: 10px; }
+.topic-section p:last-child { margin-bottom: 0; }
+.topic-section code { overflow-wrap: anywhere; font-family: var(--mono); font-size: .92em; }
+.topic-flow { margin: 0 0 16px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.topic-flow a { display: block; padding: 5px 9px; background: var(--mint); color: var(--green); border-radius: 5px; text-decoration: none; font-weight: 680; }
+.topic-flow a:hover { text-decoration: underline; }
+.topic-step { padding-block: 12px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+.topic-step:last-child { padding-bottom: 0; }
+.topic-step h3 { font-size: 16px; margin-bottom: 4px; }
+.topic-step p { margin-bottom: 5px; }
+.table-scroll { margin: 12px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 7px; }
+.table-scroll table { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+.table-scroll caption { text-align: left; padding: 9px 11px; color: var(--green); background: var(--mint); font-weight: 700; }
+.table-scroll :is(th, td) { padding: 7px 11px; border-top: 1px solid var(--line); vertical-align: top; }
+.table-scroll thead, .table-scroll tr:nth-child(even) { background: #f5f3ec; }
+.table-scroll tbody th { font-weight: 620; }
+.topic-list { padding-left: 1.5em; }
+.topic-list li + li { margin-top: 6px; }
+@media (max-width: 700px) {
+  .topic-nav { column-gap: 13px; font-size: 12px; }
+  .topic-toc { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px; }
+  .topic-toc h2 { margin: 0 4px 0 0; }
+  .table-scroll :is(th, td) { padding-inline: 7px; }
+}

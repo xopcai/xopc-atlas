@@ -125,6 +125,7 @@ figcaption, .argument-label { font-size: 12px; font-weight: 650; margin-bottom: 
 .topic-section h2 { font-size: clamp(21px, 3vw, 28px); letter-spacing: -.035em; line-height: 1.3; margin-bottom: 12px; }
 .topic-section p { max-width: 78ch; margin-bottom: 10px; }
 .topic-section p:last-child { margin-bottom: 0; }
+.topic-section .implementation-summary { padding-left: 12px; border-left: 3px solid var(--green); }
 .topic-section code { overflow-wrap: anywhere; font-family: var(--mono); font-size: .92em; }
 .topic-flow { margin: 0 0 16px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
 .topic-flow a { display: block; padding: 5px 9px; background: var(--mint); color: var(--green); border-radius: 5px; text-decoration: none; font-weight: 680; }

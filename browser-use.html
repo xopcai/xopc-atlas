@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="从会话路由到网页观察与动作回执，理解浏览器执行链和两套端到端评测。">
+  <meta name="description" content="从 browser_use 跟到页面驱动，逐步核对会话归属、观察版本、动作派发与恢复。">
   <title>xopc Atlas · Browser Use</title>
   <link rel="stylesheet" href="./atlas.css">
 </head>
@@ -13,9 +13,9 @@
     <div class="wrap">
       <div class="mast-bar">
         <a class="brand" href="./"><span class="mark" aria-hidden="true">x</span> xopc <span>Atlas</span></a>
-        <a class="snapshot" href="https://github.com/xopcai/xopc/commit/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204">源码核对 · c25b3b6af</a>
+        <a class="snapshot" href="https://github.com/xopcai/xopc/commit/09d62e26f05c00988cb539cc92a8462f5e773961">实现源码 · 09d62e26f</a>
       </div>
-      <div class="hero"><h1>Browser Use</h1><p>从会话路由到网页观察与动作回执，理解浏览器执行链和两套端到端评测。</p></div>
+      <div class="hero"><h1>Browser Use</h1><p>从 browser_use 跟到页面驱动，逐步核对会话归属、观察版本、动作派发与恢复。</p></div>
     </div>
   </header>
   <nav class="topic-nav wrap" aria-label="技术专题">
@@ -27,50 +27,96 @@
   <div class="wrap layout topic-layout">
     <nav class="sidebar topic-toc" aria-label="本页目录">
       <h2>本页目录</h2>
-      <a class="toc-link" href="#architecture">核心技术方案</a>
+      <a class="toc-link" href="#architecture">实现链路</a>
+      <a class="toc-link" href="#contracts">状态与恢复</a>
       <a class="toc-link" href="#benchmark">评测数据</a>
       <a class="toc-link" href="#example">从一个任务看验证点</a>
     </nav>
     <main id="main" class="topic-main" tabindex="-1">
       <section class="topic-section" id="architecture">
-        <h2>核心技术方案</h2>
-        <ol class="topic-flow">
-          <li><a href="#entry">选择浏览器路径</a></li>
-          <li><a href="#observe">观察页面</a></li>
-          <li><a href="#execute">执行与核验</a></li>
-          <li><a href="#recover">续跑或接管</a></li>
+        <h2>Browser Use 实现链路</h2>
+        <p class="implementation-summary">Agent 决定下一步做什么，<code>BrowserRuntime</code> 负责会话和策略，驱动负责在实际页面上观察与执行。每次动作的落点来自当前标签页的观察。</p>
+        <ol class="topic-flow" aria-label="调用顺序">
+          <li><a href="#entry">1. 打开或复用会话</a></li>
+          <li><a href="#observe">2. 采集页面观察</a></li>
+          <li><a href="#execute">3. 派发动作并核验</a></li>
+          <li><a href="#recover">4. 续跑或交还</a></li>
         </ol>
         <section class="topic-step" id="entry">
-          <h3>选择浏览器路径</h3>
-          <p>交互网页可以委派到浏览器子 Agent，宿主通过 <code>browser_use</code> 统一承接动作。BrowserRuntime 管理会话，驱动按部署选择 Electron 原生内置浏览器、Chrome 扩展或 Playwright 路径。Electron 中扩展断开时，配置允许的情况下可以回落到内置浏览器。</p>
+          <h3>1. 从工具入口找到浏览器和标签页</h3>
+          <p>工具层把当前任务键 <code>taskKey</code> 和类型化动作交给 <code>BrowserRuntime.execute</code>。运行时按任务键查找会话；首次调用创建 <code>sessionId</code> 并调用驱动的 <code>createSession</code>。如果调用显式给了会话 ID，运行时要求它匹配该任务当前会话，或满足特定恢复条件。</p>
+          <p>驱动工厂根据配置与端点状态选择执行位置。Electron 原生分支把带会话标识与策略的命令送到桌面 <code>WebContentsView</code>；扩展分支经已连接的 Chrome 扩展执行；Playwright 分支管理 Chromium 页面。Electron 中扩展未连接且允许回退时，优先使用可用的原生端点，再检查可用的 Chromium。</p>
           <div class="source-list">
-            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/agent/tools/browser/tool/browser-use-tool.ts#L32">统一工具入口 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/browser/drivers/create-driver.ts#L24">驱动选择 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/browser/tool/browser-use-tool.ts#L103">工具转发 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/runtime/browser-runtime.ts#L1218">会话匹配和创建 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/drivers/create-driver.ts#L36">驱动工厂 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/drivers/desktop-managed-driver.ts#L190">内置浏览器端点转发 ↗</a>
           </div>
         </section>
         <section class="topic-step" id="observe">
-          <h3>观察页面</h3>
-          <p>先用 DOM 和可访问性树定位目标，再按需读取视觉信息。页面观察包含可用于后续动作的引用。跨域框架、Shadow DOM 和异步状态反馈的支持取决于驱动。宿主会折叠旧观察，避免完整页面快照在历史中重复堆积。</p>
+          <h3>2. 把页面状态变成可引用的观察</h3>
+          <p><code>observe</code> 调驱动读取活动标签页，返回 <code>sessionId</code>、<code>tabId</code>、<code>documentId</code>、<code>revision</code> 和节点引用。以 Playwright 为例，导航导致文档标识变化时会清理旧引用；每次采集生成新观察版本，并从页面节点、可访问性信息和按需截图组织结果。</p>
+          <p>Agent 用这份观察选择目标。读取表格或列表可走 <code>query_dom</code>，视觉不易表达的目标可走视觉路径。聊天历史中的旧观察会折叠，运行时仍保有当前会话的最新观察。</p>
           <div class="source-list">
-            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/browser/runtime/browser-runtime.ts#L53">会话运行时 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/browser/observation/fold-history.ts#L89">历史观察折叠 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/drivers/playwright-driver.ts#L1273">Playwright 页面采集 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/drivers/playwright-driver.ts#L1332">观察版本和引用 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/runtime/browser-runtime.ts#L223">运行时更新末次观察 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/observation/fold-history.ts#L94">历史折叠 ↗</a>
           </div>
         </section>
         <section class="topic-step" id="execute">
-          <h3>执行与核验</h3>
-          <p>简单任务按步骤调用读取、点击或填写。批量读取可以使用受控脚本和结构化 DOM 查询。点击或提交后等待页面稳态，再用状态文本、控件值或结果页确认业务效果。</p>
+          <h3>3. 用当前观察派发，再检查效果</h3>
+          <p>点击、填写等动作携带当前观察的引用和 <code>revision</code>。运行时先比较观察版本，再按动作和目标做策略判断；导航还检查目标地址和重定向。通过后才调用驱动。驱动执行后取得新观察，并可按 <code>expect</code> 核对 URL、标题、文本或引用的可见状态。</p>
+          <p>多步有两个入口。<code>sequence</code> 按顺序走同一派发路径，每步拿到新观察后更新版本；中途换了文档或出现失败就停止。<code>run_script</code> 把循环或聚合放到受限脚本环境里，其中的普通页面操作仍回到 <code>BrowserRuntime.execute</code>。</p>
           <div class="source-list">
-            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/docs/design/browser-use-architecture-and-benchmarks-2026-12-07.html#L836">结构化观察和批量执行 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/runtime/browser-runtime.ts#L356">动作分派与校验 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/runtime/browser-runtime.ts#L1054">sequence 执行 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/runtime/browser-runtime.ts#L140">脚本回调路径 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/drivers/playwright-driver.ts#L2047">动作后重新观察 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/verification/expectation.ts#L3">结果条件 ↗</a>
           </div>
         </section>
         <section class="topic-step" id="recover">
-          <h3>续跑或接管</h3>
-          <p>会话保留时可在既有标签页继续。站点变化时先刷新观察。对登录、敏感操作或无法可靠核验的步骤，宿主策略可以要求用户接管。页面与 WebMCP 返回值都作为不可信输入处理。</p>
+          <h3>4. 保留可续跑的会话，重新取当前页面</h3>
+          <p>需要登录或人工确认时，<code>request_user</code> 保留当前浏览器会话，并给当前 Agent 回合登记等待。用户控制期间，运行时拒绝继续派发普通动作；明确交还后，应先重新观察并定位元素。</p>
+          <p>浏览器子 Agent 的 <code>resumeId</code> 由子 Agent 注册表管理。实际页面控制仍要通过运行时查找会话和标签页。续跑后先检查当前页面状态，尤其是此前动作可能已经改变页面的情况。</p>
           <div class="source-list">
-            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/browser/policy/browser-policy.ts#L23">动作风险分类 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/docs/design/browser-use-architecture-and-benchmarks-2026-12-07.html#L1248">稳态与测试案例 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/browser/tool/browser-use-tool.ts#L119">人工接管入口 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/runtime/browser-runtime.ts#L140">用户控制检查 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/subagent-registry.ts#L21">子 Agent 续跑记录 ↗</a>
           </div>
         </section>
+      </section>
+      <section class="topic-section" id="contracts">
+        <h2>状态与恢复</h2>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="浏览器动作的关键状态">
+          <table>
+            <caption>浏览器动作的关键状态</caption>
+            <thead><tr><th scope="col">状态或结果</th><th scope="col">由谁管理</th><th scope="col">下一步</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">会话与标签页</th>
+                <td>Runtime 按任务键持有会话。驱动持有标签页、当前文档和引用。</td>
+                <td>用当前任务的会话取得观察。</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>STALE_OBSERVATION</code></th>
+                <td>Runtime 或驱动拒绝把旧观察用于当前页面。</td>
+                <td>重新 <code>observe</code>，用新引用和新版本重新决定动作。</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>POLICY_REQUIRES_USER</code></th>
+                <td>策略在动作派发前要求审查。</td>
+                <td>进入人工接管，等交还后重新观察。</td>
+              </tr>
+              <tr>
+                <th scope="row">动作执行后条件不满足</th>
+                <td>驱动返回新观察或失败结果；页面可能已变化。</td>
+                <td>检查当前页面和目标结果，再决定是否需要补充动作。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
       <section class="topic-section" id="benchmark">
         <h2>评测数据</h2>
@@ -147,8 +193,12 @@
         </div>
       </section>
       <section class="topic-section" id="example">
-        <h2>从一个任务看验证点</h2>
-        <p>例如在演示商品页筛选某一类商品并汇总结果。先观察筛选控件并设置选项，再等列表状态稳定。读取时核对当前筛选值和结果列表，翻页后复核页码或游标。记录实际调用次数与最终汇总，分别对应效率和任务结果。</p>
+        <h2>一次筛选调用的输入与回执</h2>
+        <ol class="topic-list">
+          <li>观察演示商品页。假设驱动返回 <code>revision: 12</code>，筛选框引用为 <code>e7</code>。</li>
+          <li>Agent 调用 <code>select</code>，携带 <code>ref: "e7"</code>、<code>revision: 12</code> 和所选值，再用新观察检查筛选值与结果列表。</li>
+          <li>如果页面已更新到另一版本，旧动作被拒绝。重新取观察，用其中的新引用继续。若动作已执行而预期未满足，先检查筛选值是否真的生效，再决定下一步。</li>
+        </ol>
       </section>
     </main>
   </div>

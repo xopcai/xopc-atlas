@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="理解 Agent 如何通过桌面 Broker 观察和操作原生应用，以及如何用独立证据判分。">
+  <meta name="description" content="从 computer_use 跟到原生桌面输入，逐步核对规划、设备授权、派发回执和完成证据。">
   <title>xopc Atlas · Computer Use</title>
   <link rel="stylesheet" href="./atlas.css">
 </head>
@@ -13,9 +13,9 @@
     <div class="wrap">
       <div class="mast-bar">
         <a class="brand" href="./"><span class="mark" aria-hidden="true">x</span> xopc <span>Atlas</span></a>
-        <a class="snapshot" href="https://github.com/xopcai/xopc/commit/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204">源码核对 · c25b3b6af</a>
+        <a class="snapshot" href="https://github.com/xopcai/xopc/commit/09d62e26f05c00988cb539cc92a8462f5e773961">实现源码 · 09d62e26f</a>
       </div>
-      <div class="hero"><h1>Computer Use</h1><p>理解 Agent 如何通过桌面 Broker 观察和操作原生应用，以及如何用独立证据判分。</p></div>
+      <div class="hero"><h1>Computer Use</h1><p>从 computer_use 跟到原生桌面输入，逐步核对规划、设备授权、派发回执和完成证据。</p></div>
     </div>
   </header>
   <nav class="topic-nav wrap" aria-label="技术专题">
@@ -27,43 +27,103 @@
   <div class="wrap layout topic-layout">
     <nav class="sidebar topic-toc" aria-label="本页目录">
       <h2>本页目录</h2>
-      <a class="toc-link" href="#architecture">核心技术方案</a>
+      <a class="toc-link" href="#architecture">实现链路</a>
+      <a class="toc-link" href="#contracts">状态与恢复</a>
       <a class="toc-link" href="#benchmark">评测数据</a>
+      <a class="toc-link" href="#example">一次桌面操作</a>
       <a class="toc-link" href="#acceptance">产品验收口径</a>
     </nav>
     <main id="main" class="topic-main" tabindex="-1">
       <section class="topic-section" id="architecture">
-        <h2>核心技术方案</h2>
-        <ol class="topic-flow">
-          <li><a href="#runtime">绑定会话</a></li>
-          <li><a href="#broker">观察与派发</a></li>
-          <li><a href="#evidence">回执与恢复</a></li>
+        <h2>Computer Use 实现链路</h2>
+        <p class="implementation-summary"><code>ComputerRuntime</code> 在 Gateway 侧拆解目标、管理预算和待执行动作。设备端 <code>ComputerBroker</code> 持有窗口和控制权限，并决定能否把动作派发给原生驱动。</p>
+        <ol class="topic-flow" aria-label="调用顺序">
+          <li><a href="#runtime">1. 选设备与窗口</a></li>
+          <li><a href="#planning">2. 观察与规划</a></li>
+          <li><a href="#broker">3. Broker 派发</a></li>
+          <li><a href="#evidence">4. 核验并释放</a></li>
         </ol>
         <section class="topic-step" id="runtime">
-          <h3>Gateway Runtime 绑定会话</h3>
-          <p>
-          <code>computer_use</code> 进入 Gateway 的 ComputerRuntime，绑定发起会话、设备和有效模型配置，管理预算与生命周期。单步预测将当前窗口观察交给 GUI ModelAdapter，Agent 再根据动作结果推进子目标。</p>
+          <h3>1. 从 computer_use 绑定设备与窗口</h3>
+          <p><code>discover</code> 让选中的桌面端点返回应用引用，<code>open</code> 用返回的 <code>appRef</code> 选择目标和 <code>observe</code> 或 <code>control</code> 模式。工具入口先检查会话交互策略，计划模式或只读会话拒绝控制。Runtime 把会话绑定到发起会话、端点连接、目标和选定的规划方式。</p>
+          <p>Gateway 通过端点工具发送 <code>ComputerCommand</code>。设备端 Broker 处理授权和目标窗口。走独立授权的远程端点时，传输层还会校验设备与授权版本，并对打开和动作保留稳定的调用标识。</p>
           <div class="source-list">
-            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/computer/runtime.ts#L104">ComputerRuntime ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/docs/design/technical/computer-use-architecture.md#L394">单步执行设计 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/computer-use-tool.ts#L73">工具输入和只读判断 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/computer/runtime.ts#L636">发现、模型绑定与打开会话 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/computer/endpoint-transport.ts#L13">端点命令与远程授权 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/computer/broker.ts#L259">设备侧打开会话 ↗</a>
+          </div>
+        </section>
+        <section class="topic-step" id="planning">
+          <h3>2. 读取观察，通过两种路径产生动作</h3>
+          <p>Broker 读取当前目标窗口，返回观察标识、截图尺寸、目标身份及可用的语义摘要。截图经短期帧传输交给运行时；常规聊天记录保留结果摘要，原始帧由运行时按调用管理。</p>
+          <p>使用独立 GUI 模型时，<code>step</code> 取观察并预测一次动作，<code>run</code> 在有界循环中反复执行这条路径并检查 <code>expect</code>。用当前视觉主模型时，<code>open(planner="agent")</code> 后通过 <code>exec</code> 调用受限 UI 程序；程序中的观察、定位和动作由运行时和 Broker 承接。</p>
+          <div class="source-list">
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/computer/broker.ts#L414">设备观察 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/computer/runtime.ts#L1000">帧的接收与关联 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/computer/runtime.ts#L747">观察、模型预测及动作封装 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/computer/runtime.ts#L461">有界目标循环 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/computer/runtime.ts#L222">Agent UI 程序路径 ↗</a>
           </div>
         </section>
         <section class="topic-step" id="broker">
-          <h3>桌面 Broker 执行输入</h3>
-          <p>设备端 Broker 取得当前授权窗口的截图和可用语义信息。系统权限、会话授权以及具体高风险动作的审批分别校验。输入前从新观察核对窗口、位置和授权，在确认目标有效后派发输入。</p>
+          <h3>3. 检查 ActionEnvelope，再输入</h3>
+          <p>Runtime 把提案定位到当前观察，封装成 <code>ActionEnvelope</code>，带上 <code>actionId</code>、<code>sessionId</code>、<code>observationId</code>、授权代次和截止时间。Broker 校验会话和授权、检查重复动作标识和坐标、走宿主审批策略。等待审批时保留原动作。</p>
+          <p>准许执行后，Broker 会重新采集窗口状态，核对窗口、布局或状态摘要，并在需要时核对编辑焦点。核对成功才调用原生驱动。派发前后分别记录回执状态，然后重新观察窗口。</p>
           <div class="source-list">
-            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/computer/broker.ts#L174">设备授权与打开会话 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/computer/broker.ts#L279">输入前复核 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/computer/runtime.ts#L809">动作信封 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/computer/runtime.ts#L846">待执行动作与回执关联 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/computer/broker.ts#L479">设备侧授权、去重和再采样 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/computer/broker.ts#L555">实际派发与动作后观察 ↗</a>
           </div>
         </section>
         <section class="topic-step" id="evidence">
-          <h3>区分输入回执和完成证据</h3>
-          <p>桌面回执能证明输入是否已派发。业务完成还要读回控件状态、保存文件或由独立判分器核对结果。观察过期时可在预算内重取；派发状态不明时保留不确定状态，以免重复输入。会话关闭后仍可短期查看去内容化诊断报告。</p>
+          <h3>4. 把派发状态与任务完成分开核验</h3>
+          <p><code>dispatch: completed</code> 表示设备确认派发。完成子目标还要验证选中状态、页面特定文本或独立文件产物。GUI 模型表示完成时，Runtime 单独返回声明状态；如果循环开始前指定文本已存在，返回 <code>condition_present</code> 并提醒重新选择条件。</p>
+          <p>结束时用 <code>close</code> 请求释放控制。<code>report</code> 读取 Gateway 侧诊断，包含阶段耗时、首次失败与释放状态。报告与实际应用产物分别用于定位执行问题和判断结果。</p>
           <div class="source-list">
-            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/docs/design/technical/computer-use-architecture.md#L505">幂等与恢复 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/docs/design/technical/computer-use-diagnostics-evaluation.md#L5">诊断字段与保留边界 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/computer/runtime.ts#L461">循环停止条件 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/computer/runtime.ts#L762">预先存在的条件和模型声明 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/computer/runtime.ts#L1035">关闭与控制释放 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/design/technical/computer-use-diagnostics-evaluation.md#L5">诊断与指标 ↗</a>
           </div>
         </section>
+      </section>
+      <section class="topic-section" id="contracts">
+        <h2>状态与恢复</h2>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="断在什么阶段，决定能否再次派发">
+          <table>
+            <caption>断在什么阶段，决定能否再次派发</caption>
+            <thead><tr><th scope="col">阶段或结果</th><th scope="col">运行时行为</th><th scope="col">如何继续</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>pending_authorization</code> / <code>pending_action</code></th>
+                <td>等待已有设备授权或保持同一个 <code>actionId</code>，避免将等待当作新动作。</td>
+                <td>观察或等待原动作的状态。</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>COMPUTER_OBSERVATION_CHANGED</code>，且无回执</th>
+                <td>Broker 确认动作尚未派发。Runtime 在救援预算内丢弃旧计划、取新帧并重规划。</td>
+                <td>从新帧开始；预算耗尽时交还诊断。</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>dispatch: unknown</code></th>
+                <td>原输入可能已送出，Runtime 保留不确定性并停止自动重放。</td>
+                <td>通过窗口状态或产物核实效果后再决定。</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>dispatch: completed</code></th>
+                <td>确认输入派发；由条件核验或文件检查给出效果证据。</td>
+                <td>继续尚未验证的子目标，或释放会话。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="source-list">
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/computer/runtime.ts#L831">未派发判定与救援预算 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/computer/broker.ts#L580">完成和不确定回执 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/computer/runtime.ts#L821">未知交付后的停止路径 ↗</a>
+        </div>
       </section>
       <section class="topic-section" id="benchmark">
         <h2>评测数据</h2>
@@ -138,6 +198,14 @@
           <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/docs/design/technical/computer-use-codex-parity-2026-12-05.md#L769">定位样本及判分口径 ↗</a>
           <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/scripts/osworld/README.md#L1">OSWorld 运行入口 ↗</a>
         </div>
+      </section>
+      <section class="topic-section" id="example">
+        <h2>一次桌面操作的输入与回执</h2>
+        <ol class="topic-list">
+          <li>在已授权的演示桌面应用中打开当前窗口，用 <code>run</code> 选择“月度报表”标签页，并指定 <code>expect: {"kind":"selected","label":"月度报表"}</code>。</li>
+          <li>Runtime 根据当前观察生成点击提案。Broker 检查仍是同一个窗口及有效观察，派发输入并重新采集。</li>
+          <li>回执若确认派发，Runtime 再核对“月度报表”是否选中。派发状态不明时，先读回窗口状态；如果任务还要求导出文件，再独立检查保存后的文件。</li>
+        </ol>
       </section>
       <section class="topic-section" id="acceptance">
         <h2>产品验收口径</h2>

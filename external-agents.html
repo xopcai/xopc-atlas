@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="一个方向把外部运行时接进 xopc 会话，另一个方向通过 MCP 把 xopc 能力交给独立客户端。">
+  <meta name="description" content="双向外部 Agent 接入架构：一面把 Codex、Claude、Antigravity 接入 xopc 会话并挂载受控 MCP 能力（含 Browser Use），一面通过 stdio / Streamable HTTP 把 xopc 能力与委派开放给独立客户端。">
   <title>xopc Atlas · 外部 Agent 接入</title>
   <link rel="stylesheet" href="./atlas.css">
 </head>
@@ -13,9 +13,12 @@
     <div class="wrap">
       <div class="mast-bar">
         <a class="brand" href="./"><span class="mark" aria-hidden="true">x</span> xopc <span>Atlas</span></a>
-        <a class="snapshot" href="https://github.com/xopcai/xopc/commit/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204">源码核对 · c25b3b6af</a>
+        <a class="snapshot" href="https://github.com/xopcai/xopc/commit/09d62e26f05c00988cb539cc92a8462f5e773961">实现源码 · 09d62e26f · 2026-12-08</a>
       </div>
-      <div class="hero"><h1>外部 Agent 接入</h1><p>一个方向把外部运行时接进 xopc 会话，另一个方向通过 MCP 把 xopc 能力交给独立客户端。</p></div>
+      <div class="hero">
+        <h1>外部 Agent 接入</h1>
+        <p>双向受控协同：一个方向把外部运行时（Codex / Claude / Antigravity）托管进 xopc 会话并注入短期 MCP 能力，另一个方向通过 MCP Gateway 将项目、知识、浏览器自动化与 Agent 委派开放给独立客户端。</p>
+      </div>
     </div>
   </header>
   <nav class="topic-nav wrap" aria-label="技术专题">
@@ -23,47 +26,111 @@
     <a href="./browser-use.html">Browser Use</a>
     <a href="./computer-use.html">Computer Use</a>
     <a href="./external-agents.html" aria-current="page">外部 Agent</a>
+    <a href="./p2p-link.html">P2P 接入</a>
   </nav>
   <div class="wrap layout topic-layout">
     <nav class="sidebar topic-toc" aria-label="本页目录">
       <h2>本页目录</h2>
+      <a class="toc-link" href="#overview">双向接入总览</a>
       <a class="toc-link" href="#host">xopc 托管外部 Agent</a>
-      <a class="toc-link" href="#gateway">独立客户端调用 xopc Gateway</a>
-      <a class="toc-link" href="#delegation">委派到 xopc 并回收结果</a>
+      <a class="toc-link" href="#browser-mcp">Browser Use MCP 能力桥</a>
+      <a class="toc-link" href="#gateway">独立客户端接入 Gateway</a>
+      <a class="toc-link" href="#delegation">委派到 xopc 与结果回收</a>
     </nav>
     <main id="main" class="topic-main" tabindex="-1">
+      <section class="topic-section" id="overview">
+        <h2>双向接入总览</h2>
+        <div class="arch-stack" aria-label="双向接入架构">
+          <div class="arch-layer">
+            <span class="arch-tag">方向 A</span>
+            <div class="arch-body">
+              <strong>入向托管 · xopc 宿主驱动外部运行时</strong>
+              <p>内置驱动注册表支持 <code>Codex</code>、<code>Claude</code> 与 <code>Antigravity (agy)</code>。宿主按回合装配上下文简报，按有效会话策略签发短期 <code>xopc</code> MCP 授权，并自动投影为各驱动原生 MCP 配置格式。</p>
+            </div>
+          </div>
+          <div class="arch-layer">
+            <span class="arch-tag blue">方向 B</span>
+            <div class="arch-body">
+              <strong>出向开放 · 独立客户端调用 xopc Gateway MCP</strong>
+              <p>外部客户端通过本机 <code>stdio</code> 或远程 HTTPS <code>Streamable HTTP (/mcp)</code> 接入 Gateway，按连接授权与 OAuth Scope 调用项目、任务、笔记、文件、知识、Browser Use 及内置 Agent 委派能力。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="topic-section" id="host">
         <h2>xopc 托管外部 Agent</h2>
-        <ol class="topic-flow">
-          <li><a href="#driver">选择运行时</a></li>
-          <li><a href="#context">绑定上下文</a></li>
-          <li><a href="#mount">挂载能力</a></li>
+        <ol class="topic-flow" aria-label="托管回合顺序">
+          <li><a href="#driver">1. 选择驱动与绑定会话</a></li>
+          <li><a href="#context">2. 按回合收窄上下文与权限</a></li>
+          <li><a href="#mount">3. 挂载内置与第三方 MCP</a></li>
         </ol>
         <section class="topic-step" id="driver">
-          <h3>选择外部运行时与驱动</h3>
-          <p>xopc 的驱动注册表包含 Codex、Claude 和 Antigravity（agy）。发起外部回合时，宿主使用对应协议适配输入、运行事件和会话控制。外部会话标识与 xopc 会话绑定，后续回合可复用已有绑定。</p>
+          <h3>1. 选择外部运行时与持久会话绑定</h3>
+          <p><code>BUILT_IN_DRIVERS</code> 注册表包含 Codex、Claude 与 Antigravity（agy）。发起外部回合时，宿主通过对应协议驱动适配输入、流式事件、取消信号与会话控制。外部会话标识与 xopc 会话持久化绑定，后续回合可无缝复用既有外部上下文。</p>
           <div class="source-list">
-            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/agent/external/registry.ts#L23">内置驱动注册 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/agent/external/session-binding.ts#L107">持久会话绑定 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/external/registry.ts#L23">内置驱动注册表 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/external/session-binding.ts#L12">持久会话绑定 ↗</a>
           </div>
         </section>
         <section class="topic-step" id="context">
-          <h3>按回合选择上下文和权限</h3>
-          <p>宿主生成简要上下文，按有效会话策略确定 <code>contextAccess</code>。默认只读。计划模式或只读会话把配置请求的读写访问收窄为只读。项目绑定和独立的用户上下文策略决定可用的项目、知识与历史能力。</p>
+          <h3>2. 按回合装配上下文简报与有效权限</h3>
+          <p>宿主生成结构化上下文简报（<code>context-brief</code>），并由 <code>resolveExternalContextAccess</code> 按有效会话策略确定 <code>contextAccess</code>：默认只读；当处于计划模式（Plan Mode）或只读会话时，即使配置请求了读写访问也会强制收窄为只读。项目绑定与独立用户上下文策略共同约束可见的项目、知识与历史范围。</p>
           <div class="source-list">
-            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/agent/external/turn-runner.ts#L730">外部回合装配 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/agent/external/mcp-bridge.ts#L182">能力集合与访问级别 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/external/turn-runner.ts#L730">外部回合装配 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/external/mcp-bridge.ts#L182">能力集合与访问级别 ↗</a>
           </div>
         </section>
         <section class="topic-step" id="mount">
-          <h3>将 xopc 能力挂为内置 MCP Server</h3>
-          <p>有效策略允许时，为会话创建或复用短期的 <code>xopc</code> MCP 授权，将其和已启用的第三方 MCP 连接一起交给外部驱动。会话权限和项目范围约束目录。浏览器读取取决于浏览器开关和 Agent 策略，动作还需要读写访问。</p>
+          <h3>3. 签发短期 MCP 授权并按驱动投影</h3>
+          <p>有效策略允许时，宿主为会话创建或按指纹复用短期的 <code>xopc</code> 内置 MCP 授权，并将其与已启用的第三方 MCP 服务器合并，分别经 <code>projectMcpServersForCodex</code>、<code>projectMcpServersForAcp</code> 或 <code>projectMcpServersForClaude</code> 转换为对应外部运行时所需的 MCP 声明；会话关闭或策略变更时可即时吊销授权。</p>
           <div class="source-list">
-            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/agent/external/mcp-bridge.ts#L265">短期授权与连接配置 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/agent/external/mcp-bridge.ts#L387">回合 MCP 挂载 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/external/mcp-bridge.ts#L254">短期授权与连接配置 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/external/mcp-bridge.ts#L387">回合 MCP 挂载 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/external/mcp-bridge.ts#L437">跨驱动 MCP 投影 ↗</a>
           </div>
         </section>
       </section>
+
+      <section class="topic-section" id="browser-mcp">
+        <h2>向外部 Agent 开放 Browser Use MCP 能力</h2>
+        <p class="implementation-summary">xopc 通过 <code>src/mcp/browser-tools.ts</code> 将零宿主机风险的 Browser Use 引擎以分级能力暴露给托管外部 Agent 与获授权的独立 MCP 客户端，复用了全部策略闸门、脱敏围栏与会话隔离。</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Browser Use MCP 三级能力边界">
+          <table>
+            <caption>Browser Use MCP 能力与权限分级</caption>
+            <thead>
+              <tr>
+                <th scope="col">授权 ID / 工具名</th>
+                <th scope="col">所需策略条件</th>
+                <th scope="col">开放原语与安全边界</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>xopc.browser.read</code><br><code>xopc_browser_read</code></th>
+                <td><code>browser.enabled !== false</code> 且 Agent 未禁用 <code>browser_use</code>（只读会话可用）</td>
+                <td>仅限只读浏览原语：<code>observe</code>、<code>navigate</code>、<code>extract</code>、<code>query_dom</code>、<code>network</code>（脱敏 JSON）、<code>scroll</code>、<code>wait</code>、<code>history</code>、<code>tabs(list)</code>、<code>close</code>。</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>xopc.browser.act</code><br><code>xopc_browser_act</code></th>
+                <td>满足读取条件 + 会话有效 <code>contextAccess</code> 为读写</td>
+                <td>完整交互与受控脚本原语：<code>click</code>、<code>click_at</code>、<code>fill</code>、<code>select</code>、<code>press</code>、<code>upload</code>、<code>tabs</code>、<code>sequence</code>、<code>run_script</code>（零宿主机 JS REPL）与 <code>webmcp_call</code>；写操作均经 <code>BrowserPolicy</code> 审查。</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>xopc.browser.workflow</code><br><code>xopc_browser_workflow</code></th>
+                <td>满足读取条件 + 会话有效 <code>contextAccess</code> 为读写</td>
+                <td>列出并确定性复跑已保存的站点工作流（<code>BrowserWorkflowStore</code> / <code>runBrowserWorkflow</code>），支持参数传入与 0 LLM Token 回放。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="source-list">
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/mcp/browser-tools.ts#L182">Browser MCP 能力定义 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/mcp/browser-tools.ts#L300">Dispatcher 注册与校验 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/external/mcp-bridge.ts#L182">外部回合浏览器权限判定 ↗</a>
+        </div>
+      </section>
+
       <section class="topic-section" id="gateway">
         <h2>独立客户端调用 xopc Gateway</h2>
         <div class="table-scroll" tabindex="0" role="region" aria-label="接入方式与授权边界">
@@ -79,41 +146,54 @@
             <tbody>
               <tr>
                 <th scope="row">本机 stdio</th>
-                <td>用 <code>xopc mcp grant</code> 签发独立连接授权，由宿主把 <code>XOPC_MCP_TOKEN</code> 注入 <code>xopc mcp serve --stdio</code>。</td>
-                <td>外部客户端与 Gateway 在同一台机器。</td>
+                <td>用 <code>xopc mcp grant</code> 签发独立连接授权，由宿主将 <code>XOPC_MCP_TOKEN</code> 注入 <code>xopc mcp serve --stdio</code>。</td>
+                <td>外部客户端（如 Claude Code、Codex CLI、Cursor）与 Gateway 在同一台机器。</td>
               </tr>
               <tr>
                 <th scope="row">远程 Streamable HTTP</th>
-                <td>通过 HTTPS 接入 <code>/mcp</code>。支持内置 OAuth 和经配置的外部授权服务器，写操作需要相应 OAuth scope 与 Gateway 授权。</td>
-                <td>云端或其他设备上的 MCP 客户端。</td>
+                <td>通过 HTTPS 接入 <code>/mcp</code>；支持零外部 IdP 的内置 OAuth 2.1 + Dynamic Client Registration（DCR），也支持外部授权服务器。写操作同时校验 OAuth Scope 与 Gateway 授权。</td>
+                <td>云端代理或其他设备上的 MCP 客户端。</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p>Gateway 按连接授权指定可用能力和项目范围，再把 MCP 工具调用映射到领域能力。点分隔的授权 ID 与客户端看到的下划线工具名对应，例如 <code>xopc.notes.get</code> 与 <code>xopc_notes_get</code>。连接被撤销后，后续目录和调用会按当前授权重新检查。</p>
-        <p>可授权的产品面包括项目、任务、笔记、文件、自动化、用户上下文和知识。MCP 还提供按权限筛选的 Resources、Prompts 和委派 Tasks 接口。</p>
+        <p>Gateway 按连接授权限定可用能力集合与项目范围，并将 MCP 工具调用映射至领域能力。点分隔授权 ID 与客户端看到的下划线工具名一一对应（例如 <code>xopc.notes.get</code> 对应 <code>xopc_notes_get</code>，<code>xopc.browser.read</code> 对应 <code>xopc_browser_read</code>）。连接一旦撤销，后续目录拉取和工具调用立刻按最新授权重检。</p>
+        <p>可授权的产品面涵盖项目、任务、笔记、文件、自动化、用户上下文、知识库与 Browser Use；同时暴露按权限过滤的 MCP Resources、Prompts 与异步委派 Tasks 接口。</p>
         <div class="source-list">
-          <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/docs/cli/mcp.md#L56">stdio 和远程配置 ↗</a>
-          <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/docs/cli/mcp.md#L142">当前能力目录 ↗</a>
-          <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/mcp/capability-server.ts#L24">stdio 能力适配 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/cli/mcp.md#L56">stdio 与远程 OAuth 2.1 配置 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/cli/mcp.md#L142">能力目录、Resources 与 Tasks ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/mcp/capability-server.ts#L24">Capability MCP Server 适配 ↗</a>
         </div>
       </section>
+
       <section class="topic-section" id="delegation">
         <h2>委派到 xopc 并回收结果</h2>
         <ol class="topic-list">
-          <li>调用 <code>xopc_agent_runs_agents</code> 查看连接可委派的 Agent。</li>
-          <li>用 <code>xopc_agent_runs_start</code> 传入标题、目标和稳定的 <code>idempotencyKey</code>，保存返回的运行标识。</li>
-          <li>通过 <code>xopc_agent_runs_get</code>、事件或 MCP Tasks 跟踪进度。需要澄清时按澄清 ID 和版本应答，涉及审批时回到 Gateway。</li>
-          <li>用 <code>xopc_agent_runs_result</code> 查最终回复和交付物，通过对应文件入口读取产物。连接只能按授权访问归属于它的执行记录。</li>
+          <li>调用 <code>xopc_agent_runs_agents</code> 列出当前连接获准委派的内置 Agent。</li>
+          <li>调用 <code>xopc_agent_runs_start</code> 传入标题、目标与稳定的 <code>idempotencyKey</code>，保存返回的运行标识。</li>
+          <li>通过 <code>xopc_agent_runs_get</code>、实时事件或 MCP Tasks 追踪进度；遇到澄清时按澄清 ID 与版本应答，涉及敏感审批时回到 Gateway 界面处理。</li>
+          <li>调用 <code>xopc_agent_runs_result</code> 读取最终回复与交付物清单，并经对应文件入口取回产物；每个连接只能按授权访问归属于自己的执行记录。</li>
         </ol>
-        <p>例如，外部 Agent 可以读取一个已授权项目的任务状态，再委派研究 Agent 整理发布说明。可用原幂等键核对提交结果，用运行标识验证产物归属。</p>
+        <p>例如，外部编码 Agent 可先读取授权项目的任务状态，借助 <code>xopc_browser_read</code> 核对线上发布页，再委派 <code>researcher</code> 或 <code>writer</code> Agent 整理发布说明，并凭原 <code>idempotencyKey</code> 与运行标识校验产物归属。</p>
         <div class="source-list">
-          <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/docs/cli/mcp.md#L150">委派与结果调用 ↗</a>
-          <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/mcp/delegation.ts#L143">委派工具契约 ↗</a>
-          <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/agent/external/__tests__/xopc-context-bridge.test.ts#L1">外部回合能力桥测试 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/cli/mcp.md#L142">委派与结果调用说明 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/mcp/delegation.ts#L173">委派工具契约 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/external/__tests__/xopc-context-bridge.test.ts#L1">外部回合能力桥测试 ↗</a>
         </div>
       </section>
     </main>
   </div>
+  <footer class="site-footer">
+    <div class="wrap site-footer-inner">
+      <span>xopc Atlas · 对齐源码 <a href="https://github.com/xopcai/xopc/commit/09d62e26f05c00988cb539cc92a8462f5e773961">09d62e26f</a>（2026-12-08）</span>
+      <nav class="site-footer-links" aria-label="专题索引">
+        <a href="./index.html">Agent 图谱</a>
+        <a href="./browser-use.html">Browser Use</a>
+        <a href="./computer-use.html">Computer Use</a>
+        <a href="./external-agents.html">外部 Agent</a>
+        <a href="./p2p-link.html">P2P 接入</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

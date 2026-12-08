@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="xopc-link 内嵌 Iroh (Rust + QUIC) 用户态 P2P 接入层：与 FRP 并行双活、零 VPN 冲突、ALPN 协议族、P2P_INGRESS 隔离与三端移动端集成。">
+  <title>xopc Atlas · P2P 接入（xopc-link）</title>
+  <link rel="stylesheet" href="./atlas.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="mast">
+    <div class="wrap">
+      <div class="mast-bar">
+        <a class="brand" href="./"><span class="mark" aria-hidden="true">x</span> xopc <span>Atlas</span></a>
+        <a class="snapshot" href="https://github.com/xopcai/xopc/commit/09d62e26f05c00988cb539cc92a8462f5e773961">实现源码 · 09d62e26f · 2026-12-08</a>
+      </div>
+      <div class="hero">
+        <h1>P2P 接入 · xopc-link</h1>
+        <p>基于 Iroh 1.6.0（Rust + QUIC）的内嵌用户态 P2P 接入层：保留 FRP 并行双活、开箱替代外部 Tailscale、不抢系统 VPN 槽位、Wi-Fi/5G 切网不断流，并实施全链路零信任入站隔离。</p>
+      </div>
+    </div>
+  </header>
+  <nav class="topic-nav wrap" aria-label="技术专题">
+    <a href="./index.html">Agent 图谱</a>
+    <a href="./browser-use.html">Browser Use</a>
+    <a href="./computer-use.html">Computer Use</a>
+    <a href="./external-agents.html">外部 Agent</a>
+    <a href="./p2p-link.html" aria-current="page">P2P 接入</a>
+  </nav>
+  <div class="wrap layout topic-layout">
+    <nav class="sidebar topic-toc" aria-label="本页目录">
+      <h2>本页目录</h2>
+      <a class="toc-link" href="#positioning">路由分工与双活</a>
+      <a class="toc-link" href="#architecture">传输与 ALPN 架构</a>
+      <a class="toc-link" href="#security">零信任安全与隔离</a>
+      <a class="toc-link" href="#pairing">配对 v5 与向下兼容</a>
+      <a class="toc-link" href="#modules">跨平台模块分布</a>
+    </nav>
+    <main id="main" class="topic-main" tabindex="-1">
+      <section class="kpi-strip" aria-label="关键特性">
+        <div class="kpi-card">
+          <span class="kpi-label">内嵌传输内核</span>
+          <span class="kpi-value">Iroh 1.6 · QUIC</span>
+          <span class="kpi-note">纯用户态 Rust 实现，无需系统 VPN 权限或第三方客户端</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">局域网与切网体验</span>
+          <span class="kpi-value">&lt; 2ms · 0-RTT</span>
+          <span class="kpi-note">LAN / IPv6 / NAT 打洞直连 + QUIC Connection Migration 不断流</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">入站隔离策略</span>
+          <span class="kpi-value">P2P_INGRESS</span>
+          <span class="kpi-note">独立 loopback 端口、Fail-Closed 白名单门禁与单 Peer 限流</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">全端原生覆盖</span>
+          <span class="kpi-value">桌面 + 移动三端</span>
+          <span class="kpi-note">macOS / Win / Linux Sidecar + iOS / Android / HarmonyOS FFI</span>
+        </div>
+      </section>
+
+      <section class="topic-section" id="positioning">
+        <h2>四种远程接入分工与并行双活</h2>
+        <p class="implementation-summary"><code>xopc-link</code> 与现有 <code>xopc-secure-link</code>（FRP）均作为本机 Gateway 的前置转发入口，互不抢占端口也不修改系统路由表，因此解除历史互斥限制、支持<strong>并行双活</strong>。</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="四种远程接入方式分工">
+          <table>
+            <caption>远程接入路径优先级与职责分工</caption>
+            <thead>
+              <tr>
+                <th scope="col">接入方式</th>
+                <th scope="col">路由类型</th>
+                <th scope="col">定位与适用场景</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">内置 <code>xopc-link</code>（默认推荐）</th>
+                <td><code>xopc-link</code></td>
+                <td>个人设备开箱即用的私有直连：手机（iOS / Android / HarmonyOS）↔ 电脑（Electron / CLI）优先 LAN / IPv6 / NAT 打洞直连，对称 NAT 自动走端到端加密中继兜底。</td>
+              </tr>
+              <tr>
+                <th scope="row">内置 FRP（Secure Link）</th>
+                <td><code>xopc-secure-link</code></td>
+                <td>100% 完整保留的公网 HTTPS/WSS 链路：服务远程 Web 浏览器访问、老版本移动端兼容以及极端企业网络双活容灾兜底。</td>
+              </tr>
+              <tr>
+                <th scope="row">外部 Tailscale Serve</th>
+                <td><code>tailscale</code></td>
+                <td>保留给已有 Tailnet 的高级用户作为可选入口，不再作为普通用户主推路径。</td>
+              </tr>
+              <tr>
+                <th scope="row">自定义反向代理</th>
+                <td><code>custom-https</code></td>
+                <td>自托管自有域名与反向代理的部署场景。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="source-list">
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/adr/0006-embedded-p2p-mesh-transport.md#L1">ADR 0006 架构决策 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/design/technical/xopc-link-p2p-transport-2026-12-07.md#L1">xopc-link 技术方案 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/remote-access/exposure-manager.ts#L31">双活暴露管理 ↗</a>
+        </div>
+      </section>
+
+      <section class="topic-section" id="architecture">
+        <h2>端到端传输链路与 ALPN 协议族</h2>
+        <div class="arch-stack" aria-label="P2P 端到端数据链路">
+          <div class="arch-layer">
+            <span class="arch-tag">移动端</span>
+            <div class="arch-body">
+              <strong>RouteSelector → 本机随机 Loopback 代理（<code>127.0.0.1:0</code>）→ Iroh QUIC Endpoint</strong>
+              <p>现有 <code>URLSession</code> / <code>OkHttp</code> / ArkTS 网络层零业务改造，仅在路由选中 <code>xopc-link</code> 时附带内存随机口令 <code>X-Xopc-Link-Guard</code> 指向本地代理，由 Rust SDK 透传进 QUIC BiStream。</p>
+            </div>
+          </div>
+          <div class="arch-layer">
+            <span class="arch-tag blue">网络层</span>
+            <div class="arch-body">
+              <strong>DoH-First 发现 + QUIC 直连打洞 + 端到端加密中继兜底</strong>
+              <p>桌面端发布签名后的 Pkarr <code>EndpointAddr</code>，移动端按 <code>gatewayEndpointId</code> 解析最新地址，优先建立 LAN / IPv6 / IPv4 直连，遇双边对称 NAT 时经 <code>iroh-relay</code> 端到端密文中继秒通，Wi-Fi ↔ 5G 切换自动迁移连接。</p>
+            </div>
+          </div>
+          <div class="arch-layer">
+            <span class="arch-tag accent">桌面端</span>
+            <div class="arch-body">
+              <strong><code>xopc-link-daemon</code>（Rust Sidecar）→ <code>PeerGatekeeper</code> → 独立 <code>P2P_INGRESS</code> Gateway 入口</strong>
+              <p>守护进程校验对端 <code>clientEndpointId</code> 与访问角色，注入可信 <code>X-Xopc-Link-Peer-Id</code> 后转发至 Gateway 专属 loopback <code>p2pServer</code>，彻底隔离于普通本机免鉴权流量。</p>
+            </div>
+          </div>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="ALPN 协议族规划">
+          <table>
+            <caption>ALPN 协议族设计</caption>
+            <thead>
+              <tr>
+                <th scope="col">ALPN 标识</th>
+                <th scope="col">阶段</th>
+                <th scope="col">语义与承载能力</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>xopc/tunnel/http1/1</code></th>
+                <td>一期已落地</td>
+                <td>透明字节流隧道：每条 HTTP/1.1 或 WebSocket 连接 1:1 映射为独立 QUIC <code>BiStream</code>，完整透传 Hono REST、SSE、<code>/api/realtime/v1/ws</code>、语音流与大文件上传，消除 TCP 队头阻塞。</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>xopc/control/1</code></th>
+                <td>一期已落地</td>
+                <td>轻量控制通道：链路质量心跳（RTT 与 <code>direct_lan</code> / <code>direct_ipv6</code> / <code>direct_ipv4</code> / <code>relay</code> 实时路径）、电脑休眠预通知与设备保活。</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>xopc/blobs/1</code></th>
+                <td>二期预留</td>
+                <td>基于 <code>iroh-blobs</code> 的 BLAKE3 分块校验与断点续传，用于 <code>artifact://</code> 跨端高速直传。</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>xopc/gossip/1</code></th>
+                <td>二期预留</td>
+                <td>点对多（P2MP）多设备 Mesh 状态同步（1 台手机同时连接多台电脑与云端沙箱）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="source-list">
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/native/xopc-link/crates/xopc-link-core/src/protocol.rs#L6">ALPN 协议常量 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/native/xopc-link/crates/xopc-link-core/src/server.rs#L326">XopcLinkServer ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/native/xopc-link/crates/xopc-link-core/src/client.rs#L57">XopcLinkClient ↗</a>
+        </div>
+      </section>
+
+      <section class="topic-section" id="security">
+        <h2>零信任安全模型与入站隔离</h2>
+        <div class="cap-grid">
+          <article class="cap-card">
+            <h3>传输密钥与身份密钥分离 <span class="badge">Ed25519</span></h3>
+            <p>既有 <code>gateway_identity</code> 专用于配对签名；桌面端另行以原子 <code>0600</code> 权限持久化独立传输密钥 <code>iroh_link_secret_key</code>，移动端则存放在 iOS Keychain / Android Keystore / HarmonyOS HUKS 中。</p>
+          </article>
+          <article class="cap-card">
+            <h3>两级 Fail-Closed 入站门禁 <span class="badge accent">Gatekeeper</span></h3>
+            <p><code>FULL_DEVICE</code> 白名单放行 SQLite 中未撤销的已配对设备；<code>PAIRING_ONLY</code> 仅在桌面端打开配对向导的 10 分钟窗口期允许未知对端访问 <code>/api/device-pairing/*</code> 与 <code>/api/health</code>（限 4 KiB Body 与令牌桶限流）；其余连接在 QUIC 握手阶段直接拒绝。</p>
+          </article>
+          <article class="cap-card">
+            <h3>独立 <code>P2P_INGRESS</code> 隔离 <span class="badge accent">Ingress</span></h3>
+            <p>Gateway 为 P2P 流量启动独立 loopback 监听器并打标 <code>P2P_INGRESS</code>：关闭 loopback 免检（<code>exemptLoopback=false</code>）、实施按 Peer 分桶限流、保护仅限本机访问的敏感管理面，同时完整执行设备 Bearer Token 与签名校验。</p>
+          </article>
+          <article class="cap-card">
+            <h3>本机防蹭端口与即时吊销 <span class="badge blue">Guard</span></h3>
+            <p>移动端代理绑定 <code>127.0.0.1:0</code> 并要求每次 HTTP/WebSocket 请求携带 256-bit 进程内随机口令 <code>X-Xopc-Link-Guard</code>（恒定时间校验后剥离）。在 Devices 列表撤销设备或检测到 Refresh Token 复用时，立即从白名单剔除并强制 <code>close()</code> 全部活跃 QUIC 连接。</p>
+          </article>
+        </div>
+        <div class="source-list">
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/native/xopc-link/crates/xopc-link-core/src/gatekeeper.rs#L22">PeerGatekeeper 门禁 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/native/xopc-link/crates/xopc-link-core/src/guard.rs#L19">LocalGuardToken 防护 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/gateway/security/tunnel-ingress.ts#L7">P2P_INGRESS 标记 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/gateway/server.ts#L160">Gateway 隔离监听器 ↗</a>
+        </div>
+      </section>
+
+      <section class="topic-section" id="pairing">
+        <h2>配对协议 v5 与老客户端无缝兼容</h2>
+        <ol class="topic-list">
+          <li><strong>二进制配对邀请 v5（兼容 v4）</strong>：在现有 v4 字段（<code>pairingID</code>、<code>secret</code>、<code>gatewayID</code>、<code>gatewayPublicKey</code>、<code>expiry</code>、<code>origins[]</code>）基础上扩展可选 <code>p2p</code> 段（32B <code>gatewayEndpointId</code>、<code>homeRelayUrl</code>、<code>lanDirectHints[]</code>）；<code>link.xopc.ai</code> 静态引导页仅透传 fragment，零改动即可上线。</li>
+          <li><strong>能力协商路由下发</strong>：默认路由接口仅返回老版本三端认识的 <code>tailscale</code> / <code>xopc-secure-link</code> / <code>custom-https</code>，避免触发老版本严格校验拒收；仅当客户端声明支持 <code>xopc-link</code> 能力时才将 P2P 路由置于首位。</li>
+          <li><strong>老用户免重扫静默升级</strong>：已通过 FRP 配对的手机升级到新版 App 后，经既有 FRP 通道刷新设备路由即可自动获取 <code>xopc-link</code> 路由并切入 P2P 直连，无需重新扫码。</li>
+        </ol>
+        <div class="source-list">
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/gateway/device-routes.ts#L24">设备路由解析与协商 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/gateway/hono/routes/p2p-link.ts#L57">Gateway /api/p2p-link 路由 ↗</a>
+        </div>
+      </section>
+
+      <section class="topic-section" id="modules">
+        <h2>跨平台模块与 FFI 安全集成</h2>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="xopc-link 跨平台模块分布">
+          <table>
+            <caption>Rust Workspace、Gateway 与移动三端模块分布</caption>
+            <thead>
+              <tr>
+                <th scope="col">运行端</th>
+                <th scope="col">核心产物 / 模块</th>
+                <th scope="col">关键工程保障</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Rust 核心工作区</th>
+                <td><code>native/xopc-link/</code>（<code>xopc-link-core</code> / <code>daemon</code> / <code>mobile-ffi</code> / <code>bench</code>）</td>
+                <td>不透明 FFI 句柄表 + <code>catch_unwind</code> + 超时保护；不阻塞日常 TypeScript <code>pnpm run dev</code>。</td>
+              </tr>
+              <tr>
+                <th scope="row">Gateway 与 Electron</th>
+                <td><code>src/p2p-link/</code>（<code>P2pLinkService</code>）、<code>/api/p2p-link/*</code>、打包内置 <code>xopc-link-daemon</code></td>
+                <td>与 <code>src/tunnel/</code> 完全平级解耦；崩溃退避自愈、Admin IPC 对账白名单与配对窗、休眠唤醒与网卡切换并行通知。</td>
+              </tr>
+              <tr>
+                <th scope="row">iOS / Android / HarmonyOS</th>
+                <td>C-ABI / JNI / N-API 原生桥接 + 多 Gateway 隔离运行态</td>
+                <td>阻塞 FFI/N-API 全部移出 UI 线程与网络回调线程；将本地 loopback 代理准确分类为 <code>REMOTE</code> 路由，完整支持流媒体与 WebSocket。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="source-list">
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/p2p-link/p2p-link-service.ts#L31">P2pLinkService ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/native/xopc-link/crates/xopc-link-daemon/src/main.rs#L153">xopc-link-daemon Sidecar ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/native/xopc-link/crates/xopc-link-mobile-ffi/src/lib.rs#L207">移动端安全 FFI 桥 ↗</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="wrap site-footer-inner">
+      <span>xopc Atlas · 对齐源码 <a href="https://github.com/xopcai/xopc/commit/09d62e26f05c00988cb539cc92a8462f5e773961">09d62e26f</a>（2026-12-08）</span>
+      <nav class="site-footer-links" aria-label="专题索引">
+        <a href="./index.html">Agent 图谱</a>
+        <a href="./browser-use.html">Browser Use</a>
+        <a href="./computer-use.html">Computer Use</a>
+        <a href="./external-agents.html">外部 Agent</a>
+        <a href="./p2p-link.html">P2P 接入</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

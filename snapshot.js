@@ -1,7 +1,7 @@
-// Public Atlas runtime fixture at xopc 56224f5f7a477a5ced9ca6cdb144a4d898556851
+// Public Atlas runtime fixture at xopc 09d62e26f05c00988cb539cc92a8462f5e773961
 window.atlasSnapshot = {
-  "revision": "56224f5f7a477a5ced9ca6cdb144a4d898556851",
-  "date": "2026-12-07",
+  "revision": "09d62e26f05c00988cb539cc92a8462f5e773961",
+  "date": "2026-12-08",
   "repository": "https://github.com/xopcai/xopc",
   "agents": [
     {
@@ -358,7 +358,7 @@ window.atlasSnapshot = {
           "label": "🌐 Browser",
           "phase": "deferred",
           "registered": true,
-          "summary": "Control a persistent browser through typed semantic actions. Start with observe or navigate. Every click, fill, select, press, scroll, wait, upload, and sequence requires the numeric revision from the latest observation, even without an element ref. Use refs from that same observation. When a page requires manual login",
+          "summary": "Control a persistent browser through typed semantic actions, structured DOM queries (query_dom), passive read-only XHR/JSON network inspection (network), sandboxed stateful JS scripts (run_script), visual grounding/reading (click_visual/visual_read), deterministic workflows, site playbooks, and WebMCP tools.",
           "arguments": [
             "action",
             "sessionId",
@@ -371,9 +371,25 @@ window.atlasSnapshot = {
             "value",
             "submit",
             "key",
+            "deltaX",
             "deltaY",
             "x",
             "y",
+            "fromRef",
+            "toRef",
+            "fromX",
+            "fromY",
+            "toX",
+            "toY",
+            "dragSteps",
+            "target",
+            "fromTarget",
+            "toTarget",
+            "zoom",
+            "question",
+            "region",
+            "toolName",
+            "args",
             "direction",
             "condition",
             "timeoutMs",
@@ -385,6 +401,27 @@ window.atlasSnapshot = {
             "offset",
             "maxChars",
             "beforeHeading",
+            "selector",
+            "fields",
+            "limit",
+            "urlIncludes",
+            "method",
+            "statusMin",
+            "statusMax",
+            "includeBody",
+            "maxBodyChars",
+            "code",
+            "workflowId",
+            "name",
+            "goal",
+            "startUrl",
+            "expectKeys",
+            "expectNonEmpty",
+            "params",
+            "searchUrlTemplate",
+            "usefulSelectors",
+            "apiHints",
+            "quirks",
             "reason"
           ],
           "required": [
@@ -963,7 +1000,7 @@ window.atlasSnapshot = {
       "source": {
         "path": "src/assistant/prompts.ts",
         "line": 17,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/prompts.ts#L17"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/prompts.ts#L17"
       }
     },
     {
@@ -1286,7 +1323,7 @@ window.atlasSnapshot = {
           "label": "🌐 Browser",
           "phase": "deferred",
           "registered": true,
-          "summary": "Control a persistent browser through typed semantic actions. Start with observe or navigate. Every click, fill, select, press, scroll, wait, upload, and sequence requires the numeric revision from the latest observation, even without an element ref. Use refs from that same observation. When a page requires manual login",
+          "summary": "Control a persistent browser through typed semantic actions, structured DOM queries (query_dom), passive read-only XHR/JSON network inspection (network), sandboxed stateful JS scripts (run_script), visual grounding/reading (click_visual/visual_read), deterministic workflows, site playbooks, and WebMCP tools.",
           "arguments": [
             "action",
             "sessionId",
@@ -1299,9 +1336,25 @@ window.atlasSnapshot = {
             "value",
             "submit",
             "key",
+            "deltaX",
             "deltaY",
             "x",
             "y",
+            "fromRef",
+            "toRef",
+            "fromX",
+            "fromY",
+            "toX",
+            "toY",
+            "dragSteps",
+            "target",
+            "fromTarget",
+            "toTarget",
+            "zoom",
+            "question",
+            "region",
+            "toolName",
+            "args",
             "direction",
             "condition",
             "timeoutMs",
@@ -1313,6 +1366,27 @@ window.atlasSnapshot = {
             "offset",
             "maxChars",
             "beforeHeading",
+            "selector",
+            "fields",
+            "limit",
+            "urlIncludes",
+            "method",
+            "statusMin",
+            "statusMax",
+            "includeBody",
+            "maxBodyChars",
+            "code",
+            "workflowId",
+            "name",
+            "goal",
+            "startUrl",
+            "expectKeys",
+            "expectNonEmpty",
+            "params",
+            "searchUrlTemplate",
+            "usefulSelectors",
+            "apiHints",
+            "quirks",
             "reason"
           ],
           "required": [
@@ -1803,7 +1877,7 @@ window.atlasSnapshot = {
       "source": {
         "path": "src/agent/starter-agents.ts",
         "line": 47,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/starter-agents.ts#L47"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L47"
       }
     },
     {
@@ -2126,7 +2200,7 @@ window.atlasSnapshot = {
           "label": "🌐 Browser",
           "phase": "deferred",
           "registered": true,
-          "summary": "Control a persistent browser through typed semantic actions. Start with observe or navigate. Every click, fill, select, press, scroll, wait, upload, and sequence requires the numeric revision from the latest observation, even without an element ref. Use refs from that same observation. When a page requires manual login",
+          "summary": "Control a persistent browser through typed semantic actions, structured DOM queries (query_dom), passive read-only XHR/JSON network inspection (network), sandboxed stateful JS scripts (run_script), visual grounding/reading (click_visual/visual_read), deterministic workflows, site playbooks, and WebMCP tools.",
           "arguments": [
             "action",
             "sessionId",
@@ -2139,9 +2213,25 @@ window.atlasSnapshot = {
             "value",
             "submit",
             "key",
+            "deltaX",
             "deltaY",
             "x",
             "y",
+            "fromRef",
+            "toRef",
+            "fromX",
+            "fromY",
+            "toX",
+            "toY",
+            "dragSteps",
+            "target",
+            "fromTarget",
+            "toTarget",
+            "zoom",
+            "question",
+            "region",
+            "toolName",
+            "args",
             "direction",
             "condition",
             "timeoutMs",
@@ -2153,6 +2243,27 @@ window.atlasSnapshot = {
             "offset",
             "maxChars",
             "beforeHeading",
+            "selector",
+            "fields",
+            "limit",
+            "urlIncludes",
+            "method",
+            "statusMin",
+            "statusMax",
+            "includeBody",
+            "maxBodyChars",
+            "code",
+            "workflowId",
+            "name",
+            "goal",
+            "startUrl",
+            "expectKeys",
+            "expectNonEmpty",
+            "params",
+            "searchUrlTemplate",
+            "usefulSelectors",
+            "apiHints",
+            "quirks",
             "reason"
           ],
           "required": [
@@ -2643,7 +2754,7 @@ window.atlasSnapshot = {
       "source": {
         "path": "src/agent/starter-agents.ts",
         "line": 76,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/starter-agents.ts#L76"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L76"
       }
     },
     {
@@ -2966,7 +3077,7 @@ window.atlasSnapshot = {
           "label": "🌐 Browser",
           "phase": "deferred",
           "registered": true,
-          "summary": "Control a persistent browser through typed semantic actions. Start with observe or navigate. Every click, fill, select, press, scroll, wait, upload, and sequence requires the numeric revision from the latest observation, even without an element ref. Use refs from that same observation. When a page requires manual login",
+          "summary": "Control a persistent browser through typed semantic actions, structured DOM queries (query_dom), passive read-only XHR/JSON network inspection (network), sandboxed stateful JS scripts (run_script), visual grounding/reading (click_visual/visual_read), deterministic workflows, site playbooks, and WebMCP tools.",
           "arguments": [
             "action",
             "sessionId",
@@ -2979,9 +3090,25 @@ window.atlasSnapshot = {
             "value",
             "submit",
             "key",
+            "deltaX",
             "deltaY",
             "x",
             "y",
+            "fromRef",
+            "toRef",
+            "fromX",
+            "fromY",
+            "toX",
+            "toY",
+            "dragSteps",
+            "target",
+            "fromTarget",
+            "toTarget",
+            "zoom",
+            "question",
+            "region",
+            "toolName",
+            "args",
             "direction",
             "condition",
             "timeoutMs",
@@ -2993,6 +3120,27 @@ window.atlasSnapshot = {
             "offset",
             "maxChars",
             "beforeHeading",
+            "selector",
+            "fields",
+            "limit",
+            "urlIncludes",
+            "method",
+            "statusMin",
+            "statusMax",
+            "includeBody",
+            "maxBodyChars",
+            "code",
+            "workflowId",
+            "name",
+            "goal",
+            "startUrl",
+            "expectKeys",
+            "expectNonEmpty",
+            "params",
+            "searchUrlTemplate",
+            "usefulSelectors",
+            "apiHints",
+            "quirks",
             "reason"
           ],
           "required": [
@@ -3483,7 +3631,7 @@ window.atlasSnapshot = {
       "source": {
         "path": "src/agent/starter-agents.ts",
         "line": 102,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/starter-agents.ts#L102"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L102"
       }
     },
     {
@@ -3806,7 +3954,7 @@ window.atlasSnapshot = {
           "label": "🌐 Browser",
           "phase": "deferred",
           "registered": true,
-          "summary": "Control a persistent browser through typed semantic actions. Start with observe or navigate. Every click, fill, select, press, scroll, wait, upload, and sequence requires the numeric revision from the latest observation, even without an element ref. Use refs from that same observation. When a page requires manual login",
+          "summary": "Control a persistent browser through typed semantic actions, structured DOM queries (query_dom), passive read-only XHR/JSON network inspection (network), sandboxed stateful JS scripts (run_script), visual grounding/reading (click_visual/visual_read), deterministic workflows, site playbooks, and WebMCP tools.",
           "arguments": [
             "action",
             "sessionId",
@@ -3819,9 +3967,25 @@ window.atlasSnapshot = {
             "value",
             "submit",
             "key",
+            "deltaX",
             "deltaY",
             "x",
             "y",
+            "fromRef",
+            "toRef",
+            "fromX",
+            "fromY",
+            "toX",
+            "toY",
+            "dragSteps",
+            "target",
+            "fromTarget",
+            "toTarget",
+            "zoom",
+            "question",
+            "region",
+            "toolName",
+            "args",
             "direction",
             "condition",
             "timeoutMs",
@@ -3833,6 +3997,27 @@ window.atlasSnapshot = {
             "offset",
             "maxChars",
             "beforeHeading",
+            "selector",
+            "fields",
+            "limit",
+            "urlIncludes",
+            "method",
+            "statusMin",
+            "statusMax",
+            "includeBody",
+            "maxBodyChars",
+            "code",
+            "workflowId",
+            "name",
+            "goal",
+            "startUrl",
+            "expectKeys",
+            "expectNonEmpty",
+            "params",
+            "searchUrlTemplate",
+            "usefulSelectors",
+            "apiHints",
+            "quirks",
             "reason"
           ],
           "required": [
@@ -4323,7 +4508,7 @@ window.atlasSnapshot = {
       "source": {
         "path": "src/agent/starter-agents.ts",
         "line": 131,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/starter-agents.ts#L131"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L131"
       }
     },
     {
@@ -4646,7 +4831,7 @@ window.atlasSnapshot = {
           "label": "🌐 Browser",
           "phase": "deferred",
           "registered": true,
-          "summary": "Control a persistent browser through typed semantic actions. Start with observe or navigate. Every click, fill, select, press, scroll, wait, upload, and sequence requires the numeric revision from the latest observation, even without an element ref. Use refs from that same observation. When a page requires manual login",
+          "summary": "Control a persistent browser through typed semantic actions, structured DOM queries (query_dom), passive read-only XHR/JSON network inspection (network), sandboxed stateful JS scripts (run_script), visual grounding/reading (click_visual/visual_read), deterministic workflows, site playbooks, and WebMCP tools.",
           "arguments": [
             "action",
             "sessionId",
@@ -4659,9 +4844,25 @@ window.atlasSnapshot = {
             "value",
             "submit",
             "key",
+            "deltaX",
             "deltaY",
             "x",
             "y",
+            "fromRef",
+            "toRef",
+            "fromX",
+            "fromY",
+            "toX",
+            "toY",
+            "dragSteps",
+            "target",
+            "fromTarget",
+            "toTarget",
+            "zoom",
+            "question",
+            "region",
+            "toolName",
+            "args",
             "direction",
             "condition",
             "timeoutMs",
@@ -4673,6 +4874,27 @@ window.atlasSnapshot = {
             "offset",
             "maxChars",
             "beforeHeading",
+            "selector",
+            "fields",
+            "limit",
+            "urlIncludes",
+            "method",
+            "statusMin",
+            "statusMax",
+            "includeBody",
+            "maxBodyChars",
+            "code",
+            "workflowId",
+            "name",
+            "goal",
+            "startUrl",
+            "expectKeys",
+            "expectNonEmpty",
+            "params",
+            "searchUrlTemplate",
+            "usefulSelectors",
+            "apiHints",
+            "quirks",
             "reason"
           ],
           "required": [
@@ -5163,7 +5385,7 @@ window.atlasSnapshot = {
       "source": {
         "path": "src/agent/starter-agents.ts",
         "line": 160,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/starter-agents.ts#L160"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L160"
       }
     },
     {
@@ -5486,7 +5708,7 @@ window.atlasSnapshot = {
           "label": "🌐 Browser",
           "phase": "deferred",
           "registered": true,
-          "summary": "Control a persistent browser through typed semantic actions. Start with observe or navigate. Every click, fill, select, press, scroll, wait, upload, and sequence requires the numeric revision from the latest observation, even without an element ref. Use refs from that same observation. When a page requires manual login",
+          "summary": "Control a persistent browser through typed semantic actions, structured DOM queries (query_dom), passive read-only XHR/JSON network inspection (network), sandboxed stateful JS scripts (run_script), visual grounding/reading (click_visual/visual_read), deterministic workflows, site playbooks, and WebMCP tools.",
           "arguments": [
             "action",
             "sessionId",
@@ -5499,9 +5721,25 @@ window.atlasSnapshot = {
             "value",
             "submit",
             "key",
+            "deltaX",
             "deltaY",
             "x",
             "y",
+            "fromRef",
+            "toRef",
+            "fromX",
+            "fromY",
+            "toX",
+            "toY",
+            "dragSteps",
+            "target",
+            "fromTarget",
+            "toTarget",
+            "zoom",
+            "question",
+            "region",
+            "toolName",
+            "args",
             "direction",
             "condition",
             "timeoutMs",
@@ -5513,6 +5751,27 @@ window.atlasSnapshot = {
             "offset",
             "maxChars",
             "beforeHeading",
+            "selector",
+            "fields",
+            "limit",
+            "urlIncludes",
+            "method",
+            "statusMin",
+            "statusMax",
+            "includeBody",
+            "maxBodyChars",
+            "code",
+            "workflowId",
+            "name",
+            "goal",
+            "startUrl",
+            "expectKeys",
+            "expectNonEmpty",
+            "params",
+            "searchUrlTemplate",
+            "usefulSelectors",
+            "apiHints",
+            "quirks",
             "reason"
           ],
           "required": [
@@ -6003,7 +6262,7 @@ window.atlasSnapshot = {
       "source": {
         "path": "src/agent/starter-agents.ts",
         "line": 188,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/starter-agents.ts#L188"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L188"
       }
     },
     {
@@ -6326,7 +6585,7 @@ window.atlasSnapshot = {
           "label": "🌐 Browser",
           "phase": "deferred",
           "registered": true,
-          "summary": "Control a persistent browser through typed semantic actions. Start with observe or navigate. Every click, fill, select, press, scroll, wait, upload, and sequence requires the numeric revision from the latest observation, even without an element ref. Use refs from that same observation. When a page requires manual login",
+          "summary": "Control a persistent browser through typed semantic actions, structured DOM queries (query_dom), passive read-only XHR/JSON network inspection (network), sandboxed stateful JS scripts (run_script), visual grounding/reading (click_visual/visual_read), deterministic workflows, site playbooks, and WebMCP tools.",
           "arguments": [
             "action",
             "sessionId",
@@ -6339,9 +6598,25 @@ window.atlasSnapshot = {
             "value",
             "submit",
             "key",
+            "deltaX",
             "deltaY",
             "x",
             "y",
+            "fromRef",
+            "toRef",
+            "fromX",
+            "fromY",
+            "toX",
+            "toY",
+            "dragSteps",
+            "target",
+            "fromTarget",
+            "toTarget",
+            "zoom",
+            "question",
+            "region",
+            "toolName",
+            "args",
             "direction",
             "condition",
             "timeoutMs",
@@ -6353,6 +6628,27 @@ window.atlasSnapshot = {
             "offset",
             "maxChars",
             "beforeHeading",
+            "selector",
+            "fields",
+            "limit",
+            "urlIncludes",
+            "method",
+            "statusMin",
+            "statusMax",
+            "includeBody",
+            "maxBodyChars",
+            "code",
+            "workflowId",
+            "name",
+            "goal",
+            "startUrl",
+            "expectKeys",
+            "expectNonEmpty",
+            "params",
+            "searchUrlTemplate",
+            "usefulSelectors",
+            "apiHints",
+            "quirks",
             "reason"
           ],
           "required": [
@@ -6843,7 +7139,7 @@ window.atlasSnapshot = {
       "source": {
         "path": "src/agent/starter-agents.ts",
         "line": 215,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/starter-agents.ts#L215"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L215"
       }
     }
   ],
@@ -6861,7 +7157,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -6874,12 +7170,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/tooling.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/tooling.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/tooling.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -6892,16 +7188,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -6914,16 +7210,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -6937,20 +7233,20 @@ window.atlasSnapshot = {
             {
               "path": "src/assistant/prompts.ts",
               "line": 17,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/prompts.ts#L17"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/prompts.ts#L17"
             },
             {
               "path": "src/assistant/communication.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/communication.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/communication.ts"
             },
             {
               "path": "src/assistant/reply-style.ts",
               "line": 6,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/reply-style.ts#L6"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/reply-style.ts#L6"
             },
             {
               "path": "src/assistant/default-style.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/default-style.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/default-style.ts"
             }
           ]
         },
@@ -6963,12 +7259,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -6982,7 +7278,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -6995,12 +7291,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/user-context/trust-policy.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/user-context/trust-policy.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/user-context/trust-policy.ts"
             },
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
             }
           ]
         },
@@ -7013,12 +7309,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/memory-skills.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/memory-skills.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/memory-skills.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7031,12 +7327,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7049,12 +7345,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7067,12 +7363,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7085,12 +7381,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/agent-manager.ts",
-              "line": 1106,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/agent-manager.ts#L1106"
+              "line": 1110,
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/agent-manager.ts#L1110"
             }
           ]
         },
@@ -7103,11 +7399,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
             }
           ]
         },
@@ -7120,12 +7416,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7138,11 +7434,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -7155,21 +7451,21 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/project-context.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/project-context.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/project-context.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
             },
             {
               "path": "src/agent/bootstrap/bootstrap-context.ts",
               "line": 85,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/bootstrap-context.ts#L85"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/bootstrap-context.ts#L85"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7182,7 +7478,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/AGENTS.md",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/docs/reference/templates/AGENTS.md"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/AGENTS.md"
             }
           ]
         },
@@ -7195,7 +7491,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/SOUL.md",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/docs/reference/templates/SOUL.md"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/SOUL.md"
             }
           ]
         },
@@ -7208,7 +7504,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/TOOLS.md",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/docs/reference/templates/TOOLS.md"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/TOOLS.md"
             }
           ]
         },
@@ -7221,12 +7517,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7240,17 +7536,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
             },
             {
               "path": "src/agent/skills/skill-manager.ts",
               "line": 304,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/skills/skill-manager.ts#L304"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/skill-manager.ts#L304"
             },
             {
               "path": "src/agent/skills/format-skills-prompt.ts",
               "line": 28,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/skills/format-skills-prompt.ts#L28"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/format-skills-prompt.ts#L28"
             }
           ]
         },
@@ -7264,17 +7560,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/cache-boundary.ts",
               "line": 21,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/cache-boundary.ts#L21"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/cache-boundary.ts#L21"
             },
             {
               "path": "src/providers/prompt-cache-payload.ts",
               "line": 290,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/providers/prompt-cache-payload.ts#L290"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/providers/prompt-cache-payload.ts#L290"
             },
             {
               "path": "src/agent/embedded/xopc-stream-bridge.ts",
               "line": 35,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/embedded/xopc-stream-bridge.ts#L35"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/xopc-stream-bridge.ts#L35"
             }
           ]
         },
@@ -7288,7 +7584,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 268,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L268"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L268"
             }
           ]
         },
@@ -7302,7 +7598,7 @@ window.atlasSnapshot = {
             {
               "path": "src/assistant/prompt-context.ts",
               "line": 35,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/prompt-context.ts#L35"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/prompt-context.ts#L35"
             }
           ]
         },
@@ -7315,11 +7611,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -7332,15 +7628,15 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/assistant/service.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/service.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/service.ts"
             },
             {
               "path": "src/agent/prompt/sections/agent-identity.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/agent-identity.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/agent-identity.ts"
             },
             {
               "path": "src/config/agent-profile.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/config/agent-profile.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/config/agent-profile.ts"
             }
           ]
         },
@@ -7353,11 +7649,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/response-language.ts"
             },
             {
               "path": "src/agent/prompt/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/response-language.ts"
             }
           ]
         }
@@ -7376,7 +7672,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7389,12 +7685,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/tooling.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/tooling.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/tooling.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7407,16 +7703,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -7429,16 +7725,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -7452,20 +7748,20 @@ window.atlasSnapshot = {
             {
               "path": "src/assistant/prompts.ts",
               "line": 17,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/prompts.ts#L17"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/prompts.ts#L17"
             },
             {
               "path": "src/assistant/communication.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/communication.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/communication.ts"
             },
             {
               "path": "src/assistant/reply-style.ts",
               "line": 6,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/reply-style.ts#L6"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/reply-style.ts#L6"
             },
             {
               "path": "src/assistant/default-style.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/default-style.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/default-style.ts"
             }
           ]
         },
@@ -7478,12 +7774,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7497,7 +7793,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7510,12 +7806,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/user-context/trust-policy.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/user-context/trust-policy.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/user-context/trust-policy.ts"
             },
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
             }
           ]
         },
@@ -7528,12 +7824,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/memory-skills.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/memory-skills.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/memory-skills.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7546,12 +7842,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7564,12 +7860,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7582,12 +7878,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7600,12 +7896,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/agent-manager.ts",
-              "line": 1106,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/agent-manager.ts#L1106"
+              "line": 1110,
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/agent-manager.ts#L1110"
             }
           ]
         },
@@ -7618,11 +7914,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
             }
           ]
         },
@@ -7635,12 +7931,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7653,11 +7949,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -7670,21 +7966,21 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/project-context.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/project-context.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/project-context.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
             },
             {
               "path": "src/agent/bootstrap/bootstrap-context.ts",
               "line": 85,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/bootstrap-context.ts#L85"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/bootstrap-context.ts#L85"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7697,7 +7993,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/AGENTS.md",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/docs/reference/templates/AGENTS.md"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/AGENTS.md"
             }
           ]
         },
@@ -7710,7 +8006,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/SOUL.md",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/docs/reference/templates/SOUL.md"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/SOUL.md"
             }
           ]
         },
@@ -7723,7 +8019,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/TOOLS.md",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/docs/reference/templates/TOOLS.md"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/TOOLS.md"
             }
           ]
         },
@@ -7736,12 +8032,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7755,17 +8051,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
             },
             {
               "path": "src/agent/skills/skill-manager.ts",
               "line": 304,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/skills/skill-manager.ts#L304"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/skill-manager.ts#L304"
             },
             {
               "path": "src/agent/skills/format-skills-prompt.ts",
               "line": 28,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/skills/format-skills-prompt.ts#L28"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/format-skills-prompt.ts#L28"
             }
           ]
         },
@@ -7779,17 +8075,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/cache-boundary.ts",
               "line": 21,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/cache-boundary.ts#L21"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/cache-boundary.ts#L21"
             },
             {
               "path": "src/providers/prompt-cache-payload.ts",
               "line": 290,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/providers/prompt-cache-payload.ts#L290"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/providers/prompt-cache-payload.ts#L290"
             },
             {
               "path": "src/agent/embedded/xopc-stream-bridge.ts",
               "line": 35,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/embedded/xopc-stream-bridge.ts#L35"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/xopc-stream-bridge.ts#L35"
             }
           ]
         },
@@ -7803,7 +8099,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 268,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L268"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L268"
             }
           ]
         },
@@ -7817,7 +8113,7 @@ window.atlasSnapshot = {
             {
               "path": "src/assistant/prompt-context.ts",
               "line": 35,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/prompt-context.ts#L35"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/prompt-context.ts#L35"
             }
           ]
         },
@@ -7830,11 +8126,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -7847,15 +8143,15 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/assistant/service.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/service.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/service.ts"
             },
             {
               "path": "src/agent/prompt/sections/agent-identity.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/agent-identity.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/agent-identity.ts"
             },
             {
               "path": "src/config/agent-profile.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/config/agent-profile.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/config/agent-profile.ts"
             }
           ]
         },
@@ -7868,11 +8164,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/response-language.ts"
             },
             {
               "path": "src/agent/prompt/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/response-language.ts"
             }
           ]
         }
@@ -7891,7 +8187,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7904,12 +8200,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/tooling.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/tooling.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/tooling.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7922,16 +8218,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -7944,16 +8240,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -7966,12 +8262,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7985,7 +8281,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7998,12 +8294,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/user-context/trust-policy.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/user-context/trust-policy.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/user-context/trust-policy.ts"
             },
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
             }
           ]
         },
@@ -8016,12 +8312,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/memory-skills.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/memory-skills.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/memory-skills.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8034,12 +8330,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8052,12 +8348,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8070,12 +8366,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8088,12 +8384,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8106,12 +8402,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/agent-manager.ts",
-              "line": 1106,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/agent-manager.ts#L1106"
+              "line": 1110,
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/agent-manager.ts#L1110"
             }
           ]
         },
@@ -8124,11 +8420,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
             }
           ]
         },
@@ -8141,12 +8437,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8159,11 +8455,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -8176,21 +8472,21 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/project-context.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/project-context.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/project-context.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
             },
             {
               "path": "src/agent/bootstrap/bootstrap-context.ts",
               "line": 85,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/bootstrap-context.ts#L85"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/bootstrap-context.ts#L85"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8203,7 +8499,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/AGENTS.md",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/docs/reference/templates/AGENTS.md"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/AGENTS.md"
             }
           ]
         },
@@ -8217,7 +8513,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 47,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/starter-agents.ts#L47"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L47"
             }
           ]
         },
@@ -8231,7 +8527,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 47,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/starter-agents.ts#L47"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L47"
             }
           ]
         },
@@ -8244,12 +8540,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8263,17 +8559,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
             },
             {
               "path": "src/agent/skills/skill-manager.ts",
               "line": 304,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/skills/skill-manager.ts#L304"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/skill-manager.ts#L304"
             },
             {
               "path": "src/agent/skills/format-skills-prompt.ts",
               "line": 28,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/skills/format-skills-prompt.ts#L28"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/format-skills-prompt.ts#L28"
             }
           ]
         },
@@ -8287,17 +8583,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/cache-boundary.ts",
               "line": 21,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/cache-boundary.ts#L21"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/cache-boundary.ts#L21"
             },
             {
               "path": "src/providers/prompt-cache-payload.ts",
               "line": 290,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/providers/prompt-cache-payload.ts#L290"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/providers/prompt-cache-payload.ts#L290"
             },
             {
               "path": "src/agent/embedded/xopc-stream-bridge.ts",
               "line": 35,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/embedded/xopc-stream-bridge.ts#L35"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/xopc-stream-bridge.ts#L35"
             }
           ]
         },
@@ -8311,7 +8607,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 268,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L268"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L268"
             }
           ]
         },
@@ -8324,11 +8620,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -8341,15 +8637,15 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/assistant/service.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/service.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/service.ts"
             },
             {
               "path": "src/agent/prompt/sections/agent-identity.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/agent-identity.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/agent-identity.ts"
             },
             {
               "path": "src/config/agent-profile.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/config/agent-profile.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/config/agent-profile.ts"
             }
           ]
         },
@@ -8362,11 +8658,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/response-language.ts"
             },
             {
               "path": "src/agent/prompt/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/response-language.ts"
             }
           ]
         }
@@ -8385,7 +8681,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8399,33 +8695,33 @@ window.atlasSnapshot = {
             {
               "path": "src/assistant/prompts.ts",
               "line": 17,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/prompts.ts#L17"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/prompts.ts#L17"
             },
             {
               "path": "src/assistant/communication.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/communication.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/communication.ts"
             },
             {
               "path": "src/assistant/reply-style.ts",
               "line": 6,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/reply-style.ts#L6"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/reply-style.ts#L6"
             },
             {
               "path": "src/assistant/persona.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/persona.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/persona.ts"
             },
             {
               "path": "src/assistant/default-style.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/default-style.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/default-style.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/config/agent-profile.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/config/agent-profile.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/config/agent-profile.ts"
             }
           ]
         },
@@ -8438,12 +8734,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/tooling.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/tooling.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/tooling.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8456,16 +8752,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -8478,16 +8774,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -8500,12 +8796,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8519,7 +8815,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8532,12 +8828,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/user-context/trust-policy.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/user-context/trust-policy.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/user-context/trust-policy.ts"
             },
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
             }
           ]
         },
@@ -8550,12 +8846,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/memory-skills.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/memory-skills.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/memory-skills.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8568,12 +8864,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8586,12 +8882,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8604,12 +8900,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8622,12 +8918,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8640,12 +8936,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/agent-manager.ts",
-              "line": 1106,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/agent-manager.ts#L1106"
+              "line": 1110,
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/agent-manager.ts#L1110"
             }
           ]
         },
@@ -8658,11 +8954,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
             }
           ]
         },
@@ -8675,12 +8971,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8693,11 +8989,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -8710,21 +9006,21 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/project-context.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/project-context.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/project-context.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
             },
             {
               "path": "src/agent/bootstrap/bootstrap-context.ts",
               "line": 85,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/bootstrap-context.ts#L85"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/bootstrap-context.ts#L85"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8737,7 +9033,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/AGENTS.md",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/docs/reference/templates/AGENTS.md"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/AGENTS.md"
             }
           ]
         },
@@ -8751,7 +9047,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 76,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/starter-agents.ts#L76"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L76"
             }
           ]
         },
@@ -8765,7 +9061,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 76,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/starter-agents.ts#L76"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L76"
             }
           ]
         },
@@ -8778,12 +9074,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8797,17 +9093,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
             },
             {
               "path": "src/agent/skills/skill-manager.ts",
               "line": 304,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/skills/skill-manager.ts#L304"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/skill-manager.ts#L304"
             },
             {
               "path": "src/agent/skills/format-skills-prompt.ts",
               "line": 28,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/skills/format-skills-prompt.ts#L28"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/format-skills-prompt.ts#L28"
             }
           ]
         },
@@ -8821,17 +9117,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/cache-boundary.ts",
               "line": 21,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/cache-boundary.ts#L21"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/cache-boundary.ts#L21"
             },
             {
               "path": "src/providers/prompt-cache-payload.ts",
               "line": 290,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/providers/prompt-cache-payload.ts#L290"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/providers/prompt-cache-payload.ts#L290"
             },
             {
               "path": "src/agent/embedded/xopc-stream-bridge.ts",
               "line": 35,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/embedded/xopc-stream-bridge.ts#L35"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/xopc-stream-bridge.ts#L35"
             }
           ]
         },
@@ -8845,7 +9141,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 268,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L268"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L268"
             }
           ]
         },
@@ -8858,11 +9154,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -8875,15 +9171,15 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/assistant/service.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/service.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/service.ts"
             },
             {
               "path": "src/agent/prompt/sections/agent-identity.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/agent-identity.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/agent-identity.ts"
             },
             {
               "path": "src/config/agent-profile.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/config/agent-profile.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/config/agent-profile.ts"
             }
           ]
         },
@@ -8896,11 +9192,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/response-language.ts"
             },
             {
               "path": "src/agent/prompt/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/response-language.ts"
             }
           ]
         }
@@ -8919,7 +9215,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8932,12 +9228,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/tooling.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/tooling.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/tooling.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8950,16 +9246,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -8972,16 +9268,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -8994,12 +9290,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9013,7 +9309,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9026,12 +9322,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/user-context/trust-policy.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/user-context/trust-policy.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/user-context/trust-policy.ts"
             },
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
             }
           ]
         },
@@ -9045,7 +9341,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9058,12 +9354,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/memory-skills.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/memory-skills.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/memory-skills.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9076,12 +9372,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9094,12 +9390,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9112,12 +9408,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9130,12 +9426,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9148,12 +9444,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/agent-manager.ts",
-              "line": 1106,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/agent-manager.ts#L1106"
+              "line": 1110,
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/agent-manager.ts#L1110"
             }
           ]
         },
@@ -9166,11 +9462,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
             }
           ]
         },
@@ -9183,12 +9479,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9201,11 +9497,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -9218,21 +9514,21 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/project-context.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/project-context.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/project-context.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
             },
             {
               "path": "src/agent/bootstrap/bootstrap-context.ts",
               "line": 85,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/bootstrap-context.ts#L85"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/bootstrap-context.ts#L85"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9245,7 +9541,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/AGENTS.md",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/docs/reference/templates/AGENTS.md"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/AGENTS.md"
             }
           ]
         },
@@ -9259,7 +9555,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 102,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/starter-agents.ts#L102"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L102"
             }
           ]
         },
@@ -9273,7 +9569,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 102,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/starter-agents.ts#L102"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L102"
             }
           ]
         },
@@ -9286,12 +9582,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9305,17 +9601,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
             },
             {
               "path": "src/agent/skills/skill-manager.ts",
               "line": 304,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/skills/skill-manager.ts#L304"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/skill-manager.ts#L304"
             },
             {
               "path": "src/agent/skills/format-skills-prompt.ts",
               "line": 28,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/skills/format-skills-prompt.ts#L28"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/format-skills-prompt.ts#L28"
             }
           ]
         },
@@ -9329,17 +9625,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/cache-boundary.ts",
               "line": 21,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/cache-boundary.ts#L21"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/cache-boundary.ts#L21"
             },
             {
               "path": "src/providers/prompt-cache-payload.ts",
               "line": 290,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/providers/prompt-cache-payload.ts#L290"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/providers/prompt-cache-payload.ts#L290"
             },
             {
               "path": "src/agent/embedded/xopc-stream-bridge.ts",
               "line": 35,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/embedded/xopc-stream-bridge.ts#L35"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/xopc-stream-bridge.ts#L35"
             }
           ]
         },
@@ -9353,7 +9649,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 268,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L268"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L268"
             }
           ]
         },
@@ -9366,11 +9662,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -9383,15 +9679,15 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/assistant/service.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/service.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/service.ts"
             },
             {
               "path": "src/agent/prompt/sections/agent-identity.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/agent-identity.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/agent-identity.ts"
             },
             {
               "path": "src/config/agent-profile.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/config/agent-profile.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/config/agent-profile.ts"
             }
           ]
         },
@@ -9404,11 +9700,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/response-language.ts"
             },
             {
               "path": "src/agent/prompt/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/response-language.ts"
             }
           ]
         }
@@ -9427,7 +9723,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9440,12 +9736,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/tooling.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/tooling.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/tooling.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9458,16 +9754,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -9480,16 +9776,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -9502,12 +9798,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9521,7 +9817,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9534,12 +9830,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/user-context/trust-policy.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/user-context/trust-policy.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/user-context/trust-policy.ts"
             },
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
             }
           ]
         },
@@ -9552,12 +9848,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/memory-skills.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/memory-skills.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/memory-skills.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9570,12 +9866,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9588,12 +9884,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9606,12 +9902,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9624,12 +9920,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9642,12 +9938,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/agent-manager.ts",
-              "line": 1106,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/agent-manager.ts#L1106"
+              "line": 1110,
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/agent-manager.ts#L1110"
             }
           ]
         },
@@ -9660,11 +9956,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
             }
           ]
         },
@@ -9677,12 +9973,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9695,11 +9991,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -9712,21 +10008,21 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/project-context.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/project-context.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/project-context.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
             },
             {
               "path": "src/agent/bootstrap/bootstrap-context.ts",
               "line": 85,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/bootstrap-context.ts#L85"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/bootstrap-context.ts#L85"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9739,7 +10035,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/AGENTS.md",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/docs/reference/templates/AGENTS.md"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/AGENTS.md"
             }
           ]
         },
@@ -9753,7 +10049,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 131,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/starter-agents.ts#L131"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L131"
             }
           ]
         },
@@ -9767,7 +10063,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 131,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/starter-agents.ts#L131"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L131"
             }
           ]
         },
@@ -9780,12 +10076,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9799,17 +10095,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
             },
             {
               "path": "src/agent/skills/skill-manager.ts",
               "line": 304,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/skills/skill-manager.ts#L304"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/skill-manager.ts#L304"
             },
             {
               "path": "src/agent/skills/format-skills-prompt.ts",
               "line": 28,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/skills/format-skills-prompt.ts#L28"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/format-skills-prompt.ts#L28"
             }
           ]
         },
@@ -9823,17 +10119,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/cache-boundary.ts",
               "line": 21,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/cache-boundary.ts#L21"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/cache-boundary.ts#L21"
             },
             {
               "path": "src/providers/prompt-cache-payload.ts",
               "line": 290,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/providers/prompt-cache-payload.ts#L290"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/providers/prompt-cache-payload.ts#L290"
             },
             {
               "path": "src/agent/embedded/xopc-stream-bridge.ts",
               "line": 35,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/embedded/xopc-stream-bridge.ts#L35"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/xopc-stream-bridge.ts#L35"
             }
           ]
         },
@@ -9847,7 +10143,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 268,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L268"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L268"
             }
           ]
         },
@@ -9860,11 +10156,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -9877,15 +10173,15 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/assistant/service.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/service.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/service.ts"
             },
             {
               "path": "src/agent/prompt/sections/agent-identity.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/agent-identity.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/agent-identity.ts"
             },
             {
               "path": "src/config/agent-profile.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/config/agent-profile.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/config/agent-profile.ts"
             }
           ]
         },
@@ -9898,11 +10194,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/response-language.ts"
             },
             {
               "path": "src/agent/prompt/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/response-language.ts"
             }
           ]
         }
@@ -9921,7 +10217,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9934,12 +10230,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/tooling.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/tooling.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/tooling.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9952,16 +10248,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -9974,16 +10270,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -9996,12 +10292,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10015,7 +10311,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10028,12 +10324,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/user-context/trust-policy.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/user-context/trust-policy.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/user-context/trust-policy.ts"
             },
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
             }
           ]
         },
@@ -10046,12 +10342,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/memory-skills.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/memory-skills.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/memory-skills.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10064,12 +10360,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10082,12 +10378,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10100,12 +10396,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10118,12 +10414,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10136,12 +10432,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/agent-manager.ts",
-              "line": 1106,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/agent-manager.ts#L1106"
+              "line": 1110,
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/agent-manager.ts#L1110"
             }
           ]
         },
@@ -10154,11 +10450,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
             }
           ]
         },
@@ -10171,12 +10467,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10189,11 +10485,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -10206,21 +10502,21 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/project-context.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/project-context.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/project-context.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
             },
             {
               "path": "src/agent/bootstrap/bootstrap-context.ts",
               "line": 85,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/bootstrap-context.ts#L85"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/bootstrap-context.ts#L85"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10233,7 +10529,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/AGENTS.md",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/docs/reference/templates/AGENTS.md"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/AGENTS.md"
             }
           ]
         },
@@ -10247,7 +10543,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 160,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/starter-agents.ts#L160"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L160"
             }
           ]
         },
@@ -10261,7 +10557,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 160,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/starter-agents.ts#L160"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L160"
             }
           ]
         },
@@ -10274,12 +10570,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10293,17 +10589,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
             },
             {
               "path": "src/agent/skills/skill-manager.ts",
               "line": 304,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/skills/skill-manager.ts#L304"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/skill-manager.ts#L304"
             },
             {
               "path": "src/agent/skills/format-skills-prompt.ts",
               "line": 28,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/skills/format-skills-prompt.ts#L28"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/format-skills-prompt.ts#L28"
             }
           ]
         },
@@ -10317,17 +10613,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/cache-boundary.ts",
               "line": 21,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/cache-boundary.ts#L21"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/cache-boundary.ts#L21"
             },
             {
               "path": "src/providers/prompt-cache-payload.ts",
               "line": 290,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/providers/prompt-cache-payload.ts#L290"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/providers/prompt-cache-payload.ts#L290"
             },
             {
               "path": "src/agent/embedded/xopc-stream-bridge.ts",
               "line": 35,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/embedded/xopc-stream-bridge.ts#L35"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/xopc-stream-bridge.ts#L35"
             }
           ]
         },
@@ -10341,7 +10637,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 268,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L268"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L268"
             }
           ]
         },
@@ -10354,11 +10650,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -10371,15 +10667,15 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/assistant/service.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/service.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/service.ts"
             },
             {
               "path": "src/agent/prompt/sections/agent-identity.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/agent-identity.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/agent-identity.ts"
             },
             {
               "path": "src/config/agent-profile.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/config/agent-profile.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/config/agent-profile.ts"
             }
           ]
         },
@@ -10392,11 +10688,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/response-language.ts"
             },
             {
               "path": "src/agent/prompt/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/response-language.ts"
             }
           ]
         }
@@ -10415,7 +10711,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10428,12 +10724,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/tooling.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/tooling.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/tooling.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10446,16 +10742,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -10468,16 +10764,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -10490,12 +10786,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10509,7 +10805,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10522,12 +10818,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/user-context/trust-policy.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/user-context/trust-policy.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/user-context/trust-policy.ts"
             },
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
             }
           ]
         },
@@ -10540,12 +10836,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/memory-skills.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/memory-skills.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/memory-skills.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10558,12 +10854,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10576,12 +10872,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10594,12 +10890,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10612,12 +10908,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10630,12 +10926,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/agent-manager.ts",
-              "line": 1106,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/agent-manager.ts#L1106"
+              "line": 1110,
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/agent-manager.ts#L1110"
             }
           ]
         },
@@ -10648,11 +10944,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
             }
           ]
         },
@@ -10665,12 +10961,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10683,11 +10979,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -10700,21 +10996,21 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/project-context.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/project-context.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/project-context.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
             },
             {
               "path": "src/agent/bootstrap/bootstrap-context.ts",
               "line": 85,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/bootstrap-context.ts#L85"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/bootstrap-context.ts#L85"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10727,7 +11023,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/AGENTS.md",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/docs/reference/templates/AGENTS.md"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/AGENTS.md"
             }
           ]
         },
@@ -10741,7 +11037,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 188,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/starter-agents.ts#L188"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L188"
             }
           ]
         },
@@ -10755,7 +11051,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 188,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/starter-agents.ts#L188"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L188"
             }
           ]
         },
@@ -10768,12 +11064,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10787,17 +11083,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
             },
             {
               "path": "src/agent/skills/skill-manager.ts",
               "line": 304,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/skills/skill-manager.ts#L304"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/skill-manager.ts#L304"
             },
             {
               "path": "src/agent/skills/format-skills-prompt.ts",
               "line": 28,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/skills/format-skills-prompt.ts#L28"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/format-skills-prompt.ts#L28"
             }
           ]
         },
@@ -10811,17 +11107,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/cache-boundary.ts",
               "line": 21,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/cache-boundary.ts#L21"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/cache-boundary.ts#L21"
             },
             {
               "path": "src/providers/prompt-cache-payload.ts",
               "line": 290,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/providers/prompt-cache-payload.ts#L290"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/providers/prompt-cache-payload.ts#L290"
             },
             {
               "path": "src/agent/embedded/xopc-stream-bridge.ts",
               "line": 35,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/embedded/xopc-stream-bridge.ts#L35"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/xopc-stream-bridge.ts#L35"
             }
           ]
         },
@@ -10835,7 +11131,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 268,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L268"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L268"
             }
           ]
         },
@@ -10848,11 +11144,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -10865,15 +11161,15 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/assistant/service.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/service.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/service.ts"
             },
             {
               "path": "src/agent/prompt/sections/agent-identity.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/agent-identity.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/agent-identity.ts"
             },
             {
               "path": "src/config/agent-profile.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/config/agent-profile.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/config/agent-profile.ts"
             }
           ]
         },
@@ -10886,11 +11182,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/response-language.ts"
             },
             {
               "path": "src/agent/prompt/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/response-language.ts"
             }
           ]
         }
@@ -10909,7 +11205,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10922,12 +11218,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/tooling.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/tooling.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/tooling.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10940,16 +11236,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -10962,16 +11258,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -10984,12 +11280,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -11003,7 +11299,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -11016,12 +11312,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/user-context/trust-policy.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/user-context/trust-policy.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/user-context/trust-policy.ts"
             },
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
             }
           ]
         },
@@ -11034,12 +11330,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/memory-skills.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/memory-skills.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/memory-skills.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -11052,12 +11348,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -11070,12 +11366,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -11088,12 +11384,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -11106,12 +11402,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -11124,12 +11420,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/agent-manager.ts",
-              "line": 1106,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/agent-manager.ts#L1106"
+              "line": 1110,
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/agent-manager.ts#L1110"
             }
           ]
         },
@@ -11142,11 +11438,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
             }
           ]
         },
@@ -11159,12 +11455,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -11177,11 +11473,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -11194,21 +11490,21 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/project-context.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/project-context.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/project-context.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
             },
             {
               "path": "src/agent/bootstrap/bootstrap-context.ts",
               "line": 85,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/bootstrap/bootstrap-context.ts#L85"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/bootstrap-context.ts#L85"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -11221,7 +11517,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/AGENTS.md",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/docs/reference/templates/AGENTS.md"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/AGENTS.md"
             }
           ]
         },
@@ -11235,7 +11531,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 215,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/starter-agents.ts#L215"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L215"
             }
           ]
         },
@@ -11249,7 +11545,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 215,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/starter-agents.ts#L215"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L215"
             }
           ]
         },
@@ -11262,12 +11558,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -11281,17 +11577,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
             },
             {
               "path": "src/agent/skills/skill-manager.ts",
               "line": 304,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/skills/skill-manager.ts#L304"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/skill-manager.ts#L304"
             },
             {
               "path": "src/agent/skills/format-skills-prompt.ts",
               "line": 28,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/skills/format-skills-prompt.ts#L28"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/format-skills-prompt.ts#L28"
             }
           ]
         },
@@ -11305,17 +11601,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/cache-boundary.ts",
               "line": 21,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/cache-boundary.ts#L21"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/cache-boundary.ts#L21"
             },
             {
               "path": "src/providers/prompt-cache-payload.ts",
               "line": 290,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/providers/prompt-cache-payload.ts#L290"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/providers/prompt-cache-payload.ts#L290"
             },
             {
               "path": "src/agent/embedded/xopc-stream-bridge.ts",
               "line": 35,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/embedded/xopc-stream-bridge.ts#L35"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/xopc-stream-bridge.ts#L35"
             }
           ]
         },
@@ -11329,7 +11625,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 268,
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt.ts#L268"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L268"
             }
           ]
         },
@@ -11342,11 +11638,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -11359,15 +11655,15 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/assistant/service.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/assistant/service.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/service.ts"
             },
             {
               "path": "src/agent/prompt/sections/agent-identity.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/agent-identity.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/agent-identity.ts"
             },
             {
               "path": "src/config/agent-profile.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/config/agent-profile.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/config/agent-profile.ts"
             }
           ]
         },
@@ -11380,11 +11676,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/sections/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/response-language.ts"
             },
             {
               "path": "src/agent/prompt/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/response-language.ts"
             }
           ]
         }
@@ -11395,32 +11691,32 @@ window.atlasSnapshot = {
     "composition": {
       "path": "src/agent/prompt/service-prompt-builder.ts",
       "line": 61,
-      "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/service-prompt-builder.ts#L61"
+      "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L61"
     },
     "cacheBoundary": {
       "path": "src/agent/prompt/cache-boundary.ts",
       "line": 21,
-      "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/prompt/cache-boundary.ts#L21"
+      "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/cache-boundary.ts#L21"
     },
     "cachePayload": {
       "path": "src/providers/prompt-cache-payload.ts",
       "line": 290,
-      "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/providers/prompt-cache-payload.ts#L290"
+      "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/providers/prompt-cache-payload.ts#L290"
     },
     "cacheMetrics": {
       "path": "src/providers/prompt-cache-observability.ts",
       "line": 27,
-      "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/providers/prompt-cache-observability.ts#L27"
+      "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/providers/prompt-cache-observability.ts#L27"
     },
     "toolAssembly": {
       "path": "src/agent/tools/factory.ts",
-      "line": 1419,
-      "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L1419"
+      "line": 1428,
+      "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1428"
     },
     "toolDiscovery": {
       "path": "src/agent/embedded/tool-search-extension.ts",
       "line": 87,
-      "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/embedded/tool-search-extension.ts#L87"
+      "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/tool-search-extension.ts#L87"
     }
   },
   "toolSources": {
@@ -11428,648 +11724,648 @@ window.atlasSnapshot = {
       "definition": {
         "path": "src/agent/tools/apply-patch.ts",
         "line": 312,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/apply-patch.ts#L312"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/apply-patch.ts#L312"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 810,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L810"
+        "line": 819,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L819"
       }
     },
     "automation": {
       "definition": {
         "path": "src/agent/tools/automation-tool.ts",
         "line": 158,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/automation-tool.ts#L158"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/automation-tool.ts#L158"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1140,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L1140"
+        "line": 1149,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1149"
       }
     },
     "browser_use": {
       "definition": {
         "path": "src/agent/tools/browser/tool/browser-use-tool.ts",
-        "line": 32,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/browser/tool/browser-use-tool.ts#L32"
+        "line": 113,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/browser/tool/browser-use-tool.ts#L113"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1235,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L1235"
+        "line": 1244,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1244"
       }
     },
     "capability_catalog": {
       "definition": {
         "path": "src/agent/tools/capability-catalog-tool.ts",
         "line": 16,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/capability-catalog-tool.ts#L16"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/capability-catalog-tool.ts#L16"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 868,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L868"
+        "line": 877,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L877"
       }
     },
     "clarify": {
       "definition": {
         "path": "src/agent/tools/clarify-tool.ts",
         "line": 86,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/clarify-tool.ts#L86"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/clarify-tool.ts#L86"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 879,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L879"
+        "line": 888,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L888"
       }
     },
     "create_share": {
       "definition": {
         "path": "src/agent/tools/create-share-tool.ts",
         "line": 118,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/create-share-tool.ts#L118"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/create-share-tool.ts#L118"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1025,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L1025"
+        "line": 1034,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1034"
       }
     },
     "data_batch": {
       "definition": {
         "path": "src/agent/tools/dataBatch.ts",
         "line": 24,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/dataBatch.ts#L24"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/dataBatch.ts#L24"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1369,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L1369"
+        "line": 1378,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1378"
       }
     },
     "delegate_subagent": {
       "definition": {
         "path": "src/agent/tools/delegate-tool.ts",
         "line": 87,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/delegate-tool.ts#L87"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/delegate-tool.ts#L87"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1270,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L1270"
+        "line": 1279,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1279"
       }
     },
     "delegate_task": {
       "definition": {
         "path": "src/agent/tools/delegate-task-tool.ts",
         "line": 180,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/delegate-task-tool.ts#L180"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/delegate-task-tool.ts#L180"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1185,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L1185"
+        "line": 1194,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1194"
       }
     },
     "emit_a2ui_surface": {
       "definition": {
         "path": "src/agent/tools/ui-surface-tool.ts",
-        "line": 441,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/ui-surface-tool.ts#L441"
+        "line": 448,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/ui-surface-tool.ts#L448"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1167,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L1167"
+        "line": 1176,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1176"
       }
     },
     "exec_command": {
       "definition": {
         "path": "src/agent/tools/exec-command.ts",
         "line": 168,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/exec-command.ts#L168"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/exec-command.ts#L168"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 974,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L974"
+        "line": 983,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L983"
       }
     },
     "find": {
       "definition": {
         "path": "src/agent/tools/find.ts",
         "line": 16,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/find.ts#L16"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/find.ts#L16"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 813,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L813"
+        "line": 822,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L822"
       }
     },
     "follow_up": {
       "definition": {
         "path": "src/agent/tools/follow-up-tool.ts",
         "line": 40,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/follow-up-tool.ts#L40"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/follow-up-tool.ts#L40"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1187,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L1187"
+        "line": 1196,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1196"
       }
     },
     "grep": {
       "definition": {
         "path": "src/agent/tools/grep.ts",
         "line": 20,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/grep.ts#L20"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/grep.ts#L20"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 812,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L812"
+        "line": 821,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L821"
       }
     },
     "image_generation": {
       "definition": {
         "path": "src/agent/tools/image-generation-tool.ts",
         "line": 45,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/image-generation-tool.ts#L45"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/image-generation-tool.ts#L45"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 790,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L790"
+        "line": 799,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L799"
       }
     },
     "inbox": {
       "definition": {
         "path": "src/agent/tools/inbox-tool.ts",
         "line": 166,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/inbox-tool.ts#L166"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/inbox-tool.ts#L166"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1193,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L1193"
+        "line": 1202,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1202"
       }
     },
     "knowledge_get": {
       "definition": {
         "path": "src/agent/tools/knowledge-memory-tool.ts",
         "line": 81,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/knowledge-memory-tool.ts#L81"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/knowledge-memory-tool.ts#L81"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1070,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L1070"
+        "line": 1079,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1079"
       }
     },
     "knowledge_search": {
       "definition": {
         "path": "src/agent/tools/knowledge-memory-tool.ts",
         "line": 58,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/knowledge-memory-tool.ts#L58"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/knowledge-memory-tool.ts#L58"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1059,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L1059"
+        "line": 1068,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1068"
       }
     },
     "knowledge_write": {
       "definition": {
         "path": "src/agent/tools/knowledge-memory-tool.ts",
         "line": 103,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/knowledge-memory-tool.ts#L103"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/knowledge-memory-tool.ts#L103"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1081,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L1081"
+        "line": 1090,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1090"
       }
     },
     "language_diagnostics": {
       "definition": {
         "path": "src/agent/tools/language-diagnostics.ts",
         "line": 26,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/language-diagnostics.ts#L26"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/language-diagnostics.ts#L26"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 982,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L982"
+        "line": 991,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L991"
       }
     },
     "list_dir": {
       "definition": {
         "path": "src/agent/tools/list-dir.ts",
         "line": 16,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/list-dir.ts#L16"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/list-dir.ts#L16"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 811,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L811"
+        "line": 820,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L820"
       }
     },
     "managed_job": {
       "definition": {
         "path": "src/agent/tools/managed-job-tool.ts",
         "line": 36,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/managed-job-tool.ts#L36"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/managed-job-tool.ts#L36"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 983,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L983"
+        "line": 992,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L992"
       }
     },
     "music_generation": {
       "definition": {
         "path": "src/agent/tools/music-generation-tool.ts",
         "line": 19,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/music-generation-tool.ts#L19"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/music-generation-tool.ts#L19"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 789,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L789"
+        "line": 798,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L798"
       }
     },
     "publish_artifacts": {
       "definition": {
         "path": "src/agent/tools/publish-artifacts.ts",
         "line": 101,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/publish-artifacts.ts#L101"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/publish-artifacts.ts#L101"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1017,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L1017"
+        "line": 1026,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1026"
       }
     },
     "read_file": {
       "definition": {
         "path": "src/agent/tools/read.ts",
         "line": 44,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/read.ts#L44"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/read.ts#L44"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 802,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L802"
+        "line": 811,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L811"
       }
     },
     "read_media": {
       "definition": {
         "path": "src/agent/tools/media-read-tool.ts",
         "line": 38,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/media-read-tool.ts#L38"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/media-read-tool.ts#L38"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1022,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L1022"
+        "line": 1031,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1031"
       }
     },
     "read_task_result": {
       "definition": {
         "path": "src/agent/tools/read-task-result-tool.ts",
         "line": 23,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/read-task-result-tool.ts#L23"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/read-task-result-tool.ts#L23"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1186,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L1186"
+        "line": 1195,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1195"
       }
     },
     "request_secret": {
       "definition": {
         "path": "src/agent/tools/request-secret-tool.ts",
         "line": 124,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/request-secret-tool.ts#L124"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/request-secret-tool.ts#L124"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 895,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L895"
+        "line": 904,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L904"
       }
     },
     "review_workspace": {
       "definition": {
         "path": "src/agent/tools/review-workspace.ts",
         "line": 16,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/review-workspace.ts#L16"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/review-workspace.ts#L16"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 981,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L981"
+        "line": 990,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L990"
       }
     },
     "send_media": {
       "definition": {
         "path": "src/agent/tools/send-media.ts",
-        "line": 46,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/send-media.ts#L46"
+        "line": 56,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/send-media.ts#L56"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1016,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L1016"
+        "line": 1025,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1025"
       }
     },
     "send_message": {
       "definition": {
         "path": "src/agent/tools/communication.ts",
         "line": 94,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/communication.ts#L94"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/communication.ts#L94"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 996,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L996"
+        "line": 1005,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1005"
       }
     },
     "session_status": {
       "definition": {
         "path": "src/agent/tools/session-status-tool.ts",
         "line": 57,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/session-status-tool.ts#L57"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/session-status-tool.ts#L57"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 866,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L866"
+        "line": 875,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L875"
       }
     },
     "skills_marketplace_search": {
       "definition": {
         "path": "src/agent/tools/skills-marketplace-search-tool.ts",
         "line": 49,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/skills-marketplace-search-tool.ts#L49"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/skills-marketplace-search-tool.ts#L49"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 957,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L957"
+        "line": 966,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L966"
       }
     },
     "text_to_speech": {
       "definition": {
         "path": "src/agent/tools/tts-tool.ts",
         "line": 41,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/tts-tool.ts#L41"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/tts-tool.ts#L41"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1009,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L1009"
+        "line": 1018,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1018"
       }
     },
     "todo": {
       "definition": {
         "path": "src/agent/tools/todo-tool.ts",
         "line": 169,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/todo-tool.ts#L169"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/todo-tool.ts#L169"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 924,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L924"
+        "line": 933,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L933"
       }
     },
     "tool_manual": {
       "definition": {
         "path": "src/agent/tools/tool-manual-tool.ts",
         "line": 14,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/tool-manual-tool.ts#L14"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/tool-manual-tool.ts#L14"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 867,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L867"
+        "line": 876,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L876"
       }
     },
     "tool_search": {
       "definition": {
         "path": "src/agent/embedded/tool-search-extension.ts",
         "line": 218,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/embedded/tool-search-extension.ts#L218"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/tool-search-extension.ts#L218"
       },
       "assembly": {
         "path": "src/agent/embedded/session-runner.ts",
         "line": 450,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/embedded/session-runner.ts#L450"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/session-runner.ts#L450"
       }
     },
     "update_a2ui_surface": {
       "definition": {
         "path": "src/agent/tools/ui-surface-tool.ts",
-        "line": 607,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/ui-surface-tool.ts#L607"
+        "line": 634,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/ui-surface-tool.ts#L634"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1175,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L1175"
+        "line": 1184,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1184"
       }
     },
     "update_plan": {
       "definition": {
         "path": "src/agent/tools/update-plan-tool.ts",
         "line": 70,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/update-plan-tool.ts#L70"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/update-plan-tool.ts#L70"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 934,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L934"
+        "line": 943,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L943"
       }
     },
     "user_context_get": {
       "definition": {
         "path": "src/agent/tools/user-context-tool.ts",
         "line": 99,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/user-context-tool.ts#L99"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/user-context-tool.ts#L99"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1039,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L1039"
+        "line": 1048,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1048"
       }
     },
     "user_context_search": {
       "definition": {
         "path": "src/agent/tools/user-context-tool.ts",
         "line": 55,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/user-context-tool.ts#L55"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/user-context-tool.ts#L55"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1031,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L1031"
+        "line": 1040,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1040"
       }
     },
     "user_context_update": {
       "definition": {
         "path": "src/agent/tools/user-context-tool.ts",
         "line": 128,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/user-context-tool.ts#L128"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/user-context-tool.ts#L128"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1047,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L1047"
+        "line": 1056,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1056"
       }
     },
     "video_draft": {
       "definition": {
         "path": "src/agent/tools/video-draft-tool.ts",
         "line": 22,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/video-draft-tool.ts#L22"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/video-draft-tool.ts#L22"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 788,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L788"
+        "line": 797,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L797"
       }
     },
     "web_extract": {
       "definition": {
         "path": "src/agent/tools/web-extract.ts",
         "line": 398,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/web-extract.ts#L398"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/web-extract.ts#L398"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 993,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L993"
+        "line": 1002,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1002"
       }
     },
     "web_fetch": {
       "definition": {
         "path": "src/agent/tools/web.ts",
         "line": 133,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/web.ts#L133"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/web.ts#L133"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 992,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L992"
+        "line": 1001,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1001"
       }
     },
     "web_search": {
       "definition": {
         "path": "src/agent/tools/web.ts",
         "line": 60,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/web.ts#L60"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/web.ts#L60"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 991,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L991"
+        "line": 1000,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1000"
       }
     },
     "workbook_edit": {
       "definition": {
         "path": "src/agent/tools/workbook-tools.ts",
         "line": 63,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/workbook-tools.ts#L63"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/workbook-tools.ts#L63"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 799,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L799"
+        "line": 808,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L808"
       }
     },
     "workbook_read": {
       "definition": {
         "path": "src/agent/tools/workbook-tools.ts",
         "line": 44,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/workbook-tools.ts#L44"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/workbook-tools.ts#L44"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 799,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L799"
+        "line": 808,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L808"
       }
     },
     "write_file": {
       "definition": {
         "path": "src/agent/tools/write.ts",
         "line": 40,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/write.ts#L40"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/write.ts#L40"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 806,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L806"
+        "line": 815,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L815"
       }
     },
     "xopc_require_connection": {
       "definition": {
         "path": "src/agent/external-tools/gateway-tools.ts",
         "line": 146,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/external-tools/gateway-tools.ts#L146"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/external-tools/gateway-tools.ts#L146"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 754,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L754"
+        "line": 763,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L763"
       }
     },
     "xopc_tool_describe": {
       "definition": {
         "path": "src/agent/external-tools/gateway-tools.ts",
         "line": 92,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/external-tools/gateway-tools.ts#L92"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/external-tools/gateway-tools.ts#L92"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 754,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L754"
+        "line": 763,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L763"
       }
     },
     "xopc_tool_execute": {
       "definition": {
         "path": "src/agent/external-tools/gateway-tools.ts",
         "line": 104,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/external-tools/gateway-tools.ts#L104"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/external-tools/gateway-tools.ts#L104"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 754,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L754"
+        "line": 763,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L763"
       }
     },
     "xopc_update_connection_objective": {
       "definition": {
         "path": "src/agent/external-tools/gateway-tools.ts",
         "line": 249,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/external-tools/gateway-tools.ts#L249"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/external-tools/gateway-tools.ts#L249"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 754,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L754"
+        "line": 763,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L763"
       }
     },
     "xopc_use": {
       "definition": {
         "path": "src/agent/tools/xopc-use-tool.ts",
         "line": 71,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/xopc-use-tool.ts#L71"
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/xopc-use-tool.ts#L71"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1166,
-        "url": "https://github.com/xopcai/xopc/blob/56224f5f7a477a5ced9ca6cdb144a4d898556851/src/agent/tools/factory.ts#L1166"
+        "line": 1175,
+        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1175"
       }
     }
   }

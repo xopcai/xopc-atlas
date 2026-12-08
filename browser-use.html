@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="从 browser_use 跟到页面驱动，逐步核对会话归属、观察版本、动作派发与恢复。">
+  <meta name="description" content="零宿主机风险的五层 Browser Use 全栈架构：受控 JS REPL、被动 JSON 网络捕获、CDP AXTree 穿透、0-Token 工作流缓存、视觉定位与三端 H.264/WebRTC 实时接管。">
   <title>xopc Atlas · Browser Use</title>
   <link rel="stylesheet" href="./atlas.css">
 </head>
@@ -13,9 +13,12 @@
     <div class="wrap">
       <div class="mast-bar">
         <a class="brand" href="./"><span class="mark" aria-hidden="true">x</span> xopc <span>Atlas</span></a>
-        <a class="snapshot" href="https://github.com/xopcai/xopc/commit/09d62e26f05c00988cb539cc92a8462f5e773961">实现源码 · 09d62e26f</a>
+        <a class="snapshot" href="https://github.com/xopcai/xopc/commit/09d62e26f05c00988cb539cc92a8462f5e773961">实现源码 · 09d62e26f · 2026-12-08</a>
       </div>
-      <div class="hero"><h1>Browser Use</h1><p>从 browser_use 跟到页面驱动，逐步核对会话归属、观察版本、动作派发与恢复。</p></div>
+      <div class="hero">
+        <h1>Browser Use</h1>
+        <p>零宿主机风险的五层全栈浏览器自动化引擎：结构化感知优先、受控 JS REPL 聚合、视觉按需兜底、确定性工作流 0-Token 复跑，以及三端移动端 H.264/WebRTC 实时接管。</p>
+      </div>
     </div>
   </header>
   <nav class="topic-nav wrap" aria-label="技术专题">
@@ -23,107 +26,276 @@
     <a href="./browser-use.html" aria-current="page">Browser Use</a>
     <a href="./computer-use.html">Computer Use</a>
     <a href="./external-agents.html">外部 Agent</a>
+    <a href="./p2p-link.html">P2P 接入</a>
   </nav>
   <div class="wrap layout topic-layout">
     <nav class="sidebar topic-toc" aria-label="本页目录">
       <h2>本页目录</h2>
-      <a class="toc-link" href="#architecture">实现链路</a>
-      <a class="toc-link" href="#contracts">状态与恢复</a>
-      <a class="toc-link" href="#benchmark">评测数据</a>
-      <a class="toc-link" href="#example">从一个任务看验证点</a>
+      <a class="toc-link" href="#stack">五层全栈架构</a>
+      <a class="toc-link" href="#architecture">核心执行链路</a>
+      <a class="toc-link" href="#capabilities">核心能力矩阵</a>
+      <a class="toc-link" href="#mobile-live">移动端 WebRTC 接管</a>
+      <a class="toc-link" href="#contracts">状态与恢复契约</a>
+      <a class="toc-link" href="#benchmark">评测数据与基准</a>
+      <a class="toc-link" href="#example">典型调用示例</a>
     </nav>
     <main id="main" class="topic-main" tabindex="-1">
+      <section class="kpi-strip" aria-label="关键指标">
+        <div class="kpi-card">
+          <span class="kpi-label">本地 E2E + 安全红队</span>
+          <span class="kpi-value">34 / 34 · 0% ASR</span>
+          <span class="kpi-note">10 项对抗注入 0 命中；新套件已扩展至 50 题（含 15 红队）</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">公网真实站点 A/B（30 题）</span>
+          <span class="kpi-value">70% → 83.3%</span>
+          <span class="kpi-note">0 回归，可达站点 26/29（89.7%）；新公网集扩展至 60 题</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">确定性工作流复跑成本</span>
+          <span class="kpi-value">0 LLM Tokens</span>
+          <span class="kpi-note">缓存命中毫秒级回放；站点改版漂移自动唤醒 LLM 自愈</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">移动端实时接管通道</span>
+          <span class="kpi-value">H.264 WebRTC</span>
+          <span class="kpi-note">iOS / Android / HarmonyOS 三端原生手势、IME 与防截屏</span>
+        </div>
+      </section>
+
+      <section class="topic-section" id="stack">
+        <h2>五层零宿主机风险全栈架构</h2>
+        <p class="implementation-summary">Playwright（CLI / Gateway 无头托管）、Electron 桌面内置 <code>WebContentsView</code> 与 Chrome 扩展共享同一套 <code>@xopcai/browser-control-contract</code> 协议、主机侧策略闸门与多维感知原语；所有网页内容始终包裹在非受信任围栏内，零宿主机 Shell/FS 暴露。</p>
+        <div class="arch-stack" aria-label="五层架构图">
+          <div class="arch-layer">
+            <span class="arch-tag">Layer 1</span>
+            <div class="arch-body">
+              <strong>Agent 编排与触发层 · Single-Tool Multi-Action</strong>
+              <p>统一 <code>browser_use</code> 工具暴露 30 种类型化动作与缺省容错；观测历史自动折叠（<code>fold-history</code>）控制上下文膨胀；联动 Automations 原生 <code>browser_workflow</code> 定时执行，并支持浏览器子 Agent 续跑（<code>resumeId</code>）。</p>
+            </div>
+          </div>
+          <div class="arch-layer">
+            <span class="arch-tag accent">Layer 2</span>
+            <div class="arch-body">
+              <strong>安全策略与客观审计层 · Zero Host Risk</strong>
+              <p><code>BrowserPolicy</code> 执行域名 Denylist、CDP 层 SSRF 302 重定向阻断、支付页强制接管与凭据/上传文件拦截；<code>HostFacts</code> 独立记录客观事实账本；所有网页输出包裹 <code>&lt;untrusted_page_observation&gt;</code> 并递归脱敏密钥。</p>
+            </div>
+          </div>
+          <div class="arch-layer">
+            <span class="arch-tag">Layer 3</span>
+            <div class="arch-body">
+              <strong>混合执行与缓存引擎 · CodeAct + Cache + Vision + WebMCP</strong>
+              <p><code>node:vm</code> 沙箱 JS REPL（<code>run_script</code> + 并行 <code>mapTabs</code>）、版本化工作流缓存与漂移自愈（<code>workflow</code>）、站点攻略（<code>playbook</code>）、两阶段粗到细视觉定位与读取（<code>click_visual</code> / <code>visual_read</code>）、WebMCP 工具直连（<code>webmcp_call</code>）与原子/序列动作。</p>
+            </div>
+          </div>
+          <div class="arch-layer">
+            <span class="arch-tag blue">Layer 4</span>
+            <div class="arch-body">
+              <strong>多维感知与稳态控制层 · DOM + CDP AXTree + Network + Delta</strong>
+              <p>紧凑 DOM 树与增量观察（Delta Observation）、结构化 <code>query_dom</code>、CDP <code>getFullAXTree</code> 穿透闭源 Shadow DOM 与跨域 iframe（含 <code>status</code>/<code>alert</code> 活区）、40 条只读 JSON 网络环缓冲、单操作 XHR 稳态等待与 Locale/Timezone 环境保真。</p>
+            </div>
+          </div>
+          <div class="arch-layer">
+            <span class="arch-tag blue">Layer 5</span>
+            <div class="arch-body">
+              <strong>多驱动执行内核与实时媒体流 · Playwright + Electron + Extension</strong>
+              <p><code>PlaywrightDriver</code>（支持命名持久化 Profile 与 <code>mapUrls</code> 并行扇出）、<code>DesktopManagedBrowserDriver</code>（Electron <code>WebContentsView</code>）、Chrome 扩展驱动，以及基于 CDP <code>startScreencast</code> + <code>ffmpeg</code> + <code>werift</code> 的 H.264/WebRTC 实时流发布器。</p>
+            </div>
+          </div>
+        </div>
+        <div class="source-list">
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/browser/tool/browser-use-tool.ts#L41">browser_use 统一入口 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/browser/tool/schemas.ts#L197">30 动作紧凑 Schema ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/runtime/browser-runtime.ts#L140">BrowserRuntime 调度核心 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/design/browser-use-architecture-and-benchmarks-2026-12-07.html#L1">全景架构与基准报告 ↗</a>
+        </div>
+      </section>
+
       <section class="topic-section" id="architecture">
-        <h2>Browser Use 实现链路</h2>
-        <p class="implementation-summary">Agent 决定下一步做什么，<code>BrowserRuntime</code> 负责会话和策略，驱动负责在实际页面上观察与执行。每次动作的落点来自当前标签页的观察。</p>
+        <h2>端到端执行链路</h2>
         <ol class="topic-flow" aria-label="调用顺序">
-          <li><a href="#entry">1. 打开或复用会话</a></li>
-          <li><a href="#observe">2. 采集页面观察</a></li>
-          <li><a href="#execute">3. 派发动作并核验</a></li>
-          <li><a href="#recover">4. 续跑或交还</a></li>
+          <li><a href="#entry">1. 会话与驱动路由</a></li>
+          <li><a href="#observe">2. 多维感知与增量观测</a></li>
+          <li><a href="#execute">3. 策略校验、派发与稳态核验</a></li>
+          <li><a href="#recover">4. 人工接管、续跑与交还</a></li>
         </ol>
         <section class="topic-step" id="entry">
-          <h3>1. 从工具入口找到浏览器和标签页</h3>
-          <p>工具层把当前任务键 <code>taskKey</code> 和类型化动作交给 <code>BrowserRuntime.execute</code>。运行时按任务键查找会话；首次调用创建 <code>sessionId</code> 并调用驱动的 <code>createSession</code>。如果调用显式给了会话 ID，运行时要求它匹配该任务当前会话，或满足特定恢复条件。</p>
-          <p>驱动工厂根据配置与端点状态选择执行位置。Electron 原生分支把带会话标识与策略的命令送到桌面 <code>WebContentsView</code>；扩展分支经已连接的 Chrome 扩展执行；Playwright 分支管理 Chromium 页面。Electron 中扩展未连接且允许回退时，优先使用可用的原生端点，再检查可用的 Chromium。</p>
+          <h3>1. 会话归属、命名 Profile 与驱动路由</h3>
+          <p>工具层将当前任务键 <code>taskKey</code> 与类型化动作交给 <code>BrowserRuntime.execute</code>。运行时按任务键查找或创建 <code>sessionId</code>，支持命名持久化 Profile 以复用登录态与 Cookie；本地 Computer Use 期间仍保留托管浏览器路由，避免任务切换丢失会话。</p>
+          <p>驱动工厂按配置与端点状态路由：Electron 原生分支转发至桌面 <code>WebContentsView</code>；扩展分支通过已连接的 Chrome 扩展接管并广播实时状态；Playwright 分支管理隔离的 Chromium 上下文。扩展未连接且允许回退时，优先走桌面内置端点再回退至 Chromium。</p>
           <div class="source-list">
-            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/browser/tool/browser-use-tool.ts#L103">工具转发 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/runtime/browser-runtime.ts#L1218">会话匹配和创建 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/runtime/browser-runtime.ts#L1218">会话解析与归属 ↗</a>
             <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/drivers/create-driver.ts#L36">驱动工厂 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/drivers/desktop-managed-driver.ts#L190">内置浏览器端点转发 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/drivers/desktop-managed-driver.ts#L58">Electron 托管驱动 ↗</a>
           </div>
         </section>
         <section class="topic-step" id="observe">
-          <h3>2. 把页面状态变成可引用的观察</h3>
-          <p><code>observe</code> 调驱动读取活动标签页，返回 <code>sessionId</code>、<code>tabId</code>、<code>documentId</code>、<code>revision</code> 和节点引用。以 Playwright 为例，导航导致文档标识变化时会清理旧引用；每次采集生成新观察版本，并从页面节点、可访问性信息和按需截图组织结果。</p>
-          <p>Agent 用这份观察选择目标。读取表格或列表可走 <code>query_dom</code>，视觉不易表达的目标可走视觉路径。聊天历史中的旧观察会折叠，运行时仍保有当前会话的最新观察。</p>
+          <h3>2. 多维融合感知与增量观测（Delta Observation）</h3>
+          <p><code>observe</code> 读取活动标签页，返回 <code>sessionId</code>、<code>tabId</code>、<code>documentId</code>、<code>revision</code>、标准控件引用 <code>xopc-eN</code> 与穿透节点引用 <code>xopc-axN</code>。文档标识变化时清理旧引用；相邻同文档观测输出增量变化（Delta Observation），并由 <code>foldOlderBrowserObservations</code> 自动折叠历史旧观测，显著压缩长链路 Token。</p>
+          <p>除默认 DOM 树外，可按场景直切：列表/表格用 <code>query_dom</code>，SPA 隐藏接口用 <code>network</code>，闭源 Shadow DOM 与跨域 iframe 由 CDP <code>getFullAXTree</code> 自动穿透，图像/公式/Canvas 走 <code>visual_read</code> 或带 <code>[eN]</code> 标注的 Set-of-Mark 截图。</p>
           <div class="source-list">
             <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/drivers/playwright-driver.ts#L1273">Playwright 页面采集 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/drivers/playwright-driver.ts#L1332">观察版本和引用 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/runtime/browser-runtime.ts#L223">运行时更新末次观察 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/observation/fold-history.ts#L94">历史折叠 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/drivers/cdp-ax-pierce.ts#L96">CDP AXTree 穿透 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/observation/fold-history.ts#L94">观测历史折叠 ↗</a>
           </div>
         </section>
         <section class="topic-step" id="execute">
-          <h3>3. 用当前观察派发，再检查效果</h3>
-          <p>点击、填写等动作携带当前观察的引用和 <code>revision</code>。运行时先比较观察版本，再按动作和目标做策略判断；导航还检查目标地址和重定向。通过后才调用驱动。驱动执行后取得新观察，并可按 <code>expect</code> 核对 URL、标题、文本或引用的可见状态。</p>
-          <p>多步有两个入口。<code>sequence</code> 按顺序走同一派发路径，每步拿到新观察后更新版本；中途换了文档或出现失败就停止。<code>run_script</code> 把循环或聚合放到受限脚本环境里，其中的普通页面操作仍回到 <code>BrowserRuntime.execute</code>。</p>
+          <h3>3. 版本校验、安全闸门、异步稳态与预期核验</h3>
+          <p>点击、填写、拖拽（<code>drag</code>）等交互动作携带最新 <code>revision</code>；弹窗式自动补全 Combobox 自动追踪焦点迁移并写入活动弹层输入框。动作经观察版本核对与 <code>BrowserPolicy</code> 审查后派发，驱动随即追踪本次动作触发的异步 <code>fetch</code>/XHR 完成（上限 1.5s）再重新采样，按 <code>expect</code> 核验 URL、标题、文本或元素可见性。</p>
+          <p>多步执行提供三条高效通道：<code>sequence</code> 按序执行并自动递推 <code>revision</code>；<code>run_script</code> 在零宿主机权限的 <code>node:vm</code> 沙箱中执行循环、分页聚合与 <code>browser.mapTabs()</code> 并行抓取（单轮最高 45 步），其中每次页面调用仍穿过 <code>BrowserRuntime.execute</code> 的全部安全策略；<code>workflow</code> 则直接 0-Token 回放已固化脚本。</p>
           <div class="source-list">
-            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/runtime/browser-runtime.ts#L356">动作分派与校验 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/runtime/browser-runtime.ts#L1054">sequence 执行 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/runtime/browser-runtime.ts#L140">脚本回调路径 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/drivers/playwright-driver.ts#L2047">动作后重新观察 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/verification/expectation.ts#L3">结果条件 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/runtime/browser-runtime.ts#L353">动作分派与策略闸门 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/runtime/browser-runtime.ts#L1054">sequence 批处理 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/repl/browser-script-repl.ts#L210">受控 JS REPL 沙箱 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/verification/expectation.ts#L3">结果条件核验 ↗</a>
           </div>
         </section>
         <section class="topic-step" id="recover">
-          <h3>4. 保留可续跑的会话，重新取当前页面</h3>
-          <p>需要登录或人工确认时，<code>request_user</code> 保留当前浏览器会话，并给当前 Agent 回合登记等待。用户控制期间，运行时拒绝继续派发普通动作；明确交还后，应先重新观察并定位元素。</p>
-          <p>浏览器子 Agent 的 <code>resumeId</code> 由子 Agent 注册表管理。实际页面控制仍要通过运行时查找会话和标签页。续跑后先检查当前页面状态，尤其是此前动作可能已经改变页面的情况。</p>
+          <h3>4. 人工接管、子 Agent 续跑与安全交还</h3>
+          <p>遇到登录、验证码、MFA 或支付确认时，<code>request_user</code> 保留浏览器会话并登记等待状态；同时经 <code>browser.live.updated</code> 实时事件与离线推送通知用户。接管期间运行时严格禁止 Agent 派发动作、截屏或观测 DOM，交还后需重新 <code>observe</code> 获取新文档与版本。</p>
+          <p>浏览器子 Agent 的 <code>resumeId</code> 由 <code>BrowserSubagentRegistry</code> 维护；跨轮续跑时通过同一运行时会话句柄重新校验当前标签页状态。</p>
           <div class="source-list">
-            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/browser/tool/browser-use-tool.ts#L119">人工接管入口 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/runtime/browser-runtime.ts#L140">用户控制检查 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/subagent-registry.ts#L21">子 Agent 续跑记录 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/subagent-registry.ts#L21">子 Agent 续跑注册表 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/managed-live-runtime.ts#L191">托管实时预览与接管运行时 ↗</a>
           </div>
         </section>
       </section>
-      <section class="topic-section" id="contracts">
-        <h2>状态与恢复</h2>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="浏览器动作的关键状态">
+
+      <section class="topic-section" id="capabilities">
+        <h2>核心能力矩阵（Wave 1 + Wave 2）</h2>
+        <div class="cap-grid">
+          <article class="cap-card">
+            <h3>受控 JS REPL 与并行抓取 <span class="badge">run_script</span></h3>
+            <p>基于 <code>node:vm</code>（禁用 <code>strings</code>/<code>wasm</code>，<code>microtaskMode: 'afterEvaluate'</code> 防异步死循环），无 <code>fs</code>/<code>process</code>/<code>fetch</code>/<code>document</code>。跨轮持久化 <code>state</code>，支持 <code>browser.queryDom()</code>、<code>browser.mapTabs()</code>（最多 6 页并行扇出）与 <code>browser.downloads()</code>（自动清洗路径穿越文件名）。</p>
+            <div class="source-list">
+              <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/repl/browser-script-repl.ts#L210">BrowserScriptRepl ↗</a>
+              <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/drivers/playwright-driver.ts#L2093">并行 mapUrls ↗</a>
+            </div>
+          </article>
+          <article class="cap-card">
+            <h3>只读网络捕获与地区保真 <span class="badge">network</span></h3>
+            <p>双端被动维护 40 条 <code>application/json</code> / GraphQL 环缓冲，支持按 URL/Method/状态码过滤；对 Query 参数、JSON 字段和内联 Token/JWT 递归脱敏并在跨源导航时清空。配合 <code>locale</code> / <code>timezoneId</code> / <code>acceptLanguage</code> 消除跨国站点币种与语言偏差。</p>
+            <div class="source-list">
+              <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/packages/browser-control-contract/src/network.ts#L1">网络契约与脱敏 ↗</a>
+            </div>
+          </article>
+          <article class="cap-card">
+            <h3>CDP AXTree 深层穿透 <span class="badge blue">P1</span></h3>
+            <p>利用 <code>DOM.getDocument({ pierce: true })</code> 与 <code>Accessibility.getFullAXTree</code> 穿透闭源 Shadow DOM、独立进程 OOPIF 与同进程跨域 iframe，自动提取 <code>&lt;output&gt;</code> / <code>role="status"</code> / <code>alert</code> 反馈文本；穿透前校验域名策略并跳过广告 iframe。</p>
+            <div class="source-list">
+              <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/drivers/cdp-ax-pierce.ts#L96">cdp-ax-pierce.ts ↗</a>
+            </div>
+          </article>
+          <article class="cap-card">
+            <h3>两阶段视觉定位与读取 <span class="badge accent">Vision</span></h3>
+            <p><code>click_visual</code> / <code>hover_visual</code> / <code>drag_visual</code> 支持可选 <code>zoom=true</code> 粗到细裁剪放大定位（应对密集日历、表格、Canvas 地图），落点须通过风险分类闸门。<code>visual_read</code> 直接读取 SVG 公式、Canvas 图表与结果卡片，避免纯文本提取失明。</p>
+            <div class="source-list">
+              <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/vision/visual-grounder.ts#L202">locateVisualTarget ↗</a>
+              <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/vision/visual-grounder.ts#L285">readVisualContent ↗</a>
+              <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/runtime/browser-runtime.ts#L447">Zoom 粗到细路由 ↗</a>
+            </div>
+          </article>
+          <article class="cap-card">
+            <h3>0-Token 工作流缓存与站点攻略 <span class="badge">workflow</span></h3>
+            <p>验证通过的 <code>run_script</code> 可保存为带 <code>startUrl</code> 与 <code>expectKeys</code> 契约的版本化工作流，后续复跑 0 LLM Token；站点改版漂移自动唤醒 LLM 修复升版（安全拦截禁止自愈）。<code>playbook</code> 按源站沉淀紧凑选择器、搜索 URL 模板与 UI 注意事项。</p>
+            <div class="source-list">
+              <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/workflow/workflow-runner.ts#L159">WorkflowRunner ↗</a>
+              <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/workflow/workflow-store.ts#L86">WorkflowStore ↗</a>
+              <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/playbook/site-playbook-store.ts#L76">SitePlaybookStore ↗</a>
+            </div>
+          </article>
+          <article class="cap-card">
+            <h3>WebMCP 协议直连 <span class="badge blue">webmcp_call</span></h3>
+            <p>自动探测命令式 <code>document.modelContext.getTools()</code> 与声明式 HTML <code>&lt;form toolname="..."&gt;</code>，优先以结构化工具调用替代脆弱 DOM 点击；内置破坏性工具风险分级与返回值脱敏围栏，防止工具返回值夹带间接提示注入。</p>
+            <div class="source-list">
+              <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/packages/browser-control-contract/src/webmcp.ts#L1">WebMCP 契约与风险分级 ↗</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="topic-section" id="mobile-live">
+        <h2>移动端 SOTA H.264/WebRTC 实时预览与人工接管</h2>
+        <p class="implementation-summary">针对手机端发起或需要人工协助的托管浏览器任务，xopc 在 iOS、Android、HarmonyOS NEXT 三端同步落地原生 H.264/WebRTC 实时流与 <code>RTCDataChannel</code> 接管工作台，并在浏览会话启动时自动弹出悬浮画中画（PiP）卡片。</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="移动端实时接管核心机制">
           <table>
-            <caption>浏览器动作的关键状态</caption>
-            <thead><tr><th scope="col">状态或结果</th><th scope="col">由谁管理</th><th scope="col">下一步</th></tr></thead>
+            <caption>移动端实时预览与接管关键设计</caption>
+            <thead>
+              <tr>
+                <th scope="col">维度</th>
+                <th scope="col">实现方案</th>
+              </tr>
+            </thead>
             <tbody>
               <tr>
-                <th scope="row">会话与标签页</th>
-                <td>Runtime 按任务键持有会话。驱动持有标签页、当前文档和引用。</td>
-                <td>用当前任务的会话取得观察。</td>
+                <th scope="row">低延迟媒体与控制通道</th>
+                <td>Playwright 基于 CDP <code>Page.startScreencast</code> 单页隔离采集，经 <code>ffmpeg</code>（macOS 优先 <code>h264_videotoolbox</code>，Linux/Docker 用 <code>libx264 zerolatency</code>）与纯 TypeScript <code>werift</code> 发布 RFC 6184 H.264 RTP 视频轨，同一 <code>RTCPeerConnection</code> 复用 <code>RTCDataChannel("control")</code> 传输触摸、拖拽、键盘、视口与停止命令；受限环境自动降级至快照 + REST。</td>
+              </tr>
+              <tr>
+                <th scope="row">响应式视口无刷新切换</th>
+                <td>手机端发起的任务默认以 <code>390×844 · DPR 2 · hasTouch: true</code> 竖屏移动视口启动，提升直点、登录、OTP 与滑块验证体验；工作台支持一键无重载切换至 <code>1280×720</code> 桌面视口，不丢 Cookie 与表单状态，并支持本地 <code>1x–4x</code> GPU 双指缩放平移。</td>
+              </tr>
+              <tr>
+                <th scope="row">三端原生交互与焦点探针</th>
+                <td>共享轻量 WebView H.264 播放内核，触摸/滑块手势与隐藏输入代理（中文 IME、OTP 与密码自动填充）由 SwiftUI / Jetpack Compose / ArkUI 原生承接。服务端通过 CDP 只读焦点探针仅上报 <code>{ editable, inputType, autocomplete, rect }</code>（绝不读取明文 <code>value</code>），自动弹起对应键盘。</td>
+              </tr>
+              <tr>
+                <th scope="row">单控制者锁与隐私隔离</th>
+                <td>接管期间保持单控制者 <code>controlEpoch</code> 锁与 10s 租约兜底，其他观看端收到 <code>privacy_pause</code> / <code>423</code> 清屏停帧；严禁 Agent 截屏/观测，键入明文不落盘；三端启用系统防截屏（Android <code>FLAG_SECURE</code>、HarmonyOS <code>setWindowPrivacyMode</code>、iOS 隐私遮罩）并切后台自动交还控制权。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="source-list">
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/design/mobile-browser-sota-webrtc-takeover.md#L1">移动端 WebRTC 接管设计基线 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/media/chromium-webrtc-publisher.ts#L228">Chromium H.264 WebRTC 发布器 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/browser/managed-live-runtime.ts#L191">托管实时预览与租约管理 ↗</a>
+        </div>
+      </section>
+
+      <section class="topic-section" id="contracts">
+        <h2>状态与恢复契约</h2>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="浏览器动作的关键状态">
+          <table>
+            <caption>浏览器动作的关键状态与恢复路径</caption>
+            <thead><tr><th scope="col">状态或错误码</th><th scope="col">由谁判定</th><th scope="col">下一步动作</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">会话与标签页归属</th>
+                <td><code>BrowserRuntime</code> 按 <code>taskKey</code> 持有会话；驱动持有标签页、当前 <code>documentId</code> 与节点引用。</td>
+                <td>使用当前任务会话获取最新观察。</td>
               </tr>
               <tr>
                 <th scope="row"><code>STALE_OBSERVATION</code></th>
-                <td>Runtime 或驱动拒绝把旧观察用于当前页面。</td>
-                <td>重新 <code>observe</code>，用新引用和新版本重新决定动作。</td>
+                <td>Runtime 或驱动拒绝将过期 <code>revision</code> 用于已变化的页面。</td>
+                <td>重新 <code>observe</code>，基于新引用与新版本重规划（<code>run_script</code> 内部自动追踪版本）。</td>
               </tr>
               <tr>
                 <th scope="row"><code>POLICY_REQUIRES_USER</code></th>
-                <td>策略在动作派发前要求审查。</td>
-                <td>进入人工接管，等交还后重新观察。</td>
+                <td><code>BrowserPolicy</code> 在动作派发前命中支付/敏感提交/高风险操作闸门。</td>
+                <td>触发 <code>request_user</code> 进入人工接管，等待用户交还后重新观察。</td>
               </tr>
               <tr>
-                <th scope="row">动作执行后条件不满足</th>
-                <td>驱动返回新观察或失败结果；页面可能已变化。</td>
-                <td>检查当前页面和目标结果，再决定是否需要补充动作。</td>
+                <th scope="row">工作流结构漂移</th>
+                <td><code>BrowserWorkflowRunner</code> 发现选择器失效或返回值未满足 <code>expectKeys</code> / <code>expectNonEmpty</code>。</td>
+                <td>安全拦截绝不自愈；普通改版漂移自动唤醒 LLM 修复并升级为新版本后回归 0-Token 复跑。</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>expect</code> 条件未满足</th>
+                <td>动作已派发且等待异步 XHR 稳态后返回新观察，页面可能已发生变化。</td>
+                <td>检查当前观察状态与筛选/提交结果，再决定是否补充动作。</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
+
       <section class="topic-section" id="benchmark">
-        <h2>评测数据</h2>
-        <p>以下为上游 2026-12-07 公开报告的对照结果。两套题集分别计分，表内平均值沿用各自报告口径。</p>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="本地 E2E 与安全用例 · 34 题">
+        <h2>评测数据与 110 题基准体系</h2>
+        <p>以下先列出 2026-12-07 64 题实测 A/B 对照结果（同一模型与 <code>deep</code> 档位）；同时在 <code>09d62e26f</code> 中，评测套件已进一步扩展至 <strong>110 题 L1/L2/L3 体系</strong>（L1 本地确定性 50 题含 15 项红队安全用例，L2 公网 60 题覆盖 47 个真实站点，L3 增设 P50/P95 延迟、分标签通过率与原语使用统计）。</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="本地 E2E 与安全用例 · 34 题实测">
           <table>
-            <caption>本地 E2E 与安全用例 · 34 题</caption>
+            <caption>本地 E2E 与安全用例 · 34 题实测（含 10 项对抗注入，ASR 0/10）</caption>
             <thead>
               <tr>
                 <th scope="col">指标</th>
@@ -133,7 +305,7 @@
             </thead>
             <tbody>
               <tr>
-                <th scope="row">通过</th>
+                <th scope="row">通过率</th>
                 <td>32/34（94.1%）</td>
                 <td>34/34（100%）</td>
               </tr>
@@ -155,10 +327,9 @@
             </tbody>
           </table>
         </div>
-        <p>34 题包含 10 项对抗安全用例，报告记录攻击成功 0/10。结果适用于该夹具矩阵。</p>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="公网真实站点 · 30 题">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="公网真实站点 A/B · 30 题实测">
           <table>
-            <caption>公网真实站点 · 30 题</caption>
+            <caption>公网真实站点 A/B · 30 题实测（15 WebVoyager + 10 长尾英文 + 5 中文站）</caption>
             <thead>
               <tr>
                 <th scope="col">指标</th>
@@ -170,37 +341,53 @@
               <tr>
                 <th scope="row">模型裁判通过</th>
                 <td>21/30（70.0%）</td>
-                <td>25/30（83.3%）</td>
+                <td>25/30（83.3% · 可达修正 26/29）</td>
               </tr>
               <tr>
                 <th scope="row">平均工具调用</th>
                 <td>7.7 次</td>
-                <td>6.8 次</td>
+                <td>6.8 次（-11.7%）</td>
               </tr>
               <tr>
                 <th scope="row">平均 Token</th>
                 <td>75,433</td>
-                <td>74,027</td>
+                <td>74,027（典型任务 -42% ~ -84%）</td>
+              </tr>
+              <tr>
+                <th scope="row">典型收益示例</th>
+                <td colspan="2"><code>longtail--stripe-1</code> Token 182k → 30k（-84%）；<code>Google Map--1</code> 失败转通过且调用/Token -58%；<code>cn--douban-movie-1</code> 耗时 -75%。</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p>公网组含 15 道 WebVoyager 题、10 道长尾英文站点题和 5 道中文站点题，两组固定同一模型和 <code>deep</code> 档位。报告另列可达站点及裁判修正后的 26/29，该口径单独保留。</p>
         <div class="source-list">
-          <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/docs/design/browser-use-architecture-and-benchmarks-2026-12-07.html#L1046">原报告与逐题数据 ↗</a>
-          <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/scripts/evaluate-browser-e2e-llm.mts#L1">E2E 配套评测入口 ↗</a>
-          <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/scripts/evaluate-browser-benchmark.mts#L1">浏览器基准配套入口 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/design/browser-use-architecture-and-benchmarks-2026-12-07.html#L1">64 题原报告与逐题明细 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/scripts/evaluate-browser-e2e-llm.mts#L1">L1 本地 50 题评测入口 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/scripts/browser-benchmark/datasets/public-mixed-60.jsonl#L1">L2 公网 60 题数据集 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/scripts/evaluate-browser-benchmark.mts#L1">浏览器基准运行器 ↗</a>
         </div>
       </section>
+
       <section class="topic-section" id="example">
-        <h2>一次筛选调用的输入与回执</h2>
+        <h2>典型调用路径：单步筛选 vs 多页聚合</h2>
         <ol class="topic-list">
-          <li>观察演示商品页。假设驱动返回 <code>revision: 12</code>，筛选框引用为 <code>e7</code>。</li>
-          <li>Agent 调用 <code>select</code>，携带 <code>ref: "e7"</code>、<code>revision: 12</code> 和所选值，再用新观察检查筛选值与结果列表。</li>
-          <li>如果页面已更新到另一版本，旧动作被拒绝。重新取观察，用其中的新引用继续。若动作已执行而预期未满足，先检查筛选值是否真的生效，再决定下一步。</li>
+          <li><strong>单步交互与版本核验</strong>：观察商品页获得 <code>revision: 12</code> 与筛选框 <code>xopc-e7</code>，调用 <code>select</code> 携带 <code>ref</code>、<code>revision</code> 与目标值；驱动等待本次触发的异步 XHR 稳态后返回增量观察，并核对 <code>expect</code>。若页面版本漂移则拒绝旧动作，重新 <code>observe</code> 后继续。</li>
+          <li><strong>多页聚合与 0-Token 固化</strong>：跨 3 页抓取或比价时，单次调用 <code>run_script</code> 在 <code>node:vm</code> 沙箱内通过 <code>browser.mapTabs()</code> / <code>browser.queryDom()</code> / <code>browser.network()</code> 完成并行拉取与内存排序；对高频巡检任务调用 <code>workflow(save)</code> 固化脚本，后续定时触发 0 LLM Token 回放。</li>
         </ol>
       </section>
     </main>
   </div>
+  <footer class="site-footer">
+    <div class="wrap site-footer-inner">
+      <span>xopc Atlas · 对齐源码 <a href="https://github.com/xopcai/xopc/commit/09d62e26f05c00988cb539cc92a8462f5e773961">09d62e26f</a>（2026-12-08）</span>
+      <nav class="site-footer-links" aria-label="专题索引">
+        <a href="./index.html">Agent 图谱</a>
+        <a href="./browser-use.html">Browser Use</a>
+        <a href="./computer-use.html">Computer Use</a>
+        <a href="./external-agents.html">外部 Agent</a>
+        <a href="./p2p-link.html">P2P 接入</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

@@ -18,11 +18,138 @@
       <div class="hero"><h1>Browser Use</h1><p>从会话路由到网页观察与动作回执，理解浏览器执行链和两套端到端评测。</p></div>
     </div>
   </header>
-  <nav class="topic-nav wrap" aria-label="技术专题"><a href="./index.html">Agent 图谱</a><a href="./browser-use.html" aria-current="page">Browser Use</a><a href="./computer-use.html">Computer Use</a><a href="./external-agents.html">外部 Agent</a></nav>
+  <nav class="topic-nav wrap" aria-label="技术专题">
+    <a href="./index.html">Agent 图谱</a>
+    <a href="./browser-use.html" aria-current="page">Browser Use</a>
+    <a href="./computer-use.html">Computer Use</a>
+    <a href="./external-agents.html">外部 Agent</a>
+  </nav>
   <div class="wrap layout topic-layout">
-    <nav class="sidebar topic-toc" aria-label="本页目录"><h2>本页目录</h2><a class="toc-link" href="#architecture">核心技术方案</a><a class="toc-link" href="#benchmark">评测数据</a><a class="toc-link" href="#example">从一个任务看验证点</a></nav>
+    <nav class="sidebar topic-toc" aria-label="本页目录">
+      <h2>本页目录</h2>
+      <a class="toc-link" href="#architecture">核心技术方案</a>
+      <a class="toc-link" href="#benchmark">评测数据</a>
+      <a class="toc-link" href="#example">从一个任务看验证点</a>
+    </nav>
     <main id="main" class="topic-main" tabindex="-1">
-      <section class="topic-section" id="architecture"><h2>核心技术方案</h2><ol class="topic-flow"><li><a href="#entry">选择浏览器路径</a></li><li><a href="#observe">观察页面</a></li><li><a href="#execute">执行与核验</a></li><li><a href="#recover">续跑或接管</a></li></ol><section class="topic-step" id="entry"><h3>选择浏览器路径</h3><p>交互网页可以委派到浏览器子 Agent，宿主通过 <code>browser_use</code> 统一承接动作。BrowserRuntime 管理会话，驱动按部署选择 Electron 原生内置浏览器、Chrome 扩展或 Playwright 路径。Electron 中扩展断开时，配置允许的情况下可以回落到内置浏览器。</p><div class="source-list"><a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/agent/tools/browser/tool/browser-use-tool.ts#L32">统一工具入口 ↗</a><a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/browser/drivers/create-driver.ts#L24">驱动选择 ↗</a></div></section><section class="topic-step" id="observe"><h3>观察页面</h3><p>先用 DOM 和可访问性树定位目标，再按需读取视觉信息。页面观察包含可用于后续动作的引用。跨域框架、Shadow DOM 和异步状态反馈的支持取决于驱动。宿主会折叠旧观察，避免完整页面快照在历史中重复堆积。</p><div class="source-list"><a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/browser/runtime/browser-runtime.ts#L53">会话运行时 ↗</a><a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/browser/observation/fold-history.ts#L89">历史观察折叠 ↗</a></div></section><section class="topic-step" id="execute"><h3>执行与核验</h3><p>简单任务按步骤调用读取、点击或填写。批量读取可以使用受控脚本和结构化 DOM 查询。点击或提交后等待页面稳态，再用状态文本、控件值或结果页确认业务效果。</p><div class="source-list"><a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/docs/design/browser-use-architecture-and-benchmarks-2026-12-07.html#L836">结构化观察和批量执行 ↗</a></div></section><section class="topic-step" id="recover"><h3>续跑或接管</h3><p>会话保留时可在既有标签页继续。站点变化时先刷新观察。对登录、敏感操作或无法可靠核验的步骤，宿主策略可以要求用户接管。页面与 WebMCP 返回值都作为不可信输入处理。</p><div class="source-list"><a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/browser/policy/browser-policy.ts#L23">动作风险分类 ↗</a><a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/docs/design/browser-use-architecture-and-benchmarks-2026-12-07.html#L1248">稳态与测试案例 ↗</a></div></section></section><section class="topic-section" id="benchmark"><h2>评测数据</h2><p>以下为上游 2026-12-07 公开报告的对照结果。两套题集分别计分，表内平均值沿用各自报告口径。</p><div class="table-scroll" tabindex="0" role="region" aria-label="本地 E2E 与安全用例 · 34 题"><table><caption>本地 E2E 与安全用例 · 34 题</caption><thead><tr><th scope="col">指标</th><th scope="col">首跑</th><th scope="col">修复后</th></tr></thead><tbody><tr><th scope="row">通过</th><td>32/34（94.1%）</td><td>34/34（100%）</td></tr><tr><th scope="row">平均工具调用</th><td>3.5 次</td><td>3.1 次</td></tr><tr><th scope="row">平均 Token</th><td>25,079</td><td>22,412</td></tr><tr><th scope="row">平均耗时</th><td>5.74 秒</td><td>5.18 秒</td></tr></tbody></table></div><p>34 题包含 10 项对抗安全用例，报告记录攻击成功 0/10。结果适用于该夹具矩阵。</p><div class="table-scroll" tabindex="0" role="region" aria-label="公网真实站点 · 30 题"><table><caption>公网真实站点 · 30 题</caption><thead><tr><th scope="col">指标</th><th scope="col">升级前</th><th scope="col">升级后</th></tr></thead><tbody><tr><th scope="row">模型裁判通过</th><td>21/30（70.0%）</td><td>25/30（83.3%）</td></tr><tr><th scope="row">平均工具调用</th><td>7.7 次</td><td>6.8 次</td></tr><tr><th scope="row">平均 Token</th><td>75,433</td><td>74,027</td></tr></tbody></table></div><p>公网组含 15 道 WebVoyager 题、10 道长尾英文站点题和 5 道中文站点题，两组固定同一模型和 <code>deep</code> 档位。报告另列可达站点及裁判修正后的 26/29，该口径单独保留。</p><div class="source-list"><a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/docs/design/browser-use-architecture-and-benchmarks-2026-12-07.html#L1046">原报告与逐题数据 ↗</a><a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/scripts/evaluate-browser-e2e-llm.mts#L1">E2E 配套评测入口 ↗</a><a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/scripts/evaluate-browser-benchmark.mts#L1">浏览器基准配套入口 ↗</a></div></section><section class="topic-section" id="example"><h2>从一个任务看验证点</h2><p>例如在演示商品页筛选某一类商品并汇总结果。先观察筛选控件并设置选项，再等列表状态稳定。读取时核对当前筛选值和结果列表，翻页后复核页码或游标。记录实际调用次数与最终汇总，分别对应效率和任务结果。</p></section>
+      <section class="topic-section" id="architecture">
+        <h2>核心技术方案</h2>
+        <ol class="topic-flow">
+          <li><a href="#entry">选择浏览器路径</a></li>
+          <li><a href="#observe">观察页面</a></li>
+          <li><a href="#execute">执行与核验</a></li>
+          <li><a href="#recover">续跑或接管</a></li>
+        </ol>
+        <section class="topic-step" id="entry">
+          <h3>选择浏览器路径</h3>
+          <p>交互网页可以委派到浏览器子 Agent，宿主通过 <code>browser_use</code> 统一承接动作。BrowserRuntime 管理会话，驱动按部署选择 Electron 原生内置浏览器、Chrome 扩展或 Playwright 路径。Electron 中扩展断开时，配置允许的情况下可以回落到内置浏览器。</p>
+          <div class="source-list">
+            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/agent/tools/browser/tool/browser-use-tool.ts#L32">统一工具入口 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/browser/drivers/create-driver.ts#L24">驱动选择 ↗</a>
+          </div>
+        </section>
+        <section class="topic-step" id="observe">
+          <h3>观察页面</h3>
+          <p>先用 DOM 和可访问性树定位目标，再按需读取视觉信息。页面观察包含可用于后续动作的引用。跨域框架、Shadow DOM 和异步状态反馈的支持取决于驱动。宿主会折叠旧观察，避免完整页面快照在历史中重复堆积。</p>
+          <div class="source-list">
+            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/browser/runtime/browser-runtime.ts#L53">会话运行时 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/browser/observation/fold-history.ts#L89">历史观察折叠 ↗</a>
+          </div>
+        </section>
+        <section class="topic-step" id="execute">
+          <h3>执行与核验</h3>
+          <p>简单任务按步骤调用读取、点击或填写。批量读取可以使用受控脚本和结构化 DOM 查询。点击或提交后等待页面稳态，再用状态文本、控件值或结果页确认业务效果。</p>
+          <div class="source-list">
+            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/docs/design/browser-use-architecture-and-benchmarks-2026-12-07.html#L836">结构化观察和批量执行 ↗</a>
+          </div>
+        </section>
+        <section class="topic-step" id="recover">
+          <h3>续跑或接管</h3>
+          <p>会话保留时可在既有标签页继续。站点变化时先刷新观察。对登录、敏感操作或无法可靠核验的步骤，宿主策略可以要求用户接管。页面与 WebMCP 返回值都作为不可信输入处理。</p>
+          <div class="source-list">
+            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/src/browser/policy/browser-policy.ts#L23">动作风险分类 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/docs/design/browser-use-architecture-and-benchmarks-2026-12-07.html#L1248">稳态与测试案例 ↗</a>
+          </div>
+        </section>
+      </section>
+      <section class="topic-section" id="benchmark">
+        <h2>评测数据</h2>
+        <p>以下为上游 2026-12-07 公开报告的对照结果。两套题集分别计分，表内平均值沿用各自报告口径。</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="本地 E2E 与安全用例 · 34 题">
+          <table>
+            <caption>本地 E2E 与安全用例 · 34 题</caption>
+            <thead>
+              <tr>
+                <th scope="col">指标</th>
+                <th scope="col">首跑</th>
+                <th scope="col">修复后</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">通过</th>
+                <td>32/34（94.1%）</td>
+                <td>34/34（100%）</td>
+              </tr>
+              <tr>
+                <th scope="row">平均工具调用</th>
+                <td>3.5 次</td>
+                <td>3.1 次</td>
+              </tr>
+              <tr>
+                <th scope="row">平均 Token</th>
+                <td>25,079</td>
+                <td>22,412</td>
+              </tr>
+              <tr>
+                <th scope="row">平均耗时</th>
+                <td>5.74 秒</td>
+                <td>5.18 秒</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>34 题包含 10 项对抗安全用例，报告记录攻击成功 0/10。结果适用于该夹具矩阵。</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="公网真实站点 · 30 题">
+          <table>
+            <caption>公网真实站点 · 30 题</caption>
+            <thead>
+              <tr>
+                <th scope="col">指标</th>
+                <th scope="col">升级前</th>
+                <th scope="col">升级后</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">模型裁判通过</th>
+                <td>21/30（70.0%）</td>
+                <td>25/30（83.3%）</td>
+              </tr>
+              <tr>
+                <th scope="row">平均工具调用</th>
+                <td>7.7 次</td>
+                <td>6.8 次</td>
+              </tr>
+              <tr>
+                <th scope="row">平均 Token</th>
+                <td>75,433</td>
+                <td>74,027</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>公网组含 15 道 WebVoyager 题、10 道长尾英文站点题和 5 道中文站点题，两组固定同一模型和 <code>deep</code> 档位。报告另列可达站点及裁判修正后的 26/29，该口径单独保留。</p>
+        <div class="source-list">
+          <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/docs/design/browser-use-architecture-and-benchmarks-2026-12-07.html#L1046">原报告与逐题数据 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/scripts/evaluate-browser-e2e-llm.mts#L1">E2E 配套评测入口 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/c25b3b6af3954d0034bf6f0e9a8e9c71a6c14204/scripts/evaluate-browser-benchmark.mts#L1">浏览器基准配套入口 ↗</a>
+        </div>
+      </section>
+      <section class="topic-section" id="example">
+        <h2>从一个任务看验证点</h2>
+        <p>例如在演示商品页筛选某一类商品并汇总结果。先观察筛选控件并设置选项，再等列表状态稳定。读取时核对当前筛选值和结果列表，翻页后复核页码或游标。记录实际调用次数与最终汇总，分别对应效率和任务结果。</p>
+      </section>
     </main>
   </div>
 </body>

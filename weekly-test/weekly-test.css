@@ -1,0 +1,56 @@
+.weekly-main { max-width: 1100px; padding-block: 28px 64px; font-size: 15px; }
+.weekly-intro { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 24px; }
+.weekly-intro > div { min-width: 0; }
+.weekly-intro h2 { font-size: clamp(27px, 4vw, 40px); line-height: 1.2; margin-block: 4px 8px; letter-spacing: -.04em; }
+.weekly-meta { color: var(--accent); font-size: 13px; font-weight: 650; }
+.weekly-intro .weekly-field { min-width: min(250px, 100%); }
+.weekly-columns { display: grid; grid-template-columns: minmax(0, 1fr) 227px; gap: 26px; align-items: start; }
+.weekly-guide { position: sticky; top: 20px; order: 1; max-height: calc(100vh - 40px); overflow: auto; padding: 17px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.weekly-guide h2 { font-size: 16px; }
+.weekly-guide span, .weekly-muted, .weekly-message { color: var(--muted); font-size: 13px; }
+.weekly-guide progress { display: block; width: 100%; height: 8px; margin: 9px 0 14px; accent-color: var(--green); }
+.weekly-guide nav { display: grid; gap: 4px; padding-bottom: 10px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.weekly-guide a { display: block; width: fit-content; padding: 4px 0; font-size: 13px; }
+.weekly-guide a.recorded::after { content: ' ✓'; color: var(--green); }
+.weekly-card { padding: clamp(16px, 3vw, 26px); margin-bottom: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); scroll-margin-top: 12px; }
+.weekly-card h2 { font-size: 22px; line-height: 1.35; margin-bottom: 8px; letter-spacing: -.025em; }
+.weekly-optional-header { margin: 24px 0 12px; }
+.weekly-optional-header h2 { font-size: 22px; }
+.weekly-optional-header p { color: var(--muted); }
+.weekly-card h3, .task-outcome legend { font-size: 15px; font-weight: 700; }
+.weekly-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 15px; }
+.weekly-field { display: grid; gap: 5px; min-width: 0; font-size: 13px; font-weight: 650; }
+.weekly-evidence { margin-top: 10px; }
+.weekly-field :is(select, input, textarea) { width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid #aeb2aa; border-radius: 6px; background: var(--surface); color: var(--ink); font: 16px/1.4 system-ui, sans-serif; }
+.weekly-field textarea { resize: vertical; }
+.task-setup a { color: var(--accent); font-weight: 650; }
+.weekly-prompt { margin-block: 16px; padding: 12px 14px; border-radius: 7px; background: var(--mint); }
+.weekly-prompt-head, .weekly-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.weekly-prompt-head { justify-content: space-between; margin-bottom: 6px; }
+.task-prompt { white-space: pre-wrap; overflow-wrap: anywhere; }
+.weekly-button, .weekly-options label { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 7px 12px; border: 1px solid #aeb2aa; border-radius: 6px; background: var(--surface); color: var(--ink); font-weight: 650; text-decoration: none; cursor: pointer; }
+.weekly-button:hover { border-color: var(--accent); color: var(--accent); }
+.weekly-button.primary { border-color: var(--accent); background: var(--accent); color: white; }
+.weekly-button.primary:hover { border-color: #792d17; background: #792d17; }
+.task-checks, #review-content ul { padding-left: 1.4em; margin-block: 4px 16px; }
+.task-outcome { min-width: 0; margin: 0 0 12px; padding: 0; border: 0; }
+.task-outcome legend { margin: 0 0 6px; padding: 0; }
+.weekly-options { display: flex; flex-wrap: wrap; gap: 7px; }
+.weekly-options label { justify-content: start; gap: 4px; }
+.weekly-options label:has(:checked) { background: var(--ice); border-color: var(--blue); color: var(--blue); }
+.weekly-options input { accent-color: var(--blue); }
+#submission-instructions, .weekly-actions, .weekly-muted, .weekly-message:not(:empty), #receipt-preview { margin-top: 9px; }
+.weekly-message { color: var(--green); }
+
+@media (max-width: 760px) {
+  .weekly-columns { display: flex; flex-direction: column; gap: 12px; }
+  .weekly-guide, .weekly-work { width: 100%; min-width: 0; }
+  .weekly-guide { position: static; order: 0; max-height: none; }
+  .weekly-guide nav { display: none; }
+  .weekly-guide > a { display: inline-block; margin-right: 12px; }
+}
+
+@media (max-width: 540px) {
+  .weekly-intro { align-items: stretch; flex-direction: column; gap: 12px; }
+  .weekly-fields { grid-template-columns: minmax(0, 1fr); }
+}

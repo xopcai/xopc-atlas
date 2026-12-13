@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="试用 xopc 每周发布的任务，记录真实体验，回看验收和复测结果。">
+  <title>每周测试 · xopc Atlas</title>
+  <link rel="stylesheet" href="../atlas.css">
+  <link rel="stylesheet" href="./weekly-test.css">
+  <script src="./editions.js" defer></script>
+  <script src="./weekly-test.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="mast">
+    <div class="wrap">
+      <div class="mast-bar">
+        <a class="brand" href="../"><span class="mark" aria-hidden="true">x</span> xopc <span>Atlas</span></a>
+      </div>
+      <div class="hero">
+        <h1>每周测试</h1>
+        <p>在 xopc 里完成几个真实任务，告诉我们实际发生了什么。</p>
+      </div>
+    </div>
+  </header>
+  <nav class="topic-nav wrap" aria-label="站点导航">
+    <a href="../index.html">Agent 图谱</a>
+    <a href="../browser-use.html">Browser Use</a>
+    <a href="../computer-use.html">Computer Use</a>
+    <a href="../external-agents.html">外部 Agent</a>
+    <a href="../p2p-link.html">P2P 接入</a>
+    <a href="./" aria-current="page">每周测试</a>
+  </nav>
+
+  <main id="main" class="wrap weekly-main" tabindex="-1">
+    <noscript><p>请启用 JavaScript 查看本期任务并填写结果。</p></noscript>
+    <div id="weekly-content" hidden>
+      <section class="weekly-intro" aria-labelledby="edition-title">
+        <div>
+          <p id="edition-meta" class="weekly-meta"></p>
+          <h2 id="edition-title"></h2>
+          <p id="edition-description"></p>
+        </div>
+        <label class="weekly-field" for="edition-select">选择测试期次
+          <select id="edition-select"></select>
+        </label>
+      </section>
+
+      <div class="weekly-columns">
+        <aside class="weekly-guide" aria-label="本期进度">
+          <h2>本期进度</h2>
+          <span id="progress-text" role="status"></span>
+          <progress id="progress" aria-label="已记录的必做题数" value="0"></progress>
+          <nav id="task-links" aria-label="本期题目"></nav>
+          <a href="#receipt">去交结果</a>
+          <a href="#review">看验收与回放</a>
+        </aside>
+
+        <div class="weekly-work">
+          <form id="test-form">
+            <section class="weekly-card" aria-labelledby="setup-title">
+              <h2 id="setup-title">开始前</h2>
+              <p>打开 xopc。每道题用一个新对话，复制题目里的话发给 xopc，等它做完后按页面的标准核对，再选一个结果。</p>
+              <div class="weekly-fields">
+                <label class="weekly-field">测试端
+                  <select name="environment" required>
+                    <option value="">请选择</option>
+                    <option>Web</option>
+                    <option>macOS</option>
+                    <option>Windows</option>
+                    <option>Linux</option>
+                    <option>Android</option>
+                    <option>iOS</option>
+                    <option>HarmonyOS</option>
+                    <option>其他</option>
+                  </select>
+                </label>
+                <label class="weekly-field">实测版本
+                  <input name="version" type="text" maxlength="80" placeholder="例如 v0.0.567，找不到可填未知" required>
+                </label>
+              </div>
+            </section>
+
+            <div id="tasks"></div>
+            <section id="optional-section" aria-labelledby="optional-title" hidden>
+              <header class="weekly-optional-header">
+                <h2 id="optional-title">选做题</h2>
+                <p>有对应设备或功能时再尝试。必做题做完就可以交结果。</p>
+              </header>
+              <div id="optional-tasks"></div>
+            </section>
+
+            <section class="weekly-card" id="receipt" aria-labelledby="receipt-title">
+              <h2 id="receipt-title">交结果</h2>
+              <label class="weekly-field">哪一步最让你困惑？（选填）
+                <textarea name="feedback" rows="2" maxlength="500" placeholder="例如：我找不到在哪里看 AI 正在做什么。"></textarea>
+              </label>
+              <p id="submission-instructions">复制回执发给邀请你测试的人，也可以下载成文件发给对方。</p>
+              <div class="weekly-actions">
+                <button class="weekly-button primary" type="submit">复制验收回执</button>
+                <button class="weekly-button" id="download" type="button">下载回执</button>
+                <a class="weekly-button" id="submission-link" target="_blank" rel="noopener noreferrer" hidden>打开结果表单</a>
+              </div>
+              <p class="weekly-muted" id="storage-status">填写内容会暂存在本浏览器。</p>
+              <p class="weekly-message" id="receipt-status" role="status"></p>
+              <label class="weekly-field" id="receipt-preview" hidden>回执预览
+                <textarea id="receipt-text" rows="8" readonly></textarea>
+              </label>
+            </section>
+          </form>
+
+          <section class="weekly-card" id="review" aria-labelledby="review-title">
+            <h2 id="review-title">验收与回放</h2>
+            <div id="review-content"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap site-footer-inner">
+      <span>xopc Atlas</span>
+      <a href="../">返回 Agent 图谱</a>
+    </div>
+  </footer>
+
+  <template id="task-template">
+    <section class="weekly-card weekly-task">
+      <header>
+        <p class="weekly-meta task-meta"></p>
+        <h2 class="task-title"></h2>
+        <p class="task-setup"></p>
+      </header>
+      <div class="task-prompts"></div>
+      <h3>怎样算通过</h3>
+      <ul class="task-checks"></ul>
+      <fieldset class="task-outcome">
+        <legend>这题的结果</legend>
+        <div class="weekly-options">
+          <label><input type="radio" value="passed" required> 通过</label>
+          <label><input type="radio" value="failed"> 未通过</label>
+          <label><input type="radio" value="blocked"> 做不下去</label>
+          <label class="task-skip" hidden><input type="radio" value="skipped" disabled> 未选做</label>
+        </div>
+      </fieldset>
+      <div class="task-details">
+        <label class="weekly-field"><span class="task-note-label">补充说明（选填）</span>
+          <textarea class="task-note" rows="2" maxlength="500" placeholder="例如：xopc 打开了页面，但少列了一场活动。"></textarea>
+        </label>
+        <label class="weekly-field weekly-evidence">会话、截图或录屏链接（选填）
+          <input class="task-evidence" type="url" maxlength="2000" placeholder="https://…">
+        </label>
+      </div>
+    </section>
+  </template>
+  <template id="prompt-template">
+    <div class="weekly-prompt">
+      <div class="weekly-prompt-head">
+        <h3></h3>
+        <button type="button" class="weekly-button copy-prompt">复制任务</button>
+      </div>
+      <p class="task-prompt"></p>
+      <p class="weekly-message copy-status" role="status"></p>
+    </div>
+  </template>
+</body>
+</html>

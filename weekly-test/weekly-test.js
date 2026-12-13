@@ -21,6 +21,17 @@ function webUrl(value) {
   }
 }
 
+function shareableFixtureUrl(fixture) {
+  const url = new URL(fixture, location.href);
+  const hostname = url.hostname.replace(/\.$/, '');
+  const loopback = hostname === 'localhost' || hostname.endsWith('.localhost')
+    || hostname.startsWith('127.') || hostname === '[::1]' || hostname === '0.0.0.0';
+  if (!webUrl(url) || loopback) return '';
+  url.username = '';
+  url.password = '';
+  return url.href;
+}
+
 function storageUnavailable() {
   byId('storage-status').textContent = '本浏览器无法自动暂存。请在离开页面前复制或下载回执。';
 }
@@ -71,13 +82,19 @@ function renderEdition() {
   }
 }
 
-function renderPrompt(label, prompt, copyLabel = '复制任务') {
+function renderPrompt(label, prompt, { copyLabel = '复制任务', localPreview = false } = {}) {
   const box = byId('prompt-template').content.firstElementChild.cloneNode(true);
   box.querySelector('h3').textContent = label;
   const promptElement = box.querySelector('.task-prompt');
   promptElement.textContent = prompt;
   const copyButton = box.querySelector('.copy-prompt');
   copyButton.textContent = copyLabel;
+  const status = box.querySelector('.copy-status');
+  if (localPreview) {
+    copyButton.disabled = true;
+    status.textContent = '请从网站打开本期页面，再复制带活动页链接的任务。';
+    return box;
+  }
   copyButton.addEventListener('click', async () => {
     const copied = await copyText(prompt);
     if (!copied) {
@@ -87,7 +104,7 @@ function renderPrompt(label, prompt, copyLabel = '复制任务') {
       selection.removeAllRanges();
       selection.addRange(range);
     }
-    box.querySelector('.copy-status').textContent = copied ? '已复制，可以粘贴到 xopc。' : '已选中文字，请手动复制。';
+    status.textContent = copied ? '已复制，可以粘贴到 xopc。' : '已选中文字，请手动复制。';
   });
   return box;
 }
@@ -103,10 +120,10 @@ function renderTask(task, index, saved) {
 
   const setup = card.querySelector('.task-setup');
   setup.textContent = task.setup;
-  const fixtureUrl = task.fixture ? new URL(task.fixture, location.href).href : '';
-  if (fixtureUrl) {
+  const fixtureUrl = task.fixture ? shareableFixtureUrl(task.fixture) : '';
+  if (task.fixture) {
     const link = document.createElement('a');
-    link.href = fixtureUrl;
+    link.setAttribute('href', task.fixture);
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.textContent = '查看活动页';
@@ -114,12 +131,13 @@ function renderTask(task, index, saved) {
   }
 
   const prompts = card.querySelector('.task-prompts');
-  const message = task.prompt.replace('{url}', fixtureUrl);
+  const message = task.prompt.replace('{url}', fixtureUrl || '（网站上的活动页链接）');
+  const localPreview = Boolean(task.fixture && !fixtureUrl);
   if (task.followUp) {
-    prompts.append(renderPrompt('先发这句话', message, '复制第一句'));
-    prompts.append(renderPrompt('等回复后，在同一个对话发这句话', task.followUp, '复制第二句'));
+    prompts.append(renderPrompt('先发这句话', message, { copyLabel: '复制第一句', localPreview }));
+    prompts.append(renderPrompt('等回复后，在同一个对话发这句话', task.followUp, { copyLabel: '复制第二句', localPreview }));
   } else {
-    prompts.append(renderPrompt('发给 xopc 的话', message));
+    prompts.append(renderPrompt('发给 xopc 的话', message, { localPreview }));
   }
 
   card.querySelector('.task-checks').replaceChildren(...task.checks.map(check => {

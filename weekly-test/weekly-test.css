@@ -29,7 +29,8 @@
 .weekly-prompt-head { justify-content: space-between; margin-bottom: 6px; }
 .task-prompt { white-space: pre-wrap; overflow-wrap: anywhere; }
 .weekly-button, .weekly-options label { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 7px 12px; border: 1px solid #aeb2aa; border-radius: 6px; background: var(--surface); color: var(--ink); font-weight: 650; text-decoration: none; cursor: pointer; }
-.weekly-button:hover { border-color: var(--accent); color: var(--accent); }
+.weekly-button:not(:disabled):hover { border-color: var(--accent); color: var(--accent); }
+.weekly-button:disabled { color: var(--muted); opacity: .65; cursor: default; }
 .weekly-button.primary { border-color: var(--accent); background: var(--accent); color: white; }
 .weekly-button.primary:hover { border-color: #792d17; background: #792d17; }
 .task-checks, #review-content ul { padding-left: 1.4em; margin-block: 4px 16px; }

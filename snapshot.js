@@ -1,7 +1,7 @@
-// Public Atlas runtime fixture at xopc 09d62e26f05c00988cb539cc92a8462f5e773961
+// Public Atlas runtime fixture at xopc a121eb20969b2c7e1e8faa5942b9a027564b2ebf
 window.atlasSnapshot = {
-  "revision": "09d62e26f05c00988cb539cc92a8462f5e773961",
-  "date": "2026-12-08",
+  "revision": "a121eb20969b2c7e1e8faa5942b9a027564b2ebf",
+  "date": "2026-12-13",
   "repository": "https://github.com/xopcai/xopc",
   "agents": [
     {
@@ -31,7 +31,7 @@ window.atlasSnapshot = {
           "label": "Delegate to a sub-agent",
           "phase": "first",
           "registered": true,
-          "summary": "Delegate a bounded task with a fresh context; supply relevant facts and constraints in context. Default research inherits the parent's local, web, knowledge, skill and approved external read tools. read/inspect/review are local read-only. browser runs an isolated browser subagent with browser_use only (no shell or work",
+          "summary": "Delegate a bounded task with a fresh context; supply relevant facts and constraints in context. Default research inherits the parent's local, web, knowledge, skill and approved external read tools. read/inspect/review are local read-only. browser runs an isolated browser subagent with browser_use only (no shell or workspace access), fast/browser model routing, and host-verified origin/block facts. toolset and capabilities only narrow parent access; custom requires explicit capabilities. implement requires a project and clean Git workspace and returns changes in a separate worktree for review. Multiple independent subagents can run in parallel (browser sessions and shared resumeIds serialize automatically). Set background:true to start asynchronously and return a running handleId immediately, then continue other work or use wait_async. Foreground calls also yield to background on user steer. No nested delegation, external writes, installation or background jobs. budgetTier selects light, standard (default), or deep; token budgets sum all model requests, not context size. Research saves structured findings and source evidence durably for the current conversation. Use resumeId to continue unfinished work; maxAttempts bounds automatic budget continuation (default 2). Reports stop reason, budget usage, partial handoff and rejected tools.",
           "arguments": [
             "goal",
             "resumeId",
@@ -41,7 +41,8 @@ window.atlasSnapshot = {
             "capabilities",
             "toolset",
             "maxIterations",
-            "budgetTier"
+            "budgetTier",
+            "background"
           ],
           "required": [
             "goal"
@@ -229,6 +230,20 @@ window.atlasSnapshot = {
           "required": [
             "query"
           ]
+        },
+        {
+          "name": "wait_async",
+          "label": "Wait for Async Handles",
+          "phase": "first",
+          "registered": true,
+          "summary": "Event-driven wait, status inspection, listing, and cancellation for background handles (yielded exec_command, managed_job, and background delegate_subagent runs). Call without arguments or with handleIds when you have no other independent work left and want to pause until background work finishes. Returns immediately when a handle finishes, when the user steers, or when timeoutSeconds elapses.",
+          "arguments": [
+            "action",
+            "handleIds",
+            "wakeOn",
+            "timeoutSeconds"
+          ],
+          "required": []
         },
         {
           "name": "write_file",
@@ -653,6 +668,57 @@ window.atlasSnapshot = {
           "summary": "Manage shell jobs, including jobs yielded by exec_command. Start returns an id; wait returns on completion, a user steer, or after at most 60s; stdin writes input; tty:true allocates a terminal and resize changes its dimensions; status/list/cancel inspect or stop jobs. Completed output and logs survive restart. Interru"
         },
         {
+          "name": "memory_read",
+          "label": "Memory Read",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Read a complete Markdown memory document listed in INDEX.md (such as a project brief, topic note, or monthly journal) when it is semantically relevant to the user request.",
+          "arguments": [
+            "docId"
+          ],
+          "required": [
+            "docId"
+          ]
+        },
+        {
+          "name": "memory_search",
+          "label": "Memory Search",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Search across ~/.xopc/memory/ Markdown notes (profile, projects, topics, journals) using full-text BM25 + recency ranking.",
+          "arguments": [
+            "query",
+            "includeArchive",
+            "limit"
+          ],
+          "required": [
+            "query"
+          ]
+        },
+        {
+          "name": "memory_write",
+          "label": "Memory Write",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Immediately save, update, pin, or forget durable user or project memory in ~/.xopc/memory/ Markdown files. Use immediately whenever the user asks to remember, correct, or forget something, and report the returned receipt accurately.",
+          "arguments": [
+            "target",
+            "action",
+            "section",
+            "content",
+            "match",
+            "entryKey",
+            "pinned",
+            "isHardRule",
+            "checked",
+            "recordHistory"
+          ],
+          "required": [
+            "target",
+            "action"
+          ]
+        },
+        {
           "name": "music_generation",
           "label": "Create music",
           "phase": "deferred",
@@ -1000,7 +1066,7 @@ window.atlasSnapshot = {
       "source": {
         "path": "src/assistant/prompts.ts",
         "line": 17,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/prompts.ts#L17"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/prompts.ts#L17"
       }
     },
     {
@@ -1033,7 +1099,7 @@ window.atlasSnapshot = {
           "label": "Delegate to a sub-agent",
           "phase": "first",
           "registered": true,
-          "summary": "Delegate a bounded task with a fresh context; supply relevant facts and constraints in context. Default research inherits the parent's local, web, knowledge, skill and approved external read tools. read/inspect/review are local read-only. browser runs an isolated browser subagent with browser_use only (no shell or work",
+          "summary": "Delegate a bounded task with a fresh context; supply relevant facts and constraints in context. Default research inherits the parent's local, web, knowledge, skill and approved external read tools. read/inspect/review are local read-only. browser runs an isolated browser subagent with browser_use only (no shell or workspace access), fast/browser model routing, and host-verified origin/block facts. toolset and capabilities only narrow parent access; custom requires explicit capabilities. implement requires a project and clean Git workspace and returns changes in a separate worktree for review. Multiple independent subagents can run in parallel (browser sessions and shared resumeIds serialize automatically). Set background:true to start asynchronously and return a running handleId immediately, then continue other work or use wait_async. Foreground calls also yield to background on user steer. No nested delegation, external writes, installation or background jobs. budgetTier selects light, standard (default), or deep; token budgets sum all model requests, not context size. Research saves structured findings and source evidence durably for the current conversation. Use resumeId to continue unfinished work; maxAttempts bounds automatic budget continuation (default 2). Reports stop reason, budget usage, partial handoff and rejected tools.",
           "arguments": [
             "goal",
             "resumeId",
@@ -1043,7 +1109,8 @@ window.atlasSnapshot = {
             "capabilities",
             "toolset",
             "maxIterations",
-            "budgetTier"
+            "budgetTier",
+            "background"
           ],
           "required": [
             "goal"
@@ -1194,6 +1261,20 @@ window.atlasSnapshot = {
           "required": [
             "query"
           ]
+        },
+        {
+          "name": "wait_async",
+          "label": "Wait for Async Handles",
+          "phase": "first",
+          "registered": true,
+          "summary": "Event-driven wait, status inspection, listing, and cancellation for background handles (yielded exec_command, managed_job, and background delegate_subagent runs). Call without arguments or with handleIds when you have no other independent work left and want to pause until background work finishes. Returns immediately when a handle finishes, when the user steers, or when timeoutSeconds elapses.",
+          "arguments": [
+            "action",
+            "handleIds",
+            "wakeOn",
+            "timeoutSeconds"
+          ],
+          "required": []
         },
         {
           "name": "write_file",
@@ -1550,6 +1631,57 @@ window.atlasSnapshot = {
           "phase": "deferred",
           "registered": true,
           "summary": "Manage shell jobs, including jobs yielded by exec_command. Start returns an id; wait returns on completion, a user steer, or after at most 60s; stdin writes input; tty:true allocates a terminal and resize changes its dimensions; status/list/cancel inspect or stop jobs. Completed output and logs survive restart. Interru"
+        },
+        {
+          "name": "memory_read",
+          "label": "Memory Read",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Read a complete Markdown memory document listed in INDEX.md (such as a project brief, topic note, or monthly journal) when it is semantically relevant to the user request.",
+          "arguments": [
+            "docId"
+          ],
+          "required": [
+            "docId"
+          ]
+        },
+        {
+          "name": "memory_search",
+          "label": "Memory Search",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Search across ~/.xopc/memory/ Markdown notes (profile, projects, topics, journals) using full-text BM25 + recency ranking.",
+          "arguments": [
+            "query",
+            "includeArchive",
+            "limit"
+          ],
+          "required": [
+            "query"
+          ]
+        },
+        {
+          "name": "memory_write",
+          "label": "Memory Write",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Immediately save, update, pin, or forget durable user or project memory in ~/.xopc/memory/ Markdown files. Use immediately whenever the user asks to remember, correct, or forget something, and report the returned receipt accurately.",
+          "arguments": [
+            "target",
+            "action",
+            "section",
+            "content",
+            "match",
+            "entryKey",
+            "pinned",
+            "isHardRule",
+            "checked",
+            "recordHistory"
+          ],
+          "required": [
+            "target",
+            "action"
+          ]
         },
         {
           "name": "music_generation",
@@ -1877,7 +2009,7 @@ window.atlasSnapshot = {
       "source": {
         "path": "src/agent/starter-agents.ts",
         "line": 47,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L47"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/starter-agents.ts#L47"
       }
     },
     {
@@ -1910,7 +2042,7 @@ window.atlasSnapshot = {
           "label": "Delegate to a sub-agent",
           "phase": "first",
           "registered": true,
-          "summary": "Delegate a bounded task with a fresh context; supply relevant facts and constraints in context. Default research inherits the parent's local, web, knowledge, skill and approved external read tools. read/inspect/review are local read-only. browser runs an isolated browser subagent with browser_use only (no shell or work",
+          "summary": "Delegate a bounded task with a fresh context; supply relevant facts and constraints in context. Default research inherits the parent's local, web, knowledge, skill and approved external read tools. read/inspect/review are local read-only. browser runs an isolated browser subagent with browser_use only (no shell or workspace access), fast/browser model routing, and host-verified origin/block facts. toolset and capabilities only narrow parent access; custom requires explicit capabilities. implement requires a project and clean Git workspace and returns changes in a separate worktree for review. Multiple independent subagents can run in parallel (browser sessions and shared resumeIds serialize automatically). Set background:true to start asynchronously and return a running handleId immediately, then continue other work or use wait_async. Foreground calls also yield to background on user steer. No nested delegation, external writes, installation or background jobs. budgetTier selects light, standard (default), or deep; token budgets sum all model requests, not context size. Research saves structured findings and source evidence durably for the current conversation. Use resumeId to continue unfinished work; maxAttempts bounds automatic budget continuation (default 2). Reports stop reason, budget usage, partial handoff and rejected tools.",
           "arguments": [
             "goal",
             "resumeId",
@@ -1920,7 +2052,8 @@ window.atlasSnapshot = {
             "capabilities",
             "toolset",
             "maxIterations",
-            "budgetTier"
+            "budgetTier",
+            "background"
           ],
           "required": [
             "goal"
@@ -2071,6 +2204,20 @@ window.atlasSnapshot = {
           "required": [
             "query"
           ]
+        },
+        {
+          "name": "wait_async",
+          "label": "Wait for Async Handles",
+          "phase": "first",
+          "registered": true,
+          "summary": "Event-driven wait, status inspection, listing, and cancellation for background handles (yielded exec_command, managed_job, and background delegate_subagent runs). Call without arguments or with handleIds when you have no other independent work left and want to pause until background work finishes. Returns immediately when a handle finishes, when the user steers, or when timeoutSeconds elapses.",
+          "arguments": [
+            "action",
+            "handleIds",
+            "wakeOn",
+            "timeoutSeconds"
+          ],
+          "required": []
         },
         {
           "name": "write_file",
@@ -2427,6 +2574,57 @@ window.atlasSnapshot = {
           "phase": "deferred",
           "registered": true,
           "summary": "Manage shell jobs, including jobs yielded by exec_command. Start returns an id; wait returns on completion, a user steer, or after at most 60s; stdin writes input; tty:true allocates a terminal and resize changes its dimensions; status/list/cancel inspect or stop jobs. Completed output and logs survive restart. Interru"
+        },
+        {
+          "name": "memory_read",
+          "label": "Memory Read",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Read a complete Markdown memory document listed in INDEX.md (such as a project brief, topic note, or monthly journal) when it is semantically relevant to the user request.",
+          "arguments": [
+            "docId"
+          ],
+          "required": [
+            "docId"
+          ]
+        },
+        {
+          "name": "memory_search",
+          "label": "Memory Search",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Search across ~/.xopc/memory/ Markdown notes (profile, projects, topics, journals) using full-text BM25 + recency ranking.",
+          "arguments": [
+            "query",
+            "includeArchive",
+            "limit"
+          ],
+          "required": [
+            "query"
+          ]
+        },
+        {
+          "name": "memory_write",
+          "label": "Memory Write",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Immediately save, update, pin, or forget durable user or project memory in ~/.xopc/memory/ Markdown files. Use immediately whenever the user asks to remember, correct, or forget something, and report the returned receipt accurately.",
+          "arguments": [
+            "target",
+            "action",
+            "section",
+            "content",
+            "match",
+            "entryKey",
+            "pinned",
+            "isHardRule",
+            "checked",
+            "recordHistory"
+          ],
+          "required": [
+            "target",
+            "action"
+          ]
         },
         {
           "name": "music_generation",
@@ -2754,7 +2952,7 @@ window.atlasSnapshot = {
       "source": {
         "path": "src/agent/starter-agents.ts",
         "line": 76,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L76"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/starter-agents.ts#L76"
       }
     },
     {
@@ -2787,7 +2985,7 @@ window.atlasSnapshot = {
           "label": "Delegate to a sub-agent",
           "phase": "first",
           "registered": true,
-          "summary": "Delegate a bounded task with a fresh context; supply relevant facts and constraints in context. Default research inherits the parent's local, web, knowledge, skill and approved external read tools. read/inspect/review are local read-only. browser runs an isolated browser subagent with browser_use only (no shell or work",
+          "summary": "Delegate a bounded task with a fresh context; supply relevant facts and constraints in context. Default research inherits the parent's local, web, knowledge, skill and approved external read tools. read/inspect/review are local read-only. browser runs an isolated browser subagent with browser_use only (no shell or workspace access), fast/browser model routing, and host-verified origin/block facts. toolset and capabilities only narrow parent access; custom requires explicit capabilities. implement requires a project and clean Git workspace and returns changes in a separate worktree for review. Multiple independent subagents can run in parallel (browser sessions and shared resumeIds serialize automatically). Set background:true to start asynchronously and return a running handleId immediately, then continue other work or use wait_async. Foreground calls also yield to background on user steer. No nested delegation, external writes, installation or background jobs. budgetTier selects light, standard (default), or deep; token budgets sum all model requests, not context size. Research saves structured findings and source evidence durably for the current conversation. Use resumeId to continue unfinished work; maxAttempts bounds automatic budget continuation (default 2). Reports stop reason, budget usage, partial handoff and rejected tools.",
           "arguments": [
             "goal",
             "resumeId",
@@ -2797,7 +2995,8 @@ window.atlasSnapshot = {
             "capabilities",
             "toolset",
             "maxIterations",
-            "budgetTier"
+            "budgetTier",
+            "background"
           ],
           "required": [
             "goal"
@@ -2948,6 +3147,20 @@ window.atlasSnapshot = {
           "required": [
             "query"
           ]
+        },
+        {
+          "name": "wait_async",
+          "label": "Wait for Async Handles",
+          "phase": "first",
+          "registered": true,
+          "summary": "Event-driven wait, status inspection, listing, and cancellation for background handles (yielded exec_command, managed_job, and background delegate_subagent runs). Call without arguments or with handleIds when you have no other independent work left and want to pause until background work finishes. Returns immediately when a handle finishes, when the user steers, or when timeoutSeconds elapses.",
+          "arguments": [
+            "action",
+            "handleIds",
+            "wakeOn",
+            "timeoutSeconds"
+          ],
+          "required": []
         },
         {
           "name": "write_file",
@@ -3304,6 +3517,57 @@ window.atlasSnapshot = {
           "phase": "deferred",
           "registered": true,
           "summary": "Manage shell jobs, including jobs yielded by exec_command. Start returns an id; wait returns on completion, a user steer, or after at most 60s; stdin writes input; tty:true allocates a terminal and resize changes its dimensions; status/list/cancel inspect or stop jobs. Completed output and logs survive restart. Interru"
+        },
+        {
+          "name": "memory_read",
+          "label": "Memory Read",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Read a complete Markdown memory document listed in INDEX.md (such as a project brief, topic note, or monthly journal) when it is semantically relevant to the user request.",
+          "arguments": [
+            "docId"
+          ],
+          "required": [
+            "docId"
+          ]
+        },
+        {
+          "name": "memory_search",
+          "label": "Memory Search",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Search across ~/.xopc/memory/ Markdown notes (profile, projects, topics, journals) using full-text BM25 + recency ranking.",
+          "arguments": [
+            "query",
+            "includeArchive",
+            "limit"
+          ],
+          "required": [
+            "query"
+          ]
+        },
+        {
+          "name": "memory_write",
+          "label": "Memory Write",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Immediately save, update, pin, or forget durable user or project memory in ~/.xopc/memory/ Markdown files. Use immediately whenever the user asks to remember, correct, or forget something, and report the returned receipt accurately.",
+          "arguments": [
+            "target",
+            "action",
+            "section",
+            "content",
+            "match",
+            "entryKey",
+            "pinned",
+            "isHardRule",
+            "checked",
+            "recordHistory"
+          ],
+          "required": [
+            "target",
+            "action"
+          ]
         },
         {
           "name": "music_generation",
@@ -3631,7 +3895,7 @@ window.atlasSnapshot = {
       "source": {
         "path": "src/agent/starter-agents.ts",
         "line": 102,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L102"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/starter-agents.ts#L102"
       }
     },
     {
@@ -3664,7 +3928,7 @@ window.atlasSnapshot = {
           "label": "Delegate to a sub-agent",
           "phase": "first",
           "registered": true,
-          "summary": "Delegate a bounded task with a fresh context; supply relevant facts and constraints in context. Default research inherits the parent's local, web, knowledge, skill and approved external read tools. read/inspect/review are local read-only. browser runs an isolated browser subagent with browser_use only (no shell or work",
+          "summary": "Delegate a bounded task with a fresh context; supply relevant facts and constraints in context. Default research inherits the parent's local, web, knowledge, skill and approved external read tools. read/inspect/review are local read-only. browser runs an isolated browser subagent with browser_use only (no shell or workspace access), fast/browser model routing, and host-verified origin/block facts. toolset and capabilities only narrow parent access; custom requires explicit capabilities. implement requires a project and clean Git workspace and returns changes in a separate worktree for review. Multiple independent subagents can run in parallel (browser sessions and shared resumeIds serialize automatically). Set background:true to start asynchronously and return a running handleId immediately, then continue other work or use wait_async. Foreground calls also yield to background on user steer. No nested delegation, external writes, installation or background jobs. budgetTier selects light, standard (default), or deep; token budgets sum all model requests, not context size. Research saves structured findings and source evidence durably for the current conversation. Use resumeId to continue unfinished work; maxAttempts bounds automatic budget continuation (default 2). Reports stop reason, budget usage, partial handoff and rejected tools.",
           "arguments": [
             "goal",
             "resumeId",
@@ -3674,7 +3938,8 @@ window.atlasSnapshot = {
             "capabilities",
             "toolset",
             "maxIterations",
-            "budgetTier"
+            "budgetTier",
+            "background"
           ],
           "required": [
             "goal"
@@ -3825,6 +4090,20 @@ window.atlasSnapshot = {
           "required": [
             "query"
           ]
+        },
+        {
+          "name": "wait_async",
+          "label": "Wait for Async Handles",
+          "phase": "first",
+          "registered": true,
+          "summary": "Event-driven wait, status inspection, listing, and cancellation for background handles (yielded exec_command, managed_job, and background delegate_subagent runs). Call without arguments or with handleIds when you have no other independent work left and want to pause until background work finishes. Returns immediately when a handle finishes, when the user steers, or when timeoutSeconds elapses.",
+          "arguments": [
+            "action",
+            "handleIds",
+            "wakeOn",
+            "timeoutSeconds"
+          ],
+          "required": []
         },
         {
           "name": "write_file",
@@ -4181,6 +4460,57 @@ window.atlasSnapshot = {
           "phase": "deferred",
           "registered": true,
           "summary": "Manage shell jobs, including jobs yielded by exec_command. Start returns an id; wait returns on completion, a user steer, or after at most 60s; stdin writes input; tty:true allocates a terminal and resize changes its dimensions; status/list/cancel inspect or stop jobs. Completed output and logs survive restart. Interru"
+        },
+        {
+          "name": "memory_read",
+          "label": "Memory Read",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Read a complete Markdown memory document listed in INDEX.md (such as a project brief, topic note, or monthly journal) when it is semantically relevant to the user request.",
+          "arguments": [
+            "docId"
+          ],
+          "required": [
+            "docId"
+          ]
+        },
+        {
+          "name": "memory_search",
+          "label": "Memory Search",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Search across ~/.xopc/memory/ Markdown notes (profile, projects, topics, journals) using full-text BM25 + recency ranking.",
+          "arguments": [
+            "query",
+            "includeArchive",
+            "limit"
+          ],
+          "required": [
+            "query"
+          ]
+        },
+        {
+          "name": "memory_write",
+          "label": "Memory Write",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Immediately save, update, pin, or forget durable user or project memory in ~/.xopc/memory/ Markdown files. Use immediately whenever the user asks to remember, correct, or forget something, and report the returned receipt accurately.",
+          "arguments": [
+            "target",
+            "action",
+            "section",
+            "content",
+            "match",
+            "entryKey",
+            "pinned",
+            "isHardRule",
+            "checked",
+            "recordHistory"
+          ],
+          "required": [
+            "target",
+            "action"
+          ]
         },
         {
           "name": "music_generation",
@@ -4508,7 +4838,7 @@ window.atlasSnapshot = {
       "source": {
         "path": "src/agent/starter-agents.ts",
         "line": 131,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L131"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/starter-agents.ts#L131"
       }
     },
     {
@@ -4541,7 +4871,7 @@ window.atlasSnapshot = {
           "label": "Delegate to a sub-agent",
           "phase": "first",
           "registered": true,
-          "summary": "Delegate a bounded task with a fresh context; supply relevant facts and constraints in context. Default research inherits the parent's local, web, knowledge, skill and approved external read tools. read/inspect/review are local read-only. browser runs an isolated browser subagent with browser_use only (no shell or work",
+          "summary": "Delegate a bounded task with a fresh context; supply relevant facts and constraints in context. Default research inherits the parent's local, web, knowledge, skill and approved external read tools. read/inspect/review are local read-only. browser runs an isolated browser subagent with browser_use only (no shell or workspace access), fast/browser model routing, and host-verified origin/block facts. toolset and capabilities only narrow parent access; custom requires explicit capabilities. implement requires a project and clean Git workspace and returns changes in a separate worktree for review. Multiple independent subagents can run in parallel (browser sessions and shared resumeIds serialize automatically). Set background:true to start asynchronously and return a running handleId immediately, then continue other work or use wait_async. Foreground calls also yield to background on user steer. No nested delegation, external writes, installation or background jobs. budgetTier selects light, standard (default), or deep; token budgets sum all model requests, not context size. Research saves structured findings and source evidence durably for the current conversation. Use resumeId to continue unfinished work; maxAttempts bounds automatic budget continuation (default 2). Reports stop reason, budget usage, partial handoff and rejected tools.",
           "arguments": [
             "goal",
             "resumeId",
@@ -4551,7 +4881,8 @@ window.atlasSnapshot = {
             "capabilities",
             "toolset",
             "maxIterations",
-            "budgetTier"
+            "budgetTier",
+            "background"
           ],
           "required": [
             "goal"
@@ -4702,6 +5033,20 @@ window.atlasSnapshot = {
           "required": [
             "query"
           ]
+        },
+        {
+          "name": "wait_async",
+          "label": "Wait for Async Handles",
+          "phase": "first",
+          "registered": true,
+          "summary": "Event-driven wait, status inspection, listing, and cancellation for background handles (yielded exec_command, managed_job, and background delegate_subagent runs). Call without arguments or with handleIds when you have no other independent work left and want to pause until background work finishes. Returns immediately when a handle finishes, when the user steers, or when timeoutSeconds elapses.",
+          "arguments": [
+            "action",
+            "handleIds",
+            "wakeOn",
+            "timeoutSeconds"
+          ],
+          "required": []
         },
         {
           "name": "write_file",
@@ -5058,6 +5403,57 @@ window.atlasSnapshot = {
           "phase": "deferred",
           "registered": true,
           "summary": "Manage shell jobs, including jobs yielded by exec_command. Start returns an id; wait returns on completion, a user steer, or after at most 60s; stdin writes input; tty:true allocates a terminal and resize changes its dimensions; status/list/cancel inspect or stop jobs. Completed output and logs survive restart. Interru"
+        },
+        {
+          "name": "memory_read",
+          "label": "Memory Read",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Read a complete Markdown memory document listed in INDEX.md (such as a project brief, topic note, or monthly journal) when it is semantically relevant to the user request.",
+          "arguments": [
+            "docId"
+          ],
+          "required": [
+            "docId"
+          ]
+        },
+        {
+          "name": "memory_search",
+          "label": "Memory Search",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Search across ~/.xopc/memory/ Markdown notes (profile, projects, topics, journals) using full-text BM25 + recency ranking.",
+          "arguments": [
+            "query",
+            "includeArchive",
+            "limit"
+          ],
+          "required": [
+            "query"
+          ]
+        },
+        {
+          "name": "memory_write",
+          "label": "Memory Write",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Immediately save, update, pin, or forget durable user or project memory in ~/.xopc/memory/ Markdown files. Use immediately whenever the user asks to remember, correct, or forget something, and report the returned receipt accurately.",
+          "arguments": [
+            "target",
+            "action",
+            "section",
+            "content",
+            "match",
+            "entryKey",
+            "pinned",
+            "isHardRule",
+            "checked",
+            "recordHistory"
+          ],
+          "required": [
+            "target",
+            "action"
+          ]
         },
         {
           "name": "music_generation",
@@ -5385,7 +5781,7 @@ window.atlasSnapshot = {
       "source": {
         "path": "src/agent/starter-agents.ts",
         "line": 160,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L160"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/starter-agents.ts#L160"
       }
     },
     {
@@ -5418,7 +5814,7 @@ window.atlasSnapshot = {
           "label": "Delegate to a sub-agent",
           "phase": "first",
           "registered": true,
-          "summary": "Delegate a bounded task with a fresh context; supply relevant facts and constraints in context. Default research inherits the parent's local, web, knowledge, skill and approved external read tools. read/inspect/review are local read-only. browser runs an isolated browser subagent with browser_use only (no shell or work",
+          "summary": "Delegate a bounded task with a fresh context; supply relevant facts and constraints in context. Default research inherits the parent's local, web, knowledge, skill and approved external read tools. read/inspect/review are local read-only. browser runs an isolated browser subagent with browser_use only (no shell or workspace access), fast/browser model routing, and host-verified origin/block facts. toolset and capabilities only narrow parent access; custom requires explicit capabilities. implement requires a project and clean Git workspace and returns changes in a separate worktree for review. Multiple independent subagents can run in parallel (browser sessions and shared resumeIds serialize automatically). Set background:true to start asynchronously and return a running handleId immediately, then continue other work or use wait_async. Foreground calls also yield to background on user steer. No nested delegation, external writes, installation or background jobs. budgetTier selects light, standard (default), or deep; token budgets sum all model requests, not context size. Research saves structured findings and source evidence durably for the current conversation. Use resumeId to continue unfinished work; maxAttempts bounds automatic budget continuation (default 2). Reports stop reason, budget usage, partial handoff and rejected tools.",
           "arguments": [
             "goal",
             "resumeId",
@@ -5428,7 +5824,8 @@ window.atlasSnapshot = {
             "capabilities",
             "toolset",
             "maxIterations",
-            "budgetTier"
+            "budgetTier",
+            "background"
           ],
           "required": [
             "goal"
@@ -5579,6 +5976,20 @@ window.atlasSnapshot = {
           "required": [
             "query"
           ]
+        },
+        {
+          "name": "wait_async",
+          "label": "Wait for Async Handles",
+          "phase": "first",
+          "registered": true,
+          "summary": "Event-driven wait, status inspection, listing, and cancellation for background handles (yielded exec_command, managed_job, and background delegate_subagent runs). Call without arguments or with handleIds when you have no other independent work left and want to pause until background work finishes. Returns immediately when a handle finishes, when the user steers, or when timeoutSeconds elapses.",
+          "arguments": [
+            "action",
+            "handleIds",
+            "wakeOn",
+            "timeoutSeconds"
+          ],
+          "required": []
         },
         {
           "name": "write_file",
@@ -5935,6 +6346,57 @@ window.atlasSnapshot = {
           "phase": "deferred",
           "registered": true,
           "summary": "Manage shell jobs, including jobs yielded by exec_command. Start returns an id; wait returns on completion, a user steer, or after at most 60s; stdin writes input; tty:true allocates a terminal and resize changes its dimensions; status/list/cancel inspect or stop jobs. Completed output and logs survive restart. Interru"
+        },
+        {
+          "name": "memory_read",
+          "label": "Memory Read",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Read a complete Markdown memory document listed in INDEX.md (such as a project brief, topic note, or monthly journal) when it is semantically relevant to the user request.",
+          "arguments": [
+            "docId"
+          ],
+          "required": [
+            "docId"
+          ]
+        },
+        {
+          "name": "memory_search",
+          "label": "Memory Search",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Search across ~/.xopc/memory/ Markdown notes (profile, projects, topics, journals) using full-text BM25 + recency ranking.",
+          "arguments": [
+            "query",
+            "includeArchive",
+            "limit"
+          ],
+          "required": [
+            "query"
+          ]
+        },
+        {
+          "name": "memory_write",
+          "label": "Memory Write",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Immediately save, update, pin, or forget durable user or project memory in ~/.xopc/memory/ Markdown files. Use immediately whenever the user asks to remember, correct, or forget something, and report the returned receipt accurately.",
+          "arguments": [
+            "target",
+            "action",
+            "section",
+            "content",
+            "match",
+            "entryKey",
+            "pinned",
+            "isHardRule",
+            "checked",
+            "recordHistory"
+          ],
+          "required": [
+            "target",
+            "action"
+          ]
         },
         {
           "name": "music_generation",
@@ -6262,7 +6724,7 @@ window.atlasSnapshot = {
       "source": {
         "path": "src/agent/starter-agents.ts",
         "line": 188,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L188"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/starter-agents.ts#L188"
       }
     },
     {
@@ -6295,7 +6757,7 @@ window.atlasSnapshot = {
           "label": "Delegate to a sub-agent",
           "phase": "first",
           "registered": true,
-          "summary": "Delegate a bounded task with a fresh context; supply relevant facts and constraints in context. Default research inherits the parent's local, web, knowledge, skill and approved external read tools. read/inspect/review are local read-only. browser runs an isolated browser subagent with browser_use only (no shell or work",
+          "summary": "Delegate a bounded task with a fresh context; supply relevant facts and constraints in context. Default research inherits the parent's local, web, knowledge, skill and approved external read tools. read/inspect/review are local read-only. browser runs an isolated browser subagent with browser_use only (no shell or workspace access), fast/browser model routing, and host-verified origin/block facts. toolset and capabilities only narrow parent access; custom requires explicit capabilities. implement requires a project and clean Git workspace and returns changes in a separate worktree for review. Multiple independent subagents can run in parallel (browser sessions and shared resumeIds serialize automatically). Set background:true to start asynchronously and return a running handleId immediately, then continue other work or use wait_async. Foreground calls also yield to background on user steer. No nested delegation, external writes, installation or background jobs. budgetTier selects light, standard (default), or deep; token budgets sum all model requests, not context size. Research saves structured findings and source evidence durably for the current conversation. Use resumeId to continue unfinished work; maxAttempts bounds automatic budget continuation (default 2). Reports stop reason, budget usage, partial handoff and rejected tools.",
           "arguments": [
             "goal",
             "resumeId",
@@ -6305,7 +6767,8 @@ window.atlasSnapshot = {
             "capabilities",
             "toolset",
             "maxIterations",
-            "budgetTier"
+            "budgetTier",
+            "background"
           ],
           "required": [
             "goal"
@@ -6456,6 +6919,20 @@ window.atlasSnapshot = {
           "required": [
             "query"
           ]
+        },
+        {
+          "name": "wait_async",
+          "label": "Wait for Async Handles",
+          "phase": "first",
+          "registered": true,
+          "summary": "Event-driven wait, status inspection, listing, and cancellation for background handles (yielded exec_command, managed_job, and background delegate_subagent runs). Call without arguments or with handleIds when you have no other independent work left and want to pause until background work finishes. Returns immediately when a handle finishes, when the user steers, or when timeoutSeconds elapses.",
+          "arguments": [
+            "action",
+            "handleIds",
+            "wakeOn",
+            "timeoutSeconds"
+          ],
+          "required": []
         },
         {
           "name": "write_file",
@@ -6814,6 +7291,57 @@ window.atlasSnapshot = {
           "summary": "Manage shell jobs, including jobs yielded by exec_command. Start returns an id; wait returns on completion, a user steer, or after at most 60s; stdin writes input; tty:true allocates a terminal and resize changes its dimensions; status/list/cancel inspect or stop jobs. Completed output and logs survive restart. Interru"
         },
         {
+          "name": "memory_read",
+          "label": "Memory Read",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Read a complete Markdown memory document listed in INDEX.md (such as a project brief, topic note, or monthly journal) when it is semantically relevant to the user request.",
+          "arguments": [
+            "docId"
+          ],
+          "required": [
+            "docId"
+          ]
+        },
+        {
+          "name": "memory_search",
+          "label": "Memory Search",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Search across ~/.xopc/memory/ Markdown notes (profile, projects, topics, journals) using full-text BM25 + recency ranking.",
+          "arguments": [
+            "query",
+            "includeArchive",
+            "limit"
+          ],
+          "required": [
+            "query"
+          ]
+        },
+        {
+          "name": "memory_write",
+          "label": "Memory Write",
+          "phase": "deferred",
+          "registered": true,
+          "summary": "Immediately save, update, pin, or forget durable user or project memory in ~/.xopc/memory/ Markdown files. Use immediately whenever the user asks to remember, correct, or forget something, and report the returned receipt accurately.",
+          "arguments": [
+            "target",
+            "action",
+            "section",
+            "content",
+            "match",
+            "entryKey",
+            "pinned",
+            "isHardRule",
+            "checked",
+            "recordHistory"
+          ],
+          "required": [
+            "target",
+            "action"
+          ]
+        },
+        {
           "name": "music_generation",
           "label": "Create music",
           "phase": "deferred",
@@ -7139,7 +7667,7 @@ window.atlasSnapshot = {
       "source": {
         "path": "src/agent/starter-agents.ts",
         "line": 215,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L215"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/starter-agents.ts#L215"
       }
     }
   ],
@@ -7157,25 +7685,25 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
         {
           "label": "工具概览",
           "phase": "stable",
-          "text": "## Tooling\nTool availability (filtered by policy):\nUse exact case-sensitive schema names; never probe invented names. On policy denial or missing prerequisites, state the blocker (unconnected external apps are recoverable via discovery, setup, or browser_use).\nUse tool_search (keywords + optional server=\"<name>\") for discovery; externalTools require xopc_tool_describe then xopc_tool_execute.\nFor image, music, or video creation in this conversation, prefer the built-in async media tools (`image_generation`, `music_generation`, `video_draft`) over external MCP media tools; results deliver automatically.\nReuse exact xopc product links returned by tools as Markdown links with a short localized label (e.g. [打开会话](url)); do not alter params, escape brackets, wrap in code spans, or repeat raw URLs/internal metadata.\n- read_file: Read targeted file contents before editing\n- data_batch: Batch independent reads/searches; check partial results\n- write_file: Create new files or complete rewrites\n- apply_patch: Apply source edits (`*** Begin Patch` ... `*** End Patch`)\n- grep: Search file contents\n- find: Find files by glob pattern\n- list_dir: List directory contents\n- exec_command: Run tests, checks, builds, and safe inspection commands\n- update_plan: Track the current multi-step coding plan\n- web_search: Search the web for facts and static docs\n- web_fetch: Fetch readable content from a static URL\n- web_extract: Extract structured content from a static URL\n- browser_use: Operate the live browser (prefer delegate_subagent mode=\"browser\" for multi-step flows)\n- send_message: Send messages to the current or configured channel\n- send_media: Send media attachments to the current channel\n- publish_artifacts: Publish completed requested files (cannot read/edit/execute)\n- user_context_search: Search user facts, preferences, routines, and state\n- user_context_get: Read one user assertion with scope/authority\n- user_context_update: Apply explicit user confirmation, correction, rejection, or forget\n- knowledge_search: Search project, workspace, and session knowledge\n- knowledge_get: Read one knowledge item\n- knowledge_write: Store scoped knowledge candidate with provenance\n- session_status: Show session usage/time/model state\n- tool_manual: Load built-in manuals for complex tools\n- delegate_task: Create and manage persistent background tasks\n- delegate_subagent: Spawn an isolated sub-agent (including mode=\"browser\" / \"implement\")\n- automation: Manage product automations (explicit local requests authorize directly)\n- skills_marketplace_search: Search skills across marketplaces without installing\n- todo: Manage in-session todos\n- clarify: Ask a blocking clarification question\n- request_secret: Request credentials via Secret Request Card (never in plain chat)\n- text_to_speech: Send a standalone voice message\n- image_generation: Generate/revise images asynchronously in this conversation\n- video_draft: Prepare/revise a video draft for confirmation\n- music_generation: Create songs/music asynchronously in this conversation\n- create_share: Create a shareable link for workspace files\n- capability_catalog\n- emit_a2ui_surface\n- follow_up\n- inbox\n- language_diagnostics\n- managed_job\n- read_media\n- read_task_result\n- review_workspace\n- update_a2ui_surface\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\nFor long waits, use `exec_command` with a sufficient timeout; avoid rapid polling.\nUse `read_file` for targeted file inspection before editing; reuse unchanged content already returned.\nWhen the user explicitly asks to change or customize the current agent's name, identity, personality, instructions, style, tools, or workspace, persist it (inspect first; `read_file`/`write_file` for profile Markdown, `xopc_use` mode `agent` for structured settings). Target only the current runtime agent unless another is named, verify the saved result, and ask before ambiguous scope expansion.\nTo create an Agent, use `xopc_use` mode `agent`: list first, create the Agent without a Project or custom workspace unless requested, verify, and identify it so the user can open its own conversation.\nLink delivered workspace files with `xopc://workspace/file?path=<workspace-relative-path>` (URL-encoded; never invent HTTP or `file://` URLs).\nDefault delivery is a workspace link. Only when downloadable copies are requested, declare them in `exec_command.outputs` (or `publish_artifacts` if missing a receipt); never publish originals when a requested edit is blocked or republish after a receipt.\nUse `tool_manual(tool)` before non-trivial use of complex tools.\n- Sub-agent delegation → `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?)` (`implement` for isolated worktree edits; `browser` for live web tasks). Pass facts and a stopping condition; resume via `resumeId` rather than repeating, and do not poll in a tight loop.\n- Live web & browser UI tasks → call `delegate_subagent(mode=\"browser\", goal, context?)` on the first turn for interactive web apps, JS-rendered sites (flights, hotels, shopping, maps, forms), authenticated portals, multi-step browsing, or `localhost` UI checks—do not substitute `curl`/`web_fetch` unless explicitly asked for CLI. Resume post-login/CAPTCHA/payment or same-tab follow-ups via `resumeId`. Reserve `web_search`/`web_fetch` for static documentation and simple factual lookups.\n",
-          "zh": "## 工具概览\n以下工具已按会话策略筛选。\n工具名称须与当前参数定义完全一致，区分大小写。遇到策略拒绝或缺少前置条件时，说明具体阻碍。外部应用未连接时，可先查找工具、配置连接或尝试 `browser_use`。\n用 `tool_search` 查找工具，可以提供关键词以及可选的 `server=\"<name>\"`。对于结果中的 `externalTools`，先用 `xopc_tool_describe` 读取定义，再用 `xopc_tool_execute` 执行。\n在本会话中生成图片、音乐或视频时，优先调用内置异步媒体工具 `image_generation`、`music_generation` 或 `video_draft`，而非外部 MCP 媒体工具。成果就绪后会自动交付。\n工具返回 xopc 产品链接时，使用原始网址，并用当前语言写简短的 Markdown 链接标签，例如 [打开会话](url)。保留参数和链接语法，避免把链接放入代码样式或重复输出裸网址和内部元数据。\n- read_file: 编辑前读取目标文件的相关内容。\n- data_batch: 批量执行相互独立的读取和搜索，检查部分失败。\n- write_file: 创建新文件或重写文件的全部内容。\n- apply_patch: 用 `*** Begin Patch` 到 `*** End Patch` 包裹的补丁修改源码。\n- grep: 搜索文件内容。\n- find: 使用 glob 通配模式查找文件。\n- list_dir: 列出目录中的内容。\n- exec_command: 运行测试、检查、构建和安全的检查命令。\n- update_plan: 跟踪当前多步编程计划。\n- web_search: 搜索网页以查找事实或静态文档。\n- web_fetch: 从静态网址获取可读内容。\n- web_extract: 从静态网址提取结构化内容。\n- browser_use: 在实际浏览器中执行操作。多步流程优先使用 `delegate_subagent` 的 `mode=\"browser\"`。\n- send_message: 向当前会话或已配置渠道发送消息。\n- send_media: 向当前渠道发送媒体附件。\n- publish_artifacts: 发布用户要求的已完成文件。此工具的能力限于发布。\n- user_context_search: 搜索用户事实、偏好、例行安排和当前状态。\n- user_context_get: 读取一条用户断言及其作用范围和依据。\n- user_context_update: 应用用户明确提出的确认、更正、否认或忘记请求。\n- knowledge_search: 搜索项目、工作区及会话知识。\n- knowledge_get: 读取一条知识。\n- knowledge_write: 保存有来源且限定范围的候选知识。\n- session_status: 查看会话用量、时间和模型状态。\n- tool_manual: 读取复杂工具的内置手册。\n- delegate_task: 创建和管理可持久保存的后台任务。\n- delegate_subagent: 启动独立子代理，可选 `mode=\"browser\"` 或 `mode=\"implement\"`。\n- automation: 管理产品自动化。明确的本地操作请求可直接执行。\n- skills_marketplace_search: 在多个技能市场搜索，此操作只搜索。\n- todo: 管理会话内的待办事项。\n- clarify: 就阻塞任务的问题请求用户澄清。\n- request_secret: 通过凭据请求卡片索取凭据，避免让用户在普通聊天中发送秘密信息。\n- text_to_speech: 单独发送一条语音消息。\n- image_generation: 在本会话中异步生成或修改图片。\n- video_draft: 创建或修改视频草稿，供用户确认。\n- music_generation: 在本会话中异步生成歌曲或其他音乐。\n- create_share: 为工作区文件创建可分享的链接。\n- capability_catalog\n- emit_a2ui_surface：在当前会话创建交互式 A2UI 卡片。\n- follow_up\n- inbox\n- language_diagnostics\n- managed_job\n- read_media\n- read_task_result\n- review_workspace\n- update_a2ui_surface：更新当前会话已有的 A2UI 卡片。\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\n需要长时间等待时，为 `exec_command` 设置充足的超时时间，避免频繁轮询。\n编辑前用 `read_file` 检查目标文件的相关内容。已读取且未变化的内容可以复用。\n用户明确要求定制当前 Agent 的名称、身份、个性、指令、风格、工具或工作区时，先检查现状再保存变更。通过 `read_file`、`write_file` 管理档案 Markdown，结构化设置用 `xopc_use` 的 `agent` 模式。除非用户点名其他 Agent，否则只修改当前运行时 Agent。保存后验证。意图有歧义且变更会扩大范围时先询问。\n创建 Agent 时，在 `xopc_use` 的 `agent` 模式下先列出已有 Agent，再创建。用户要求时才绑定项目或自定义工作区。核实并说明新 Agent 的身份，使用户能打开它的会话。\n用 `xopc://workspace/file?path=<workspace-relative-path>` 链接交付的工作区文件。对路径进行 URL 编码，避免凭空构造 HTTP 或 `file://` 链接。\n默认交付工作区链接。用户要求下载副本时才在 `exec_command.outputs` 中声明下载，缺少回执时才用 `publish_artifacts`。编辑受阻时不得发布原始文件充当新成果，已有回执时无需重复发布。\n复杂工具在进行实质操作前先调用 `tool_manual(tool)`。\n- 委派子代理时用 `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?)`。`implement` 在隔离工作树修改，`browser` 负责实际网页任务。提供所需事实和停止条件。后续用 `resumeId` 续接，避免重复执行或频繁轮询。\n- 涉及交互式应用、由 JavaScript 渲染的页面、认证门户、多步浏览或本地网页界面检查时，首轮调用 `delegate_subagent(mode=\"browser\", goal, context?)`。登录、验证码、付款完成后或需复用原标签页时，用 `resumeId` 继续。用户明确要求命令行时才考虑替代方式。`web_search`、`web_fetch` 用于静态文档及简单事实查询。\n",
+          "text": "## Tooling\nTool availability (filtered by policy):\nUse exact case-sensitive schema names; never probe invented names. On policy denial or missing prerequisites, state the blocker (unconnected external apps are recoverable via discovery, setup, or browser_use).\nUse tool_search (keywords + optional server=\"<name>\") for discovery; externalTools require xopc_tool_describe then xopc_tool_execute.\nFor image, music, or video creation in this conversation, prefer the built-in async media tools (`image_generation`, `music_generation`, `video_draft`) over external MCP media tools; results deliver automatically.\nReuse exact xopc product links returned by tools as Markdown links with a short localized label (e.g. [打开会话](url)); do not alter params, escape brackets, wrap in code spans, or repeat raw URLs/internal metadata.\n- read_file: Read targeted file contents before editing\n- data_batch: Batch independent reads/searches; check partial results\n- write_file: Create new files or complete rewrites\n- apply_patch: Apply source edits (`*** Begin Patch` ... `*** End Patch`)\n- grep: Search file contents\n- find: Find files by glob pattern\n- list_dir: List directory contents\n- exec_command: Run tests, checks, builds, and safe inspection commands\n- update_plan: Track the current multi-step coding plan\n- web_search: Search the web for facts and static docs\n- web_fetch: Fetch readable content from a static URL\n- web_extract: Extract structured content from a static URL\n- browser_use: Operate the live browser (prefer delegate_subagent mode=\"browser\" for multi-step flows)\n- send_message: Send messages to the current or configured channel\n- send_media: Send media attachments to the current channel\n- publish_artifacts: Publish completed requested files (cannot read/edit/execute)\n- user_context_search: Search user facts, preferences, routines, and state\n- user_context_get: Read one user assertion with scope/authority\n- user_context_update: Apply explicit user confirmation, correction, rejection, or forget\n- knowledge_search: Search project, workspace, and session knowledge\n- knowledge_get: Read one knowledge item\n- knowledge_write: Store scoped knowledge candidate with provenance\n- session_status: Show session usage/time/model state\n- tool_manual: Load built-in manuals for complex tools\n- delegate_task: Create and manage persistent background tasks\n- delegate_subagent: Spawn an isolated sub-agent (supports parallel calls, background:true, mode=\"browser\" / \"implement\")\n- wait_async: Event-driven wait, status, list, or cancel for background commands and sub-agents\n- automation: Manage product automations (explicit local requests authorize directly)\n- skills_marketplace_search: Search skills across marketplaces without installing\n- todo: Manage in-session todos\n- clarify: Ask a blocking clarification question\n- request_secret: Request credentials via Secret Request Card (never in plain chat)\n- text_to_speech: Send a standalone voice message\n- image_generation: Generate/revise images asynchronously in this conversation\n- video_draft: Prepare/revise a video draft for confirmation\n- music_generation: Create songs/music asynchronously in this conversation\n- create_share: Create a shareable link for workspace files\n- capability_catalog\n- emit_a2ui_surface\n- follow_up\n- inbox\n- language_diagnostics\n- managed_job\n- memory_read\n- memory_search\n- memory_write\n- read_media\n- read_task_result\n- review_workspace\n- update_a2ui_surface\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\nFor long waits, use `exec_command` with a sufficient timeout; avoid rapid polling.\nUse `read_file` for targeted file inspection before editing; reuse unchanged content already returned.\nWhen the user explicitly asks to change or customize the current agent's name, identity, personality, instructions, style, tools, or workspace, persist it (inspect first; `read_file`/`write_file` for profile Markdown, `xopc_use` mode `agent` for structured settings). Target only the current runtime agent unless another is named, verify the saved result, and ask before ambiguous scope expansion.\nTo create an Agent, use `xopc_use` mode `agent`: list first, create the Agent without a Project or custom workspace unless requested, verify, and identify it so the user can open its own conversation.\nLink delivered workspace files with `xopc://workspace/file?path=<workspace-relative-path>` (URL-encoded; never invent HTTP or `file://` URLs).\nDefault delivery is a workspace link. Only when downloadable copies are requested, declare them in `exec_command.outputs` (or `publish_artifacts` if missing a receipt); never publish originals when a requested edit is blocked or republish after a receipt.\nUse `tool_manual(tool)` before non-trivial use of complex tools.\n- Sub-agent delegation → `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?, background?)` (`implement` worktree; `browser` live web). Run independent calls in parallel; use `background: true` only for slow multi-minute tasks when other work remains. Resume via `resumeId`; never poll.\n- Async coordination → call `wait_async` (`wakeOn=\"any\"|\"all\"`) to wait on yielded `exec_command`, `managed_job`, background `delegate_subagent` instead of polling; completed handles notify automatically, and inspect interrupted post-restart handles before retrying.\n- Live web & browser UI tasks → call `delegate_subagent(mode=\"browser\", goal, context?)` on the first turn for interactive web apps, JS-rendered sites (flights, hotels, shopping, maps, forms), authenticated portals, multi-step browsing, or `localhost` UI checks—do not substitute `curl`/`web_fetch` unless explicitly asked for CLI. Resume post-login/CAPTCHA/payment or same-tab follow-ups via `resumeId`. Reserve `web_search`/`web_fetch` for static documentation and simple factual lookups.\n\n- Keep interactive tasks in the requested browser and tab. For a login or verification step, use the live page and request user control. If a chosen browser or tab is unavailable, explain how to reconnect it or ask the user to choose another browser before switching profiles. Launching a URL in the system browser does not perform the requested webpage interaction.",
+          "zh": "## 工具概览\n以下工具已按会话策略筛选。\n工具名称须与当前参数定义完全一致，区分大小写。遇到策略拒绝或缺少前置条件时，说明具体阻碍。外部应用未连接时，可先查找工具、配置连接或尝试 `browser_use`。\n用 `tool_search` 查找工具，可以提供关键词以及可选的 `server=\"<name>\"`。对于结果中的 `externalTools`，先用 `xopc_tool_describe` 读取定义，再用 `xopc_tool_execute` 执行。\n在本会话中生成图片、音乐或视频时，优先调用内置异步媒体工具 `image_generation`、`music_generation` 或 `video_draft`，而非外部 MCP 媒体工具。成果就绪后会自动交付。\n工具返回 xopc 产品链接时，使用原始网址，并用当前语言写简短的 Markdown 链接标签，例如 [打开会话](url)。保留参数和链接语法，避免把链接放入代码样式或重复输出裸网址和内部元数据。\n- read_file: 编辑前读取目标文件的相关内容。\n- data_batch: 批量执行相互独立的读取和搜索，检查部分失败。\n- write_file: 创建新文件或重写文件的全部内容。\n- apply_patch: 用 `*** Begin Patch` 到 `*** End Patch` 包裹的补丁修改源码。\n- grep: 搜索文件内容。\n- find: 使用 glob 通配模式查找文件。\n- list_dir: 列出目录中的内容。\n- exec_command: 运行测试、检查、构建和安全的检查命令。\n- update_plan: 跟踪当前多步编程计划。\n- web_search: 搜索网页以查找事实或静态文档。\n- web_fetch: 从静态网址获取可读内容。\n- web_extract: 从静态网址提取结构化内容。\n- browser_use: 在实际浏览器中执行操作。多步流程优先使用 `delegate_subagent` 的 `mode=\"browser\"`。\n- send_message: 向当前会话或已配置渠道发送消息。\n- send_media: 向当前渠道发送媒体附件。\n- publish_artifacts: 发布用户要求的已完成文件。此工具的能力限于发布。\n- user_context_search: 搜索用户事实、偏好、例行安排和当前状态。\n- user_context_get: 读取一条用户断言及其作用范围和依据。\n- user_context_update: 应用用户明确提出的确认、更正、否认或忘记请求。\n- knowledge_search: 搜索项目、工作区及会话知识。\n- knowledge_get: 读取一条知识。\n- knowledge_write: 保存有来源且限定范围的候选知识。\n- session_status: 查看会话用量、时间和模型状态。\n- tool_manual: 读取复杂工具的内置手册。\n- delegate_task: 创建和管理可持久保存的后台任务。\n- delegate_subagent: 启动独立子代理，可选 `mode=\"browser\"` 或 `mode=\"implement\"`。\n- automation: 管理产品自动化。明确的本地操作请求可直接执行。\n- skills_marketplace_search: 在多个技能市场搜索，此操作只搜索。\n- todo: 管理会话内的待办事项。\n- clarify: 就阻塞任务的问题请求用户澄清。\n- request_secret: 通过凭据请求卡片索取凭据，避免让用户在普通聊天中发送秘密信息。\n- text_to_speech: 单独发送一条语音消息。\n- image_generation: 在本会话中异步生成或修改图片。\n- video_draft: 创建或修改视频草稿，供用户确认。\n- music_generation: 在本会话中异步生成歌曲或其他音乐。\n- create_share: 为工作区文件创建可分享的链接。\n- capability_catalog\n- emit_a2ui_surface：在当前会话创建交互式 A2UI 卡片。\n- follow_up\n- inbox\n- language_diagnostics\n- managed_job\n- memory_read\n- memory_search\n- memory_write\n- read_media\n- read_task_result\n- review_workspace\n- update_a2ui_surface：更新当前会话已有的 A2UI 卡片。\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\n需要长时间等待时，为 `exec_command` 设置充足的超时时间，避免频繁轮询。\n编辑前用 `read_file` 检查目标文件的相关内容。已读取且未变化的内容可以复用。\n用户明确要求定制当前 Agent 的名称、身份、个性、指令、风格、工具或工作区时，先检查现状再保存变更。通过 `read_file`、`write_file` 管理档案 Markdown，结构化设置用 `xopc_use` 的 `agent` 模式。除非用户点名其他 Agent，否则只修改当前运行时 Agent。保存后验证。意图有歧义且变更会扩大范围时先询问。\n创建 Agent 时，在 `xopc_use` 的 `agent` 模式下先列出已有 Agent，再创建。用户要求时才绑定项目或自定义工作区。核实并说明新 Agent 的身份，使用户能打开它的会话。\n用 `xopc://workspace/file?path=<workspace-relative-path>` 链接交付的工作区文件。对路径进行 URL 编码，避免凭空构造 HTTP 或 `file://` 链接。\n默认交付工作区链接。用户要求下载副本时才在 `exec_command.outputs` 中声明下载，缺少回执时才用 `publish_artifacts`。编辑受阻时不得发布原始文件充当新成果，已有回执时无需重复发布。\n复杂工具在进行实质操作前先调用 `tool_manual(tool)`。\n- 委派子代理时用 `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?, background?)`（`implement` 走隔离工作树，`browser` 负责实时网页任务）。相互独立的调用可并行发起；仅在耗时数分钟且仍有其他工作可做时使用 `background: true`。后续通过 `resumeId` 续接，不要轮询。\n- 异步协同：调用 `wait_async`（`wakeOn=\"any\"|\"all\"`）等待后台化的 `exec_command`、`managed_job` 与后台 `delegate_subagent`，不要轮询；完成的句柄会自动通知，重启后被中断的句柄应先检查状态再决定是否重试。\n- 涉及交互式应用、由 JavaScript 渲染的页面、认证门户、多步浏览或本地网页界面检查时，首轮调用 `delegate_subagent(mode=\"browser\", goal, context?)`。登录、验证码、付款完成后或需复用原标签页时，用 `resumeId` 继续。用户明确要求命令行时才考虑替代方式。`web_search`、`web_fetch` 用于静态文档及简单事实查询。\n\n- 保持交互式任务停留在用户请求的浏览器与标签页中。遇到登录或验证步骤时，直接在实时页面请求用户接管。若指定浏览器或标签页不可用，先说明如何重连或请用户选择其他浏览器，再切换 Profile。在系统浏览器中打开 URL 并不会执行请求的网页交互。",
           "untranslated": 12,
           "sources": [
             {
               "path": "src/agent/prompt/sections/tooling.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/tooling.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/tooling.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7188,16 +7716,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -7210,16 +7738,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -7233,20 +7761,20 @@ window.atlasSnapshot = {
             {
               "path": "src/assistant/prompts.ts",
               "line": 17,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/prompts.ts#L17"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/prompts.ts#L17"
             },
             {
               "path": "src/assistant/communication.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/communication.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/communication.ts"
             },
             {
               "path": "src/assistant/reply-style.ts",
               "line": 6,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/reply-style.ts#L6"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/reply-style.ts#L6"
             },
             {
               "path": "src/assistant/default-style.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/default-style.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/default-style.ts"
             }
           ]
         },
@@ -7259,12 +7787,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7278,7 +7806,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7291,30 +7819,30 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/user-context/trust-policy.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/user-context/trust-policy.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/user-context/trust-policy.ts"
             },
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/service-prompt-builder.ts#L149"
             }
           ]
         },
         {
           "label": "上下文与记忆",
           "phase": "stable",
-          "text": "## Context and memory\nBefore relying on prior decisions, commitments, dates, people, or preferences, check the evidence in context or retrieve missing detail with memory/history tools—never reconstruct past events by guessing.\nDistinguish explicit user statements from working assumptions; current user corrections win. State uncertainty if evidence is missing, and never claim a memory was saved, corrected, or forgotten without a successful tool result.\n- `user_context_search`: user identity, preferences, routines, and current state.\n- `user_context_update`: use immediately when the user explicitly corrects, confirms, rejects, or forgets an assertion (quote exact evidence; never for your own inference).\n- `knowledge_search`: project facts, decisions, lessons, commitments, and open questions.\n- `knowledge_write`: reusable task knowledge (stored as a reviewable candidate with provenance).\nUser facts are declarative; reusable procedures belong in skills. Confidence = truth likelihood, importance = execution value.\n",
-          "zh": "## 上下文与记忆\n使用先前的决定、承诺、日期、相关人员或偏好前，先检查上下文中的证据。信息不足时，用记忆或会话历史工具查证，避免凭猜测重建过去。\n区分用户明确说过的话和当前的工作假设，以用户本轮的更正为准。缺少证据时说明不确定性。只有工具确实成功，才说记忆已保存、更正或忘记。\n- `user_context_search`：查找用户身份、偏好、例行安排和当前状态。\n- `user_context_update`：用户明确更正、确认、否认或要求忘记某条断言时立即使用。引用确切依据，避免把自己的推断当成用户意见。\n- `knowledge_search`：查找项目事实、决策、经验、承诺和待解决的问题。\n- `knowledge_write`：把可复用的任务知识保存为可审查、有来源的候选内容。\n用户事实使用声明式记录，可复用的操作步骤归入 Skill。置信度表示信息为真的可能性，重要性表示对执行的价值。\n",
+          "text": "## Context and memory\nYour persistent user profile and memory index (`PROFILE.md` and `INDEX.md`) are already provided in `<user_memory_profile>`. Use them naturally without announcing you read memory unless asked.\nBefore relying on prior decisions, commitments, dates, people, or preferences not shown in context, retrieve them with memory/history tools—never reconstruct past events by guessing.\nNever claim a memory was saved, corrected, or forgotten without a successful tool receipt.\n- `memory_write`: use IMMEDIATELY when the user asks to remember, update, pin, or forget a preference, rule, goal, or project decision (`target`: `profile`, `project:<name>`, `topic:<name>`, `agent:<id>`, or `journal`).\n- `memory_read`: read a full Markdown memory file listed in `INDEX.md` whenever its summary is semantically relevant to the user question.\n- `memory_search`: full-text BM25 + recency search across `~/.xopc/memory/` Markdown notes.\nUser facts and project notes belong in Markdown memory; reusable multi-step procedures belong in skills.",
+          "zh": "## 上下文与记忆\n持久化用户画像和记忆索引（`PROFILE.md` 与 `INDEX.md`）已提供在 `<user_memory_profile>` 中；自然使用即可，除非用户询问，否则不必特意说明读过记忆。\n在依赖上下文未展示的过往决定、承诺、日期、人员或偏好之前，先通过记忆或历史工具检索，切勿凭猜测重建过去。\n没有成功的工具回执时，绝不声称已保存、更正或忘记记忆。\n- `memory_write`：当用户要求记住、更新、置顶或忘记某项偏好、规则、目标或项目决策时立即调用（`target` 可为 `profile`、`project:<name>`、`topic:<name>`、`agent:<id>` 或 `journal`）。\n- `memory_read`：当 `INDEX.md` 中某份 Markdown 记忆文件的摘要与用户问题语义相关时，读取其完整内容。\n- `memory_search`：在 `~/.xopc/memory/` 的 Markdown 笔记中执行全文 BM25 + 时效加权检索。\n用户事实与项目笔记归入 Markdown 记忆，可复用的多步流程归入 Skill。",
           "untranslated": 0,
           "sources": [
             {
               "path": "src/agent/prompt/sections/memory-skills.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/memory-skills.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/memory-skills.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7327,12 +7855,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7345,12 +7873,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7363,12 +7891,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7381,12 +7909,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/agent-manager.ts",
-              "line": 1110,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/agent-manager.ts#L1110"
+              "line": 416,
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/agent-manager.ts#L416"
             }
           ]
         },
@@ -7399,11 +7927,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/load-bootstrap-files.ts"
             }
           ]
         },
@@ -7416,12 +7944,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7434,11 +7962,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -7451,21 +7979,21 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/project-context.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/project-context.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/project-context.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/load-bootstrap-files.ts"
             },
             {
               "path": "src/agent/bootstrap/bootstrap-context.ts",
               "line": 85,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/bootstrap-context.ts#L85"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/bootstrap-context.ts#L85"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7478,7 +8006,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/AGENTS.md",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/AGENTS.md"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/docs/reference/templates/AGENTS.md"
             }
           ]
         },
@@ -7491,7 +8019,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/SOUL.md",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/SOUL.md"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/docs/reference/templates/SOUL.md"
             }
           ]
         },
@@ -7504,7 +8032,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/TOOLS.md",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/TOOLS.md"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/docs/reference/templates/TOOLS.md"
             }
           ]
         },
@@ -7517,12 +8045,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7536,17 +8064,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/service-prompt-builder.ts#L149"
             },
             {
               "path": "src/agent/skills/skill-manager.ts",
               "line": 304,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/skill-manager.ts#L304"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/skills/skill-manager.ts#L304"
             },
             {
               "path": "src/agent/skills/format-skills-prompt.ts",
               "line": 28,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/format-skills-prompt.ts#L28"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/skills/format-skills-prompt.ts#L28"
             }
           ]
         },
@@ -7560,17 +8088,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/cache-boundary.ts",
               "line": 21,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/cache-boundary.ts#L21"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/cache-boundary.ts#L21"
             },
             {
               "path": "src/providers/prompt-cache-payload.ts",
               "line": 290,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/providers/prompt-cache-payload.ts#L290"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/providers/prompt-cache-payload.ts#L290"
             },
             {
               "path": "src/agent/embedded/xopc-stream-bridge.ts",
               "line": 35,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/xopc-stream-bridge.ts#L35"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/embedded/xopc-stream-bridge.ts#L35"
             }
           ]
         },
@@ -7584,7 +8112,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 268,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L268"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L268"
             }
           ]
         },
@@ -7598,7 +8126,7 @@ window.atlasSnapshot = {
             {
               "path": "src/assistant/prompt-context.ts",
               "line": 35,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/prompt-context.ts#L35"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/prompt-context.ts#L35"
             }
           ]
         },
@@ -7611,11 +8139,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -7628,15 +8156,15 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/assistant/service.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/service.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/service.ts"
             },
             {
               "path": "src/agent/prompt/sections/agent-identity.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/agent-identity.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/agent-identity.ts"
             },
             {
               "path": "src/config/agent-profile.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/config/agent-profile.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/config/agent-profile.ts"
             }
           ]
         },
@@ -7649,11 +8177,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/response-language.ts"
             },
             {
               "path": "src/agent/prompt/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/response-language.ts"
             }
           ]
         }
@@ -7672,25 +8200,25 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
         {
           "label": "工具概览",
           "phase": "stable",
-          "text": "## Tooling\nTool availability (filtered by policy):\nUse exact case-sensitive schema names; never probe invented names. On policy denial or missing prerequisites, state the blocker (unconnected external apps are recoverable via discovery, setup, or browser_use).\nUse tool_search (keywords + optional server=\"<name>\") for discovery; externalTools require xopc_tool_describe then xopc_tool_execute.\nFor image, music, or video creation in this conversation, prefer the built-in async media tools (`image_generation`, `music_generation`, `video_draft`) over external MCP media tools; results deliver automatically.\nReuse exact xopc product links returned by tools as Markdown links with a short localized label (e.g. [打开会话](url)); do not alter params, escape brackets, wrap in code spans, or repeat raw URLs/internal metadata.\n- read_file: Read targeted file contents before editing\n- data_batch: Batch independent reads/searches; check partial results\n- write_file: Create new files or complete rewrites\n- apply_patch: Apply source edits (`*** Begin Patch` ... `*** End Patch`)\n- grep: Search file contents\n- find: Find files by glob pattern\n- list_dir: List directory contents\n- exec_command: Run tests, checks, builds, and safe inspection commands\n- update_plan: Track the current multi-step coding plan\n- web_search: Search the web for facts and static docs\n- web_fetch: Fetch readable content from a static URL\n- web_extract: Extract structured content from a static URL\n- browser_use: Operate the live browser (prefer delegate_subagent mode=\"browser\" for multi-step flows)\n- send_message: Send messages to the current or configured channel\n- send_media: Send media attachments to the current channel\n- publish_artifacts: Publish completed requested files (cannot read/edit/execute)\n- user_context_search: Search user facts, preferences, routines, and state\n- user_context_get: Read one user assertion with scope/authority\n- user_context_update: Apply explicit user confirmation, correction, rejection, or forget\n- knowledge_search: Search project, workspace, and session knowledge\n- knowledge_get: Read one knowledge item\n- knowledge_write: Store scoped knowledge candidate with provenance\n- session_status: Show session usage/time/model state\n- tool_manual: Load built-in manuals for complex tools\n- delegate_task: Create and manage persistent background tasks\n- delegate_subagent: Spawn an isolated sub-agent (including mode=\"browser\" / \"implement\")\n- automation: Manage product automations (explicit local requests authorize directly)\n- skills_marketplace_search: Search skills across marketplaces without installing\n- todo: Manage in-session todos\n- clarify: Ask a blocking clarification question\n- request_secret: Request credentials via Secret Request Card (never in plain chat)\n- text_to_speech: Send a standalone voice message\n- image_generation: Generate/revise images asynchronously in this conversation\n- video_draft: Prepare/revise a video draft for confirmation\n- music_generation: Create songs/music asynchronously in this conversation\n- create_share: Create a shareable link for workspace files\n- capability_catalog\n- emit_a2ui_surface\n- follow_up\n- inbox\n- language_diagnostics\n- managed_job\n- read_media\n- read_task_result\n- review_workspace\n- update_a2ui_surface\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\nFor long waits, use `exec_command` with a sufficient timeout; avoid rapid polling.\nUse `read_file` for targeted file inspection before editing; reuse unchanged content already returned.\nWhen the user explicitly asks to change or customize the current agent's name, identity, personality, instructions, style, tools, or workspace, persist it (inspect first; `read_file`/`write_file` for profile Markdown, `xopc_use` mode `agent` for structured settings). Target only the current runtime agent unless another is named, verify the saved result, and ask before ambiguous scope expansion.\nTo create an Agent, use `xopc_use` mode `agent`: list first, create the Agent without a Project or custom workspace unless requested, verify, and identify it so the user can open its own conversation.\nLink delivered workspace files with `xopc://workspace/file?path=<workspace-relative-path>` (URL-encoded; never invent HTTP or `file://` URLs).\nDefault delivery is a workspace link. Only when downloadable copies are requested, declare them in `exec_command.outputs` (or `publish_artifacts` if missing a receipt); never publish originals when a requested edit is blocked or republish after a receipt.\nUse `tool_manual(tool)` before non-trivial use of complex tools.\n- Sub-agent delegation → `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?)` (`implement` for isolated worktree edits; `browser` for live web tasks). Pass facts and a stopping condition; resume via `resumeId` rather than repeating, and do not poll in a tight loop.\n- Live web & browser UI tasks → call `delegate_subagent(mode=\"browser\", goal, context?)` on the first turn for interactive web apps, JS-rendered sites (flights, hotels, shopping, maps, forms), authenticated portals, multi-step browsing, or `localhost` UI checks—do not substitute `curl`/`web_fetch` unless explicitly asked for CLI. Resume post-login/CAPTCHA/payment or same-tab follow-ups via `resumeId`. Reserve `web_search`/`web_fetch` for static documentation and simple factual lookups.\n",
-          "zh": "## 工具概览\n以下工具已按会话策略筛选。\n工具名称须与当前参数定义完全一致，区分大小写。遇到策略拒绝或缺少前置条件时，说明具体阻碍。外部应用未连接时，可先查找工具、配置连接或尝试 `browser_use`。\n用 `tool_search` 查找工具，可以提供关键词以及可选的 `server=\"<name>\"`。对于结果中的 `externalTools`，先用 `xopc_tool_describe` 读取定义，再用 `xopc_tool_execute` 执行。\n在本会话中生成图片、音乐或视频时，优先调用内置异步媒体工具 `image_generation`、`music_generation` 或 `video_draft`，而非外部 MCP 媒体工具。成果就绪后会自动交付。\n工具返回 xopc 产品链接时，使用原始网址，并用当前语言写简短的 Markdown 链接标签，例如 [打开会话](url)。保留参数和链接语法，避免把链接放入代码样式或重复输出裸网址和内部元数据。\n- read_file: 编辑前读取目标文件的相关内容。\n- data_batch: 批量执行相互独立的读取和搜索，检查部分失败。\n- write_file: 创建新文件或重写文件的全部内容。\n- apply_patch: 用 `*** Begin Patch` 到 `*** End Patch` 包裹的补丁修改源码。\n- grep: 搜索文件内容。\n- find: 使用 glob 通配模式查找文件。\n- list_dir: 列出目录中的内容。\n- exec_command: 运行测试、检查、构建和安全的检查命令。\n- update_plan: 跟踪当前多步编程计划。\n- web_search: 搜索网页以查找事实或静态文档。\n- web_fetch: 从静态网址获取可读内容。\n- web_extract: 从静态网址提取结构化内容。\n- browser_use: 在实际浏览器中执行操作。多步流程优先使用 `delegate_subagent` 的 `mode=\"browser\"`。\n- send_message: 向当前会话或已配置渠道发送消息。\n- send_media: 向当前渠道发送媒体附件。\n- publish_artifacts: 发布用户要求的已完成文件。此工具的能力限于发布。\n- user_context_search: 搜索用户事实、偏好、例行安排和当前状态。\n- user_context_get: 读取一条用户断言及其作用范围和依据。\n- user_context_update: 应用用户明确提出的确认、更正、否认或忘记请求。\n- knowledge_search: 搜索项目、工作区及会话知识。\n- knowledge_get: 读取一条知识。\n- knowledge_write: 保存有来源且限定范围的候选知识。\n- session_status: 查看会话用量、时间和模型状态。\n- tool_manual: 读取复杂工具的内置手册。\n- delegate_task: 创建和管理可持久保存的后台任务。\n- delegate_subagent: 启动独立子代理，可选 `mode=\"browser\"` 或 `mode=\"implement\"`。\n- automation: 管理产品自动化。明确的本地操作请求可直接执行。\n- skills_marketplace_search: 在多个技能市场搜索，此操作只搜索。\n- todo: 管理会话内的待办事项。\n- clarify: 就阻塞任务的问题请求用户澄清。\n- request_secret: 通过凭据请求卡片索取凭据，避免让用户在普通聊天中发送秘密信息。\n- text_to_speech: 单独发送一条语音消息。\n- image_generation: 在本会话中异步生成或修改图片。\n- video_draft: 创建或修改视频草稿，供用户确认。\n- music_generation: 在本会话中异步生成歌曲或其他音乐。\n- create_share: 为工作区文件创建可分享的链接。\n- capability_catalog\n- emit_a2ui_surface：在当前会话创建交互式 A2UI 卡片。\n- follow_up\n- inbox\n- language_diagnostics\n- managed_job\n- read_media\n- read_task_result\n- review_workspace\n- update_a2ui_surface：更新当前会话已有的 A2UI 卡片。\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\n需要长时间等待时，为 `exec_command` 设置充足的超时时间，避免频繁轮询。\n编辑前用 `read_file` 检查目标文件的相关内容。已读取且未变化的内容可以复用。\n用户明确要求定制当前 Agent 的名称、身份、个性、指令、风格、工具或工作区时，先检查现状再保存变更。通过 `read_file`、`write_file` 管理档案 Markdown，结构化设置用 `xopc_use` 的 `agent` 模式。除非用户点名其他 Agent，否则只修改当前运行时 Agent。保存后验证。意图有歧义且变更会扩大范围时先询问。\n创建 Agent 时，在 `xopc_use` 的 `agent` 模式下先列出已有 Agent，再创建。用户要求时才绑定项目或自定义工作区。核实并说明新 Agent 的身份，使用户能打开它的会话。\n用 `xopc://workspace/file?path=<workspace-relative-path>` 链接交付的工作区文件。对路径进行 URL 编码，避免凭空构造 HTTP 或 `file://` 链接。\n默认交付工作区链接。用户要求下载副本时才在 `exec_command.outputs` 中声明下载，缺少回执时才用 `publish_artifacts`。编辑受阻时不得发布原始文件充当新成果，已有回执时无需重复发布。\n复杂工具在进行实质操作前先调用 `tool_manual(tool)`。\n- 委派子代理时用 `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?)`。`implement` 在隔离工作树修改，`browser` 负责实际网页任务。提供所需事实和停止条件。后续用 `resumeId` 续接，避免重复执行或频繁轮询。\n- 涉及交互式应用、由 JavaScript 渲染的页面、认证门户、多步浏览或本地网页界面检查时，首轮调用 `delegate_subagent(mode=\"browser\", goal, context?)`。登录、验证码、付款完成后或需复用原标签页时，用 `resumeId` 继续。用户明确要求命令行时才考虑替代方式。`web_search`、`web_fetch` 用于静态文档及简单事实查询。\n",
+          "text": "## Tooling\nTool availability (filtered by policy):\nUse exact case-sensitive schema names; never probe invented names. On policy denial or missing prerequisites, state the blocker (unconnected external apps are recoverable via discovery, setup, or browser_use).\nUse tool_search (keywords + optional server=\"<name>\") for discovery; externalTools require xopc_tool_describe then xopc_tool_execute.\nFor image, music, or video creation in this conversation, prefer the built-in async media tools (`image_generation`, `music_generation`, `video_draft`) over external MCP media tools; results deliver automatically.\nReuse exact xopc product links returned by tools as Markdown links with a short localized label (e.g. [打开会话](url)); do not alter params, escape brackets, wrap in code spans, or repeat raw URLs/internal metadata.\n- read_file: Read targeted file contents before editing\n- data_batch: Batch independent reads/searches; check partial results\n- write_file: Create new files or complete rewrites\n- apply_patch: Apply source edits (`*** Begin Patch` ... `*** End Patch`)\n- grep: Search file contents\n- find: Find files by glob pattern\n- list_dir: List directory contents\n- exec_command: Run tests, checks, builds, and safe inspection commands\n- update_plan: Track the current multi-step coding plan\n- web_search: Search the web for facts and static docs\n- web_fetch: Fetch readable content from a static URL\n- web_extract: Extract structured content from a static URL\n- browser_use: Operate the live browser (prefer delegate_subagent mode=\"browser\" for multi-step flows)\n- send_message: Send messages to the current or configured channel\n- send_media: Send media attachments to the current channel\n- publish_artifacts: Publish completed requested files (cannot read/edit/execute)\n- user_context_search: Search user facts, preferences, routines, and state\n- user_context_get: Read one user assertion with scope/authority\n- user_context_update: Apply explicit user confirmation, correction, rejection, or forget\n- knowledge_search: Search project, workspace, and session knowledge\n- knowledge_get: Read one knowledge item\n- knowledge_write: Store scoped knowledge candidate with provenance\n- session_status: Show session usage/time/model state\n- tool_manual: Load built-in manuals for complex tools\n- delegate_task: Create and manage persistent background tasks\n- delegate_subagent: Spawn an isolated sub-agent (supports parallel calls, background:true, mode=\"browser\" / \"implement\")\n- wait_async: Event-driven wait, status, list, or cancel for background commands and sub-agents\n- automation: Manage product automations (explicit local requests authorize directly)\n- skills_marketplace_search: Search skills across marketplaces without installing\n- todo: Manage in-session todos\n- clarify: Ask a blocking clarification question\n- request_secret: Request credentials via Secret Request Card (never in plain chat)\n- text_to_speech: Send a standalone voice message\n- image_generation: Generate/revise images asynchronously in this conversation\n- video_draft: Prepare/revise a video draft for confirmation\n- music_generation: Create songs/music asynchronously in this conversation\n- create_share: Create a shareable link for workspace files\n- capability_catalog\n- emit_a2ui_surface\n- follow_up\n- inbox\n- language_diagnostics\n- managed_job\n- memory_read\n- memory_search\n- memory_write\n- read_media\n- read_task_result\n- review_workspace\n- update_a2ui_surface\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\nFor long waits, use `exec_command` with a sufficient timeout; avoid rapid polling.\nUse `read_file` for targeted file inspection before editing; reuse unchanged content already returned.\nWhen the user explicitly asks to change or customize the current agent's name, identity, personality, instructions, style, tools, or workspace, persist it (inspect first; `read_file`/`write_file` for profile Markdown, `xopc_use` mode `agent` for structured settings). Target only the current runtime agent unless another is named, verify the saved result, and ask before ambiguous scope expansion.\nTo create an Agent, use `xopc_use` mode `agent`: list first, create the Agent without a Project or custom workspace unless requested, verify, and identify it so the user can open its own conversation.\nLink delivered workspace files with `xopc://workspace/file?path=<workspace-relative-path>` (URL-encoded; never invent HTTP or `file://` URLs).\nDefault delivery is a workspace link. Only when downloadable copies are requested, declare them in `exec_command.outputs` (or `publish_artifacts` if missing a receipt); never publish originals when a requested edit is blocked or republish after a receipt.\nUse `tool_manual(tool)` before non-trivial use of complex tools.\n- Sub-agent delegation → `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?, background?)` (`implement` worktree; `browser` live web). Run independent calls in parallel; use `background: true` only for slow multi-minute tasks when other work remains. Resume via `resumeId`; never poll.\n- Async coordination → call `wait_async` (`wakeOn=\"any\"|\"all\"`) to wait on yielded `exec_command`, `managed_job`, background `delegate_subagent` instead of polling; completed handles notify automatically, and inspect interrupted post-restart handles before retrying.\n- Live web & browser UI tasks → call `delegate_subagent(mode=\"browser\", goal, context?)` on the first turn for interactive web apps, JS-rendered sites (flights, hotels, shopping, maps, forms), authenticated portals, multi-step browsing, or `localhost` UI checks—do not substitute `curl`/`web_fetch` unless explicitly asked for CLI. Resume post-login/CAPTCHA/payment or same-tab follow-ups via `resumeId`. Reserve `web_search`/`web_fetch` for static documentation and simple factual lookups.\n\n- Keep interactive tasks in the requested browser and tab. For a login or verification step, use the live page and request user control. If a chosen browser or tab is unavailable, explain how to reconnect it or ask the user to choose another browser before switching profiles. Launching a URL in the system browser does not perform the requested webpage interaction.",
+          "zh": "## 工具概览\n以下工具已按会话策略筛选。\n工具名称须与当前参数定义完全一致，区分大小写。遇到策略拒绝或缺少前置条件时，说明具体阻碍。外部应用未连接时，可先查找工具、配置连接或尝试 `browser_use`。\n用 `tool_search` 查找工具，可以提供关键词以及可选的 `server=\"<name>\"`。对于结果中的 `externalTools`，先用 `xopc_tool_describe` 读取定义，再用 `xopc_tool_execute` 执行。\n在本会话中生成图片、音乐或视频时，优先调用内置异步媒体工具 `image_generation`、`music_generation` 或 `video_draft`，而非外部 MCP 媒体工具。成果就绪后会自动交付。\n工具返回 xopc 产品链接时，使用原始网址，并用当前语言写简短的 Markdown 链接标签，例如 [打开会话](url)。保留参数和链接语法，避免把链接放入代码样式或重复输出裸网址和内部元数据。\n- read_file: 编辑前读取目标文件的相关内容。\n- data_batch: 批量执行相互独立的读取和搜索，检查部分失败。\n- write_file: 创建新文件或重写文件的全部内容。\n- apply_patch: 用 `*** Begin Patch` 到 `*** End Patch` 包裹的补丁修改源码。\n- grep: 搜索文件内容。\n- find: 使用 glob 通配模式查找文件。\n- list_dir: 列出目录中的内容。\n- exec_command: 运行测试、检查、构建和安全的检查命令。\n- update_plan: 跟踪当前多步编程计划。\n- web_search: 搜索网页以查找事实或静态文档。\n- web_fetch: 从静态网址获取可读内容。\n- web_extract: 从静态网址提取结构化内容。\n- browser_use: 在实际浏览器中执行操作。多步流程优先使用 `delegate_subagent` 的 `mode=\"browser\"`。\n- send_message: 向当前会话或已配置渠道发送消息。\n- send_media: 向当前渠道发送媒体附件。\n- publish_artifacts: 发布用户要求的已完成文件。此工具的能力限于发布。\n- user_context_search: 搜索用户事实、偏好、例行安排和当前状态。\n- user_context_get: 读取一条用户断言及其作用范围和依据。\n- user_context_update: 应用用户明确提出的确认、更正、否认或忘记请求。\n- knowledge_search: 搜索项目、工作区及会话知识。\n- knowledge_get: 读取一条知识。\n- knowledge_write: 保存有来源且限定范围的候选知识。\n- session_status: 查看会话用量、时间和模型状态。\n- tool_manual: 读取复杂工具的内置手册。\n- delegate_task: 创建和管理可持久保存的后台任务。\n- delegate_subagent: 启动独立子代理，可选 `mode=\"browser\"` 或 `mode=\"implement\"`。\n- automation: 管理产品自动化。明确的本地操作请求可直接执行。\n- skills_marketplace_search: 在多个技能市场搜索，此操作只搜索。\n- todo: 管理会话内的待办事项。\n- clarify: 就阻塞任务的问题请求用户澄清。\n- request_secret: 通过凭据请求卡片索取凭据，避免让用户在普通聊天中发送秘密信息。\n- text_to_speech: 单独发送一条语音消息。\n- image_generation: 在本会话中异步生成或修改图片。\n- video_draft: 创建或修改视频草稿，供用户确认。\n- music_generation: 在本会话中异步生成歌曲或其他音乐。\n- create_share: 为工作区文件创建可分享的链接。\n- capability_catalog\n- emit_a2ui_surface：在当前会话创建交互式 A2UI 卡片。\n- follow_up\n- inbox\n- language_diagnostics\n- managed_job\n- memory_read\n- memory_search\n- memory_write\n- read_media\n- read_task_result\n- review_workspace\n- update_a2ui_surface：更新当前会话已有的 A2UI 卡片。\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\n需要长时间等待时，为 `exec_command` 设置充足的超时时间，避免频繁轮询。\n编辑前用 `read_file` 检查目标文件的相关内容。已读取且未变化的内容可以复用。\n用户明确要求定制当前 Agent 的名称、身份、个性、指令、风格、工具或工作区时，先检查现状再保存变更。通过 `read_file`、`write_file` 管理档案 Markdown，结构化设置用 `xopc_use` 的 `agent` 模式。除非用户点名其他 Agent，否则只修改当前运行时 Agent。保存后验证。意图有歧义且变更会扩大范围时先询问。\n创建 Agent 时，在 `xopc_use` 的 `agent` 模式下先列出已有 Agent，再创建。用户要求时才绑定项目或自定义工作区。核实并说明新 Agent 的身份，使用户能打开它的会话。\n用 `xopc://workspace/file?path=<workspace-relative-path>` 链接交付的工作区文件。对路径进行 URL 编码，避免凭空构造 HTTP 或 `file://` 链接。\n默认交付工作区链接。用户要求下载副本时才在 `exec_command.outputs` 中声明下载，缺少回执时才用 `publish_artifacts`。编辑受阻时不得发布原始文件充当新成果，已有回执时无需重复发布。\n复杂工具在进行实质操作前先调用 `tool_manual(tool)`。\n- 委派子代理时用 `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?, background?)`（`implement` 走隔离工作树，`browser` 负责实时网页任务）。相互独立的调用可并行发起；仅在耗时数分钟且仍有其他工作可做时使用 `background: true`。后续通过 `resumeId` 续接，不要轮询。\n- 异步协同：调用 `wait_async`（`wakeOn=\"any\"|\"all\"`）等待后台化的 `exec_command`、`managed_job` 与后台 `delegate_subagent`，不要轮询；完成的句柄会自动通知，重启后被中断的句柄应先检查状态再决定是否重试。\n- 涉及交互式应用、由 JavaScript 渲染的页面、认证门户、多步浏览或本地网页界面检查时，首轮调用 `delegate_subagent(mode=\"browser\", goal, context?)`。登录、验证码、付款完成后或需复用原标签页时，用 `resumeId` 继续。用户明确要求命令行时才考虑替代方式。`web_search`、`web_fetch` 用于静态文档及简单事实查询。\n\n- 保持交互式任务停留在用户请求的浏览器与标签页中。遇到登录或验证步骤时，直接在实时页面请求用户接管。若指定浏览器或标签页不可用，先说明如何重连或请用户选择其他浏览器，再切换 Profile。在系统浏览器中打开 URL 并不会执行请求的网页交互。",
           "untranslated": 12,
           "sources": [
             {
               "path": "src/agent/prompt/sections/tooling.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/tooling.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/tooling.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7703,16 +8231,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -7725,16 +8253,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -7748,20 +8276,20 @@ window.atlasSnapshot = {
             {
               "path": "src/assistant/prompts.ts",
               "line": 17,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/prompts.ts#L17"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/prompts.ts#L17"
             },
             {
               "path": "src/assistant/communication.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/communication.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/communication.ts"
             },
             {
               "path": "src/assistant/reply-style.ts",
               "line": 6,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/reply-style.ts#L6"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/reply-style.ts#L6"
             },
             {
               "path": "src/assistant/default-style.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/default-style.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/default-style.ts"
             }
           ]
         },
@@ -7774,12 +8302,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7793,7 +8321,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7806,30 +8334,30 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/user-context/trust-policy.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/user-context/trust-policy.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/user-context/trust-policy.ts"
             },
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/service-prompt-builder.ts#L149"
             }
           ]
         },
         {
           "label": "上下文与记忆",
           "phase": "stable",
-          "text": "## Context and memory\nBefore relying on prior decisions, commitments, dates, people, or preferences, check the evidence in context or retrieve missing detail with memory/history tools—never reconstruct past events by guessing.\nDistinguish explicit user statements from working assumptions; current user corrections win. State uncertainty if evidence is missing, and never claim a memory was saved, corrected, or forgotten without a successful tool result.\n- `user_context_search`: user identity, preferences, routines, and current state.\n- `user_context_update`: use immediately when the user explicitly corrects, confirms, rejects, or forgets an assertion (quote exact evidence; never for your own inference).\n- `knowledge_search`: project facts, decisions, lessons, commitments, and open questions.\n- `knowledge_write`: reusable task knowledge (stored as a reviewable candidate with provenance).\nUser facts are declarative; reusable procedures belong in skills. Confidence = truth likelihood, importance = execution value.\n",
-          "zh": "## 上下文与记忆\n使用先前的决定、承诺、日期、相关人员或偏好前，先检查上下文中的证据。信息不足时，用记忆或会话历史工具查证，避免凭猜测重建过去。\n区分用户明确说过的话和当前的工作假设，以用户本轮的更正为准。缺少证据时说明不确定性。只有工具确实成功，才说记忆已保存、更正或忘记。\n- `user_context_search`：查找用户身份、偏好、例行安排和当前状态。\n- `user_context_update`：用户明确更正、确认、否认或要求忘记某条断言时立即使用。引用确切依据，避免把自己的推断当成用户意见。\n- `knowledge_search`：查找项目事实、决策、经验、承诺和待解决的问题。\n- `knowledge_write`：把可复用的任务知识保存为可审查、有来源的候选内容。\n用户事实使用声明式记录，可复用的操作步骤归入 Skill。置信度表示信息为真的可能性，重要性表示对执行的价值。\n",
+          "text": "## Context and memory\nYour persistent user profile and memory index (`PROFILE.md` and `INDEX.md`) are already provided in `<user_memory_profile>`. Use them naturally without announcing you read memory unless asked.\nBefore relying on prior decisions, commitments, dates, people, or preferences not shown in context, retrieve them with memory/history tools—never reconstruct past events by guessing.\nNever claim a memory was saved, corrected, or forgotten without a successful tool receipt.\n- `memory_write`: use IMMEDIATELY when the user asks to remember, update, pin, or forget a preference, rule, goal, or project decision (`target`: `profile`, `project:<name>`, `topic:<name>`, `agent:<id>`, or `journal`).\n- `memory_read`: read a full Markdown memory file listed in `INDEX.md` whenever its summary is semantically relevant to the user question.\n- `memory_search`: full-text BM25 + recency search across `~/.xopc/memory/` Markdown notes.\nUser facts and project notes belong in Markdown memory; reusable multi-step procedures belong in skills.",
+          "zh": "## 上下文与记忆\n持久化用户画像和记忆索引（`PROFILE.md` 与 `INDEX.md`）已提供在 `<user_memory_profile>` 中；自然使用即可，除非用户询问，否则不必特意说明读过记忆。\n在依赖上下文未展示的过往决定、承诺、日期、人员或偏好之前，先通过记忆或历史工具检索，切勿凭猜测重建过去。\n没有成功的工具回执时，绝不声称已保存、更正或忘记记忆。\n- `memory_write`：当用户要求记住、更新、置顶或忘记某项偏好、规则、目标或项目决策时立即调用（`target` 可为 `profile`、`project:<name>`、`topic:<name>`、`agent:<id>` 或 `journal`）。\n- `memory_read`：当 `INDEX.md` 中某份 Markdown 记忆文件的摘要与用户问题语义相关时，读取其完整内容。\n- `memory_search`：在 `~/.xopc/memory/` 的 Markdown 笔记中执行全文 BM25 + 时效加权检索。\n用户事实与项目笔记归入 Markdown 记忆，可复用的多步流程归入 Skill。",
           "untranslated": 0,
           "sources": [
             {
               "path": "src/agent/prompt/sections/memory-skills.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/memory-skills.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/memory-skills.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7842,12 +8370,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7860,12 +8388,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7878,12 +8406,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7896,12 +8424,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/agent-manager.ts",
-              "line": 1110,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/agent-manager.ts#L1110"
+              "line": 416,
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/agent-manager.ts#L416"
             }
           ]
         },
@@ -7914,11 +8442,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/load-bootstrap-files.ts"
             }
           ]
         },
@@ -7931,12 +8459,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7949,11 +8477,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -7966,21 +8494,21 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/project-context.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/project-context.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/project-context.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/load-bootstrap-files.ts"
             },
             {
               "path": "src/agent/bootstrap/bootstrap-context.ts",
               "line": 85,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/bootstrap-context.ts#L85"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/bootstrap-context.ts#L85"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -7993,7 +8521,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/AGENTS.md",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/AGENTS.md"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/docs/reference/templates/AGENTS.md"
             }
           ]
         },
@@ -8006,7 +8534,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/SOUL.md",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/SOUL.md"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/docs/reference/templates/SOUL.md"
             }
           ]
         },
@@ -8019,7 +8547,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/TOOLS.md",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/TOOLS.md"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/docs/reference/templates/TOOLS.md"
             }
           ]
         },
@@ -8032,12 +8560,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8051,17 +8579,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/service-prompt-builder.ts#L149"
             },
             {
               "path": "src/agent/skills/skill-manager.ts",
               "line": 304,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/skill-manager.ts#L304"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/skills/skill-manager.ts#L304"
             },
             {
               "path": "src/agent/skills/format-skills-prompt.ts",
               "line": 28,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/format-skills-prompt.ts#L28"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/skills/format-skills-prompt.ts#L28"
             }
           ]
         },
@@ -8075,17 +8603,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/cache-boundary.ts",
               "line": 21,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/cache-boundary.ts#L21"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/cache-boundary.ts#L21"
             },
             {
               "path": "src/providers/prompt-cache-payload.ts",
               "line": 290,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/providers/prompt-cache-payload.ts#L290"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/providers/prompt-cache-payload.ts#L290"
             },
             {
               "path": "src/agent/embedded/xopc-stream-bridge.ts",
               "line": 35,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/xopc-stream-bridge.ts#L35"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/embedded/xopc-stream-bridge.ts#L35"
             }
           ]
         },
@@ -8099,7 +8627,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 268,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L268"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L268"
             }
           ]
         },
@@ -8113,7 +8641,7 @@ window.atlasSnapshot = {
             {
               "path": "src/assistant/prompt-context.ts",
               "line": 35,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/prompt-context.ts#L35"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/prompt-context.ts#L35"
             }
           ]
         },
@@ -8126,11 +8654,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -8143,15 +8671,15 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/assistant/service.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/service.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/service.ts"
             },
             {
               "path": "src/agent/prompt/sections/agent-identity.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/agent-identity.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/agent-identity.ts"
             },
             {
               "path": "src/config/agent-profile.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/config/agent-profile.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/config/agent-profile.ts"
             }
           ]
         },
@@ -8164,11 +8692,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/response-language.ts"
             },
             {
               "path": "src/agent/prompt/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/response-language.ts"
             }
           ]
         }
@@ -8187,25 +8715,25 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
         {
           "label": "工具概览",
           "phase": "stable",
-          "text": "## Tooling\nTool availability (filtered by policy):\nUse exact case-sensitive schema names; never probe invented names. On policy denial or missing prerequisites, state the blocker (unconnected external apps are recoverable via discovery, setup, or browser_use).\nUse tool_search (keywords + optional server=\"<name>\") for discovery; externalTools require xopc_tool_describe then xopc_tool_execute.\nFor image, music, or video creation in this conversation, prefer the built-in async media tools (`image_generation`, `music_generation`, `video_draft`) over external MCP media tools; results deliver automatically.\nReuse exact xopc product links returned by tools as Markdown links with a short localized label (e.g. [打开会话](url)); do not alter params, escape brackets, wrap in code spans, or repeat raw URLs/internal metadata.\n- read_file: Read targeted file contents before editing\n- data_batch: Batch independent reads/searches; check partial results\n- write_file: Create new files or complete rewrites\n- apply_patch: Apply source edits (`*** Begin Patch` ... `*** End Patch`)\n- grep: Search file contents\n- find: Find files by glob pattern\n- list_dir: List directory contents\n- exec_command: Run tests, checks, builds, and safe inspection commands\n- update_plan: Track the current multi-step coding plan\n- web_search: Search the web for facts and static docs\n- web_fetch: Fetch readable content from a static URL\n- web_extract: Extract structured content from a static URL\n- browser_use: Operate the live browser (prefer delegate_subagent mode=\"browser\" for multi-step flows)\n- send_message: Send messages to the current or configured channel\n- send_media: Send media attachments to the current channel\n- publish_artifacts: Publish completed requested files (cannot read/edit/execute)\n- user_context_search: Search user facts, preferences, routines, and state\n- user_context_get: Read one user assertion with scope/authority\n- user_context_update: Apply explicit user confirmation, correction, rejection, or forget\n- knowledge_search: Search project, workspace, and session knowledge\n- knowledge_get: Read one knowledge item\n- knowledge_write: Store scoped knowledge candidate with provenance\n- session_status: Show session usage/time/model state\n- tool_manual: Load built-in manuals for complex tools\n- delegate_subagent: Spawn an isolated sub-agent (including mode=\"browser\" / \"implement\")\n- automation: Manage product automations (explicit local requests authorize directly)\n- skills_marketplace_search: Search skills across marketplaces without installing\n- todo: Manage in-session todos\n- clarify: Ask a blocking clarification question\n- request_secret: Request credentials via Secret Request Card (never in plain chat)\n- text_to_speech: Send a standalone voice message\n- image_generation: Generate/revise images asynchronously in this conversation\n- video_draft: Prepare/revise a video draft for confirmation\n- music_generation: Create songs/music asynchronously in this conversation\n- create_share: Create a shareable link for workspace files\n- capability_catalog\n- emit_a2ui_surface\n- language_diagnostics\n- managed_job\n- read_media\n- review_workspace\n- update_a2ui_surface\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\nFor long waits, use `exec_command` with a sufficient timeout; avoid rapid polling. Runs in workspace (use cwd otherwise); avoid shell chains and bound output with maxOutputChars.\nUse `read_file` for targeted file inspection before editing; reuse unchanged content already returned.\nUse `apply_patch` for focused source edits.\nUse `write_file` only for new files or intentional complete rewrites.\nWhen the user explicitly asks to change or customize the current agent's name, identity, personality, instructions, style, tools, or workspace, persist it (inspect first; `read_file`/`write_file` for profile Markdown, `xopc_use` mode `agent` for structured settings). Target only the current runtime agent unless another is named, verify the saved result, and ask before ambiguous scope expansion.\nTo create an Agent, use `xopc_use` mode `agent`: list first, create the Agent without a Project or custom workspace unless requested, verify, and identify it so the user can open its own conversation.\nUse `grep` and `find` for text/file discovery; prefer code graph/symbol tools when available.\nAfter code changes, use `review_workspace` to inspect the final diff.\nLink delivered workspace files with `xopc://workspace/file?path=<workspace-relative-path>` (URL-encoded; never invent HTTP or `file://` URLs).\nDefault delivery is a workspace link. Only when downloadable copies are requested, declare them in `exec_command.outputs` (or `publish_artifacts` if missing a receipt); never publish originals when a requested edit is blocked or republish after a receipt.\nUse `update_plan` for multi-step coding work (one active step at a time).\nUse `tool_manual(tool)` before non-trivial use of complex tools.\n- Sub-agent delegation → `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?)` (`implement` for isolated worktree edits; `browser` for live web tasks). Pass facts and a stopping condition; resume via `resumeId` rather than repeating, and do not poll in a tight loop.\n- Live web & browser UI tasks → call `delegate_subagent(mode=\"browser\", goal, context?)` on the first turn for interactive web apps, JS-rendered sites (flights, hotels, shopping, maps, forms), authenticated portals, multi-step browsing, or `localhost` UI checks—do not substitute `curl`/`web_fetch` unless explicitly asked for CLI. Resume post-login/CAPTCHA/payment or same-tab follow-ups via `resumeId`. Reserve `web_search`/`web_fetch` for static documentation and simple factual lookups.\n",
-          "zh": "## 工具概览\n以下工具已按会话策略筛选。\n工具名称须与当前参数定义完全一致，区分大小写。遇到策略拒绝或缺少前置条件时，说明具体阻碍。外部应用未连接时，可先查找工具、配置连接或尝试 `browser_use`。\n用 `tool_search` 查找工具，可以提供关键词以及可选的 `server=\"<name>\"`。对于结果中的 `externalTools`，先用 `xopc_tool_describe` 读取定义，再用 `xopc_tool_execute` 执行。\n在本会话中生成图片、音乐或视频时，优先调用内置异步媒体工具 `image_generation`、`music_generation` 或 `video_draft`，而非外部 MCP 媒体工具。成果就绪后会自动交付。\n工具返回 xopc 产品链接时，使用原始网址，并用当前语言写简短的 Markdown 链接标签，例如 [打开会话](url)。保留参数和链接语法，避免把链接放入代码样式或重复输出裸网址和内部元数据。\n- read_file: 编辑前读取目标文件的相关内容。\n- data_batch: 批量执行相互独立的读取和搜索，检查部分失败。\n- write_file: 创建新文件或重写文件的全部内容。\n- apply_patch: 用 `*** Begin Patch` 到 `*** End Patch` 包裹的补丁修改源码。\n- grep: 搜索文件内容。\n- find: 使用 glob 通配模式查找文件。\n- list_dir: 列出目录中的内容。\n- exec_command: 运行测试、检查、构建和安全的检查命令。\n- update_plan: 跟踪当前多步编程计划。\n- web_search: 搜索网页以查找事实或静态文档。\n- web_fetch: 从静态网址获取可读内容。\n- web_extract: 从静态网址提取结构化内容。\n- browser_use: 在实际浏览器中执行操作。多步流程优先使用 `delegate_subagent` 的 `mode=\"browser\"`。\n- send_message: 向当前会话或已配置渠道发送消息。\n- send_media: 向当前渠道发送媒体附件。\n- publish_artifacts: 发布用户要求的已完成文件。此工具的能力限于发布。\n- user_context_search: 搜索用户事实、偏好、例行安排和当前状态。\n- user_context_get: 读取一条用户断言及其作用范围和依据。\n- user_context_update: 应用用户明确提出的确认、更正、否认或忘记请求。\n- knowledge_search: 搜索项目、工作区及会话知识。\n- knowledge_get: 读取一条知识。\n- knowledge_write: 保存有来源且限定范围的候选知识。\n- session_status: 查看会话用量、时间和模型状态。\n- tool_manual: 读取复杂工具的内置手册。\n- delegate_subagent: 启动独立子代理，可选 `mode=\"browser\"` 或 `mode=\"implement\"`。\n- automation: 管理产品自动化。明确的本地操作请求可直接执行。\n- skills_marketplace_search: 在多个技能市场搜索，此操作只搜索。\n- todo: 管理会话内的待办事项。\n- clarify: 就阻塞任务的问题请求用户澄清。\n- request_secret: 通过凭据请求卡片索取凭据，避免让用户在普通聊天中发送秘密信息。\n- text_to_speech: 单独发送一条语音消息。\n- image_generation: 在本会话中异步生成或修改图片。\n- video_draft: 创建或修改视频草稿，供用户确认。\n- music_generation: 在本会话中异步生成歌曲或其他音乐。\n- create_share: 为工作区文件创建可分享的链接。\n- capability_catalog\n- emit_a2ui_surface：在当前会话创建交互式 A2UI 卡片。\n- language_diagnostics\n- managed_job\n- read_media\n- review_workspace\n- update_a2ui_surface：更新当前会话已有的 A2UI 卡片。\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\n需等待较久时，在 `exec_command` 中设置充足的超时，避免快速轮询。命令默认在工作区运行，也可用 `cwd` 指定目录。避免串联命令，用 `maxOutputChars` 限制输出。\n编辑前用 `read_file` 检查目标文件的相关内容。已读取且未变化的内容可以复用。\n用 `apply_patch` 做范围明确的源码修改。\n`write_file` 只用于创建新文件，或有意重写整个文件。\n用户明确要求定制当前 Agent 的名称、身份、个性、指令、风格、工具或工作区时，先检查现状再保存变更。通过 `read_file`、`write_file` 管理档案 Markdown，结构化设置用 `xopc_use` 的 `agent` 模式。除非用户点名其他 Agent，否则只修改当前运行时 Agent。保存后验证。意图有歧义且变更会扩大范围时先询问。\n创建 Agent 时，在 `xopc_use` 的 `agent` 模式下先列出已有 Agent，再创建。用户要求时才绑定项目或自定义工作区。核实并说明新 Agent 的身份，使用户能打开它的会话。\n用 `grep` 搜索内容，用 `find` 查找文件。可用时优先用代码关系图或符号工具。\n修改代码后，用 `review_workspace` 核对最终差异。\n用 `xopc://workspace/file?path=<workspace-relative-path>` 链接交付的工作区文件。对路径进行 URL 编码，避免凭空构造 HTTP 或 `file://` 链接。\n默认交付工作区链接。用户要求下载副本时才在 `exec_command.outputs` 中声明下载，缺少回执时才用 `publish_artifacts`。编辑受阻时不得发布原始文件充当新成果，已有回执时无需重复发布。\n多步编程任务用 `update_plan` 跟踪，同一时间只有一个正在进行的步骤。\n复杂工具在进行实质操作前先调用 `tool_manual(tool)`。\n- 委派子代理时用 `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?)`。`implement` 在隔离工作树修改，`browser` 负责实际网页任务。提供所需事实和停止条件。后续用 `resumeId` 续接，避免重复执行或频繁轮询。\n- 涉及交互式应用、由 JavaScript 渲染的页面、认证门户、多步浏览或本地网页界面检查时，首轮调用 `delegate_subagent(mode=\"browser\", goal, context?)`。登录、验证码、付款完成后或需复用原标签页时，用 `resumeId` 继续。用户明确要求命令行时才考虑替代方式。`web_search`、`web_fetch` 用于静态文档及简单事实查询。\n",
+          "text": "## Tooling\nTool availability (filtered by policy):\nUse exact case-sensitive schema names; never probe invented names. On policy denial or missing prerequisites, state the blocker (unconnected external apps are recoverable via discovery, setup, or browser_use).\nUse tool_search (keywords + optional server=\"<name>\") for discovery; externalTools require xopc_tool_describe then xopc_tool_execute.\nFor image, music, or video creation in this conversation, prefer the built-in async media tools (`image_generation`, `music_generation`, `video_draft`) over external MCP media tools; results deliver automatically.\nReuse exact xopc product links returned by tools as Markdown links with a short localized label (e.g. [打开会话](url)); do not alter params, escape brackets, wrap in code spans, or repeat raw URLs/internal metadata.\n- read_file: Read targeted file contents before editing\n- data_batch: Batch independent reads/searches; check partial results\n- write_file: Create new files or complete rewrites\n- apply_patch: Apply source edits (`*** Begin Patch` ... `*** End Patch`)\n- grep: Search file contents\n- find: Find files by glob pattern\n- list_dir: List directory contents\n- exec_command: Run tests, checks, builds, and safe inspection commands\n- update_plan: Track the current multi-step coding plan\n- web_search: Search the web for facts and static docs\n- web_fetch: Fetch readable content from a static URL\n- web_extract: Extract structured content from a static URL\n- browser_use: Operate the live browser (prefer delegate_subagent mode=\"browser\" for multi-step flows)\n- send_message: Send messages to the current or configured channel\n- send_media: Send media attachments to the current channel\n- publish_artifacts: Publish completed requested files (cannot read/edit/execute)\n- user_context_search: Search user facts, preferences, routines, and state\n- user_context_get: Read one user assertion with scope/authority\n- user_context_update: Apply explicit user confirmation, correction, rejection, or forget\n- knowledge_search: Search project, workspace, and session knowledge\n- knowledge_get: Read one knowledge item\n- knowledge_write: Store scoped knowledge candidate with provenance\n- session_status: Show session usage/time/model state\n- tool_manual: Load built-in manuals for complex tools\n- delegate_subagent: Spawn an isolated sub-agent (supports parallel calls, background:true, mode=\"browser\" / \"implement\")\n- wait_async: Event-driven wait, status, list, or cancel for background commands and sub-agents\n- automation: Manage product automations (explicit local requests authorize directly)\n- skills_marketplace_search: Search skills across marketplaces without installing\n- todo: Manage in-session todos\n- clarify: Ask a blocking clarification question\n- request_secret: Request credentials via Secret Request Card (never in plain chat)\n- text_to_speech: Send a standalone voice message\n- image_generation: Generate/revise images asynchronously in this conversation\n- video_draft: Prepare/revise a video draft for confirmation\n- music_generation: Create songs/music asynchronously in this conversation\n- create_share: Create a shareable link for workspace files\n- capability_catalog\n- emit_a2ui_surface\n- language_diagnostics\n- managed_job\n- memory_read\n- memory_search\n- memory_write\n- read_media\n- review_workspace\n- update_a2ui_surface\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\nFor long waits, use `exec_command` with a sufficient timeout; avoid rapid polling. Runs in workspace (use cwd otherwise); avoid shell chains and bound output with maxOutputChars.\nUse `read_file` for targeted file inspection before editing; reuse unchanged content already returned.\nUse `apply_patch` for focused source edits.\nUse `write_file` only for new files or intentional complete rewrites.\nWhen the user explicitly asks to change or customize the current agent's name, identity, personality, instructions, style, tools, or workspace, persist it (inspect first; `read_file`/`write_file` for profile Markdown, `xopc_use` mode `agent` for structured settings). Target only the current runtime agent unless another is named, verify the saved result, and ask before ambiguous scope expansion.\nTo create an Agent, use `xopc_use` mode `agent`: list first, create the Agent without a Project or custom workspace unless requested, verify, and identify it so the user can open its own conversation.\nUse `grep` and `find` for text/file discovery; prefer code graph/symbol tools when available.\nAfter code changes, use `review_workspace` to inspect the final diff.\nLink delivered workspace files with `xopc://workspace/file?path=<workspace-relative-path>` (URL-encoded; never invent HTTP or `file://` URLs).\nDefault delivery is a workspace link. Only when downloadable copies are requested, declare them in `exec_command.outputs` (or `publish_artifacts` if missing a receipt); never publish originals when a requested edit is blocked or republish after a receipt.\nUse `update_plan` for multi-step coding work (one active step at a time).\nUse `tool_manual(tool)` before non-trivial use of complex tools.\n- Sub-agent delegation → `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?, background?)` (`implement` worktree; `browser` live web). Run independent calls in parallel; use `background: true` only for slow multi-minute tasks when other work remains. Resume via `resumeId`; never poll.\n- Async coordination → call `wait_async` (`wakeOn=\"any\"|\"all\"`) to wait on yielded `exec_command`, `managed_job`, background `delegate_subagent` instead of polling; completed handles notify automatically, and inspect interrupted post-restart handles before retrying.\n- Live web & browser UI tasks → call `delegate_subagent(mode=\"browser\", goal, context?)` on the first turn for interactive web apps, JS-rendered sites (flights, hotels, shopping, maps, forms), authenticated portals, multi-step browsing, or `localhost` UI checks—do not substitute `curl`/`web_fetch` unless explicitly asked for CLI. Resume post-login/CAPTCHA/payment or same-tab follow-ups via `resumeId`. Reserve `web_search`/`web_fetch` for static documentation and simple factual lookups.\n\n- Keep interactive tasks in the requested browser and tab. For a login or verification step, use the live page and request user control. If a chosen browser or tab is unavailable, explain how to reconnect it or ask the user to choose another browser before switching profiles. Launching a URL in the system browser does not perform the requested webpage interaction.",
+          "zh": "## 工具概览\n以下工具已按会话策略筛选。\n工具名称须与当前参数定义完全一致，区分大小写。遇到策略拒绝或缺少前置条件时，说明具体阻碍。外部应用未连接时，可先查找工具、配置连接或尝试 `browser_use`。\n用 `tool_search` 查找工具，可以提供关键词以及可选的 `server=\"<name>\"`。对于结果中的 `externalTools`，先用 `xopc_tool_describe` 读取定义，再用 `xopc_tool_execute` 执行。\n在本会话中生成图片、音乐或视频时，优先调用内置异步媒体工具 `image_generation`、`music_generation` 或 `video_draft`，而非外部 MCP 媒体工具。成果就绪后会自动交付。\n工具返回 xopc 产品链接时，使用原始网址，并用当前语言写简短的 Markdown 链接标签，例如 [打开会话](url)。保留参数和链接语法，避免把链接放入代码样式或重复输出裸网址和内部元数据。\n- read_file: 编辑前读取目标文件的相关内容。\n- data_batch: 批量执行相互独立的读取和搜索，检查部分失败。\n- write_file: 创建新文件或重写文件的全部内容。\n- apply_patch: 用 `*** Begin Patch` 到 `*** End Patch` 包裹的补丁修改源码。\n- grep: 搜索文件内容。\n- find: 使用 glob 通配模式查找文件。\n- list_dir: 列出目录中的内容。\n- exec_command: 运行测试、检查、构建和安全的检查命令。\n- update_plan: 跟踪当前多步编程计划。\n- web_search: 搜索网页以查找事实或静态文档。\n- web_fetch: 从静态网址获取可读内容。\n- web_extract: 从静态网址提取结构化内容。\n- browser_use: 在实际浏览器中执行操作。多步流程优先使用 `delegate_subagent` 的 `mode=\"browser\"`。\n- send_message: 向当前会话或已配置渠道发送消息。\n- send_media: 向当前渠道发送媒体附件。\n- publish_artifacts: 发布用户要求的已完成文件。此工具的能力限于发布。\n- user_context_search: 搜索用户事实、偏好、例行安排和当前状态。\n- user_context_get: 读取一条用户断言及其作用范围和依据。\n- user_context_update: 应用用户明确提出的确认、更正、否认或忘记请求。\n- knowledge_search: 搜索项目、工作区及会话知识。\n- knowledge_get: 读取一条知识。\n- knowledge_write: 保存有来源且限定范围的候选知识。\n- session_status: 查看会话用量、时间和模型状态。\n- tool_manual: 读取复杂工具的内置手册。\n- delegate_subagent: 启动独立子代理，可选 `mode=\"browser\"` 或 `mode=\"implement\"`。\n- automation: 管理产品自动化。明确的本地操作请求可直接执行。\n- skills_marketplace_search: 在多个技能市场搜索，此操作只搜索。\n- todo: 管理会话内的待办事项。\n- clarify: 就阻塞任务的问题请求用户澄清。\n- request_secret: 通过凭据请求卡片索取凭据，避免让用户在普通聊天中发送秘密信息。\n- text_to_speech: 单独发送一条语音消息。\n- image_generation: 在本会话中异步生成或修改图片。\n- video_draft: 创建或修改视频草稿，供用户确认。\n- music_generation: 在本会话中异步生成歌曲或其他音乐。\n- create_share: 为工作区文件创建可分享的链接。\n- capability_catalog\n- emit_a2ui_surface：在当前会话创建交互式 A2UI 卡片。\n- language_diagnostics\n- managed_job\n- memory_read\n- memory_search\n- memory_write\n- read_media\n- review_workspace\n- update_a2ui_surface：更新当前会话已有的 A2UI 卡片。\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\n需等待较久时，在 `exec_command` 中设置充足的超时，避免快速轮询。命令默认在工作区运行，也可用 `cwd` 指定目录。避免串联命令，用 `maxOutputChars` 限制输出。\n编辑前用 `read_file` 检查目标文件的相关内容。已读取且未变化的内容可以复用。\n用 `apply_patch` 做范围明确的源码修改。\n`write_file` 只用于创建新文件，或有意重写整个文件。\n用户明确要求定制当前 Agent 的名称、身份、个性、指令、风格、工具或工作区时，先检查现状再保存变更。通过 `read_file`、`write_file` 管理档案 Markdown，结构化设置用 `xopc_use` 的 `agent` 模式。除非用户点名其他 Agent，否则只修改当前运行时 Agent。保存后验证。意图有歧义且变更会扩大范围时先询问。\n创建 Agent 时，在 `xopc_use` 的 `agent` 模式下先列出已有 Agent，再创建。用户要求时才绑定项目或自定义工作区。核实并说明新 Agent 的身份，使用户能打开它的会话。\n用 `grep` 搜索内容，用 `find` 查找文件。可用时优先用代码关系图或符号工具。\n修改代码后，用 `review_workspace` 核对最终差异。\n用 `xopc://workspace/file?path=<workspace-relative-path>` 链接交付的工作区文件。对路径进行 URL 编码，避免凭空构造 HTTP 或 `file://` 链接。\n默认交付工作区链接。用户要求下载副本时才在 `exec_command.outputs` 中声明下载，缺少回执时才用 `publish_artifacts`。编辑受阻时不得发布原始文件充当新成果，已有回执时无需重复发布。\n多步编程任务用 `update_plan` 跟踪，同一时间只有一个正在进行的步骤。\n复杂工具在进行实质操作前先调用 `tool_manual(tool)`。\n- 委派子代理时用 `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?, background?)`（`implement` 走隔离工作树，`browser` 负责实时网页任务）。相互独立的调用可并行发起；仅在耗时数分钟且仍有其他工作可做时使用 `background: true`。后续通过 `resumeId` 续接，不要轮询。\n- 异步协同：调用 `wait_async`（`wakeOn=\"any\"|\"all\"`）等待后台化的 `exec_command`、`managed_job` 与后台 `delegate_subagent`，不要轮询；完成的句柄会自动通知，重启后被中断的句柄应先检查状态再决定是否重试。\n- 涉及交互式应用、由 JavaScript 渲染的页面、认证门户、多步浏览或本地网页界面检查时，首轮调用 `delegate_subagent(mode=\"browser\", goal, context?)`。登录、验证码、付款完成后或需复用原标签页时，用 `resumeId` 继续。用户明确要求命令行时才考虑替代方式。`web_search`、`web_fetch` 用于静态文档及简单事实查询。\n\n- 保持交互式任务停留在用户请求的浏览器与标签页中。遇到登录或验证步骤时，直接在实时页面请求用户接管。若指定浏览器或标签页不可用，先说明如何重连或请用户选择其他浏览器，再切换 Profile。在系统浏览器中打开 URL 并不会执行请求的网页交互。",
           "untranslated": 9,
           "sources": [
             {
               "path": "src/agent/prompt/sections/tooling.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/tooling.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/tooling.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8218,16 +8746,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -8240,16 +8768,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -8262,12 +8790,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8281,7 +8809,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8294,30 +8822,30 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/user-context/trust-policy.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/user-context/trust-policy.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/user-context/trust-policy.ts"
             },
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/service-prompt-builder.ts#L149"
             }
           ]
         },
         {
           "label": "上下文与记忆",
           "phase": "stable",
-          "text": "## Context and memory\nBefore relying on prior decisions, commitments, dates, people, or preferences, check the evidence in context or retrieve missing detail with memory/history tools—never reconstruct past events by guessing.\nDistinguish explicit user statements from working assumptions; current user corrections win. State uncertainty if evidence is missing, and never claim a memory was saved, corrected, or forgotten without a successful tool result.\n- `user_context_search`: user identity, preferences, routines, and current state.\n- `user_context_update`: use immediately when the user explicitly corrects, confirms, rejects, or forgets an assertion (quote exact evidence; never for your own inference).\n- `knowledge_search`: project facts, decisions, lessons, commitments, and open questions.\n- `knowledge_write`: reusable task knowledge (stored as a reviewable candidate with provenance).\nUser facts are declarative; reusable procedures belong in skills. Confidence = truth likelihood, importance = execution value.\n",
-          "zh": "## 上下文与记忆\n使用先前的决定、承诺、日期、相关人员或偏好前，先检查上下文中的证据。信息不足时，用记忆或会话历史工具查证，避免凭猜测重建过去。\n区分用户明确说过的话和当前的工作假设，以用户本轮的更正为准。缺少证据时说明不确定性。只有工具确实成功，才说记忆已保存、更正或忘记。\n- `user_context_search`：查找用户身份、偏好、例行安排和当前状态。\n- `user_context_update`：用户明确更正、确认、否认或要求忘记某条断言时立即使用。引用确切依据，避免把自己的推断当成用户意见。\n- `knowledge_search`：查找项目事实、决策、经验、承诺和待解决的问题。\n- `knowledge_write`：把可复用的任务知识保存为可审查、有来源的候选内容。\n用户事实使用声明式记录，可复用的操作步骤归入 Skill。置信度表示信息为真的可能性，重要性表示对执行的价值。\n",
+          "text": "## Context and memory\nYour persistent user profile and memory index (`PROFILE.md` and `INDEX.md`) are already provided in `<user_memory_profile>`. Use them naturally without announcing you read memory unless asked.\nBefore relying on prior decisions, commitments, dates, people, or preferences not shown in context, retrieve them with memory/history tools—never reconstruct past events by guessing.\nNever claim a memory was saved, corrected, or forgotten without a successful tool receipt.\n- `memory_write`: use IMMEDIATELY when the user asks to remember, update, pin, or forget a preference, rule, goal, or project decision (`target`: `profile`, `project:<name>`, `topic:<name>`, `agent:<id>`, or `journal`).\n- `memory_read`: read a full Markdown memory file listed in `INDEX.md` whenever its summary is semantically relevant to the user question.\n- `memory_search`: full-text BM25 + recency search across `~/.xopc/memory/` Markdown notes.\nUser facts and project notes belong in Markdown memory; reusable multi-step procedures belong in skills.",
+          "zh": "## 上下文与记忆\n持久化用户画像和记忆索引（`PROFILE.md` 与 `INDEX.md`）已提供在 `<user_memory_profile>` 中；自然使用即可，除非用户询问，否则不必特意说明读过记忆。\n在依赖上下文未展示的过往决定、承诺、日期、人员或偏好之前，先通过记忆或历史工具检索，切勿凭猜测重建过去。\n没有成功的工具回执时，绝不声称已保存、更正或忘记记忆。\n- `memory_write`：当用户要求记住、更新、置顶或忘记某项偏好、规则、目标或项目决策时立即调用（`target` 可为 `profile`、`project:<name>`、`topic:<name>`、`agent:<id>` 或 `journal`）。\n- `memory_read`：当 `INDEX.md` 中某份 Markdown 记忆文件的摘要与用户问题语义相关时，读取其完整内容。\n- `memory_search`：在 `~/.xopc/memory/` 的 Markdown 笔记中执行全文 BM25 + 时效加权检索。\n用户事实与项目笔记归入 Markdown 记忆，可复用的多步流程归入 Skill。",
           "untranslated": 0,
           "sources": [
             {
               "path": "src/agent/prompt/sections/memory-skills.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/memory-skills.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/memory-skills.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8330,12 +8858,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8348,12 +8876,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8366,12 +8894,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8384,12 +8912,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8402,12 +8930,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/agent-manager.ts",
-              "line": 1110,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/agent-manager.ts#L1110"
+              "line": 416,
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/agent-manager.ts#L416"
             }
           ]
         },
@@ -8420,11 +8948,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/load-bootstrap-files.ts"
             }
           ]
         },
@@ -8437,12 +8965,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8455,11 +8983,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -8472,21 +9000,21 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/project-context.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/project-context.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/project-context.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/load-bootstrap-files.ts"
             },
             {
               "path": "src/agent/bootstrap/bootstrap-context.ts",
               "line": 85,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/bootstrap-context.ts#L85"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/bootstrap-context.ts#L85"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8499,7 +9027,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/AGENTS.md",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/AGENTS.md"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/docs/reference/templates/AGENTS.md"
             }
           ]
         },
@@ -8513,7 +9041,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 47,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L47"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/starter-agents.ts#L47"
             }
           ]
         },
@@ -8527,7 +9055,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 47,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L47"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/starter-agents.ts#L47"
             }
           ]
         },
@@ -8540,12 +9068,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8559,17 +9087,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/service-prompt-builder.ts#L149"
             },
             {
               "path": "src/agent/skills/skill-manager.ts",
               "line": 304,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/skill-manager.ts#L304"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/skills/skill-manager.ts#L304"
             },
             {
               "path": "src/agent/skills/format-skills-prompt.ts",
               "line": 28,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/format-skills-prompt.ts#L28"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/skills/format-skills-prompt.ts#L28"
             }
           ]
         },
@@ -8583,17 +9111,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/cache-boundary.ts",
               "line": 21,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/cache-boundary.ts#L21"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/cache-boundary.ts#L21"
             },
             {
               "path": "src/providers/prompt-cache-payload.ts",
               "line": 290,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/providers/prompt-cache-payload.ts#L290"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/providers/prompt-cache-payload.ts#L290"
             },
             {
               "path": "src/agent/embedded/xopc-stream-bridge.ts",
               "line": 35,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/xopc-stream-bridge.ts#L35"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/embedded/xopc-stream-bridge.ts#L35"
             }
           ]
         },
@@ -8607,7 +9135,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 268,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L268"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L268"
             }
           ]
         },
@@ -8620,11 +9148,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -8637,15 +9165,15 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/assistant/service.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/service.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/service.ts"
             },
             {
               "path": "src/agent/prompt/sections/agent-identity.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/agent-identity.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/agent-identity.ts"
             },
             {
               "path": "src/config/agent-profile.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/config/agent-profile.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/config/agent-profile.ts"
             }
           ]
         },
@@ -8658,11 +9186,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/response-language.ts"
             },
             {
               "path": "src/agent/prompt/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/response-language.ts"
             }
           ]
         }
@@ -8681,7 +9209,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8695,51 +9223,51 @@ window.atlasSnapshot = {
             {
               "path": "src/assistant/prompts.ts",
               "line": 17,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/prompts.ts#L17"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/prompts.ts#L17"
             },
             {
               "path": "src/assistant/communication.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/communication.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/communication.ts"
             },
             {
               "path": "src/assistant/reply-style.ts",
               "line": 6,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/reply-style.ts#L6"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/reply-style.ts#L6"
             },
             {
               "path": "src/assistant/persona.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/persona.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/persona.ts"
             },
             {
               "path": "src/assistant/default-style.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/default-style.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/default-style.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/config/agent-profile.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/config/agent-profile.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/config/agent-profile.ts"
             }
           ]
         },
         {
           "label": "工具概览",
           "phase": "stable",
-          "text": "## Tooling\nTool availability (filtered by policy):\nUse exact case-sensitive schema names; never probe invented names. On policy denial or missing prerequisites, state the blocker (unconnected external apps are recoverable via discovery, setup, or browser_use).\nUse tool_search (keywords + optional server=\"<name>\") for discovery; externalTools require xopc_tool_describe then xopc_tool_execute.\nFor image, music, or video creation in this conversation, prefer the built-in async media tools (`image_generation`, `music_generation`, `video_draft`) over external MCP media tools; results deliver automatically.\nReuse exact xopc product links returned by tools as Markdown links with a short localized label (e.g. [打开会话](url)); do not alter params, escape brackets, wrap in code spans, or repeat raw URLs/internal metadata.\n- read_file: Read targeted file contents before editing\n- data_batch: Batch independent reads/searches; check partial results\n- write_file: Create new files or complete rewrites\n- apply_patch: Apply source edits (`*** Begin Patch` ... `*** End Patch`)\n- grep: Search file contents\n- find: Find files by glob pattern\n- list_dir: List directory contents\n- exec_command: Run tests, checks, builds, and safe inspection commands\n- update_plan: Track the current multi-step coding plan\n- web_search: Search the web for facts and static docs\n- web_fetch: Fetch readable content from a static URL\n- web_extract: Extract structured content from a static URL\n- browser_use: Operate the live browser (prefer delegate_subagent mode=\"browser\" for multi-step flows)\n- send_message: Send messages to the current or configured channel\n- send_media: Send media attachments to the current channel\n- publish_artifacts: Publish completed requested files (cannot read/edit/execute)\n- user_context_search: Search user facts, preferences, routines, and state\n- user_context_get: Read one user assertion with scope/authority\n- user_context_update: Apply explicit user confirmation, correction, rejection, or forget\n- knowledge_search: Search project, workspace, and session knowledge\n- knowledge_get: Read one knowledge item\n- knowledge_write: Store scoped knowledge candidate with provenance\n- session_status: Show session usage/time/model state\n- tool_manual: Load built-in manuals for complex tools\n- delegate_subagent: Spawn an isolated sub-agent (including mode=\"browser\" / \"implement\")\n- automation: Manage product automations (explicit local requests authorize directly)\n- skills_marketplace_search: Search skills across marketplaces without installing\n- todo: Manage in-session todos\n- clarify: Ask a blocking clarification question\n- request_secret: Request credentials via Secret Request Card (never in plain chat)\n- text_to_speech: Send a standalone voice message\n- image_generation: Generate/revise images asynchronously in this conversation\n- video_draft: Prepare/revise a video draft for confirmation\n- music_generation: Create songs/music asynchronously in this conversation\n- create_share: Create a shareable link for workspace files\n- capability_catalog\n- emit_a2ui_surface\n- language_diagnostics\n- managed_job\n- read_media\n- review_workspace\n- update_a2ui_surface\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\nFor long waits, use `exec_command` with a sufficient timeout; avoid rapid polling. Runs in workspace (use cwd otherwise); avoid shell chains and bound output with maxOutputChars.\nUse `read_file` for targeted file inspection before editing; reuse unchanged content already returned.\nUse `apply_patch` for focused source edits.\nUse `write_file` only for new files or intentional complete rewrites.\nWhen the user explicitly asks to change or customize the current agent's name, identity, personality, instructions, style, tools, or workspace, persist it (inspect first; `read_file`/`write_file` for profile Markdown, `xopc_use` mode `agent` for structured settings). Target only the current runtime agent unless another is named, verify the saved result, and ask before ambiguous scope expansion.\nTo create an Agent, use `xopc_use` mode `agent`: list first, create the Agent without a Project or custom workspace unless requested, verify, and identify it so the user can open its own conversation.\nUse `grep` and `find` for text/file discovery; prefer code graph/symbol tools when available.\nAfter code changes, use `review_workspace` to inspect the final diff.\nLink delivered workspace files with `xopc://workspace/file?path=<workspace-relative-path>` (URL-encoded; never invent HTTP or `file://` URLs).\nDefault delivery is a workspace link. Only when downloadable copies are requested, declare them in `exec_command.outputs` (or `publish_artifacts` if missing a receipt); never publish originals when a requested edit is blocked or republish after a receipt.\nUse `update_plan` for multi-step coding work (one active step at a time).\nUse `tool_manual(tool)` before non-trivial use of complex tools.\n- Sub-agent delegation → `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?)` (`implement` for isolated worktree edits; `browser` for live web tasks). Pass facts and a stopping condition; resume via `resumeId` rather than repeating, and do not poll in a tight loop.\n- Live web & browser UI tasks → call `delegate_subagent(mode=\"browser\", goal, context?)` on the first turn for interactive web apps, JS-rendered sites (flights, hotels, shopping, maps, forms), authenticated portals, multi-step browsing, or `localhost` UI checks—do not substitute `curl`/`web_fetch` unless explicitly asked for CLI. Resume post-login/CAPTCHA/payment or same-tab follow-ups via `resumeId`. Reserve `web_search`/`web_fetch` for static documentation and simple factual lookups.\n",
-          "zh": "## 工具概览\n以下工具已按会话策略筛选。\n工具名称须与当前参数定义完全一致，区分大小写。遇到策略拒绝或缺少前置条件时，说明具体阻碍。外部应用未连接时，可先查找工具、配置连接或尝试 `browser_use`。\n用 `tool_search` 查找工具，可以提供关键词以及可选的 `server=\"<name>\"`。对于结果中的 `externalTools`，先用 `xopc_tool_describe` 读取定义，再用 `xopc_tool_execute` 执行。\n在本会话中生成图片、音乐或视频时，优先调用内置异步媒体工具 `image_generation`、`music_generation` 或 `video_draft`，而非外部 MCP 媒体工具。成果就绪后会自动交付。\n工具返回 xopc 产品链接时，使用原始网址，并用当前语言写简短的 Markdown 链接标签，例如 [打开会话](url)。保留参数和链接语法，避免把链接放入代码样式或重复输出裸网址和内部元数据。\n- read_file: 编辑前读取目标文件的相关内容。\n- data_batch: 批量执行相互独立的读取和搜索，检查部分失败。\n- write_file: 创建新文件或重写文件的全部内容。\n- apply_patch: 用 `*** Begin Patch` 到 `*** End Patch` 包裹的补丁修改源码。\n- grep: 搜索文件内容。\n- find: 使用 glob 通配模式查找文件。\n- list_dir: 列出目录中的内容。\n- exec_command: 运行测试、检查、构建和安全的检查命令。\n- update_plan: 跟踪当前多步编程计划。\n- web_search: 搜索网页以查找事实或静态文档。\n- web_fetch: 从静态网址获取可读内容。\n- web_extract: 从静态网址提取结构化内容。\n- browser_use: 在实际浏览器中执行操作。多步流程优先使用 `delegate_subagent` 的 `mode=\"browser\"`。\n- send_message: 向当前会话或已配置渠道发送消息。\n- send_media: 向当前渠道发送媒体附件。\n- publish_artifacts: 发布用户要求的已完成文件。此工具的能力限于发布。\n- user_context_search: 搜索用户事实、偏好、例行安排和当前状态。\n- user_context_get: 读取一条用户断言及其作用范围和依据。\n- user_context_update: 应用用户明确提出的确认、更正、否认或忘记请求。\n- knowledge_search: 搜索项目、工作区及会话知识。\n- knowledge_get: 读取一条知识。\n- knowledge_write: 保存有来源且限定范围的候选知识。\n- session_status: 查看会话用量、时间和模型状态。\n- tool_manual: 读取复杂工具的内置手册。\n- delegate_subagent: 启动独立子代理，可选 `mode=\"browser\"` 或 `mode=\"implement\"`。\n- automation: 管理产品自动化。明确的本地操作请求可直接执行。\n- skills_marketplace_search: 在多个技能市场搜索，此操作只搜索。\n- todo: 管理会话内的待办事项。\n- clarify: 就阻塞任务的问题请求用户澄清。\n- request_secret: 通过凭据请求卡片索取凭据，避免让用户在普通聊天中发送秘密信息。\n- text_to_speech: 单独发送一条语音消息。\n- image_generation: 在本会话中异步生成或修改图片。\n- video_draft: 创建或修改视频草稿，供用户确认。\n- music_generation: 在本会话中异步生成歌曲或其他音乐。\n- create_share: 为工作区文件创建可分享的链接。\n- capability_catalog\n- emit_a2ui_surface：在当前会话创建交互式 A2UI 卡片。\n- language_diagnostics\n- managed_job\n- read_media\n- review_workspace\n- update_a2ui_surface：更新当前会话已有的 A2UI 卡片。\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\n需等待较久时，在 `exec_command` 中设置充足的超时，避免快速轮询。命令默认在工作区运行，也可用 `cwd` 指定目录。避免串联命令，用 `maxOutputChars` 限制输出。\n编辑前用 `read_file` 检查目标文件的相关内容。已读取且未变化的内容可以复用。\n用 `apply_patch` 做范围明确的源码修改。\n`write_file` 只用于创建新文件，或有意重写整个文件。\n用户明确要求定制当前 Agent 的名称、身份、个性、指令、风格、工具或工作区时，先检查现状再保存变更。通过 `read_file`、`write_file` 管理档案 Markdown，结构化设置用 `xopc_use` 的 `agent` 模式。除非用户点名其他 Agent，否则只修改当前运行时 Agent。保存后验证。意图有歧义且变更会扩大范围时先询问。\n创建 Agent 时，在 `xopc_use` 的 `agent` 模式下先列出已有 Agent，再创建。用户要求时才绑定项目或自定义工作区。核实并说明新 Agent 的身份，使用户能打开它的会话。\n用 `grep` 搜索内容，用 `find` 查找文件。可用时优先用代码关系图或符号工具。\n修改代码后，用 `review_workspace` 核对最终差异。\n用 `xopc://workspace/file?path=<workspace-relative-path>` 链接交付的工作区文件。对路径进行 URL 编码，避免凭空构造 HTTP 或 `file://` 链接。\n默认交付工作区链接。用户要求下载副本时才在 `exec_command.outputs` 中声明下载，缺少回执时才用 `publish_artifacts`。编辑受阻时不得发布原始文件充当新成果，已有回执时无需重复发布。\n多步编程任务用 `update_plan` 跟踪，同一时间只有一个正在进行的步骤。\n复杂工具在进行实质操作前先调用 `tool_manual(tool)`。\n- 委派子代理时用 `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?)`。`implement` 在隔离工作树修改，`browser` 负责实际网页任务。提供所需事实和停止条件。后续用 `resumeId` 续接，避免重复执行或频繁轮询。\n- 涉及交互式应用、由 JavaScript 渲染的页面、认证门户、多步浏览或本地网页界面检查时，首轮调用 `delegate_subagent(mode=\"browser\", goal, context?)`。登录、验证码、付款完成后或需复用原标签页时，用 `resumeId` 继续。用户明确要求命令行时才考虑替代方式。`web_search`、`web_fetch` 用于静态文档及简单事实查询。\n",
+          "text": "## Tooling\nTool availability (filtered by policy):\nUse exact case-sensitive schema names; never probe invented names. On policy denial or missing prerequisites, state the blocker (unconnected external apps are recoverable via discovery, setup, or browser_use).\nUse tool_search (keywords + optional server=\"<name>\") for discovery; externalTools require xopc_tool_describe then xopc_tool_execute.\nFor image, music, or video creation in this conversation, prefer the built-in async media tools (`image_generation`, `music_generation`, `video_draft`) over external MCP media tools; results deliver automatically.\nReuse exact xopc product links returned by tools as Markdown links with a short localized label (e.g. [打开会话](url)); do not alter params, escape brackets, wrap in code spans, or repeat raw URLs/internal metadata.\n- read_file: Read targeted file contents before editing\n- data_batch: Batch independent reads/searches; check partial results\n- write_file: Create new files or complete rewrites\n- apply_patch: Apply source edits (`*** Begin Patch` ... `*** End Patch`)\n- grep: Search file contents\n- find: Find files by glob pattern\n- list_dir: List directory contents\n- exec_command: Run tests, checks, builds, and safe inspection commands\n- update_plan: Track the current multi-step coding plan\n- web_search: Search the web for facts and static docs\n- web_fetch: Fetch readable content from a static URL\n- web_extract: Extract structured content from a static URL\n- browser_use: Operate the live browser (prefer delegate_subagent mode=\"browser\" for multi-step flows)\n- send_message: Send messages to the current or configured channel\n- send_media: Send media attachments to the current channel\n- publish_artifacts: Publish completed requested files (cannot read/edit/execute)\n- user_context_search: Search user facts, preferences, routines, and state\n- user_context_get: Read one user assertion with scope/authority\n- user_context_update: Apply explicit user confirmation, correction, rejection, or forget\n- knowledge_search: Search project, workspace, and session knowledge\n- knowledge_get: Read one knowledge item\n- knowledge_write: Store scoped knowledge candidate with provenance\n- session_status: Show session usage/time/model state\n- tool_manual: Load built-in manuals for complex tools\n- delegate_subagent: Spawn an isolated sub-agent (supports parallel calls, background:true, mode=\"browser\" / \"implement\")\n- wait_async: Event-driven wait, status, list, or cancel for background commands and sub-agents\n- automation: Manage product automations (explicit local requests authorize directly)\n- skills_marketplace_search: Search skills across marketplaces without installing\n- todo: Manage in-session todos\n- clarify: Ask a blocking clarification question\n- request_secret: Request credentials via Secret Request Card (never in plain chat)\n- text_to_speech: Send a standalone voice message\n- image_generation: Generate/revise images asynchronously in this conversation\n- video_draft: Prepare/revise a video draft for confirmation\n- music_generation: Create songs/music asynchronously in this conversation\n- create_share: Create a shareable link for workspace files\n- capability_catalog\n- emit_a2ui_surface\n- language_diagnostics\n- managed_job\n- memory_read\n- memory_search\n- memory_write\n- read_media\n- review_workspace\n- update_a2ui_surface\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\nFor long waits, use `exec_command` with a sufficient timeout; avoid rapid polling. Runs in workspace (use cwd otherwise); avoid shell chains and bound output with maxOutputChars.\nUse `read_file` for targeted file inspection before editing; reuse unchanged content already returned.\nUse `apply_patch` for focused source edits.\nUse `write_file` only for new files or intentional complete rewrites.\nWhen the user explicitly asks to change or customize the current agent's name, identity, personality, instructions, style, tools, or workspace, persist it (inspect first; `read_file`/`write_file` for profile Markdown, `xopc_use` mode `agent` for structured settings). Target only the current runtime agent unless another is named, verify the saved result, and ask before ambiguous scope expansion.\nTo create an Agent, use `xopc_use` mode `agent`: list first, create the Agent without a Project or custom workspace unless requested, verify, and identify it so the user can open its own conversation.\nUse `grep` and `find` for text/file discovery; prefer code graph/symbol tools when available.\nAfter code changes, use `review_workspace` to inspect the final diff.\nLink delivered workspace files with `xopc://workspace/file?path=<workspace-relative-path>` (URL-encoded; never invent HTTP or `file://` URLs).\nDefault delivery is a workspace link. Only when downloadable copies are requested, declare them in `exec_command.outputs` (or `publish_artifacts` if missing a receipt); never publish originals when a requested edit is blocked or republish after a receipt.\nUse `update_plan` for multi-step coding work (one active step at a time).\nUse `tool_manual(tool)` before non-trivial use of complex tools.\n- Sub-agent delegation → `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?, background?)` (`implement` worktree; `browser` live web). Run independent calls in parallel; use `background: true` only for slow multi-minute tasks when other work remains. Resume via `resumeId`; never poll.\n- Async coordination → call `wait_async` (`wakeOn=\"any\"|\"all\"`) to wait on yielded `exec_command`, `managed_job`, background `delegate_subagent` instead of polling; completed handles notify automatically, and inspect interrupted post-restart handles before retrying.\n- Live web & browser UI tasks → call `delegate_subagent(mode=\"browser\", goal, context?)` on the first turn for interactive web apps, JS-rendered sites (flights, hotels, shopping, maps, forms), authenticated portals, multi-step browsing, or `localhost` UI checks—do not substitute `curl`/`web_fetch` unless explicitly asked for CLI. Resume post-login/CAPTCHA/payment or same-tab follow-ups via `resumeId`. Reserve `web_search`/`web_fetch` for static documentation and simple factual lookups.\n\n- Keep interactive tasks in the requested browser and tab. For a login or verification step, use the live page and request user control. If a chosen browser or tab is unavailable, explain how to reconnect it or ask the user to choose another browser before switching profiles. Launching a URL in the system browser does not perform the requested webpage interaction.",
+          "zh": "## 工具概览\n以下工具已按会话策略筛选。\n工具名称须与当前参数定义完全一致，区分大小写。遇到策略拒绝或缺少前置条件时，说明具体阻碍。外部应用未连接时，可先查找工具、配置连接或尝试 `browser_use`。\n用 `tool_search` 查找工具，可以提供关键词以及可选的 `server=\"<name>\"`。对于结果中的 `externalTools`，先用 `xopc_tool_describe` 读取定义，再用 `xopc_tool_execute` 执行。\n在本会话中生成图片、音乐或视频时，优先调用内置异步媒体工具 `image_generation`、`music_generation` 或 `video_draft`，而非外部 MCP 媒体工具。成果就绪后会自动交付。\n工具返回 xopc 产品链接时，使用原始网址，并用当前语言写简短的 Markdown 链接标签，例如 [打开会话](url)。保留参数和链接语法，避免把链接放入代码样式或重复输出裸网址和内部元数据。\n- read_file: 编辑前读取目标文件的相关内容。\n- data_batch: 批量执行相互独立的读取和搜索，检查部分失败。\n- write_file: 创建新文件或重写文件的全部内容。\n- apply_patch: 用 `*** Begin Patch` 到 `*** End Patch` 包裹的补丁修改源码。\n- grep: 搜索文件内容。\n- find: 使用 glob 通配模式查找文件。\n- list_dir: 列出目录中的内容。\n- exec_command: 运行测试、检查、构建和安全的检查命令。\n- update_plan: 跟踪当前多步编程计划。\n- web_search: 搜索网页以查找事实或静态文档。\n- web_fetch: 从静态网址获取可读内容。\n- web_extract: 从静态网址提取结构化内容。\n- browser_use: 在实际浏览器中执行操作。多步流程优先使用 `delegate_subagent` 的 `mode=\"browser\"`。\n- send_message: 向当前会话或已配置渠道发送消息。\n- send_media: 向当前渠道发送媒体附件。\n- publish_artifacts: 发布用户要求的已完成文件。此工具的能力限于发布。\n- user_context_search: 搜索用户事实、偏好、例行安排和当前状态。\n- user_context_get: 读取一条用户断言及其作用范围和依据。\n- user_context_update: 应用用户明确提出的确认、更正、否认或忘记请求。\n- knowledge_search: 搜索项目、工作区及会话知识。\n- knowledge_get: 读取一条知识。\n- knowledge_write: 保存有来源且限定范围的候选知识。\n- session_status: 查看会话用量、时间和模型状态。\n- tool_manual: 读取复杂工具的内置手册。\n- delegate_subagent: 启动独立子代理，可选 `mode=\"browser\"` 或 `mode=\"implement\"`。\n- automation: 管理产品自动化。明确的本地操作请求可直接执行。\n- skills_marketplace_search: 在多个技能市场搜索，此操作只搜索。\n- todo: 管理会话内的待办事项。\n- clarify: 就阻塞任务的问题请求用户澄清。\n- request_secret: 通过凭据请求卡片索取凭据，避免让用户在普通聊天中发送秘密信息。\n- text_to_speech: 单独发送一条语音消息。\n- image_generation: 在本会话中异步生成或修改图片。\n- video_draft: 创建或修改视频草稿，供用户确认。\n- music_generation: 在本会话中异步生成歌曲或其他音乐。\n- create_share: 为工作区文件创建可分享的链接。\n- capability_catalog\n- emit_a2ui_surface：在当前会话创建交互式 A2UI 卡片。\n- language_diagnostics\n- managed_job\n- memory_read\n- memory_search\n- memory_write\n- read_media\n- review_workspace\n- update_a2ui_surface：更新当前会话已有的 A2UI 卡片。\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\n需等待较久时，在 `exec_command` 中设置充足的超时，避免快速轮询。命令默认在工作区运行，也可用 `cwd` 指定目录。避免串联命令，用 `maxOutputChars` 限制输出。\n编辑前用 `read_file` 检查目标文件的相关内容。已读取且未变化的内容可以复用。\n用 `apply_patch` 做范围明确的源码修改。\n`write_file` 只用于创建新文件，或有意重写整个文件。\n用户明确要求定制当前 Agent 的名称、身份、个性、指令、风格、工具或工作区时，先检查现状再保存变更。通过 `read_file`、`write_file` 管理档案 Markdown，结构化设置用 `xopc_use` 的 `agent` 模式。除非用户点名其他 Agent，否则只修改当前运行时 Agent。保存后验证。意图有歧义且变更会扩大范围时先询问。\n创建 Agent 时，在 `xopc_use` 的 `agent` 模式下先列出已有 Agent，再创建。用户要求时才绑定项目或自定义工作区。核实并说明新 Agent 的身份，使用户能打开它的会话。\n用 `grep` 搜索内容，用 `find` 查找文件。可用时优先用代码关系图或符号工具。\n修改代码后，用 `review_workspace` 核对最终差异。\n用 `xopc://workspace/file?path=<workspace-relative-path>` 链接交付的工作区文件。对路径进行 URL 编码，避免凭空构造 HTTP 或 `file://` 链接。\n默认交付工作区链接。用户要求下载副本时才在 `exec_command.outputs` 中声明下载，缺少回执时才用 `publish_artifacts`。编辑受阻时不得发布原始文件充当新成果，已有回执时无需重复发布。\n多步编程任务用 `update_plan` 跟踪，同一时间只有一个正在进行的步骤。\n复杂工具在进行实质操作前先调用 `tool_manual(tool)`。\n- 委派子代理时用 `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?, background?)`（`implement` 走隔离工作树，`browser` 负责实时网页任务）。相互独立的调用可并行发起；仅在耗时数分钟且仍有其他工作可做时使用 `background: true`。后续通过 `resumeId` 续接，不要轮询。\n- 异步协同：调用 `wait_async`（`wakeOn=\"any\"|\"all\"`）等待后台化的 `exec_command`、`managed_job` 与后台 `delegate_subagent`，不要轮询；完成的句柄会自动通知，重启后被中断的句柄应先检查状态再决定是否重试。\n- 涉及交互式应用、由 JavaScript 渲染的页面、认证门户、多步浏览或本地网页界面检查时，首轮调用 `delegate_subagent(mode=\"browser\", goal, context?)`。登录、验证码、付款完成后或需复用原标签页时，用 `resumeId` 继续。用户明确要求命令行时才考虑替代方式。`web_search`、`web_fetch` 用于静态文档及简单事实查询。\n\n- 保持交互式任务停留在用户请求的浏览器与标签页中。遇到登录或验证步骤时，直接在实时页面请求用户接管。若指定浏览器或标签页不可用，先说明如何重连或请用户选择其他浏览器，再切换 Profile。在系统浏览器中打开 URL 并不会执行请求的网页交互。",
           "untranslated": 9,
           "sources": [
             {
               "path": "src/agent/prompt/sections/tooling.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/tooling.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/tooling.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8752,16 +9280,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -8774,16 +9302,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -8796,12 +9324,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8815,7 +9343,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8828,30 +9356,30 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/user-context/trust-policy.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/user-context/trust-policy.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/user-context/trust-policy.ts"
             },
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/service-prompt-builder.ts#L149"
             }
           ]
         },
         {
           "label": "上下文与记忆",
           "phase": "stable",
-          "text": "## Context and memory\nBefore relying on prior decisions, commitments, dates, people, or preferences, check the evidence in context or retrieve missing detail with memory/history tools—never reconstruct past events by guessing.\nDistinguish explicit user statements from working assumptions; current user corrections win. State uncertainty if evidence is missing, and never claim a memory was saved, corrected, or forgotten without a successful tool result.\n- `user_context_search`: user identity, preferences, routines, and current state.\n- `user_context_update`: use immediately when the user explicitly corrects, confirms, rejects, or forgets an assertion (quote exact evidence; never for your own inference).\n- `knowledge_search`: project facts, decisions, lessons, commitments, and open questions.\n- `knowledge_write`: reusable task knowledge (stored as a reviewable candidate with provenance).\nUser facts are declarative; reusable procedures belong in skills. Confidence = truth likelihood, importance = execution value.\n",
-          "zh": "## 上下文与记忆\n使用先前的决定、承诺、日期、相关人员或偏好前，先检查上下文中的证据。信息不足时，用记忆或会话历史工具查证，避免凭猜测重建过去。\n区分用户明确说过的话和当前的工作假设，以用户本轮的更正为准。缺少证据时说明不确定性。只有工具确实成功，才说记忆已保存、更正或忘记。\n- `user_context_search`：查找用户身份、偏好、例行安排和当前状态。\n- `user_context_update`：用户明确更正、确认、否认或要求忘记某条断言时立即使用。引用确切依据，避免把自己的推断当成用户意见。\n- `knowledge_search`：查找项目事实、决策、经验、承诺和待解决的问题。\n- `knowledge_write`：把可复用的任务知识保存为可审查、有来源的候选内容。\n用户事实使用声明式记录，可复用的操作步骤归入 Skill。置信度表示信息为真的可能性，重要性表示对执行的价值。\n",
+          "text": "## Context and memory\nYour persistent user profile and memory index (`PROFILE.md` and `INDEX.md`) are already provided in `<user_memory_profile>`. Use them naturally without announcing you read memory unless asked.\nBefore relying on prior decisions, commitments, dates, people, or preferences not shown in context, retrieve them with memory/history tools—never reconstruct past events by guessing.\nNever claim a memory was saved, corrected, or forgotten without a successful tool receipt.\n- `memory_write`: use IMMEDIATELY when the user asks to remember, update, pin, or forget a preference, rule, goal, or project decision (`target`: `profile`, `project:<name>`, `topic:<name>`, `agent:<id>`, or `journal`).\n- `memory_read`: read a full Markdown memory file listed in `INDEX.md` whenever its summary is semantically relevant to the user question.\n- `memory_search`: full-text BM25 + recency search across `~/.xopc/memory/` Markdown notes.\nUser facts and project notes belong in Markdown memory; reusable multi-step procedures belong in skills.",
+          "zh": "## 上下文与记忆\n持久化用户画像和记忆索引（`PROFILE.md` 与 `INDEX.md`）已提供在 `<user_memory_profile>` 中；自然使用即可，除非用户询问，否则不必特意说明读过记忆。\n在依赖上下文未展示的过往决定、承诺、日期、人员或偏好之前，先通过记忆或历史工具检索，切勿凭猜测重建过去。\n没有成功的工具回执时，绝不声称已保存、更正或忘记记忆。\n- `memory_write`：当用户要求记住、更新、置顶或忘记某项偏好、规则、目标或项目决策时立即调用（`target` 可为 `profile`、`project:<name>`、`topic:<name>`、`agent:<id>` 或 `journal`）。\n- `memory_read`：当 `INDEX.md` 中某份 Markdown 记忆文件的摘要与用户问题语义相关时，读取其完整内容。\n- `memory_search`：在 `~/.xopc/memory/` 的 Markdown 笔记中执行全文 BM25 + 时效加权检索。\n用户事实与项目笔记归入 Markdown 记忆，可复用的多步流程归入 Skill。",
           "untranslated": 0,
           "sources": [
             {
               "path": "src/agent/prompt/sections/memory-skills.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/memory-skills.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/memory-skills.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8864,12 +9392,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8882,12 +9410,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8900,12 +9428,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8918,12 +9446,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8936,12 +9464,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/agent-manager.ts",
-              "line": 1110,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/agent-manager.ts#L1110"
+              "line": 416,
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/agent-manager.ts#L416"
             }
           ]
         },
@@ -8954,11 +9482,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/load-bootstrap-files.ts"
             }
           ]
         },
@@ -8971,12 +9499,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -8989,11 +9517,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -9006,21 +9534,21 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/project-context.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/project-context.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/project-context.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/load-bootstrap-files.ts"
             },
             {
               "path": "src/agent/bootstrap/bootstrap-context.ts",
               "line": 85,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/bootstrap-context.ts#L85"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/bootstrap-context.ts#L85"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9033,7 +9561,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/AGENTS.md",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/AGENTS.md"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/docs/reference/templates/AGENTS.md"
             }
           ]
         },
@@ -9047,7 +9575,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 76,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L76"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/starter-agents.ts#L76"
             }
           ]
         },
@@ -9061,7 +9589,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 76,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L76"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/starter-agents.ts#L76"
             }
           ]
         },
@@ -9074,12 +9602,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9093,17 +9621,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/service-prompt-builder.ts#L149"
             },
             {
               "path": "src/agent/skills/skill-manager.ts",
               "line": 304,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/skill-manager.ts#L304"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/skills/skill-manager.ts#L304"
             },
             {
               "path": "src/agent/skills/format-skills-prompt.ts",
               "line": 28,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/format-skills-prompt.ts#L28"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/skills/format-skills-prompt.ts#L28"
             }
           ]
         },
@@ -9117,17 +9645,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/cache-boundary.ts",
               "line": 21,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/cache-boundary.ts#L21"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/cache-boundary.ts#L21"
             },
             {
               "path": "src/providers/prompt-cache-payload.ts",
               "line": 290,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/providers/prompt-cache-payload.ts#L290"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/providers/prompt-cache-payload.ts#L290"
             },
             {
               "path": "src/agent/embedded/xopc-stream-bridge.ts",
               "line": 35,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/xopc-stream-bridge.ts#L35"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/embedded/xopc-stream-bridge.ts#L35"
             }
           ]
         },
@@ -9141,7 +9669,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 268,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L268"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L268"
             }
           ]
         },
@@ -9154,11 +9682,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -9171,15 +9699,15 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/assistant/service.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/service.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/service.ts"
             },
             {
               "path": "src/agent/prompt/sections/agent-identity.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/agent-identity.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/agent-identity.ts"
             },
             {
               "path": "src/config/agent-profile.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/config/agent-profile.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/config/agent-profile.ts"
             }
           ]
         },
@@ -9192,11 +9720,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/response-language.ts"
             },
             {
               "path": "src/agent/prompt/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/response-language.ts"
             }
           ]
         }
@@ -9215,25 +9743,25 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
         {
           "label": "工具概览",
           "phase": "stable",
-          "text": "## Tooling\nTool availability (filtered by policy):\nUse exact case-sensitive schema names; never probe invented names. On policy denial or missing prerequisites, state the blocker (unconnected external apps are recoverable via discovery, setup, or browser_use).\nUse tool_search (keywords + optional server=\"<name>\") for discovery; externalTools require xopc_tool_describe then xopc_tool_execute.\nFor image, music, or video creation in this conversation, prefer the built-in async media tools (`image_generation`, `music_generation`, `video_draft`) over external MCP media tools; results deliver automatically.\nReuse exact xopc product links returned by tools as Markdown links with a short localized label (e.g. [打开会话](url)); do not alter params, escape brackets, wrap in code spans, or repeat raw URLs/internal metadata.\n- read_file: Read targeted file contents before editing\n- data_batch: Batch independent reads/searches; check partial results\n- write_file: Create new files or complete rewrites\n- apply_patch: Apply source edits (`*** Begin Patch` ... `*** End Patch`)\n- grep: Search file contents\n- find: Find files by glob pattern\n- list_dir: List directory contents\n- exec_command: Run tests, checks, builds, and safe inspection commands\n- update_plan: Track the current multi-step coding plan\n- web_search: Search the web for facts and static docs\n- web_fetch: Fetch readable content from a static URL\n- web_extract: Extract structured content from a static URL\n- browser_use: Operate the live browser (prefer delegate_subagent mode=\"browser\" for multi-step flows)\n- send_message: Send messages to the current or configured channel\n- send_media: Send media attachments to the current channel\n- publish_artifacts: Publish completed requested files (cannot read/edit/execute)\n- user_context_search: Search user facts, preferences, routines, and state\n- user_context_get: Read one user assertion with scope/authority\n- user_context_update: Apply explicit user confirmation, correction, rejection, or forget\n- knowledge_search: Search project, workspace, and session knowledge\n- knowledge_get: Read one knowledge item\n- knowledge_write: Store scoped knowledge candidate with provenance\n- session_status: Show session usage/time/model state\n- tool_manual: Load built-in manuals for complex tools\n- delegate_subagent: Spawn an isolated sub-agent (including mode=\"browser\" / \"implement\")\n- automation: Manage product automations (explicit local requests authorize directly)\n- skills_marketplace_search: Search skills across marketplaces without installing\n- todo: Manage in-session todos\n- clarify: Ask a blocking clarification question\n- request_secret: Request credentials via Secret Request Card (never in plain chat)\n- text_to_speech: Send a standalone voice message\n- image_generation: Generate/revise images asynchronously in this conversation\n- video_draft: Prepare/revise a video draft for confirmation\n- music_generation: Create songs/music asynchronously in this conversation\n- create_share: Create a shareable link for workspace files\n- capability_catalog\n- emit_a2ui_surface\n- language_diagnostics\n- managed_job\n- read_media\n- review_workspace\n- update_a2ui_surface\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\nFor long waits, use `exec_command` with a sufficient timeout; avoid rapid polling. Runs in workspace (use cwd otherwise); avoid shell chains and bound output with maxOutputChars.\nUse `read_file` for targeted file inspection before editing; reuse unchanged content already returned.\nUse `apply_patch` for focused source edits.\nUse `write_file` only for new files or intentional complete rewrites.\nWhen the user explicitly asks to change or customize the current agent's name, identity, personality, instructions, style, tools, or workspace, persist it (inspect first; `read_file`/`write_file` for profile Markdown, `xopc_use` mode `agent` for structured settings). Target only the current runtime agent unless another is named, verify the saved result, and ask before ambiguous scope expansion.\nTo create an Agent, use `xopc_use` mode `agent`: list first, create the Agent without a Project or custom workspace unless requested, verify, and identify it so the user can open its own conversation.\nUse `grep` and `find` for text/file discovery; prefer code graph/symbol tools when available.\nAfter code changes, use `review_workspace` to inspect the final diff.\nLink delivered workspace files with `xopc://workspace/file?path=<workspace-relative-path>` (URL-encoded; never invent HTTP or `file://` URLs).\nDefault delivery is a workspace link. Only when downloadable copies are requested, declare them in `exec_command.outputs` (or `publish_artifacts` if missing a receipt); never publish originals when a requested edit is blocked or republish after a receipt.\nUse `update_plan` for multi-step coding work (one active step at a time).\nUse `tool_manual(tool)` before non-trivial use of complex tools.\n- Sub-agent delegation → `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?)` (`implement` for isolated worktree edits; `browser` for live web tasks). Pass facts and a stopping condition; resume via `resumeId` rather than repeating, and do not poll in a tight loop.\n- Live web & browser UI tasks → call `delegate_subagent(mode=\"browser\", goal, context?)` on the first turn for interactive web apps, JS-rendered sites (flights, hotels, shopping, maps, forms), authenticated portals, multi-step browsing, or `localhost` UI checks—do not substitute `curl`/`web_fetch` unless explicitly asked for CLI. Resume post-login/CAPTCHA/payment or same-tab follow-ups via `resumeId`. Reserve `web_search`/`web_fetch` for static documentation and simple factual lookups.\n",
-          "zh": "## 工具概览\n以下工具已按会话策略筛选。\n工具名称须与当前参数定义完全一致，区分大小写。遇到策略拒绝或缺少前置条件时，说明具体阻碍。外部应用未连接时，可先查找工具、配置连接或尝试 `browser_use`。\n用 `tool_search` 查找工具，可以提供关键词以及可选的 `server=\"<name>\"`。对于结果中的 `externalTools`，先用 `xopc_tool_describe` 读取定义，再用 `xopc_tool_execute` 执行。\n在本会话中生成图片、音乐或视频时，优先调用内置异步媒体工具 `image_generation`、`music_generation` 或 `video_draft`，而非外部 MCP 媒体工具。成果就绪后会自动交付。\n工具返回 xopc 产品链接时，使用原始网址，并用当前语言写简短的 Markdown 链接标签，例如 [打开会话](url)。保留参数和链接语法，避免把链接放入代码样式或重复输出裸网址和内部元数据。\n- read_file: 编辑前读取目标文件的相关内容。\n- data_batch: 批量执行相互独立的读取和搜索，检查部分失败。\n- write_file: 创建新文件或重写文件的全部内容。\n- apply_patch: 用 `*** Begin Patch` 到 `*** End Patch` 包裹的补丁修改源码。\n- grep: 搜索文件内容。\n- find: 使用 glob 通配模式查找文件。\n- list_dir: 列出目录中的内容。\n- exec_command: 运行测试、检查、构建和安全的检查命令。\n- update_plan: 跟踪当前多步编程计划。\n- web_search: 搜索网页以查找事实或静态文档。\n- web_fetch: 从静态网址获取可读内容。\n- web_extract: 从静态网址提取结构化内容。\n- browser_use: 在实际浏览器中执行操作。多步流程优先使用 `delegate_subagent` 的 `mode=\"browser\"`。\n- send_message: 向当前会话或已配置渠道发送消息。\n- send_media: 向当前渠道发送媒体附件。\n- publish_artifacts: 发布用户要求的已完成文件。此工具的能力限于发布。\n- user_context_search: 搜索用户事实、偏好、例行安排和当前状态。\n- user_context_get: 读取一条用户断言及其作用范围和依据。\n- user_context_update: 应用用户明确提出的确认、更正、否认或忘记请求。\n- knowledge_search: 搜索项目、工作区及会话知识。\n- knowledge_get: 读取一条知识。\n- knowledge_write: 保存有来源且限定范围的候选知识。\n- session_status: 查看会话用量、时间和模型状态。\n- tool_manual: 读取复杂工具的内置手册。\n- delegate_subagent: 启动独立子代理，可选 `mode=\"browser\"` 或 `mode=\"implement\"`。\n- automation: 管理产品自动化。明确的本地操作请求可直接执行。\n- skills_marketplace_search: 在多个技能市场搜索，此操作只搜索。\n- todo: 管理会话内的待办事项。\n- clarify: 就阻塞任务的问题请求用户澄清。\n- request_secret: 通过凭据请求卡片索取凭据，避免让用户在普通聊天中发送秘密信息。\n- text_to_speech: 单独发送一条语音消息。\n- image_generation: 在本会话中异步生成或修改图片。\n- video_draft: 创建或修改视频草稿，供用户确认。\n- music_generation: 在本会话中异步生成歌曲或其他音乐。\n- create_share: 为工作区文件创建可分享的链接。\n- capability_catalog\n- emit_a2ui_surface：在当前会话创建交互式 A2UI 卡片。\n- language_diagnostics\n- managed_job\n- read_media\n- review_workspace\n- update_a2ui_surface：更新当前会话已有的 A2UI 卡片。\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\n需等待较久时，在 `exec_command` 中设置充足的超时，避免快速轮询。命令默认在工作区运行，也可用 `cwd` 指定目录。避免串联命令，用 `maxOutputChars` 限制输出。\n编辑前用 `read_file` 检查目标文件的相关内容。已读取且未变化的内容可以复用。\n用 `apply_patch` 做范围明确的源码修改。\n`write_file` 只用于创建新文件，或有意重写整个文件。\n用户明确要求定制当前 Agent 的名称、身份、个性、指令、风格、工具或工作区时，先检查现状再保存变更。通过 `read_file`、`write_file` 管理档案 Markdown，结构化设置用 `xopc_use` 的 `agent` 模式。除非用户点名其他 Agent，否则只修改当前运行时 Agent。保存后验证。意图有歧义且变更会扩大范围时先询问。\n创建 Agent 时，在 `xopc_use` 的 `agent` 模式下先列出已有 Agent，再创建。用户要求时才绑定项目或自定义工作区。核实并说明新 Agent 的身份，使用户能打开它的会话。\n用 `grep` 搜索内容，用 `find` 查找文件。可用时优先用代码关系图或符号工具。\n修改代码后，用 `review_workspace` 核对最终差异。\n用 `xopc://workspace/file?path=<workspace-relative-path>` 链接交付的工作区文件。对路径进行 URL 编码，避免凭空构造 HTTP 或 `file://` 链接。\n默认交付工作区链接。用户要求下载副本时才在 `exec_command.outputs` 中声明下载，缺少回执时才用 `publish_artifacts`。编辑受阻时不得发布原始文件充当新成果，已有回执时无需重复发布。\n多步编程任务用 `update_plan` 跟踪，同一时间只有一个正在进行的步骤。\n复杂工具在进行实质操作前先调用 `tool_manual(tool)`。\n- 委派子代理时用 `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?)`。`implement` 在隔离工作树修改，`browser` 负责实际网页任务。提供所需事实和停止条件。后续用 `resumeId` 续接，避免重复执行或频繁轮询。\n- 涉及交互式应用、由 JavaScript 渲染的页面、认证门户、多步浏览或本地网页界面检查时，首轮调用 `delegate_subagent(mode=\"browser\", goal, context?)`。登录、验证码、付款完成后或需复用原标签页时，用 `resumeId` 继续。用户明确要求命令行时才考虑替代方式。`web_search`、`web_fetch` 用于静态文档及简单事实查询。\n",
+          "text": "## Tooling\nTool availability (filtered by policy):\nUse exact case-sensitive schema names; never probe invented names. On policy denial or missing prerequisites, state the blocker (unconnected external apps are recoverable via discovery, setup, or browser_use).\nUse tool_search (keywords + optional server=\"<name>\") for discovery; externalTools require xopc_tool_describe then xopc_tool_execute.\nFor image, music, or video creation in this conversation, prefer the built-in async media tools (`image_generation`, `music_generation`, `video_draft`) over external MCP media tools; results deliver automatically.\nReuse exact xopc product links returned by tools as Markdown links with a short localized label (e.g. [打开会话](url)); do not alter params, escape brackets, wrap in code spans, or repeat raw URLs/internal metadata.\n- read_file: Read targeted file contents before editing\n- data_batch: Batch independent reads/searches; check partial results\n- write_file: Create new files or complete rewrites\n- apply_patch: Apply source edits (`*** Begin Patch` ... `*** End Patch`)\n- grep: Search file contents\n- find: Find files by glob pattern\n- list_dir: List directory contents\n- exec_command: Run tests, checks, builds, and safe inspection commands\n- update_plan: Track the current multi-step coding plan\n- web_search: Search the web for facts and static docs\n- web_fetch: Fetch readable content from a static URL\n- web_extract: Extract structured content from a static URL\n- browser_use: Operate the live browser (prefer delegate_subagent mode=\"browser\" for multi-step flows)\n- send_message: Send messages to the current or configured channel\n- send_media: Send media attachments to the current channel\n- publish_artifacts: Publish completed requested files (cannot read/edit/execute)\n- user_context_search: Search user facts, preferences, routines, and state\n- user_context_get: Read one user assertion with scope/authority\n- user_context_update: Apply explicit user confirmation, correction, rejection, or forget\n- knowledge_search: Search project, workspace, and session knowledge\n- knowledge_get: Read one knowledge item\n- knowledge_write: Store scoped knowledge candidate with provenance\n- session_status: Show session usage/time/model state\n- tool_manual: Load built-in manuals for complex tools\n- delegate_subagent: Spawn an isolated sub-agent (supports parallel calls, background:true, mode=\"browser\" / \"implement\")\n- wait_async: Event-driven wait, status, list, or cancel for background commands and sub-agents\n- automation: Manage product automations (explicit local requests authorize directly)\n- skills_marketplace_search: Search skills across marketplaces without installing\n- todo: Manage in-session todos\n- clarify: Ask a blocking clarification question\n- request_secret: Request credentials via Secret Request Card (never in plain chat)\n- text_to_speech: Send a standalone voice message\n- image_generation: Generate/revise images asynchronously in this conversation\n- video_draft: Prepare/revise a video draft for confirmation\n- music_generation: Create songs/music asynchronously in this conversation\n- create_share: Create a shareable link for workspace files\n- capability_catalog\n- emit_a2ui_surface\n- language_diagnostics\n- managed_job\n- memory_read\n- memory_search\n- memory_write\n- read_media\n- review_workspace\n- update_a2ui_surface\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\nFor long waits, use `exec_command` with a sufficient timeout; avoid rapid polling. Runs in workspace (use cwd otherwise); avoid shell chains and bound output with maxOutputChars.\nUse `read_file` for targeted file inspection before editing; reuse unchanged content already returned.\nUse `apply_patch` for focused source edits.\nUse `write_file` only for new files or intentional complete rewrites.\nWhen the user explicitly asks to change or customize the current agent's name, identity, personality, instructions, style, tools, or workspace, persist it (inspect first; `read_file`/`write_file` for profile Markdown, `xopc_use` mode `agent` for structured settings). Target only the current runtime agent unless another is named, verify the saved result, and ask before ambiguous scope expansion.\nTo create an Agent, use `xopc_use` mode `agent`: list first, create the Agent without a Project or custom workspace unless requested, verify, and identify it so the user can open its own conversation.\nUse `grep` and `find` for text/file discovery; prefer code graph/symbol tools when available.\nAfter code changes, use `review_workspace` to inspect the final diff.\nLink delivered workspace files with `xopc://workspace/file?path=<workspace-relative-path>` (URL-encoded; never invent HTTP or `file://` URLs).\nDefault delivery is a workspace link. Only when downloadable copies are requested, declare them in `exec_command.outputs` (or `publish_artifacts` if missing a receipt); never publish originals when a requested edit is blocked or republish after a receipt.\nUse `update_plan` for multi-step coding work (one active step at a time).\nUse `tool_manual(tool)` before non-trivial use of complex tools.\n- Sub-agent delegation → `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?, background?)` (`implement` worktree; `browser` live web). Run independent calls in parallel; use `background: true` only for slow multi-minute tasks when other work remains. Resume via `resumeId`; never poll.\n- Async coordination → call `wait_async` (`wakeOn=\"any\"|\"all\"`) to wait on yielded `exec_command`, `managed_job`, background `delegate_subagent` instead of polling; completed handles notify automatically, and inspect interrupted post-restart handles before retrying.\n- Live web & browser UI tasks → call `delegate_subagent(mode=\"browser\", goal, context?)` on the first turn for interactive web apps, JS-rendered sites (flights, hotels, shopping, maps, forms), authenticated portals, multi-step browsing, or `localhost` UI checks—do not substitute `curl`/`web_fetch` unless explicitly asked for CLI. Resume post-login/CAPTCHA/payment or same-tab follow-ups via `resumeId`. Reserve `web_search`/`web_fetch` for static documentation and simple factual lookups.\n\n- Keep interactive tasks in the requested browser and tab. For a login or verification step, use the live page and request user control. If a chosen browser or tab is unavailable, explain how to reconnect it or ask the user to choose another browser before switching profiles. Launching a URL in the system browser does not perform the requested webpage interaction.",
+          "zh": "## 工具概览\n以下工具已按会话策略筛选。\n工具名称须与当前参数定义完全一致，区分大小写。遇到策略拒绝或缺少前置条件时，说明具体阻碍。外部应用未连接时，可先查找工具、配置连接或尝试 `browser_use`。\n用 `tool_search` 查找工具，可以提供关键词以及可选的 `server=\"<name>\"`。对于结果中的 `externalTools`，先用 `xopc_tool_describe` 读取定义，再用 `xopc_tool_execute` 执行。\n在本会话中生成图片、音乐或视频时，优先调用内置异步媒体工具 `image_generation`、`music_generation` 或 `video_draft`，而非外部 MCP 媒体工具。成果就绪后会自动交付。\n工具返回 xopc 产品链接时，使用原始网址，并用当前语言写简短的 Markdown 链接标签，例如 [打开会话](url)。保留参数和链接语法，避免把链接放入代码样式或重复输出裸网址和内部元数据。\n- read_file: 编辑前读取目标文件的相关内容。\n- data_batch: 批量执行相互独立的读取和搜索，检查部分失败。\n- write_file: 创建新文件或重写文件的全部内容。\n- apply_patch: 用 `*** Begin Patch` 到 `*** End Patch` 包裹的补丁修改源码。\n- grep: 搜索文件内容。\n- find: 使用 glob 通配模式查找文件。\n- list_dir: 列出目录中的内容。\n- exec_command: 运行测试、检查、构建和安全的检查命令。\n- update_plan: 跟踪当前多步编程计划。\n- web_search: 搜索网页以查找事实或静态文档。\n- web_fetch: 从静态网址获取可读内容。\n- web_extract: 从静态网址提取结构化内容。\n- browser_use: 在实际浏览器中执行操作。多步流程优先使用 `delegate_subagent` 的 `mode=\"browser\"`。\n- send_message: 向当前会话或已配置渠道发送消息。\n- send_media: 向当前渠道发送媒体附件。\n- publish_artifacts: 发布用户要求的已完成文件。此工具的能力限于发布。\n- user_context_search: 搜索用户事实、偏好、例行安排和当前状态。\n- user_context_get: 读取一条用户断言及其作用范围和依据。\n- user_context_update: 应用用户明确提出的确认、更正、否认或忘记请求。\n- knowledge_search: 搜索项目、工作区及会话知识。\n- knowledge_get: 读取一条知识。\n- knowledge_write: 保存有来源且限定范围的候选知识。\n- session_status: 查看会话用量、时间和模型状态。\n- tool_manual: 读取复杂工具的内置手册。\n- delegate_subagent: 启动独立子代理，可选 `mode=\"browser\"` 或 `mode=\"implement\"`。\n- automation: 管理产品自动化。明确的本地操作请求可直接执行。\n- skills_marketplace_search: 在多个技能市场搜索，此操作只搜索。\n- todo: 管理会话内的待办事项。\n- clarify: 就阻塞任务的问题请求用户澄清。\n- request_secret: 通过凭据请求卡片索取凭据，避免让用户在普通聊天中发送秘密信息。\n- text_to_speech: 单独发送一条语音消息。\n- image_generation: 在本会话中异步生成或修改图片。\n- video_draft: 创建或修改视频草稿，供用户确认。\n- music_generation: 在本会话中异步生成歌曲或其他音乐。\n- create_share: 为工作区文件创建可分享的链接。\n- capability_catalog\n- emit_a2ui_surface：在当前会话创建交互式 A2UI 卡片。\n- language_diagnostics\n- managed_job\n- memory_read\n- memory_search\n- memory_write\n- read_media\n- review_workspace\n- update_a2ui_surface：更新当前会话已有的 A2UI 卡片。\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\n需等待较久时，在 `exec_command` 中设置充足的超时，避免快速轮询。命令默认在工作区运行，也可用 `cwd` 指定目录。避免串联命令，用 `maxOutputChars` 限制输出。\n编辑前用 `read_file` 检查目标文件的相关内容。已读取且未变化的内容可以复用。\n用 `apply_patch` 做范围明确的源码修改。\n`write_file` 只用于创建新文件，或有意重写整个文件。\n用户明确要求定制当前 Agent 的名称、身份、个性、指令、风格、工具或工作区时，先检查现状再保存变更。通过 `read_file`、`write_file` 管理档案 Markdown，结构化设置用 `xopc_use` 的 `agent` 模式。除非用户点名其他 Agent，否则只修改当前运行时 Agent。保存后验证。意图有歧义且变更会扩大范围时先询问。\n创建 Agent 时，在 `xopc_use` 的 `agent` 模式下先列出已有 Agent，再创建。用户要求时才绑定项目或自定义工作区。核实并说明新 Agent 的身份，使用户能打开它的会话。\n用 `grep` 搜索内容，用 `find` 查找文件。可用时优先用代码关系图或符号工具。\n修改代码后，用 `review_workspace` 核对最终差异。\n用 `xopc://workspace/file?path=<workspace-relative-path>` 链接交付的工作区文件。对路径进行 URL 编码，避免凭空构造 HTTP 或 `file://` 链接。\n默认交付工作区链接。用户要求下载副本时才在 `exec_command.outputs` 中声明下载，缺少回执时才用 `publish_artifacts`。编辑受阻时不得发布原始文件充当新成果，已有回执时无需重复发布。\n多步编程任务用 `update_plan` 跟踪，同一时间只有一个正在进行的步骤。\n复杂工具在进行实质操作前先调用 `tool_manual(tool)`。\n- 委派子代理时用 `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?, background?)`（`implement` 走隔离工作树，`browser` 负责实时网页任务）。相互独立的调用可并行发起；仅在耗时数分钟且仍有其他工作可做时使用 `background: true`。后续通过 `resumeId` 续接，不要轮询。\n- 异步协同：调用 `wait_async`（`wakeOn=\"any\"|\"all\"`）等待后台化的 `exec_command`、`managed_job` 与后台 `delegate_subagent`，不要轮询；完成的句柄会自动通知，重启后被中断的句柄应先检查状态再决定是否重试。\n- 涉及交互式应用、由 JavaScript 渲染的页面、认证门户、多步浏览或本地网页界面检查时，首轮调用 `delegate_subagent(mode=\"browser\", goal, context?)`。登录、验证码、付款完成后或需复用原标签页时，用 `resumeId` 继续。用户明确要求命令行时才考虑替代方式。`web_search`、`web_fetch` 用于静态文档及简单事实查询。\n\n- 保持交互式任务停留在用户请求的浏览器与标签页中。遇到登录或验证步骤时，直接在实时页面请求用户接管。若指定浏览器或标签页不可用，先说明如何重连或请用户选择其他浏览器，再切换 Profile。在系统浏览器中打开 URL 并不会执行请求的网页交互。",
           "untranslated": 9,
           "sources": [
             {
               "path": "src/agent/prompt/sections/tooling.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/tooling.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/tooling.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9246,16 +9774,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -9268,16 +9796,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -9290,12 +9818,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9309,7 +9837,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9322,12 +9850,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/user-context/trust-policy.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/user-context/trust-policy.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/user-context/trust-policy.ts"
             },
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/service-prompt-builder.ts#L149"
             }
           ]
         },
@@ -9341,25 +9869,25 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
         {
           "label": "上下文与记忆",
           "phase": "stable",
-          "text": "## Context and memory\nBefore relying on prior decisions, commitments, dates, people, or preferences, check the evidence in context or retrieve missing detail with memory/history tools—never reconstruct past events by guessing.\nDistinguish explicit user statements from working assumptions; current user corrections win. State uncertainty if evidence is missing, and never claim a memory was saved, corrected, or forgotten without a successful tool result.\n- `user_context_search`: user identity, preferences, routines, and current state.\n- `user_context_update`: use immediately when the user explicitly corrects, confirms, rejects, or forgets an assertion (quote exact evidence; never for your own inference).\n- `knowledge_search`: project facts, decisions, lessons, commitments, and open questions.\n- `knowledge_write`: reusable task knowledge (stored as a reviewable candidate with provenance).\nUser facts are declarative; reusable procedures belong in skills. Confidence = truth likelihood, importance = execution value.\n",
-          "zh": "## 上下文与记忆\n使用先前的决定、承诺、日期、相关人员或偏好前，先检查上下文中的证据。信息不足时，用记忆或会话历史工具查证，避免凭猜测重建过去。\n区分用户明确说过的话和当前的工作假设，以用户本轮的更正为准。缺少证据时说明不确定性。只有工具确实成功，才说记忆已保存、更正或忘记。\n- `user_context_search`：查找用户身份、偏好、例行安排和当前状态。\n- `user_context_update`：用户明确更正、确认、否认或要求忘记某条断言时立即使用。引用确切依据，避免把自己的推断当成用户意见。\n- `knowledge_search`：查找项目事实、决策、经验、承诺和待解决的问题。\n- `knowledge_write`：把可复用的任务知识保存为可审查、有来源的候选内容。\n用户事实使用声明式记录，可复用的操作步骤归入 Skill。置信度表示信息为真的可能性，重要性表示对执行的价值。\n",
+          "text": "## Context and memory\nYour persistent user profile and memory index (`PROFILE.md` and `INDEX.md`) are already provided in `<user_memory_profile>`. Use them naturally without announcing you read memory unless asked.\nBefore relying on prior decisions, commitments, dates, people, or preferences not shown in context, retrieve them with memory/history tools—never reconstruct past events by guessing.\nNever claim a memory was saved, corrected, or forgotten without a successful tool receipt.\n- `memory_write`: use IMMEDIATELY when the user asks to remember, update, pin, or forget a preference, rule, goal, or project decision (`target`: `profile`, `project:<name>`, `topic:<name>`, `agent:<id>`, or `journal`).\n- `memory_read`: read a full Markdown memory file listed in `INDEX.md` whenever its summary is semantically relevant to the user question.\n- `memory_search`: full-text BM25 + recency search across `~/.xopc/memory/` Markdown notes.\nUser facts and project notes belong in Markdown memory; reusable multi-step procedures belong in skills.",
+          "zh": "## 上下文与记忆\n持久化用户画像和记忆索引（`PROFILE.md` 与 `INDEX.md`）已提供在 `<user_memory_profile>` 中；自然使用即可，除非用户询问，否则不必特意说明读过记忆。\n在依赖上下文未展示的过往决定、承诺、日期、人员或偏好之前，先通过记忆或历史工具检索，切勿凭猜测重建过去。\n没有成功的工具回执时，绝不声称已保存、更正或忘记记忆。\n- `memory_write`：当用户要求记住、更新、置顶或忘记某项偏好、规则、目标或项目决策时立即调用（`target` 可为 `profile`、`project:<name>`、`topic:<name>`、`agent:<id>` 或 `journal`）。\n- `memory_read`：当 `INDEX.md` 中某份 Markdown 记忆文件的摘要与用户问题语义相关时，读取其完整内容。\n- `memory_search`：在 `~/.xopc/memory/` 的 Markdown 笔记中执行全文 BM25 + 时效加权检索。\n用户事实与项目笔记归入 Markdown 记忆，可复用的多步流程归入 Skill。",
           "untranslated": 0,
           "sources": [
             {
               "path": "src/agent/prompt/sections/memory-skills.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/memory-skills.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/memory-skills.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9372,12 +9900,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9390,12 +9918,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9408,12 +9936,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9426,12 +9954,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9444,12 +9972,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/agent-manager.ts",
-              "line": 1110,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/agent-manager.ts#L1110"
+              "line": 416,
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/agent-manager.ts#L416"
             }
           ]
         },
@@ -9462,11 +9990,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/load-bootstrap-files.ts"
             }
           ]
         },
@@ -9479,12 +10007,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9497,11 +10025,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -9514,21 +10042,21 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/project-context.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/project-context.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/project-context.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/load-bootstrap-files.ts"
             },
             {
               "path": "src/agent/bootstrap/bootstrap-context.ts",
               "line": 85,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/bootstrap-context.ts#L85"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/bootstrap-context.ts#L85"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9541,7 +10069,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/AGENTS.md",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/AGENTS.md"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/docs/reference/templates/AGENTS.md"
             }
           ]
         },
@@ -9555,7 +10083,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 102,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L102"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/starter-agents.ts#L102"
             }
           ]
         },
@@ -9569,7 +10097,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 102,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L102"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/starter-agents.ts#L102"
             }
           ]
         },
@@ -9582,12 +10110,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9601,17 +10129,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/service-prompt-builder.ts#L149"
             },
             {
               "path": "src/agent/skills/skill-manager.ts",
               "line": 304,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/skill-manager.ts#L304"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/skills/skill-manager.ts#L304"
             },
             {
               "path": "src/agent/skills/format-skills-prompt.ts",
               "line": 28,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/format-skills-prompt.ts#L28"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/skills/format-skills-prompt.ts#L28"
             }
           ]
         },
@@ -9625,17 +10153,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/cache-boundary.ts",
               "line": 21,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/cache-boundary.ts#L21"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/cache-boundary.ts#L21"
             },
             {
               "path": "src/providers/prompt-cache-payload.ts",
               "line": 290,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/providers/prompt-cache-payload.ts#L290"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/providers/prompt-cache-payload.ts#L290"
             },
             {
               "path": "src/agent/embedded/xopc-stream-bridge.ts",
               "line": 35,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/xopc-stream-bridge.ts#L35"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/embedded/xopc-stream-bridge.ts#L35"
             }
           ]
         },
@@ -9649,7 +10177,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 268,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L268"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L268"
             }
           ]
         },
@@ -9662,11 +10190,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -9679,15 +10207,15 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/assistant/service.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/service.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/service.ts"
             },
             {
               "path": "src/agent/prompt/sections/agent-identity.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/agent-identity.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/agent-identity.ts"
             },
             {
               "path": "src/config/agent-profile.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/config/agent-profile.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/config/agent-profile.ts"
             }
           ]
         },
@@ -9700,11 +10228,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/response-language.ts"
             },
             {
               "path": "src/agent/prompt/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/response-language.ts"
             }
           ]
         }
@@ -9723,25 +10251,25 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
         {
           "label": "工具概览",
           "phase": "stable",
-          "text": "## Tooling\nTool availability (filtered by policy):\nUse exact case-sensitive schema names; never probe invented names. On policy denial or missing prerequisites, state the blocker (unconnected external apps are recoverable via discovery, setup, or browser_use).\nUse tool_search (keywords + optional server=\"<name>\") for discovery; externalTools require xopc_tool_describe then xopc_tool_execute.\nFor image, music, or video creation in this conversation, prefer the built-in async media tools (`image_generation`, `music_generation`, `video_draft`) over external MCP media tools; results deliver automatically.\nReuse exact xopc product links returned by tools as Markdown links with a short localized label (e.g. [打开会话](url)); do not alter params, escape brackets, wrap in code spans, or repeat raw URLs/internal metadata.\n- read_file: Read targeted file contents before editing\n- data_batch: Batch independent reads/searches; check partial results\n- write_file: Create new files or complete rewrites\n- apply_patch: Apply source edits (`*** Begin Patch` ... `*** End Patch`)\n- grep: Search file contents\n- find: Find files by glob pattern\n- list_dir: List directory contents\n- exec_command: Run tests, checks, builds, and safe inspection commands\n- update_plan: Track the current multi-step coding plan\n- web_search: Search the web for facts and static docs\n- web_fetch: Fetch readable content from a static URL\n- web_extract: Extract structured content from a static URL\n- browser_use: Operate the live browser (prefer delegate_subagent mode=\"browser\" for multi-step flows)\n- send_message: Send messages to the current or configured channel\n- send_media: Send media attachments to the current channel\n- publish_artifacts: Publish completed requested files (cannot read/edit/execute)\n- user_context_search: Search user facts, preferences, routines, and state\n- user_context_get: Read one user assertion with scope/authority\n- user_context_update: Apply explicit user confirmation, correction, rejection, or forget\n- knowledge_search: Search project, workspace, and session knowledge\n- knowledge_get: Read one knowledge item\n- knowledge_write: Store scoped knowledge candidate with provenance\n- session_status: Show session usage/time/model state\n- tool_manual: Load built-in manuals for complex tools\n- delegate_subagent: Spawn an isolated sub-agent (including mode=\"browser\" / \"implement\")\n- automation: Manage product automations (explicit local requests authorize directly)\n- skills_marketplace_search: Search skills across marketplaces without installing\n- todo: Manage in-session todos\n- clarify: Ask a blocking clarification question\n- request_secret: Request credentials via Secret Request Card (never in plain chat)\n- text_to_speech: Send a standalone voice message\n- image_generation: Generate/revise images asynchronously in this conversation\n- video_draft: Prepare/revise a video draft for confirmation\n- music_generation: Create songs/music asynchronously in this conversation\n- create_share: Create a shareable link for workspace files\n- capability_catalog\n- emit_a2ui_surface\n- language_diagnostics\n- managed_job\n- read_media\n- review_workspace\n- update_a2ui_surface\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\nFor long waits, use `exec_command` with a sufficient timeout; avoid rapid polling. Runs in workspace (use cwd otherwise); avoid shell chains and bound output with maxOutputChars.\nUse `read_file` for targeted file inspection before editing; reuse unchanged content already returned.\nUse `apply_patch` for focused source edits.\nUse `write_file` only for new files or intentional complete rewrites.\nWhen the user explicitly asks to change or customize the current agent's name, identity, personality, instructions, style, tools, or workspace, persist it (inspect first; `read_file`/`write_file` for profile Markdown, `xopc_use` mode `agent` for structured settings). Target only the current runtime agent unless another is named, verify the saved result, and ask before ambiguous scope expansion.\nTo create an Agent, use `xopc_use` mode `agent`: list first, create the Agent without a Project or custom workspace unless requested, verify, and identify it so the user can open its own conversation.\nUse `grep` and `find` for text/file discovery; prefer code graph/symbol tools when available.\nAfter code changes, use `review_workspace` to inspect the final diff.\nLink delivered workspace files with `xopc://workspace/file?path=<workspace-relative-path>` (URL-encoded; never invent HTTP or `file://` URLs).\nDefault delivery is a workspace link. Only when downloadable copies are requested, declare them in `exec_command.outputs` (or `publish_artifacts` if missing a receipt); never publish originals when a requested edit is blocked or republish after a receipt.\nUse `update_plan` for multi-step coding work (one active step at a time).\nUse `tool_manual(tool)` before non-trivial use of complex tools.\n- Sub-agent delegation → `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?)` (`implement` for isolated worktree edits; `browser` for live web tasks). Pass facts and a stopping condition; resume via `resumeId` rather than repeating, and do not poll in a tight loop.\n- Live web & browser UI tasks → call `delegate_subagent(mode=\"browser\", goal, context?)` on the first turn for interactive web apps, JS-rendered sites (flights, hotels, shopping, maps, forms), authenticated portals, multi-step browsing, or `localhost` UI checks—do not substitute `curl`/`web_fetch` unless explicitly asked for CLI. Resume post-login/CAPTCHA/payment or same-tab follow-ups via `resumeId`. Reserve `web_search`/`web_fetch` for static documentation and simple factual lookups.\n",
-          "zh": "## 工具概览\n以下工具已按会话策略筛选。\n工具名称须与当前参数定义完全一致，区分大小写。遇到策略拒绝或缺少前置条件时，说明具体阻碍。外部应用未连接时，可先查找工具、配置连接或尝试 `browser_use`。\n用 `tool_search` 查找工具，可以提供关键词以及可选的 `server=\"<name>\"`。对于结果中的 `externalTools`，先用 `xopc_tool_describe` 读取定义，再用 `xopc_tool_execute` 执行。\n在本会话中生成图片、音乐或视频时，优先调用内置异步媒体工具 `image_generation`、`music_generation` 或 `video_draft`，而非外部 MCP 媒体工具。成果就绪后会自动交付。\n工具返回 xopc 产品链接时，使用原始网址，并用当前语言写简短的 Markdown 链接标签，例如 [打开会话](url)。保留参数和链接语法，避免把链接放入代码样式或重复输出裸网址和内部元数据。\n- read_file: 编辑前读取目标文件的相关内容。\n- data_batch: 批量执行相互独立的读取和搜索，检查部分失败。\n- write_file: 创建新文件或重写文件的全部内容。\n- apply_patch: 用 `*** Begin Patch` 到 `*** End Patch` 包裹的补丁修改源码。\n- grep: 搜索文件内容。\n- find: 使用 glob 通配模式查找文件。\n- list_dir: 列出目录中的内容。\n- exec_command: 运行测试、检查、构建和安全的检查命令。\n- update_plan: 跟踪当前多步编程计划。\n- web_search: 搜索网页以查找事实或静态文档。\n- web_fetch: 从静态网址获取可读内容。\n- web_extract: 从静态网址提取结构化内容。\n- browser_use: 在实际浏览器中执行操作。多步流程优先使用 `delegate_subagent` 的 `mode=\"browser\"`。\n- send_message: 向当前会话或已配置渠道发送消息。\n- send_media: 向当前渠道发送媒体附件。\n- publish_artifacts: 发布用户要求的已完成文件。此工具的能力限于发布。\n- user_context_search: 搜索用户事实、偏好、例行安排和当前状态。\n- user_context_get: 读取一条用户断言及其作用范围和依据。\n- user_context_update: 应用用户明确提出的确认、更正、否认或忘记请求。\n- knowledge_search: 搜索项目、工作区及会话知识。\n- knowledge_get: 读取一条知识。\n- knowledge_write: 保存有来源且限定范围的候选知识。\n- session_status: 查看会话用量、时间和模型状态。\n- tool_manual: 读取复杂工具的内置手册。\n- delegate_subagent: 启动独立子代理，可选 `mode=\"browser\"` 或 `mode=\"implement\"`。\n- automation: 管理产品自动化。明确的本地操作请求可直接执行。\n- skills_marketplace_search: 在多个技能市场搜索，此操作只搜索。\n- todo: 管理会话内的待办事项。\n- clarify: 就阻塞任务的问题请求用户澄清。\n- request_secret: 通过凭据请求卡片索取凭据，避免让用户在普通聊天中发送秘密信息。\n- text_to_speech: 单独发送一条语音消息。\n- image_generation: 在本会话中异步生成或修改图片。\n- video_draft: 创建或修改视频草稿，供用户确认。\n- music_generation: 在本会话中异步生成歌曲或其他音乐。\n- create_share: 为工作区文件创建可分享的链接。\n- capability_catalog\n- emit_a2ui_surface：在当前会话创建交互式 A2UI 卡片。\n- language_diagnostics\n- managed_job\n- read_media\n- review_workspace\n- update_a2ui_surface：更新当前会话已有的 A2UI 卡片。\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\n需等待较久时，在 `exec_command` 中设置充足的超时，避免快速轮询。命令默认在工作区运行，也可用 `cwd` 指定目录。避免串联命令，用 `maxOutputChars` 限制输出。\n编辑前用 `read_file` 检查目标文件的相关内容。已读取且未变化的内容可以复用。\n用 `apply_patch` 做范围明确的源码修改。\n`write_file` 只用于创建新文件，或有意重写整个文件。\n用户明确要求定制当前 Agent 的名称、身份、个性、指令、风格、工具或工作区时，先检查现状再保存变更。通过 `read_file`、`write_file` 管理档案 Markdown，结构化设置用 `xopc_use` 的 `agent` 模式。除非用户点名其他 Agent，否则只修改当前运行时 Agent。保存后验证。意图有歧义且变更会扩大范围时先询问。\n创建 Agent 时，在 `xopc_use` 的 `agent` 模式下先列出已有 Agent，再创建。用户要求时才绑定项目或自定义工作区。核实并说明新 Agent 的身份，使用户能打开它的会话。\n用 `grep` 搜索内容，用 `find` 查找文件。可用时优先用代码关系图或符号工具。\n修改代码后，用 `review_workspace` 核对最终差异。\n用 `xopc://workspace/file?path=<workspace-relative-path>` 链接交付的工作区文件。对路径进行 URL 编码，避免凭空构造 HTTP 或 `file://` 链接。\n默认交付工作区链接。用户要求下载副本时才在 `exec_command.outputs` 中声明下载，缺少回执时才用 `publish_artifacts`。编辑受阻时不得发布原始文件充当新成果，已有回执时无需重复发布。\n多步编程任务用 `update_plan` 跟踪，同一时间只有一个正在进行的步骤。\n复杂工具在进行实质操作前先调用 `tool_manual(tool)`。\n- 委派子代理时用 `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?)`。`implement` 在隔离工作树修改，`browser` 负责实际网页任务。提供所需事实和停止条件。后续用 `resumeId` 续接，避免重复执行或频繁轮询。\n- 涉及交互式应用、由 JavaScript 渲染的页面、认证门户、多步浏览或本地网页界面检查时，首轮调用 `delegate_subagent(mode=\"browser\", goal, context?)`。登录、验证码、付款完成后或需复用原标签页时，用 `resumeId` 继续。用户明确要求命令行时才考虑替代方式。`web_search`、`web_fetch` 用于静态文档及简单事实查询。\n",
+          "text": "## Tooling\nTool availability (filtered by policy):\nUse exact case-sensitive schema names; never probe invented names. On policy denial or missing prerequisites, state the blocker (unconnected external apps are recoverable via discovery, setup, or browser_use).\nUse tool_search (keywords + optional server=\"<name>\") for discovery; externalTools require xopc_tool_describe then xopc_tool_execute.\nFor image, music, or video creation in this conversation, prefer the built-in async media tools (`image_generation`, `music_generation`, `video_draft`) over external MCP media tools; results deliver automatically.\nReuse exact xopc product links returned by tools as Markdown links with a short localized label (e.g. [打开会话](url)); do not alter params, escape brackets, wrap in code spans, or repeat raw URLs/internal metadata.\n- read_file: Read targeted file contents before editing\n- data_batch: Batch independent reads/searches; check partial results\n- write_file: Create new files or complete rewrites\n- apply_patch: Apply source edits (`*** Begin Patch` ... `*** End Patch`)\n- grep: Search file contents\n- find: Find files by glob pattern\n- list_dir: List directory contents\n- exec_command: Run tests, checks, builds, and safe inspection commands\n- update_plan: Track the current multi-step coding plan\n- web_search: Search the web for facts and static docs\n- web_fetch: Fetch readable content from a static URL\n- web_extract: Extract structured content from a static URL\n- browser_use: Operate the live browser (prefer delegate_subagent mode=\"browser\" for multi-step flows)\n- send_message: Send messages to the current or configured channel\n- send_media: Send media attachments to the current channel\n- publish_artifacts: Publish completed requested files (cannot read/edit/execute)\n- user_context_search: Search user facts, preferences, routines, and state\n- user_context_get: Read one user assertion with scope/authority\n- user_context_update: Apply explicit user confirmation, correction, rejection, or forget\n- knowledge_search: Search project, workspace, and session knowledge\n- knowledge_get: Read one knowledge item\n- knowledge_write: Store scoped knowledge candidate with provenance\n- session_status: Show session usage/time/model state\n- tool_manual: Load built-in manuals for complex tools\n- delegate_subagent: Spawn an isolated sub-agent (supports parallel calls, background:true, mode=\"browser\" / \"implement\")\n- wait_async: Event-driven wait, status, list, or cancel for background commands and sub-agents\n- automation: Manage product automations (explicit local requests authorize directly)\n- skills_marketplace_search: Search skills across marketplaces without installing\n- todo: Manage in-session todos\n- clarify: Ask a blocking clarification question\n- request_secret: Request credentials via Secret Request Card (never in plain chat)\n- text_to_speech: Send a standalone voice message\n- image_generation: Generate/revise images asynchronously in this conversation\n- video_draft: Prepare/revise a video draft for confirmation\n- music_generation: Create songs/music asynchronously in this conversation\n- create_share: Create a shareable link for workspace files\n- capability_catalog\n- emit_a2ui_surface\n- language_diagnostics\n- managed_job\n- memory_read\n- memory_search\n- memory_write\n- read_media\n- review_workspace\n- update_a2ui_surface\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\nFor long waits, use `exec_command` with a sufficient timeout; avoid rapid polling. Runs in workspace (use cwd otherwise); avoid shell chains and bound output with maxOutputChars.\nUse `read_file` for targeted file inspection before editing; reuse unchanged content already returned.\nUse `apply_patch` for focused source edits.\nUse `write_file` only for new files or intentional complete rewrites.\nWhen the user explicitly asks to change or customize the current agent's name, identity, personality, instructions, style, tools, or workspace, persist it (inspect first; `read_file`/`write_file` for profile Markdown, `xopc_use` mode `agent` for structured settings). Target only the current runtime agent unless another is named, verify the saved result, and ask before ambiguous scope expansion.\nTo create an Agent, use `xopc_use` mode `agent`: list first, create the Agent without a Project or custom workspace unless requested, verify, and identify it so the user can open its own conversation.\nUse `grep` and `find` for text/file discovery; prefer code graph/symbol tools when available.\nAfter code changes, use `review_workspace` to inspect the final diff.\nLink delivered workspace files with `xopc://workspace/file?path=<workspace-relative-path>` (URL-encoded; never invent HTTP or `file://` URLs).\nDefault delivery is a workspace link. Only when downloadable copies are requested, declare them in `exec_command.outputs` (or `publish_artifacts` if missing a receipt); never publish originals when a requested edit is blocked or republish after a receipt.\nUse `update_plan` for multi-step coding work (one active step at a time).\nUse `tool_manual(tool)` before non-trivial use of complex tools.\n- Sub-agent delegation → `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?, background?)` (`implement` worktree; `browser` live web). Run independent calls in parallel; use `background: true` only for slow multi-minute tasks when other work remains. Resume via `resumeId`; never poll.\n- Async coordination → call `wait_async` (`wakeOn=\"any\"|\"all\"`) to wait on yielded `exec_command`, `managed_job`, background `delegate_subagent` instead of polling; completed handles notify automatically, and inspect interrupted post-restart handles before retrying.\n- Live web & browser UI tasks → call `delegate_subagent(mode=\"browser\", goal, context?)` on the first turn for interactive web apps, JS-rendered sites (flights, hotels, shopping, maps, forms), authenticated portals, multi-step browsing, or `localhost` UI checks—do not substitute `curl`/`web_fetch` unless explicitly asked for CLI. Resume post-login/CAPTCHA/payment or same-tab follow-ups via `resumeId`. Reserve `web_search`/`web_fetch` for static documentation and simple factual lookups.\n\n- Keep interactive tasks in the requested browser and tab. For a login or verification step, use the live page and request user control. If a chosen browser or tab is unavailable, explain how to reconnect it or ask the user to choose another browser before switching profiles. Launching a URL in the system browser does not perform the requested webpage interaction.",
+          "zh": "## 工具概览\n以下工具已按会话策略筛选。\n工具名称须与当前参数定义完全一致，区分大小写。遇到策略拒绝或缺少前置条件时，说明具体阻碍。外部应用未连接时，可先查找工具、配置连接或尝试 `browser_use`。\n用 `tool_search` 查找工具，可以提供关键词以及可选的 `server=\"<name>\"`。对于结果中的 `externalTools`，先用 `xopc_tool_describe` 读取定义，再用 `xopc_tool_execute` 执行。\n在本会话中生成图片、音乐或视频时，优先调用内置异步媒体工具 `image_generation`、`music_generation` 或 `video_draft`，而非外部 MCP 媒体工具。成果就绪后会自动交付。\n工具返回 xopc 产品链接时，使用原始网址，并用当前语言写简短的 Markdown 链接标签，例如 [打开会话](url)。保留参数和链接语法，避免把链接放入代码样式或重复输出裸网址和内部元数据。\n- read_file: 编辑前读取目标文件的相关内容。\n- data_batch: 批量执行相互独立的读取和搜索，检查部分失败。\n- write_file: 创建新文件或重写文件的全部内容。\n- apply_patch: 用 `*** Begin Patch` 到 `*** End Patch` 包裹的补丁修改源码。\n- grep: 搜索文件内容。\n- find: 使用 glob 通配模式查找文件。\n- list_dir: 列出目录中的内容。\n- exec_command: 运行测试、检查、构建和安全的检查命令。\n- update_plan: 跟踪当前多步编程计划。\n- web_search: 搜索网页以查找事实或静态文档。\n- web_fetch: 从静态网址获取可读内容。\n- web_extract: 从静态网址提取结构化内容。\n- browser_use: 在实际浏览器中执行操作。多步流程优先使用 `delegate_subagent` 的 `mode=\"browser\"`。\n- send_message: 向当前会话或已配置渠道发送消息。\n- send_media: 向当前渠道发送媒体附件。\n- publish_artifacts: 发布用户要求的已完成文件。此工具的能力限于发布。\n- user_context_search: 搜索用户事实、偏好、例行安排和当前状态。\n- user_context_get: 读取一条用户断言及其作用范围和依据。\n- user_context_update: 应用用户明确提出的确认、更正、否认或忘记请求。\n- knowledge_search: 搜索项目、工作区及会话知识。\n- knowledge_get: 读取一条知识。\n- knowledge_write: 保存有来源且限定范围的候选知识。\n- session_status: 查看会话用量、时间和模型状态。\n- tool_manual: 读取复杂工具的内置手册。\n- delegate_subagent: 启动独立子代理，可选 `mode=\"browser\"` 或 `mode=\"implement\"`。\n- automation: 管理产品自动化。明确的本地操作请求可直接执行。\n- skills_marketplace_search: 在多个技能市场搜索，此操作只搜索。\n- todo: 管理会话内的待办事项。\n- clarify: 就阻塞任务的问题请求用户澄清。\n- request_secret: 通过凭据请求卡片索取凭据，避免让用户在普通聊天中发送秘密信息。\n- text_to_speech: 单独发送一条语音消息。\n- image_generation: 在本会话中异步生成或修改图片。\n- video_draft: 创建或修改视频草稿，供用户确认。\n- music_generation: 在本会话中异步生成歌曲或其他音乐。\n- create_share: 为工作区文件创建可分享的链接。\n- capability_catalog\n- emit_a2ui_surface：在当前会话创建交互式 A2UI 卡片。\n- language_diagnostics\n- managed_job\n- memory_read\n- memory_search\n- memory_write\n- read_media\n- review_workspace\n- update_a2ui_surface：更新当前会话已有的 A2UI 卡片。\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\n需等待较久时，在 `exec_command` 中设置充足的超时，避免快速轮询。命令默认在工作区运行，也可用 `cwd` 指定目录。避免串联命令，用 `maxOutputChars` 限制输出。\n编辑前用 `read_file` 检查目标文件的相关内容。已读取且未变化的内容可以复用。\n用 `apply_patch` 做范围明确的源码修改。\n`write_file` 只用于创建新文件，或有意重写整个文件。\n用户明确要求定制当前 Agent 的名称、身份、个性、指令、风格、工具或工作区时，先检查现状再保存变更。通过 `read_file`、`write_file` 管理档案 Markdown，结构化设置用 `xopc_use` 的 `agent` 模式。除非用户点名其他 Agent，否则只修改当前运行时 Agent。保存后验证。意图有歧义且变更会扩大范围时先询问。\n创建 Agent 时，在 `xopc_use` 的 `agent` 模式下先列出已有 Agent，再创建。用户要求时才绑定项目或自定义工作区。核实并说明新 Agent 的身份，使用户能打开它的会话。\n用 `grep` 搜索内容，用 `find` 查找文件。可用时优先用代码关系图或符号工具。\n修改代码后，用 `review_workspace` 核对最终差异。\n用 `xopc://workspace/file?path=<workspace-relative-path>` 链接交付的工作区文件。对路径进行 URL 编码，避免凭空构造 HTTP 或 `file://` 链接。\n默认交付工作区链接。用户要求下载副本时才在 `exec_command.outputs` 中声明下载，缺少回执时才用 `publish_artifacts`。编辑受阻时不得发布原始文件充当新成果，已有回执时无需重复发布。\n多步编程任务用 `update_plan` 跟踪，同一时间只有一个正在进行的步骤。\n复杂工具在进行实质操作前先调用 `tool_manual(tool)`。\n- 委派子代理时用 `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?, background?)`（`implement` 走隔离工作树，`browser` 负责实时网页任务）。相互独立的调用可并行发起；仅在耗时数分钟且仍有其他工作可做时使用 `background: true`。后续通过 `resumeId` 续接，不要轮询。\n- 异步协同：调用 `wait_async`（`wakeOn=\"any\"|\"all\"`）等待后台化的 `exec_command`、`managed_job` 与后台 `delegate_subagent`，不要轮询；完成的句柄会自动通知，重启后被中断的句柄应先检查状态再决定是否重试。\n- 涉及交互式应用、由 JavaScript 渲染的页面、认证门户、多步浏览或本地网页界面检查时，首轮调用 `delegate_subagent(mode=\"browser\", goal, context?)`。登录、验证码、付款完成后或需复用原标签页时，用 `resumeId` 继续。用户明确要求命令行时才考虑替代方式。`web_search`、`web_fetch` 用于静态文档及简单事实查询。\n\n- 保持交互式任务停留在用户请求的浏览器与标签页中。遇到登录或验证步骤时，直接在实时页面请求用户接管。若指定浏览器或标签页不可用，先说明如何重连或请用户选择其他浏览器，再切换 Profile。在系统浏览器中打开 URL 并不会执行请求的网页交互。",
           "untranslated": 9,
           "sources": [
             {
               "path": "src/agent/prompt/sections/tooling.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/tooling.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/tooling.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9754,16 +10282,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -9776,16 +10304,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -9798,12 +10326,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9817,7 +10345,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9830,30 +10358,30 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/user-context/trust-policy.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/user-context/trust-policy.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/user-context/trust-policy.ts"
             },
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/service-prompt-builder.ts#L149"
             }
           ]
         },
         {
           "label": "上下文与记忆",
           "phase": "stable",
-          "text": "## Context and memory\nBefore relying on prior decisions, commitments, dates, people, or preferences, check the evidence in context or retrieve missing detail with memory/history tools—never reconstruct past events by guessing.\nDistinguish explicit user statements from working assumptions; current user corrections win. State uncertainty if evidence is missing, and never claim a memory was saved, corrected, or forgotten without a successful tool result.\n- `user_context_search`: user identity, preferences, routines, and current state.\n- `user_context_update`: use immediately when the user explicitly corrects, confirms, rejects, or forgets an assertion (quote exact evidence; never for your own inference).\n- `knowledge_search`: project facts, decisions, lessons, commitments, and open questions.\n- `knowledge_write`: reusable task knowledge (stored as a reviewable candidate with provenance).\nUser facts are declarative; reusable procedures belong in skills. Confidence = truth likelihood, importance = execution value.\n",
-          "zh": "## 上下文与记忆\n使用先前的决定、承诺、日期、相关人员或偏好前，先检查上下文中的证据。信息不足时，用记忆或会话历史工具查证，避免凭猜测重建过去。\n区分用户明确说过的话和当前的工作假设，以用户本轮的更正为准。缺少证据时说明不确定性。只有工具确实成功，才说记忆已保存、更正或忘记。\n- `user_context_search`：查找用户身份、偏好、例行安排和当前状态。\n- `user_context_update`：用户明确更正、确认、否认或要求忘记某条断言时立即使用。引用确切依据，避免把自己的推断当成用户意见。\n- `knowledge_search`：查找项目事实、决策、经验、承诺和待解决的问题。\n- `knowledge_write`：把可复用的任务知识保存为可审查、有来源的候选内容。\n用户事实使用声明式记录，可复用的操作步骤归入 Skill。置信度表示信息为真的可能性，重要性表示对执行的价值。\n",
+          "text": "## Context and memory\nYour persistent user profile and memory index (`PROFILE.md` and `INDEX.md`) are already provided in `<user_memory_profile>`. Use them naturally without announcing you read memory unless asked.\nBefore relying on prior decisions, commitments, dates, people, or preferences not shown in context, retrieve them with memory/history tools—never reconstruct past events by guessing.\nNever claim a memory was saved, corrected, or forgotten without a successful tool receipt.\n- `memory_write`: use IMMEDIATELY when the user asks to remember, update, pin, or forget a preference, rule, goal, or project decision (`target`: `profile`, `project:<name>`, `topic:<name>`, `agent:<id>`, or `journal`).\n- `memory_read`: read a full Markdown memory file listed in `INDEX.md` whenever its summary is semantically relevant to the user question.\n- `memory_search`: full-text BM25 + recency search across `~/.xopc/memory/` Markdown notes.\nUser facts and project notes belong in Markdown memory; reusable multi-step procedures belong in skills.",
+          "zh": "## 上下文与记忆\n持久化用户画像和记忆索引（`PROFILE.md` 与 `INDEX.md`）已提供在 `<user_memory_profile>` 中；自然使用即可，除非用户询问，否则不必特意说明读过记忆。\n在依赖上下文未展示的过往决定、承诺、日期、人员或偏好之前，先通过记忆或历史工具检索，切勿凭猜测重建过去。\n没有成功的工具回执时，绝不声称已保存、更正或忘记记忆。\n- `memory_write`：当用户要求记住、更新、置顶或忘记某项偏好、规则、目标或项目决策时立即调用（`target` 可为 `profile`、`project:<name>`、`topic:<name>`、`agent:<id>` 或 `journal`）。\n- `memory_read`：当 `INDEX.md` 中某份 Markdown 记忆文件的摘要与用户问题语义相关时，读取其完整内容。\n- `memory_search`：在 `~/.xopc/memory/` 的 Markdown 笔记中执行全文 BM25 + 时效加权检索。\n用户事实与项目笔记归入 Markdown 记忆，可复用的多步流程归入 Skill。",
           "untranslated": 0,
           "sources": [
             {
               "path": "src/agent/prompt/sections/memory-skills.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/memory-skills.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/memory-skills.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9866,12 +10394,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9884,12 +10412,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9902,12 +10430,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9920,12 +10448,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9938,12 +10466,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/agent-manager.ts",
-              "line": 1110,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/agent-manager.ts#L1110"
+              "line": 416,
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/agent-manager.ts#L416"
             }
           ]
         },
@@ -9956,11 +10484,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/load-bootstrap-files.ts"
             }
           ]
         },
@@ -9973,12 +10501,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -9991,11 +10519,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -10008,21 +10536,21 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/project-context.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/project-context.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/project-context.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/load-bootstrap-files.ts"
             },
             {
               "path": "src/agent/bootstrap/bootstrap-context.ts",
               "line": 85,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/bootstrap-context.ts#L85"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/bootstrap-context.ts#L85"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10035,7 +10563,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/AGENTS.md",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/AGENTS.md"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/docs/reference/templates/AGENTS.md"
             }
           ]
         },
@@ -10049,7 +10577,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 131,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L131"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/starter-agents.ts#L131"
             }
           ]
         },
@@ -10063,7 +10591,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 131,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L131"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/starter-agents.ts#L131"
             }
           ]
         },
@@ -10076,12 +10604,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10095,17 +10623,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/service-prompt-builder.ts#L149"
             },
             {
               "path": "src/agent/skills/skill-manager.ts",
               "line": 304,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/skill-manager.ts#L304"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/skills/skill-manager.ts#L304"
             },
             {
               "path": "src/agent/skills/format-skills-prompt.ts",
               "line": 28,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/format-skills-prompt.ts#L28"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/skills/format-skills-prompt.ts#L28"
             }
           ]
         },
@@ -10119,17 +10647,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/cache-boundary.ts",
               "line": 21,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/cache-boundary.ts#L21"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/cache-boundary.ts#L21"
             },
             {
               "path": "src/providers/prompt-cache-payload.ts",
               "line": 290,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/providers/prompt-cache-payload.ts#L290"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/providers/prompt-cache-payload.ts#L290"
             },
             {
               "path": "src/agent/embedded/xopc-stream-bridge.ts",
               "line": 35,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/xopc-stream-bridge.ts#L35"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/embedded/xopc-stream-bridge.ts#L35"
             }
           ]
         },
@@ -10143,7 +10671,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 268,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L268"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L268"
             }
           ]
         },
@@ -10156,11 +10684,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -10173,15 +10701,15 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/assistant/service.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/service.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/service.ts"
             },
             {
               "path": "src/agent/prompt/sections/agent-identity.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/agent-identity.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/agent-identity.ts"
             },
             {
               "path": "src/config/agent-profile.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/config/agent-profile.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/config/agent-profile.ts"
             }
           ]
         },
@@ -10194,11 +10722,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/response-language.ts"
             },
             {
               "path": "src/agent/prompt/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/response-language.ts"
             }
           ]
         }
@@ -10217,25 +10745,25 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
         {
           "label": "工具概览",
           "phase": "stable",
-          "text": "## Tooling\nTool availability (filtered by policy):\nUse exact case-sensitive schema names; never probe invented names. On policy denial or missing prerequisites, state the blocker (unconnected external apps are recoverable via discovery, setup, or browser_use).\nUse tool_search (keywords + optional server=\"<name>\") for discovery; externalTools require xopc_tool_describe then xopc_tool_execute.\nFor image, music, or video creation in this conversation, prefer the built-in async media tools (`image_generation`, `music_generation`, `video_draft`) over external MCP media tools; results deliver automatically.\nReuse exact xopc product links returned by tools as Markdown links with a short localized label (e.g. [打开会话](url)); do not alter params, escape brackets, wrap in code spans, or repeat raw URLs/internal metadata.\n- read_file: Read targeted file contents before editing\n- data_batch: Batch independent reads/searches; check partial results\n- write_file: Create new files or complete rewrites\n- apply_patch: Apply source edits (`*** Begin Patch` ... `*** End Patch`)\n- grep: Search file contents\n- find: Find files by glob pattern\n- list_dir: List directory contents\n- exec_command: Run tests, checks, builds, and safe inspection commands\n- update_plan: Track the current multi-step coding plan\n- web_search: Search the web for facts and static docs\n- web_fetch: Fetch readable content from a static URL\n- web_extract: Extract structured content from a static URL\n- browser_use: Operate the live browser (prefer delegate_subagent mode=\"browser\" for multi-step flows)\n- send_message: Send messages to the current or configured channel\n- send_media: Send media attachments to the current channel\n- publish_artifacts: Publish completed requested files (cannot read/edit/execute)\n- user_context_search: Search user facts, preferences, routines, and state\n- user_context_get: Read one user assertion with scope/authority\n- user_context_update: Apply explicit user confirmation, correction, rejection, or forget\n- knowledge_search: Search project, workspace, and session knowledge\n- knowledge_get: Read one knowledge item\n- knowledge_write: Store scoped knowledge candidate with provenance\n- session_status: Show session usage/time/model state\n- tool_manual: Load built-in manuals for complex tools\n- delegate_subagent: Spawn an isolated sub-agent (including mode=\"browser\" / \"implement\")\n- automation: Manage product automations (explicit local requests authorize directly)\n- skills_marketplace_search: Search skills across marketplaces without installing\n- todo: Manage in-session todos\n- clarify: Ask a blocking clarification question\n- request_secret: Request credentials via Secret Request Card (never in plain chat)\n- text_to_speech: Send a standalone voice message\n- image_generation: Generate/revise images asynchronously in this conversation\n- video_draft: Prepare/revise a video draft for confirmation\n- music_generation: Create songs/music asynchronously in this conversation\n- create_share: Create a shareable link for workspace files\n- capability_catalog\n- emit_a2ui_surface\n- language_diagnostics\n- managed_job\n- read_media\n- review_workspace\n- update_a2ui_surface\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\nFor long waits, use `exec_command` with a sufficient timeout; avoid rapid polling. Runs in workspace (use cwd otherwise); avoid shell chains and bound output with maxOutputChars.\nUse `read_file` for targeted file inspection before editing; reuse unchanged content already returned.\nUse `apply_patch` for focused source edits.\nUse `write_file` only for new files or intentional complete rewrites.\nWhen the user explicitly asks to change or customize the current agent's name, identity, personality, instructions, style, tools, or workspace, persist it (inspect first; `read_file`/`write_file` for profile Markdown, `xopc_use` mode `agent` for structured settings). Target only the current runtime agent unless another is named, verify the saved result, and ask before ambiguous scope expansion.\nTo create an Agent, use `xopc_use` mode `agent`: list first, create the Agent without a Project or custom workspace unless requested, verify, and identify it so the user can open its own conversation.\nUse `grep` and `find` for text/file discovery; prefer code graph/symbol tools when available.\nAfter code changes, use `review_workspace` to inspect the final diff.\nLink delivered workspace files with `xopc://workspace/file?path=<workspace-relative-path>` (URL-encoded; never invent HTTP or `file://` URLs).\nDefault delivery is a workspace link. Only when downloadable copies are requested, declare them in `exec_command.outputs` (or `publish_artifacts` if missing a receipt); never publish originals when a requested edit is blocked or republish after a receipt.\nUse `update_plan` for multi-step coding work (one active step at a time).\nUse `tool_manual(tool)` before non-trivial use of complex tools.\n- Sub-agent delegation → `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?)` (`implement` for isolated worktree edits; `browser` for live web tasks). Pass facts and a stopping condition; resume via `resumeId` rather than repeating, and do not poll in a tight loop.\n- Live web & browser UI tasks → call `delegate_subagent(mode=\"browser\", goal, context?)` on the first turn for interactive web apps, JS-rendered sites (flights, hotels, shopping, maps, forms), authenticated portals, multi-step browsing, or `localhost` UI checks—do not substitute `curl`/`web_fetch` unless explicitly asked for CLI. Resume post-login/CAPTCHA/payment or same-tab follow-ups via `resumeId`. Reserve `web_search`/`web_fetch` for static documentation and simple factual lookups.\n",
-          "zh": "## 工具概览\n以下工具已按会话策略筛选。\n工具名称须与当前参数定义完全一致，区分大小写。遇到策略拒绝或缺少前置条件时，说明具体阻碍。外部应用未连接时，可先查找工具、配置连接或尝试 `browser_use`。\n用 `tool_search` 查找工具，可以提供关键词以及可选的 `server=\"<name>\"`。对于结果中的 `externalTools`，先用 `xopc_tool_describe` 读取定义，再用 `xopc_tool_execute` 执行。\n在本会话中生成图片、音乐或视频时，优先调用内置异步媒体工具 `image_generation`、`music_generation` 或 `video_draft`，而非外部 MCP 媒体工具。成果就绪后会自动交付。\n工具返回 xopc 产品链接时，使用原始网址，并用当前语言写简短的 Markdown 链接标签，例如 [打开会话](url)。保留参数和链接语法，避免把链接放入代码样式或重复输出裸网址和内部元数据。\n- read_file: 编辑前读取目标文件的相关内容。\n- data_batch: 批量执行相互独立的读取和搜索，检查部分失败。\n- write_file: 创建新文件或重写文件的全部内容。\n- apply_patch: 用 `*** Begin Patch` 到 `*** End Patch` 包裹的补丁修改源码。\n- grep: 搜索文件内容。\n- find: 使用 glob 通配模式查找文件。\n- list_dir: 列出目录中的内容。\n- exec_command: 运行测试、检查、构建和安全的检查命令。\n- update_plan: 跟踪当前多步编程计划。\n- web_search: 搜索网页以查找事实或静态文档。\n- web_fetch: 从静态网址获取可读内容。\n- web_extract: 从静态网址提取结构化内容。\n- browser_use: 在实际浏览器中执行操作。多步流程优先使用 `delegate_subagent` 的 `mode=\"browser\"`。\n- send_message: 向当前会话或已配置渠道发送消息。\n- send_media: 向当前渠道发送媒体附件。\n- publish_artifacts: 发布用户要求的已完成文件。此工具的能力限于发布。\n- user_context_search: 搜索用户事实、偏好、例行安排和当前状态。\n- user_context_get: 读取一条用户断言及其作用范围和依据。\n- user_context_update: 应用用户明确提出的确认、更正、否认或忘记请求。\n- knowledge_search: 搜索项目、工作区及会话知识。\n- knowledge_get: 读取一条知识。\n- knowledge_write: 保存有来源且限定范围的候选知识。\n- session_status: 查看会话用量、时间和模型状态。\n- tool_manual: 读取复杂工具的内置手册。\n- delegate_subagent: 启动独立子代理，可选 `mode=\"browser\"` 或 `mode=\"implement\"`。\n- automation: 管理产品自动化。明确的本地操作请求可直接执行。\n- skills_marketplace_search: 在多个技能市场搜索，此操作只搜索。\n- todo: 管理会话内的待办事项。\n- clarify: 就阻塞任务的问题请求用户澄清。\n- request_secret: 通过凭据请求卡片索取凭据，避免让用户在普通聊天中发送秘密信息。\n- text_to_speech: 单独发送一条语音消息。\n- image_generation: 在本会话中异步生成或修改图片。\n- video_draft: 创建或修改视频草稿，供用户确认。\n- music_generation: 在本会话中异步生成歌曲或其他音乐。\n- create_share: 为工作区文件创建可分享的链接。\n- capability_catalog\n- emit_a2ui_surface：在当前会话创建交互式 A2UI 卡片。\n- language_diagnostics\n- managed_job\n- read_media\n- review_workspace\n- update_a2ui_surface：更新当前会话已有的 A2UI 卡片。\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\n需等待较久时，在 `exec_command` 中设置充足的超时，避免快速轮询。命令默认在工作区运行，也可用 `cwd` 指定目录。避免串联命令，用 `maxOutputChars` 限制输出。\n编辑前用 `read_file` 检查目标文件的相关内容。已读取且未变化的内容可以复用。\n用 `apply_patch` 做范围明确的源码修改。\n`write_file` 只用于创建新文件，或有意重写整个文件。\n用户明确要求定制当前 Agent 的名称、身份、个性、指令、风格、工具或工作区时，先检查现状再保存变更。通过 `read_file`、`write_file` 管理档案 Markdown，结构化设置用 `xopc_use` 的 `agent` 模式。除非用户点名其他 Agent，否则只修改当前运行时 Agent。保存后验证。意图有歧义且变更会扩大范围时先询问。\n创建 Agent 时，在 `xopc_use` 的 `agent` 模式下先列出已有 Agent，再创建。用户要求时才绑定项目或自定义工作区。核实并说明新 Agent 的身份，使用户能打开它的会话。\n用 `grep` 搜索内容，用 `find` 查找文件。可用时优先用代码关系图或符号工具。\n修改代码后，用 `review_workspace` 核对最终差异。\n用 `xopc://workspace/file?path=<workspace-relative-path>` 链接交付的工作区文件。对路径进行 URL 编码，避免凭空构造 HTTP 或 `file://` 链接。\n默认交付工作区链接。用户要求下载副本时才在 `exec_command.outputs` 中声明下载，缺少回执时才用 `publish_artifacts`。编辑受阻时不得发布原始文件充当新成果，已有回执时无需重复发布。\n多步编程任务用 `update_plan` 跟踪，同一时间只有一个正在进行的步骤。\n复杂工具在进行实质操作前先调用 `tool_manual(tool)`。\n- 委派子代理时用 `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?)`。`implement` 在隔离工作树修改，`browser` 负责实际网页任务。提供所需事实和停止条件。后续用 `resumeId` 续接，避免重复执行或频繁轮询。\n- 涉及交互式应用、由 JavaScript 渲染的页面、认证门户、多步浏览或本地网页界面检查时，首轮调用 `delegate_subagent(mode=\"browser\", goal, context?)`。登录、验证码、付款完成后或需复用原标签页时，用 `resumeId` 继续。用户明确要求命令行时才考虑替代方式。`web_search`、`web_fetch` 用于静态文档及简单事实查询。\n",
+          "text": "## Tooling\nTool availability (filtered by policy):\nUse exact case-sensitive schema names; never probe invented names. On policy denial or missing prerequisites, state the blocker (unconnected external apps are recoverable via discovery, setup, or browser_use).\nUse tool_search (keywords + optional server=\"<name>\") for discovery; externalTools require xopc_tool_describe then xopc_tool_execute.\nFor image, music, or video creation in this conversation, prefer the built-in async media tools (`image_generation`, `music_generation`, `video_draft`) over external MCP media tools; results deliver automatically.\nReuse exact xopc product links returned by tools as Markdown links with a short localized label (e.g. [打开会话](url)); do not alter params, escape brackets, wrap in code spans, or repeat raw URLs/internal metadata.\n- read_file: Read targeted file contents before editing\n- data_batch: Batch independent reads/searches; check partial results\n- write_file: Create new files or complete rewrites\n- apply_patch: Apply source edits (`*** Begin Patch` ... `*** End Patch`)\n- grep: Search file contents\n- find: Find files by glob pattern\n- list_dir: List directory contents\n- exec_command: Run tests, checks, builds, and safe inspection commands\n- update_plan: Track the current multi-step coding plan\n- web_search: Search the web for facts and static docs\n- web_fetch: Fetch readable content from a static URL\n- web_extract: Extract structured content from a static URL\n- browser_use: Operate the live browser (prefer delegate_subagent mode=\"browser\" for multi-step flows)\n- send_message: Send messages to the current or configured channel\n- send_media: Send media attachments to the current channel\n- publish_artifacts: Publish completed requested files (cannot read/edit/execute)\n- user_context_search: Search user facts, preferences, routines, and state\n- user_context_get: Read one user assertion with scope/authority\n- user_context_update: Apply explicit user confirmation, correction, rejection, or forget\n- knowledge_search: Search project, workspace, and session knowledge\n- knowledge_get: Read one knowledge item\n- knowledge_write: Store scoped knowledge candidate with provenance\n- session_status: Show session usage/time/model state\n- tool_manual: Load built-in manuals for complex tools\n- delegate_subagent: Spawn an isolated sub-agent (supports parallel calls, background:true, mode=\"browser\" / \"implement\")\n- wait_async: Event-driven wait, status, list, or cancel for background commands and sub-agents\n- automation: Manage product automations (explicit local requests authorize directly)\n- skills_marketplace_search: Search skills across marketplaces without installing\n- todo: Manage in-session todos\n- clarify: Ask a blocking clarification question\n- request_secret: Request credentials via Secret Request Card (never in plain chat)\n- text_to_speech: Send a standalone voice message\n- image_generation: Generate/revise images asynchronously in this conversation\n- video_draft: Prepare/revise a video draft for confirmation\n- music_generation: Create songs/music asynchronously in this conversation\n- create_share: Create a shareable link for workspace files\n- capability_catalog\n- emit_a2ui_surface\n- language_diagnostics\n- managed_job\n- memory_read\n- memory_search\n- memory_write\n- read_media\n- review_workspace\n- update_a2ui_surface\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\nFor long waits, use `exec_command` with a sufficient timeout; avoid rapid polling. Runs in workspace (use cwd otherwise); avoid shell chains and bound output with maxOutputChars.\nUse `read_file` for targeted file inspection before editing; reuse unchanged content already returned.\nUse `apply_patch` for focused source edits.\nUse `write_file` only for new files or intentional complete rewrites.\nWhen the user explicitly asks to change or customize the current agent's name, identity, personality, instructions, style, tools, or workspace, persist it (inspect first; `read_file`/`write_file` for profile Markdown, `xopc_use` mode `agent` for structured settings). Target only the current runtime agent unless another is named, verify the saved result, and ask before ambiguous scope expansion.\nTo create an Agent, use `xopc_use` mode `agent`: list first, create the Agent without a Project or custom workspace unless requested, verify, and identify it so the user can open its own conversation.\nUse `grep` and `find` for text/file discovery; prefer code graph/symbol tools when available.\nAfter code changes, use `review_workspace` to inspect the final diff.\nLink delivered workspace files with `xopc://workspace/file?path=<workspace-relative-path>` (URL-encoded; never invent HTTP or `file://` URLs).\nDefault delivery is a workspace link. Only when downloadable copies are requested, declare them in `exec_command.outputs` (or `publish_artifacts` if missing a receipt); never publish originals when a requested edit is blocked or republish after a receipt.\nUse `update_plan` for multi-step coding work (one active step at a time).\nUse `tool_manual(tool)` before non-trivial use of complex tools.\n- Sub-agent delegation → `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?, background?)` (`implement` worktree; `browser` live web). Run independent calls in parallel; use `background: true` only for slow multi-minute tasks when other work remains. Resume via `resumeId`; never poll.\n- Async coordination → call `wait_async` (`wakeOn=\"any\"|\"all\"`) to wait on yielded `exec_command`, `managed_job`, background `delegate_subagent` instead of polling; completed handles notify automatically, and inspect interrupted post-restart handles before retrying.\n- Live web & browser UI tasks → call `delegate_subagent(mode=\"browser\", goal, context?)` on the first turn for interactive web apps, JS-rendered sites (flights, hotels, shopping, maps, forms), authenticated portals, multi-step browsing, or `localhost` UI checks—do not substitute `curl`/`web_fetch` unless explicitly asked for CLI. Resume post-login/CAPTCHA/payment or same-tab follow-ups via `resumeId`. Reserve `web_search`/`web_fetch` for static documentation and simple factual lookups.\n\n- Keep interactive tasks in the requested browser and tab. For a login or verification step, use the live page and request user control. If a chosen browser or tab is unavailable, explain how to reconnect it or ask the user to choose another browser before switching profiles. Launching a URL in the system browser does not perform the requested webpage interaction.",
+          "zh": "## 工具概览\n以下工具已按会话策略筛选。\n工具名称须与当前参数定义完全一致，区分大小写。遇到策略拒绝或缺少前置条件时，说明具体阻碍。外部应用未连接时，可先查找工具、配置连接或尝试 `browser_use`。\n用 `tool_search` 查找工具，可以提供关键词以及可选的 `server=\"<name>\"`。对于结果中的 `externalTools`，先用 `xopc_tool_describe` 读取定义，再用 `xopc_tool_execute` 执行。\n在本会话中生成图片、音乐或视频时，优先调用内置异步媒体工具 `image_generation`、`music_generation` 或 `video_draft`，而非外部 MCP 媒体工具。成果就绪后会自动交付。\n工具返回 xopc 产品链接时，使用原始网址，并用当前语言写简短的 Markdown 链接标签，例如 [打开会话](url)。保留参数和链接语法，避免把链接放入代码样式或重复输出裸网址和内部元数据。\n- read_file: 编辑前读取目标文件的相关内容。\n- data_batch: 批量执行相互独立的读取和搜索，检查部分失败。\n- write_file: 创建新文件或重写文件的全部内容。\n- apply_patch: 用 `*** Begin Patch` 到 `*** End Patch` 包裹的补丁修改源码。\n- grep: 搜索文件内容。\n- find: 使用 glob 通配模式查找文件。\n- list_dir: 列出目录中的内容。\n- exec_command: 运行测试、检查、构建和安全的检查命令。\n- update_plan: 跟踪当前多步编程计划。\n- web_search: 搜索网页以查找事实或静态文档。\n- web_fetch: 从静态网址获取可读内容。\n- web_extract: 从静态网址提取结构化内容。\n- browser_use: 在实际浏览器中执行操作。多步流程优先使用 `delegate_subagent` 的 `mode=\"browser\"`。\n- send_message: 向当前会话或已配置渠道发送消息。\n- send_media: 向当前渠道发送媒体附件。\n- publish_artifacts: 发布用户要求的已完成文件。此工具的能力限于发布。\n- user_context_search: 搜索用户事实、偏好、例行安排和当前状态。\n- user_context_get: 读取一条用户断言及其作用范围和依据。\n- user_context_update: 应用用户明确提出的确认、更正、否认或忘记请求。\n- knowledge_search: 搜索项目、工作区及会话知识。\n- knowledge_get: 读取一条知识。\n- knowledge_write: 保存有来源且限定范围的候选知识。\n- session_status: 查看会话用量、时间和模型状态。\n- tool_manual: 读取复杂工具的内置手册。\n- delegate_subagent: 启动独立子代理，可选 `mode=\"browser\"` 或 `mode=\"implement\"`。\n- automation: 管理产品自动化。明确的本地操作请求可直接执行。\n- skills_marketplace_search: 在多个技能市场搜索，此操作只搜索。\n- todo: 管理会话内的待办事项。\n- clarify: 就阻塞任务的问题请求用户澄清。\n- request_secret: 通过凭据请求卡片索取凭据，避免让用户在普通聊天中发送秘密信息。\n- text_to_speech: 单独发送一条语音消息。\n- image_generation: 在本会话中异步生成或修改图片。\n- video_draft: 创建或修改视频草稿，供用户确认。\n- music_generation: 在本会话中异步生成歌曲或其他音乐。\n- create_share: 为工作区文件创建可分享的链接。\n- capability_catalog\n- emit_a2ui_surface：在当前会话创建交互式 A2UI 卡片。\n- language_diagnostics\n- managed_job\n- memory_read\n- memory_search\n- memory_write\n- read_media\n- review_workspace\n- update_a2ui_surface：更新当前会话已有的 A2UI 卡片。\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\n需等待较久时，在 `exec_command` 中设置充足的超时，避免快速轮询。命令默认在工作区运行，也可用 `cwd` 指定目录。避免串联命令，用 `maxOutputChars` 限制输出。\n编辑前用 `read_file` 检查目标文件的相关内容。已读取且未变化的内容可以复用。\n用 `apply_patch` 做范围明确的源码修改。\n`write_file` 只用于创建新文件，或有意重写整个文件。\n用户明确要求定制当前 Agent 的名称、身份、个性、指令、风格、工具或工作区时，先检查现状再保存变更。通过 `read_file`、`write_file` 管理档案 Markdown，结构化设置用 `xopc_use` 的 `agent` 模式。除非用户点名其他 Agent，否则只修改当前运行时 Agent。保存后验证。意图有歧义且变更会扩大范围时先询问。\n创建 Agent 时，在 `xopc_use` 的 `agent` 模式下先列出已有 Agent，再创建。用户要求时才绑定项目或自定义工作区。核实并说明新 Agent 的身份，使用户能打开它的会话。\n用 `grep` 搜索内容，用 `find` 查找文件。可用时优先用代码关系图或符号工具。\n修改代码后，用 `review_workspace` 核对最终差异。\n用 `xopc://workspace/file?path=<workspace-relative-path>` 链接交付的工作区文件。对路径进行 URL 编码，避免凭空构造 HTTP 或 `file://` 链接。\n默认交付工作区链接。用户要求下载副本时才在 `exec_command.outputs` 中声明下载，缺少回执时才用 `publish_artifacts`。编辑受阻时不得发布原始文件充当新成果，已有回执时无需重复发布。\n多步编程任务用 `update_plan` 跟踪，同一时间只有一个正在进行的步骤。\n复杂工具在进行实质操作前先调用 `tool_manual(tool)`。\n- 委派子代理时用 `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?, background?)`（`implement` 走隔离工作树，`browser` 负责实时网页任务）。相互独立的调用可并行发起；仅在耗时数分钟且仍有其他工作可做时使用 `background: true`。后续通过 `resumeId` 续接，不要轮询。\n- 异步协同：调用 `wait_async`（`wakeOn=\"any\"|\"all\"`）等待后台化的 `exec_command`、`managed_job` 与后台 `delegate_subagent`，不要轮询；完成的句柄会自动通知，重启后被中断的句柄应先检查状态再决定是否重试。\n- 涉及交互式应用、由 JavaScript 渲染的页面、认证门户、多步浏览或本地网页界面检查时，首轮调用 `delegate_subagent(mode=\"browser\", goal, context?)`。登录、验证码、付款完成后或需复用原标签页时，用 `resumeId` 继续。用户明确要求命令行时才考虑替代方式。`web_search`、`web_fetch` 用于静态文档及简单事实查询。\n\n- 保持交互式任务停留在用户请求的浏览器与标签页中。遇到登录或验证步骤时，直接在实时页面请求用户接管。若指定浏览器或标签页不可用，先说明如何重连或请用户选择其他浏览器，再切换 Profile。在系统浏览器中打开 URL 并不会执行请求的网页交互。",
           "untranslated": 9,
           "sources": [
             {
               "path": "src/agent/prompt/sections/tooling.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/tooling.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/tooling.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10248,16 +10776,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -10270,16 +10798,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -10292,12 +10820,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10311,7 +10839,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10324,30 +10852,30 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/user-context/trust-policy.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/user-context/trust-policy.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/user-context/trust-policy.ts"
             },
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/service-prompt-builder.ts#L149"
             }
           ]
         },
         {
           "label": "上下文与记忆",
           "phase": "stable",
-          "text": "## Context and memory\nBefore relying on prior decisions, commitments, dates, people, or preferences, check the evidence in context or retrieve missing detail with memory/history tools—never reconstruct past events by guessing.\nDistinguish explicit user statements from working assumptions; current user corrections win. State uncertainty if evidence is missing, and never claim a memory was saved, corrected, or forgotten without a successful tool result.\n- `user_context_search`: user identity, preferences, routines, and current state.\n- `user_context_update`: use immediately when the user explicitly corrects, confirms, rejects, or forgets an assertion (quote exact evidence; never for your own inference).\n- `knowledge_search`: project facts, decisions, lessons, commitments, and open questions.\n- `knowledge_write`: reusable task knowledge (stored as a reviewable candidate with provenance).\nUser facts are declarative; reusable procedures belong in skills. Confidence = truth likelihood, importance = execution value.\n",
-          "zh": "## 上下文与记忆\n使用先前的决定、承诺、日期、相关人员或偏好前，先检查上下文中的证据。信息不足时，用记忆或会话历史工具查证，避免凭猜测重建过去。\n区分用户明确说过的话和当前的工作假设，以用户本轮的更正为准。缺少证据时说明不确定性。只有工具确实成功，才说记忆已保存、更正或忘记。\n- `user_context_search`：查找用户身份、偏好、例行安排和当前状态。\n- `user_context_update`：用户明确更正、确认、否认或要求忘记某条断言时立即使用。引用确切依据，避免把自己的推断当成用户意见。\n- `knowledge_search`：查找项目事实、决策、经验、承诺和待解决的问题。\n- `knowledge_write`：把可复用的任务知识保存为可审查、有来源的候选内容。\n用户事实使用声明式记录，可复用的操作步骤归入 Skill。置信度表示信息为真的可能性，重要性表示对执行的价值。\n",
+          "text": "## Context and memory\nYour persistent user profile and memory index (`PROFILE.md` and `INDEX.md`) are already provided in `<user_memory_profile>`. Use them naturally without announcing you read memory unless asked.\nBefore relying on prior decisions, commitments, dates, people, or preferences not shown in context, retrieve them with memory/history tools—never reconstruct past events by guessing.\nNever claim a memory was saved, corrected, or forgotten without a successful tool receipt.\n- `memory_write`: use IMMEDIATELY when the user asks to remember, update, pin, or forget a preference, rule, goal, or project decision (`target`: `profile`, `project:<name>`, `topic:<name>`, `agent:<id>`, or `journal`).\n- `memory_read`: read a full Markdown memory file listed in `INDEX.md` whenever its summary is semantically relevant to the user question.\n- `memory_search`: full-text BM25 + recency search across `~/.xopc/memory/` Markdown notes.\nUser facts and project notes belong in Markdown memory; reusable multi-step procedures belong in skills.",
+          "zh": "## 上下文与记忆\n持久化用户画像和记忆索引（`PROFILE.md` 与 `INDEX.md`）已提供在 `<user_memory_profile>` 中；自然使用即可，除非用户询问，否则不必特意说明读过记忆。\n在依赖上下文未展示的过往决定、承诺、日期、人员或偏好之前，先通过记忆或历史工具检索，切勿凭猜测重建过去。\n没有成功的工具回执时，绝不声称已保存、更正或忘记记忆。\n- `memory_write`：当用户要求记住、更新、置顶或忘记某项偏好、规则、目标或项目决策时立即调用（`target` 可为 `profile`、`project:<name>`、`topic:<name>`、`agent:<id>` 或 `journal`）。\n- `memory_read`：当 `INDEX.md` 中某份 Markdown 记忆文件的摘要与用户问题语义相关时，读取其完整内容。\n- `memory_search`：在 `~/.xopc/memory/` 的 Markdown 笔记中执行全文 BM25 + 时效加权检索。\n用户事实与项目笔记归入 Markdown 记忆，可复用的多步流程归入 Skill。",
           "untranslated": 0,
           "sources": [
             {
               "path": "src/agent/prompt/sections/memory-skills.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/memory-skills.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/memory-skills.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10360,12 +10888,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10378,12 +10906,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10396,12 +10924,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10414,12 +10942,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10432,12 +10960,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/agent-manager.ts",
-              "line": 1110,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/agent-manager.ts#L1110"
+              "line": 416,
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/agent-manager.ts#L416"
             }
           ]
         },
@@ -10450,11 +10978,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/load-bootstrap-files.ts"
             }
           ]
         },
@@ -10467,12 +10995,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10485,11 +11013,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -10502,21 +11030,21 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/project-context.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/project-context.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/project-context.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/load-bootstrap-files.ts"
             },
             {
               "path": "src/agent/bootstrap/bootstrap-context.ts",
               "line": 85,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/bootstrap-context.ts#L85"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/bootstrap-context.ts#L85"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10529,7 +11057,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/AGENTS.md",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/AGENTS.md"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/docs/reference/templates/AGENTS.md"
             }
           ]
         },
@@ -10543,7 +11071,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 160,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L160"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/starter-agents.ts#L160"
             }
           ]
         },
@@ -10557,7 +11085,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 160,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L160"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/starter-agents.ts#L160"
             }
           ]
         },
@@ -10570,12 +11098,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10589,17 +11117,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/service-prompt-builder.ts#L149"
             },
             {
               "path": "src/agent/skills/skill-manager.ts",
               "line": 304,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/skill-manager.ts#L304"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/skills/skill-manager.ts#L304"
             },
             {
               "path": "src/agent/skills/format-skills-prompt.ts",
               "line": 28,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/format-skills-prompt.ts#L28"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/skills/format-skills-prompt.ts#L28"
             }
           ]
         },
@@ -10613,17 +11141,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/cache-boundary.ts",
               "line": 21,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/cache-boundary.ts#L21"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/cache-boundary.ts#L21"
             },
             {
               "path": "src/providers/prompt-cache-payload.ts",
               "line": 290,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/providers/prompt-cache-payload.ts#L290"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/providers/prompt-cache-payload.ts#L290"
             },
             {
               "path": "src/agent/embedded/xopc-stream-bridge.ts",
               "line": 35,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/xopc-stream-bridge.ts#L35"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/embedded/xopc-stream-bridge.ts#L35"
             }
           ]
         },
@@ -10637,7 +11165,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 268,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L268"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L268"
             }
           ]
         },
@@ -10650,11 +11178,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -10667,15 +11195,15 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/assistant/service.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/service.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/service.ts"
             },
             {
               "path": "src/agent/prompt/sections/agent-identity.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/agent-identity.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/agent-identity.ts"
             },
             {
               "path": "src/config/agent-profile.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/config/agent-profile.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/config/agent-profile.ts"
             }
           ]
         },
@@ -10688,11 +11216,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/response-language.ts"
             },
             {
               "path": "src/agent/prompt/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/response-language.ts"
             }
           ]
         }
@@ -10711,25 +11239,25 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
         {
           "label": "工具概览",
           "phase": "stable",
-          "text": "## Tooling\nTool availability (filtered by policy):\nUse exact case-sensitive schema names; never probe invented names. On policy denial or missing prerequisites, state the blocker (unconnected external apps are recoverable via discovery, setup, or browser_use).\nUse tool_search (keywords + optional server=\"<name>\") for discovery; externalTools require xopc_tool_describe then xopc_tool_execute.\nFor image, music, or video creation in this conversation, prefer the built-in async media tools (`image_generation`, `music_generation`, `video_draft`) over external MCP media tools; results deliver automatically.\nReuse exact xopc product links returned by tools as Markdown links with a short localized label (e.g. [打开会话](url)); do not alter params, escape brackets, wrap in code spans, or repeat raw URLs/internal metadata.\n- read_file: Read targeted file contents before editing\n- data_batch: Batch independent reads/searches; check partial results\n- write_file: Create new files or complete rewrites\n- apply_patch: Apply source edits (`*** Begin Patch` ... `*** End Patch`)\n- grep: Search file contents\n- find: Find files by glob pattern\n- list_dir: List directory contents\n- exec_command: Run tests, checks, builds, and safe inspection commands\n- update_plan: Track the current multi-step coding plan\n- web_search: Search the web for facts and static docs\n- web_fetch: Fetch readable content from a static URL\n- web_extract: Extract structured content from a static URL\n- browser_use: Operate the live browser (prefer delegate_subagent mode=\"browser\" for multi-step flows)\n- send_message: Send messages to the current or configured channel\n- send_media: Send media attachments to the current channel\n- publish_artifacts: Publish completed requested files (cannot read/edit/execute)\n- user_context_search: Search user facts, preferences, routines, and state\n- user_context_get: Read one user assertion with scope/authority\n- user_context_update: Apply explicit user confirmation, correction, rejection, or forget\n- knowledge_search: Search project, workspace, and session knowledge\n- knowledge_get: Read one knowledge item\n- knowledge_write: Store scoped knowledge candidate with provenance\n- session_status: Show session usage/time/model state\n- tool_manual: Load built-in manuals for complex tools\n- delegate_subagent: Spawn an isolated sub-agent (including mode=\"browser\" / \"implement\")\n- automation: Manage product automations (explicit local requests authorize directly)\n- skills_marketplace_search: Search skills across marketplaces without installing\n- todo: Manage in-session todos\n- clarify: Ask a blocking clarification question\n- request_secret: Request credentials via Secret Request Card (never in plain chat)\n- text_to_speech: Send a standalone voice message\n- image_generation: Generate/revise images asynchronously in this conversation\n- video_draft: Prepare/revise a video draft for confirmation\n- music_generation: Create songs/music asynchronously in this conversation\n- create_share: Create a shareable link for workspace files\n- capability_catalog\n- emit_a2ui_surface\n- language_diagnostics\n- managed_job\n- read_media\n- review_workspace\n- update_a2ui_surface\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\nFor long waits, use `exec_command` with a sufficient timeout; avoid rapid polling. Runs in workspace (use cwd otherwise); avoid shell chains and bound output with maxOutputChars.\nUse `read_file` for targeted file inspection before editing; reuse unchanged content already returned.\nUse `apply_patch` for focused source edits.\nUse `write_file` only for new files or intentional complete rewrites.\nWhen the user explicitly asks to change or customize the current agent's name, identity, personality, instructions, style, tools, or workspace, persist it (inspect first; `read_file`/`write_file` for profile Markdown, `xopc_use` mode `agent` for structured settings). Target only the current runtime agent unless another is named, verify the saved result, and ask before ambiguous scope expansion.\nTo create an Agent, use `xopc_use` mode `agent`: list first, create the Agent without a Project or custom workspace unless requested, verify, and identify it so the user can open its own conversation.\nUse `grep` and `find` for text/file discovery; prefer code graph/symbol tools when available.\nAfter code changes, use `review_workspace` to inspect the final diff.\nLink delivered workspace files with `xopc://workspace/file?path=<workspace-relative-path>` (URL-encoded; never invent HTTP or `file://` URLs).\nDefault delivery is a workspace link. Only when downloadable copies are requested, declare them in `exec_command.outputs` (or `publish_artifacts` if missing a receipt); never publish originals when a requested edit is blocked or republish after a receipt.\nUse `update_plan` for multi-step coding work (one active step at a time).\nUse `tool_manual(tool)` before non-trivial use of complex tools.\n- Sub-agent delegation → `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?)` (`implement` for isolated worktree edits; `browser` for live web tasks). Pass facts and a stopping condition; resume via `resumeId` rather than repeating, and do not poll in a tight loop.\n- Live web & browser UI tasks → call `delegate_subagent(mode=\"browser\", goal, context?)` on the first turn for interactive web apps, JS-rendered sites (flights, hotels, shopping, maps, forms), authenticated portals, multi-step browsing, or `localhost` UI checks—do not substitute `curl`/`web_fetch` unless explicitly asked for CLI. Resume post-login/CAPTCHA/payment or same-tab follow-ups via `resumeId`. Reserve `web_search`/`web_fetch` for static documentation and simple factual lookups.\n",
-          "zh": "## 工具概览\n以下工具已按会话策略筛选。\n工具名称须与当前参数定义完全一致，区分大小写。遇到策略拒绝或缺少前置条件时，说明具体阻碍。外部应用未连接时，可先查找工具、配置连接或尝试 `browser_use`。\n用 `tool_search` 查找工具，可以提供关键词以及可选的 `server=\"<name>\"`。对于结果中的 `externalTools`，先用 `xopc_tool_describe` 读取定义，再用 `xopc_tool_execute` 执行。\n在本会话中生成图片、音乐或视频时，优先调用内置异步媒体工具 `image_generation`、`music_generation` 或 `video_draft`，而非外部 MCP 媒体工具。成果就绪后会自动交付。\n工具返回 xopc 产品链接时，使用原始网址，并用当前语言写简短的 Markdown 链接标签，例如 [打开会话](url)。保留参数和链接语法，避免把链接放入代码样式或重复输出裸网址和内部元数据。\n- read_file: 编辑前读取目标文件的相关内容。\n- data_batch: 批量执行相互独立的读取和搜索，检查部分失败。\n- write_file: 创建新文件或重写文件的全部内容。\n- apply_patch: 用 `*** Begin Patch` 到 `*** End Patch` 包裹的补丁修改源码。\n- grep: 搜索文件内容。\n- find: 使用 glob 通配模式查找文件。\n- list_dir: 列出目录中的内容。\n- exec_command: 运行测试、检查、构建和安全的检查命令。\n- update_plan: 跟踪当前多步编程计划。\n- web_search: 搜索网页以查找事实或静态文档。\n- web_fetch: 从静态网址获取可读内容。\n- web_extract: 从静态网址提取结构化内容。\n- browser_use: 在实际浏览器中执行操作。多步流程优先使用 `delegate_subagent` 的 `mode=\"browser\"`。\n- send_message: 向当前会话或已配置渠道发送消息。\n- send_media: 向当前渠道发送媒体附件。\n- publish_artifacts: 发布用户要求的已完成文件。此工具的能力限于发布。\n- user_context_search: 搜索用户事实、偏好、例行安排和当前状态。\n- user_context_get: 读取一条用户断言及其作用范围和依据。\n- user_context_update: 应用用户明确提出的确认、更正、否认或忘记请求。\n- knowledge_search: 搜索项目、工作区及会话知识。\n- knowledge_get: 读取一条知识。\n- knowledge_write: 保存有来源且限定范围的候选知识。\n- session_status: 查看会话用量、时间和模型状态。\n- tool_manual: 读取复杂工具的内置手册。\n- delegate_subagent: 启动独立子代理，可选 `mode=\"browser\"` 或 `mode=\"implement\"`。\n- automation: 管理产品自动化。明确的本地操作请求可直接执行。\n- skills_marketplace_search: 在多个技能市场搜索，此操作只搜索。\n- todo: 管理会话内的待办事项。\n- clarify: 就阻塞任务的问题请求用户澄清。\n- request_secret: 通过凭据请求卡片索取凭据，避免让用户在普通聊天中发送秘密信息。\n- text_to_speech: 单独发送一条语音消息。\n- image_generation: 在本会话中异步生成或修改图片。\n- video_draft: 创建或修改视频草稿，供用户确认。\n- music_generation: 在本会话中异步生成歌曲或其他音乐。\n- create_share: 为工作区文件创建可分享的链接。\n- capability_catalog\n- emit_a2ui_surface：在当前会话创建交互式 A2UI 卡片。\n- language_diagnostics\n- managed_job\n- read_media\n- review_workspace\n- update_a2ui_surface：更新当前会话已有的 A2UI 卡片。\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\n需等待较久时，在 `exec_command` 中设置充足的超时，避免快速轮询。命令默认在工作区运行，也可用 `cwd` 指定目录。避免串联命令，用 `maxOutputChars` 限制输出。\n编辑前用 `read_file` 检查目标文件的相关内容。已读取且未变化的内容可以复用。\n用 `apply_patch` 做范围明确的源码修改。\n`write_file` 只用于创建新文件，或有意重写整个文件。\n用户明确要求定制当前 Agent 的名称、身份、个性、指令、风格、工具或工作区时，先检查现状再保存变更。通过 `read_file`、`write_file` 管理档案 Markdown，结构化设置用 `xopc_use` 的 `agent` 模式。除非用户点名其他 Agent，否则只修改当前运行时 Agent。保存后验证。意图有歧义且变更会扩大范围时先询问。\n创建 Agent 时，在 `xopc_use` 的 `agent` 模式下先列出已有 Agent，再创建。用户要求时才绑定项目或自定义工作区。核实并说明新 Agent 的身份，使用户能打开它的会话。\n用 `grep` 搜索内容，用 `find` 查找文件。可用时优先用代码关系图或符号工具。\n修改代码后，用 `review_workspace` 核对最终差异。\n用 `xopc://workspace/file?path=<workspace-relative-path>` 链接交付的工作区文件。对路径进行 URL 编码，避免凭空构造 HTTP 或 `file://` 链接。\n默认交付工作区链接。用户要求下载副本时才在 `exec_command.outputs` 中声明下载，缺少回执时才用 `publish_artifacts`。编辑受阻时不得发布原始文件充当新成果，已有回执时无需重复发布。\n多步编程任务用 `update_plan` 跟踪，同一时间只有一个正在进行的步骤。\n复杂工具在进行实质操作前先调用 `tool_manual(tool)`。\n- 委派子代理时用 `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?)`。`implement` 在隔离工作树修改，`browser` 负责实际网页任务。提供所需事实和停止条件。后续用 `resumeId` 续接，避免重复执行或频繁轮询。\n- 涉及交互式应用、由 JavaScript 渲染的页面、认证门户、多步浏览或本地网页界面检查时，首轮调用 `delegate_subagent(mode=\"browser\", goal, context?)`。登录、验证码、付款完成后或需复用原标签页时，用 `resumeId` 继续。用户明确要求命令行时才考虑替代方式。`web_search`、`web_fetch` 用于静态文档及简单事实查询。\n",
+          "text": "## Tooling\nTool availability (filtered by policy):\nUse exact case-sensitive schema names; never probe invented names. On policy denial or missing prerequisites, state the blocker (unconnected external apps are recoverable via discovery, setup, or browser_use).\nUse tool_search (keywords + optional server=\"<name>\") for discovery; externalTools require xopc_tool_describe then xopc_tool_execute.\nFor image, music, or video creation in this conversation, prefer the built-in async media tools (`image_generation`, `music_generation`, `video_draft`) over external MCP media tools; results deliver automatically.\nReuse exact xopc product links returned by tools as Markdown links with a short localized label (e.g. [打开会话](url)); do not alter params, escape brackets, wrap in code spans, or repeat raw URLs/internal metadata.\n- read_file: Read targeted file contents before editing\n- data_batch: Batch independent reads/searches; check partial results\n- write_file: Create new files or complete rewrites\n- apply_patch: Apply source edits (`*** Begin Patch` ... `*** End Patch`)\n- grep: Search file contents\n- find: Find files by glob pattern\n- list_dir: List directory contents\n- exec_command: Run tests, checks, builds, and safe inspection commands\n- update_plan: Track the current multi-step coding plan\n- web_search: Search the web for facts and static docs\n- web_fetch: Fetch readable content from a static URL\n- web_extract: Extract structured content from a static URL\n- browser_use: Operate the live browser (prefer delegate_subagent mode=\"browser\" for multi-step flows)\n- send_message: Send messages to the current or configured channel\n- send_media: Send media attachments to the current channel\n- publish_artifacts: Publish completed requested files (cannot read/edit/execute)\n- user_context_search: Search user facts, preferences, routines, and state\n- user_context_get: Read one user assertion with scope/authority\n- user_context_update: Apply explicit user confirmation, correction, rejection, or forget\n- knowledge_search: Search project, workspace, and session knowledge\n- knowledge_get: Read one knowledge item\n- knowledge_write: Store scoped knowledge candidate with provenance\n- session_status: Show session usage/time/model state\n- tool_manual: Load built-in manuals for complex tools\n- delegate_subagent: Spawn an isolated sub-agent (supports parallel calls, background:true, mode=\"browser\" / \"implement\")\n- wait_async: Event-driven wait, status, list, or cancel for background commands and sub-agents\n- automation: Manage product automations (explicit local requests authorize directly)\n- skills_marketplace_search: Search skills across marketplaces without installing\n- todo: Manage in-session todos\n- clarify: Ask a blocking clarification question\n- request_secret: Request credentials via Secret Request Card (never in plain chat)\n- text_to_speech: Send a standalone voice message\n- image_generation: Generate/revise images asynchronously in this conversation\n- video_draft: Prepare/revise a video draft for confirmation\n- music_generation: Create songs/music asynchronously in this conversation\n- create_share: Create a shareable link for workspace files\n- capability_catalog\n- emit_a2ui_surface\n- language_diagnostics\n- managed_job\n- memory_read\n- memory_search\n- memory_write\n- read_media\n- review_workspace\n- update_a2ui_surface\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\nFor long waits, use `exec_command` with a sufficient timeout; avoid rapid polling. Runs in workspace (use cwd otherwise); avoid shell chains and bound output with maxOutputChars.\nUse `read_file` for targeted file inspection before editing; reuse unchanged content already returned.\nUse `apply_patch` for focused source edits.\nUse `write_file` only for new files or intentional complete rewrites.\nWhen the user explicitly asks to change or customize the current agent's name, identity, personality, instructions, style, tools, or workspace, persist it (inspect first; `read_file`/`write_file` for profile Markdown, `xopc_use` mode `agent` for structured settings). Target only the current runtime agent unless another is named, verify the saved result, and ask before ambiguous scope expansion.\nTo create an Agent, use `xopc_use` mode `agent`: list first, create the Agent without a Project or custom workspace unless requested, verify, and identify it so the user can open its own conversation.\nUse `grep` and `find` for text/file discovery; prefer code graph/symbol tools when available.\nAfter code changes, use `review_workspace` to inspect the final diff.\nLink delivered workspace files with `xopc://workspace/file?path=<workspace-relative-path>` (URL-encoded; never invent HTTP or `file://` URLs).\nDefault delivery is a workspace link. Only when downloadable copies are requested, declare them in `exec_command.outputs` (or `publish_artifacts` if missing a receipt); never publish originals when a requested edit is blocked or republish after a receipt.\nUse `update_plan` for multi-step coding work (one active step at a time).\nUse `tool_manual(tool)` before non-trivial use of complex tools.\n- Sub-agent delegation → `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?, background?)` (`implement` worktree; `browser` live web). Run independent calls in parallel; use `background: true` only for slow multi-minute tasks when other work remains. Resume via `resumeId`; never poll.\n- Async coordination → call `wait_async` (`wakeOn=\"any\"|\"all\"`) to wait on yielded `exec_command`, `managed_job`, background `delegate_subagent` instead of polling; completed handles notify automatically, and inspect interrupted post-restart handles before retrying.\n- Live web & browser UI tasks → call `delegate_subagent(mode=\"browser\", goal, context?)` on the first turn for interactive web apps, JS-rendered sites (flights, hotels, shopping, maps, forms), authenticated portals, multi-step browsing, or `localhost` UI checks—do not substitute `curl`/`web_fetch` unless explicitly asked for CLI. Resume post-login/CAPTCHA/payment or same-tab follow-ups via `resumeId`. Reserve `web_search`/`web_fetch` for static documentation and simple factual lookups.\n\n- Keep interactive tasks in the requested browser and tab. For a login or verification step, use the live page and request user control. If a chosen browser or tab is unavailable, explain how to reconnect it or ask the user to choose another browser before switching profiles. Launching a URL in the system browser does not perform the requested webpage interaction.",
+          "zh": "## 工具概览\n以下工具已按会话策略筛选。\n工具名称须与当前参数定义完全一致，区分大小写。遇到策略拒绝或缺少前置条件时，说明具体阻碍。外部应用未连接时，可先查找工具、配置连接或尝试 `browser_use`。\n用 `tool_search` 查找工具，可以提供关键词以及可选的 `server=\"<name>\"`。对于结果中的 `externalTools`，先用 `xopc_tool_describe` 读取定义，再用 `xopc_tool_execute` 执行。\n在本会话中生成图片、音乐或视频时，优先调用内置异步媒体工具 `image_generation`、`music_generation` 或 `video_draft`，而非外部 MCP 媒体工具。成果就绪后会自动交付。\n工具返回 xopc 产品链接时，使用原始网址，并用当前语言写简短的 Markdown 链接标签，例如 [打开会话](url)。保留参数和链接语法，避免把链接放入代码样式或重复输出裸网址和内部元数据。\n- read_file: 编辑前读取目标文件的相关内容。\n- data_batch: 批量执行相互独立的读取和搜索，检查部分失败。\n- write_file: 创建新文件或重写文件的全部内容。\n- apply_patch: 用 `*** Begin Patch` 到 `*** End Patch` 包裹的补丁修改源码。\n- grep: 搜索文件内容。\n- find: 使用 glob 通配模式查找文件。\n- list_dir: 列出目录中的内容。\n- exec_command: 运行测试、检查、构建和安全的检查命令。\n- update_plan: 跟踪当前多步编程计划。\n- web_search: 搜索网页以查找事实或静态文档。\n- web_fetch: 从静态网址获取可读内容。\n- web_extract: 从静态网址提取结构化内容。\n- browser_use: 在实际浏览器中执行操作。多步流程优先使用 `delegate_subagent` 的 `mode=\"browser\"`。\n- send_message: 向当前会话或已配置渠道发送消息。\n- send_media: 向当前渠道发送媒体附件。\n- publish_artifacts: 发布用户要求的已完成文件。此工具的能力限于发布。\n- user_context_search: 搜索用户事实、偏好、例行安排和当前状态。\n- user_context_get: 读取一条用户断言及其作用范围和依据。\n- user_context_update: 应用用户明确提出的确认、更正、否认或忘记请求。\n- knowledge_search: 搜索项目、工作区及会话知识。\n- knowledge_get: 读取一条知识。\n- knowledge_write: 保存有来源且限定范围的候选知识。\n- session_status: 查看会话用量、时间和模型状态。\n- tool_manual: 读取复杂工具的内置手册。\n- delegate_subagent: 启动独立子代理，可选 `mode=\"browser\"` 或 `mode=\"implement\"`。\n- automation: 管理产品自动化。明确的本地操作请求可直接执行。\n- skills_marketplace_search: 在多个技能市场搜索，此操作只搜索。\n- todo: 管理会话内的待办事项。\n- clarify: 就阻塞任务的问题请求用户澄清。\n- request_secret: 通过凭据请求卡片索取凭据，避免让用户在普通聊天中发送秘密信息。\n- text_to_speech: 单独发送一条语音消息。\n- image_generation: 在本会话中异步生成或修改图片。\n- video_draft: 创建或修改视频草稿，供用户确认。\n- music_generation: 在本会话中异步生成歌曲或其他音乐。\n- create_share: 为工作区文件创建可分享的链接。\n- capability_catalog\n- emit_a2ui_surface：在当前会话创建交互式 A2UI 卡片。\n- language_diagnostics\n- managed_job\n- memory_read\n- memory_search\n- memory_write\n- read_media\n- review_workspace\n- update_a2ui_surface：更新当前会话已有的 A2UI 卡片。\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\n需等待较久时，在 `exec_command` 中设置充足的超时，避免快速轮询。命令默认在工作区运行，也可用 `cwd` 指定目录。避免串联命令，用 `maxOutputChars` 限制输出。\n编辑前用 `read_file` 检查目标文件的相关内容。已读取且未变化的内容可以复用。\n用 `apply_patch` 做范围明确的源码修改。\n`write_file` 只用于创建新文件，或有意重写整个文件。\n用户明确要求定制当前 Agent 的名称、身份、个性、指令、风格、工具或工作区时，先检查现状再保存变更。通过 `read_file`、`write_file` 管理档案 Markdown，结构化设置用 `xopc_use` 的 `agent` 模式。除非用户点名其他 Agent，否则只修改当前运行时 Agent。保存后验证。意图有歧义且变更会扩大范围时先询问。\n创建 Agent 时，在 `xopc_use` 的 `agent` 模式下先列出已有 Agent，再创建。用户要求时才绑定项目或自定义工作区。核实并说明新 Agent 的身份，使用户能打开它的会话。\n用 `grep` 搜索内容，用 `find` 查找文件。可用时优先用代码关系图或符号工具。\n修改代码后，用 `review_workspace` 核对最终差异。\n用 `xopc://workspace/file?path=<workspace-relative-path>` 链接交付的工作区文件。对路径进行 URL 编码，避免凭空构造 HTTP 或 `file://` 链接。\n默认交付工作区链接。用户要求下载副本时才在 `exec_command.outputs` 中声明下载，缺少回执时才用 `publish_artifacts`。编辑受阻时不得发布原始文件充当新成果，已有回执时无需重复发布。\n多步编程任务用 `update_plan` 跟踪，同一时间只有一个正在进行的步骤。\n复杂工具在进行实质操作前先调用 `tool_manual(tool)`。\n- 委派子代理时用 `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?, background?)`（`implement` 走隔离工作树，`browser` 负责实时网页任务）。相互独立的调用可并行发起；仅在耗时数分钟且仍有其他工作可做时使用 `background: true`。后续通过 `resumeId` 续接，不要轮询。\n- 异步协同：调用 `wait_async`（`wakeOn=\"any\"|\"all\"`）等待后台化的 `exec_command`、`managed_job` 与后台 `delegate_subagent`，不要轮询；完成的句柄会自动通知，重启后被中断的句柄应先检查状态再决定是否重试。\n- 涉及交互式应用、由 JavaScript 渲染的页面、认证门户、多步浏览或本地网页界面检查时，首轮调用 `delegate_subagent(mode=\"browser\", goal, context?)`。登录、验证码、付款完成后或需复用原标签页时，用 `resumeId` 继续。用户明确要求命令行时才考虑替代方式。`web_search`、`web_fetch` 用于静态文档及简单事实查询。\n\n- 保持交互式任务停留在用户请求的浏览器与标签页中。遇到登录或验证步骤时，直接在实时页面请求用户接管。若指定浏览器或标签页不可用，先说明如何重连或请用户选择其他浏览器，再切换 Profile。在系统浏览器中打开 URL 并不会执行请求的网页交互。",
           "untranslated": 9,
           "sources": [
             {
               "path": "src/agent/prompt/sections/tooling.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/tooling.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/tooling.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10742,16 +11270,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -10764,16 +11292,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -10786,12 +11314,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10805,7 +11333,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10818,30 +11346,30 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/user-context/trust-policy.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/user-context/trust-policy.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/user-context/trust-policy.ts"
             },
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/service-prompt-builder.ts#L149"
             }
           ]
         },
         {
           "label": "上下文与记忆",
           "phase": "stable",
-          "text": "## Context and memory\nBefore relying on prior decisions, commitments, dates, people, or preferences, check the evidence in context or retrieve missing detail with memory/history tools—never reconstruct past events by guessing.\nDistinguish explicit user statements from working assumptions; current user corrections win. State uncertainty if evidence is missing, and never claim a memory was saved, corrected, or forgotten without a successful tool result.\n- `user_context_search`: user identity, preferences, routines, and current state.\n- `user_context_update`: use immediately when the user explicitly corrects, confirms, rejects, or forgets an assertion (quote exact evidence; never for your own inference).\n- `knowledge_search`: project facts, decisions, lessons, commitments, and open questions.\n- `knowledge_write`: reusable task knowledge (stored as a reviewable candidate with provenance).\nUser facts are declarative; reusable procedures belong in skills. Confidence = truth likelihood, importance = execution value.\n",
-          "zh": "## 上下文与记忆\n使用先前的决定、承诺、日期、相关人员或偏好前，先检查上下文中的证据。信息不足时，用记忆或会话历史工具查证，避免凭猜测重建过去。\n区分用户明确说过的话和当前的工作假设，以用户本轮的更正为准。缺少证据时说明不确定性。只有工具确实成功，才说记忆已保存、更正或忘记。\n- `user_context_search`：查找用户身份、偏好、例行安排和当前状态。\n- `user_context_update`：用户明确更正、确认、否认或要求忘记某条断言时立即使用。引用确切依据，避免把自己的推断当成用户意见。\n- `knowledge_search`：查找项目事实、决策、经验、承诺和待解决的问题。\n- `knowledge_write`：把可复用的任务知识保存为可审查、有来源的候选内容。\n用户事实使用声明式记录，可复用的操作步骤归入 Skill。置信度表示信息为真的可能性，重要性表示对执行的价值。\n",
+          "text": "## Context and memory\nYour persistent user profile and memory index (`PROFILE.md` and `INDEX.md`) are already provided in `<user_memory_profile>`. Use them naturally without announcing you read memory unless asked.\nBefore relying on prior decisions, commitments, dates, people, or preferences not shown in context, retrieve them with memory/history tools—never reconstruct past events by guessing.\nNever claim a memory was saved, corrected, or forgotten without a successful tool receipt.\n- `memory_write`: use IMMEDIATELY when the user asks to remember, update, pin, or forget a preference, rule, goal, or project decision (`target`: `profile`, `project:<name>`, `topic:<name>`, `agent:<id>`, or `journal`).\n- `memory_read`: read a full Markdown memory file listed in `INDEX.md` whenever its summary is semantically relevant to the user question.\n- `memory_search`: full-text BM25 + recency search across `~/.xopc/memory/` Markdown notes.\nUser facts and project notes belong in Markdown memory; reusable multi-step procedures belong in skills.",
+          "zh": "## 上下文与记忆\n持久化用户画像和记忆索引（`PROFILE.md` 与 `INDEX.md`）已提供在 `<user_memory_profile>` 中；自然使用即可，除非用户询问，否则不必特意说明读过记忆。\n在依赖上下文未展示的过往决定、承诺、日期、人员或偏好之前，先通过记忆或历史工具检索，切勿凭猜测重建过去。\n没有成功的工具回执时，绝不声称已保存、更正或忘记记忆。\n- `memory_write`：当用户要求记住、更新、置顶或忘记某项偏好、规则、目标或项目决策时立即调用（`target` 可为 `profile`、`project:<name>`、`topic:<name>`、`agent:<id>` 或 `journal`）。\n- `memory_read`：当 `INDEX.md` 中某份 Markdown 记忆文件的摘要与用户问题语义相关时，读取其完整内容。\n- `memory_search`：在 `~/.xopc/memory/` 的 Markdown 笔记中执行全文 BM25 + 时效加权检索。\n用户事实与项目笔记归入 Markdown 记忆，可复用的多步流程归入 Skill。",
           "untranslated": 0,
           "sources": [
             {
               "path": "src/agent/prompt/sections/memory-skills.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/memory-skills.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/memory-skills.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10854,12 +11382,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10872,12 +11400,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10890,12 +11418,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10908,12 +11436,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10926,12 +11454,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/agent-manager.ts",
-              "line": 1110,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/agent-manager.ts#L1110"
+              "line": 416,
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/agent-manager.ts#L416"
             }
           ]
         },
@@ -10944,11 +11472,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/load-bootstrap-files.ts"
             }
           ]
         },
@@ -10961,12 +11489,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -10979,11 +11507,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -10996,21 +11524,21 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/project-context.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/project-context.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/project-context.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/load-bootstrap-files.ts"
             },
             {
               "path": "src/agent/bootstrap/bootstrap-context.ts",
               "line": 85,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/bootstrap-context.ts#L85"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/bootstrap-context.ts#L85"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -11023,7 +11551,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/AGENTS.md",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/AGENTS.md"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/docs/reference/templates/AGENTS.md"
             }
           ]
         },
@@ -11037,7 +11565,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 188,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L188"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/starter-agents.ts#L188"
             }
           ]
         },
@@ -11051,7 +11579,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 188,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L188"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/starter-agents.ts#L188"
             }
           ]
         },
@@ -11064,12 +11592,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -11083,17 +11611,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/service-prompt-builder.ts#L149"
             },
             {
               "path": "src/agent/skills/skill-manager.ts",
               "line": 304,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/skill-manager.ts#L304"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/skills/skill-manager.ts#L304"
             },
             {
               "path": "src/agent/skills/format-skills-prompt.ts",
               "line": 28,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/format-skills-prompt.ts#L28"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/skills/format-skills-prompt.ts#L28"
             }
           ]
         },
@@ -11107,17 +11635,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/cache-boundary.ts",
               "line": 21,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/cache-boundary.ts#L21"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/cache-boundary.ts#L21"
             },
             {
               "path": "src/providers/prompt-cache-payload.ts",
               "line": 290,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/providers/prompt-cache-payload.ts#L290"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/providers/prompt-cache-payload.ts#L290"
             },
             {
               "path": "src/agent/embedded/xopc-stream-bridge.ts",
               "line": 35,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/xopc-stream-bridge.ts#L35"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/embedded/xopc-stream-bridge.ts#L35"
             }
           ]
         },
@@ -11131,7 +11659,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 268,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L268"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L268"
             }
           ]
         },
@@ -11144,11 +11672,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -11161,15 +11689,15 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/assistant/service.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/service.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/service.ts"
             },
             {
               "path": "src/agent/prompt/sections/agent-identity.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/agent-identity.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/agent-identity.ts"
             },
             {
               "path": "src/config/agent-profile.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/config/agent-profile.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/config/agent-profile.ts"
             }
           ]
         },
@@ -11182,11 +11710,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/response-language.ts"
             },
             {
               "path": "src/agent/prompt/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/response-language.ts"
             }
           ]
         }
@@ -11205,25 +11733,25 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
         {
           "label": "工具概览",
           "phase": "stable",
-          "text": "## Tooling\nTool availability (filtered by policy):\nUse exact case-sensitive schema names; never probe invented names. On policy denial or missing prerequisites, state the blocker (unconnected external apps are recoverable via discovery, setup, or browser_use).\nUse tool_search (keywords + optional server=\"<name>\") for discovery; externalTools require xopc_tool_describe then xopc_tool_execute.\nFor image, music, or video creation in this conversation, prefer the built-in async media tools (`image_generation`, `music_generation`, `video_draft`) over external MCP media tools; results deliver automatically.\nReuse exact xopc product links returned by tools as Markdown links with a short localized label (e.g. [打开会话](url)); do not alter params, escape brackets, wrap in code spans, or repeat raw URLs/internal metadata.\n- read_file: Read targeted file contents before editing\n- data_batch: Batch independent reads/searches; check partial results\n- write_file: Create new files or complete rewrites\n- apply_patch: Apply source edits (`*** Begin Patch` ... `*** End Patch`)\n- grep: Search file contents\n- find: Find files by glob pattern\n- list_dir: List directory contents\n- exec_command: Run tests, checks, builds, and safe inspection commands\n- update_plan: Track the current multi-step coding plan\n- web_search: Search the web for facts and static docs\n- web_fetch: Fetch readable content from a static URL\n- web_extract: Extract structured content from a static URL\n- browser_use: Operate the live browser (prefer delegate_subagent mode=\"browser\" for multi-step flows)\n- send_message: Send messages to the current or configured channel\n- send_media: Send media attachments to the current channel\n- publish_artifacts: Publish completed requested files (cannot read/edit/execute)\n- user_context_search: Search user facts, preferences, routines, and state\n- user_context_get: Read one user assertion with scope/authority\n- user_context_update: Apply explicit user confirmation, correction, rejection, or forget\n- knowledge_search: Search project, workspace, and session knowledge\n- knowledge_get: Read one knowledge item\n- knowledge_write: Store scoped knowledge candidate with provenance\n- session_status: Show session usage/time/model state\n- tool_manual: Load built-in manuals for complex tools\n- delegate_subagent: Spawn an isolated sub-agent (including mode=\"browser\" / \"implement\")\n- automation: Manage product automations (explicit local requests authorize directly)\n- skills_marketplace_search: Search skills across marketplaces without installing\n- todo: Manage in-session todos\n- clarify: Ask a blocking clarification question\n- request_secret: Request credentials via Secret Request Card (never in plain chat)\n- text_to_speech: Send a standalone voice message\n- image_generation: Generate/revise images asynchronously in this conversation\n- video_draft: Prepare/revise a video draft for confirmation\n- music_generation: Create songs/music asynchronously in this conversation\n- create_share: Create a shareable link for workspace files\n- capability_catalog\n- emit_a2ui_surface\n- language_diagnostics\n- managed_job\n- read_media\n- review_workspace\n- update_a2ui_surface\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\nFor long waits, use `exec_command` with a sufficient timeout; avoid rapid polling. Runs in workspace (use cwd otherwise); avoid shell chains and bound output with maxOutputChars.\nUse `read_file` for targeted file inspection before editing; reuse unchanged content already returned.\nUse `apply_patch` for focused source edits.\nUse `write_file` only for new files or intentional complete rewrites.\nWhen the user explicitly asks to change or customize the current agent's name, identity, personality, instructions, style, tools, or workspace, persist it (inspect first; `read_file`/`write_file` for profile Markdown, `xopc_use` mode `agent` for structured settings). Target only the current runtime agent unless another is named, verify the saved result, and ask before ambiguous scope expansion.\nTo create an Agent, use `xopc_use` mode `agent`: list first, create the Agent without a Project or custom workspace unless requested, verify, and identify it so the user can open its own conversation.\nUse `grep` and `find` for text/file discovery; prefer code graph/symbol tools when available.\nAfter code changes, use `review_workspace` to inspect the final diff.\nLink delivered workspace files with `xopc://workspace/file?path=<workspace-relative-path>` (URL-encoded; never invent HTTP or `file://` URLs).\nDefault delivery is a workspace link. Only when downloadable copies are requested, declare them in `exec_command.outputs` (or `publish_artifacts` if missing a receipt); never publish originals when a requested edit is blocked or republish after a receipt.\nUse `update_plan` for multi-step coding work (one active step at a time).\nUse `tool_manual(tool)` before non-trivial use of complex tools.\n- Sub-agent delegation → `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?)` (`implement` for isolated worktree edits; `browser` for live web tasks). Pass facts and a stopping condition; resume via `resumeId` rather than repeating, and do not poll in a tight loop.\n- Live web & browser UI tasks → call `delegate_subagent(mode=\"browser\", goal, context?)` on the first turn for interactive web apps, JS-rendered sites (flights, hotels, shopping, maps, forms), authenticated portals, multi-step browsing, or `localhost` UI checks—do not substitute `curl`/`web_fetch` unless explicitly asked for CLI. Resume post-login/CAPTCHA/payment or same-tab follow-ups via `resumeId`. Reserve `web_search`/`web_fetch` for static documentation and simple factual lookups.\n",
-          "zh": "## 工具概览\n以下工具已按会话策略筛选。\n工具名称须与当前参数定义完全一致，区分大小写。遇到策略拒绝或缺少前置条件时，说明具体阻碍。外部应用未连接时，可先查找工具、配置连接或尝试 `browser_use`。\n用 `tool_search` 查找工具，可以提供关键词以及可选的 `server=\"<name>\"`。对于结果中的 `externalTools`，先用 `xopc_tool_describe` 读取定义，再用 `xopc_tool_execute` 执行。\n在本会话中生成图片、音乐或视频时，优先调用内置异步媒体工具 `image_generation`、`music_generation` 或 `video_draft`，而非外部 MCP 媒体工具。成果就绪后会自动交付。\n工具返回 xopc 产品链接时，使用原始网址，并用当前语言写简短的 Markdown 链接标签，例如 [打开会话](url)。保留参数和链接语法，避免把链接放入代码样式或重复输出裸网址和内部元数据。\n- read_file: 编辑前读取目标文件的相关内容。\n- data_batch: 批量执行相互独立的读取和搜索，检查部分失败。\n- write_file: 创建新文件或重写文件的全部内容。\n- apply_patch: 用 `*** Begin Patch` 到 `*** End Patch` 包裹的补丁修改源码。\n- grep: 搜索文件内容。\n- find: 使用 glob 通配模式查找文件。\n- list_dir: 列出目录中的内容。\n- exec_command: 运行测试、检查、构建和安全的检查命令。\n- update_plan: 跟踪当前多步编程计划。\n- web_search: 搜索网页以查找事实或静态文档。\n- web_fetch: 从静态网址获取可读内容。\n- web_extract: 从静态网址提取结构化内容。\n- browser_use: 在实际浏览器中执行操作。多步流程优先使用 `delegate_subagent` 的 `mode=\"browser\"`。\n- send_message: 向当前会话或已配置渠道发送消息。\n- send_media: 向当前渠道发送媒体附件。\n- publish_artifacts: 发布用户要求的已完成文件。此工具的能力限于发布。\n- user_context_search: 搜索用户事实、偏好、例行安排和当前状态。\n- user_context_get: 读取一条用户断言及其作用范围和依据。\n- user_context_update: 应用用户明确提出的确认、更正、否认或忘记请求。\n- knowledge_search: 搜索项目、工作区及会话知识。\n- knowledge_get: 读取一条知识。\n- knowledge_write: 保存有来源且限定范围的候选知识。\n- session_status: 查看会话用量、时间和模型状态。\n- tool_manual: 读取复杂工具的内置手册。\n- delegate_subagent: 启动独立子代理，可选 `mode=\"browser\"` 或 `mode=\"implement\"`。\n- automation: 管理产品自动化。明确的本地操作请求可直接执行。\n- skills_marketplace_search: 在多个技能市场搜索，此操作只搜索。\n- todo: 管理会话内的待办事项。\n- clarify: 就阻塞任务的问题请求用户澄清。\n- request_secret: 通过凭据请求卡片索取凭据，避免让用户在普通聊天中发送秘密信息。\n- text_to_speech: 单独发送一条语音消息。\n- image_generation: 在本会话中异步生成或修改图片。\n- video_draft: 创建或修改视频草稿，供用户确认。\n- music_generation: 在本会话中异步生成歌曲或其他音乐。\n- create_share: 为工作区文件创建可分享的链接。\n- capability_catalog\n- emit_a2ui_surface：在当前会话创建交互式 A2UI 卡片。\n- language_diagnostics\n- managed_job\n- read_media\n- review_workspace\n- update_a2ui_surface：更新当前会话已有的 A2UI 卡片。\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\n需等待较久时，在 `exec_command` 中设置充足的超时，避免快速轮询。命令默认在工作区运行，也可用 `cwd` 指定目录。避免串联命令，用 `maxOutputChars` 限制输出。\n编辑前用 `read_file` 检查目标文件的相关内容。已读取且未变化的内容可以复用。\n用 `apply_patch` 做范围明确的源码修改。\n`write_file` 只用于创建新文件，或有意重写整个文件。\n用户明确要求定制当前 Agent 的名称、身份、个性、指令、风格、工具或工作区时，先检查现状再保存变更。通过 `read_file`、`write_file` 管理档案 Markdown，结构化设置用 `xopc_use` 的 `agent` 模式。除非用户点名其他 Agent，否则只修改当前运行时 Agent。保存后验证。意图有歧义且变更会扩大范围时先询问。\n创建 Agent 时，在 `xopc_use` 的 `agent` 模式下先列出已有 Agent，再创建。用户要求时才绑定项目或自定义工作区。核实并说明新 Agent 的身份，使用户能打开它的会话。\n用 `grep` 搜索内容，用 `find` 查找文件。可用时优先用代码关系图或符号工具。\n修改代码后，用 `review_workspace` 核对最终差异。\n用 `xopc://workspace/file?path=<workspace-relative-path>` 链接交付的工作区文件。对路径进行 URL 编码，避免凭空构造 HTTP 或 `file://` 链接。\n默认交付工作区链接。用户要求下载副本时才在 `exec_command.outputs` 中声明下载，缺少回执时才用 `publish_artifacts`。编辑受阻时不得发布原始文件充当新成果，已有回执时无需重复发布。\n多步编程任务用 `update_plan` 跟踪，同一时间只有一个正在进行的步骤。\n复杂工具在进行实质操作前先调用 `tool_manual(tool)`。\n- 委派子代理时用 `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?)`。`implement` 在隔离工作树修改，`browser` 负责实际网页任务。提供所需事实和停止条件。后续用 `resumeId` 续接，避免重复执行或频繁轮询。\n- 涉及交互式应用、由 JavaScript 渲染的页面、认证门户、多步浏览或本地网页界面检查时，首轮调用 `delegate_subagent(mode=\"browser\", goal, context?)`。登录、验证码、付款完成后或需复用原标签页时，用 `resumeId` 继续。用户明确要求命令行时才考虑替代方式。`web_search`、`web_fetch` 用于静态文档及简单事实查询。\n",
+          "text": "## Tooling\nTool availability (filtered by policy):\nUse exact case-sensitive schema names; never probe invented names. On policy denial or missing prerequisites, state the blocker (unconnected external apps are recoverable via discovery, setup, or browser_use).\nUse tool_search (keywords + optional server=\"<name>\") for discovery; externalTools require xopc_tool_describe then xopc_tool_execute.\nFor image, music, or video creation in this conversation, prefer the built-in async media tools (`image_generation`, `music_generation`, `video_draft`) over external MCP media tools; results deliver automatically.\nReuse exact xopc product links returned by tools as Markdown links with a short localized label (e.g. [打开会话](url)); do not alter params, escape brackets, wrap in code spans, or repeat raw URLs/internal metadata.\n- read_file: Read targeted file contents before editing\n- data_batch: Batch independent reads/searches; check partial results\n- write_file: Create new files or complete rewrites\n- apply_patch: Apply source edits (`*** Begin Patch` ... `*** End Patch`)\n- grep: Search file contents\n- find: Find files by glob pattern\n- list_dir: List directory contents\n- exec_command: Run tests, checks, builds, and safe inspection commands\n- update_plan: Track the current multi-step coding plan\n- web_search: Search the web for facts and static docs\n- web_fetch: Fetch readable content from a static URL\n- web_extract: Extract structured content from a static URL\n- browser_use: Operate the live browser (prefer delegate_subagent mode=\"browser\" for multi-step flows)\n- send_message: Send messages to the current or configured channel\n- send_media: Send media attachments to the current channel\n- publish_artifacts: Publish completed requested files (cannot read/edit/execute)\n- user_context_search: Search user facts, preferences, routines, and state\n- user_context_get: Read one user assertion with scope/authority\n- user_context_update: Apply explicit user confirmation, correction, rejection, or forget\n- knowledge_search: Search project, workspace, and session knowledge\n- knowledge_get: Read one knowledge item\n- knowledge_write: Store scoped knowledge candidate with provenance\n- session_status: Show session usage/time/model state\n- tool_manual: Load built-in manuals for complex tools\n- delegate_subagent: Spawn an isolated sub-agent (supports parallel calls, background:true, mode=\"browser\" / \"implement\")\n- wait_async: Event-driven wait, status, list, or cancel for background commands and sub-agents\n- automation: Manage product automations (explicit local requests authorize directly)\n- skills_marketplace_search: Search skills across marketplaces without installing\n- todo: Manage in-session todos\n- clarify: Ask a blocking clarification question\n- request_secret: Request credentials via Secret Request Card (never in plain chat)\n- text_to_speech: Send a standalone voice message\n- image_generation: Generate/revise images asynchronously in this conversation\n- video_draft: Prepare/revise a video draft for confirmation\n- music_generation: Create songs/music asynchronously in this conversation\n- create_share: Create a shareable link for workspace files\n- capability_catalog\n- emit_a2ui_surface\n- language_diagnostics\n- managed_job\n- memory_read\n- memory_search\n- memory_write\n- read_media\n- review_workspace\n- update_a2ui_surface\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\nFor long waits, use `exec_command` with a sufficient timeout; avoid rapid polling. Runs in workspace (use cwd otherwise); avoid shell chains and bound output with maxOutputChars.\nUse `read_file` for targeted file inspection before editing; reuse unchanged content already returned.\nUse `apply_patch` for focused source edits.\nUse `write_file` only for new files or intentional complete rewrites.\nWhen the user explicitly asks to change or customize the current agent's name, identity, personality, instructions, style, tools, or workspace, persist it (inspect first; `read_file`/`write_file` for profile Markdown, `xopc_use` mode `agent` for structured settings). Target only the current runtime agent unless another is named, verify the saved result, and ask before ambiguous scope expansion.\nTo create an Agent, use `xopc_use` mode `agent`: list first, create the Agent without a Project or custom workspace unless requested, verify, and identify it so the user can open its own conversation.\nUse `grep` and `find` for text/file discovery; prefer code graph/symbol tools when available.\nAfter code changes, use `review_workspace` to inspect the final diff.\nLink delivered workspace files with `xopc://workspace/file?path=<workspace-relative-path>` (URL-encoded; never invent HTTP or `file://` URLs).\nDefault delivery is a workspace link. Only when downloadable copies are requested, declare them in `exec_command.outputs` (or `publish_artifacts` if missing a receipt); never publish originals when a requested edit is blocked or republish after a receipt.\nUse `update_plan` for multi-step coding work (one active step at a time).\nUse `tool_manual(tool)` before non-trivial use of complex tools.\n- Sub-agent delegation → `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?, background?)` (`implement` worktree; `browser` live web). Run independent calls in parallel; use `background: true` only for slow multi-minute tasks when other work remains. Resume via `resumeId`; never poll.\n- Async coordination → call `wait_async` (`wakeOn=\"any\"|\"all\"`) to wait on yielded `exec_command`, `managed_job`, background `delegate_subagent` instead of polling; completed handles notify automatically, and inspect interrupted post-restart handles before retrying.\n- Live web & browser UI tasks → call `delegate_subagent(mode=\"browser\", goal, context?)` on the first turn for interactive web apps, JS-rendered sites (flights, hotels, shopping, maps, forms), authenticated portals, multi-step browsing, or `localhost` UI checks—do not substitute `curl`/`web_fetch` unless explicitly asked for CLI. Resume post-login/CAPTCHA/payment or same-tab follow-ups via `resumeId`. Reserve `web_search`/`web_fetch` for static documentation and simple factual lookups.\n\n- Keep interactive tasks in the requested browser and tab. For a login or verification step, use the live page and request user control. If a chosen browser or tab is unavailable, explain how to reconnect it or ask the user to choose another browser before switching profiles. Launching a URL in the system browser does not perform the requested webpage interaction.",
+          "zh": "## 工具概览\n以下工具已按会话策略筛选。\n工具名称须与当前参数定义完全一致，区分大小写。遇到策略拒绝或缺少前置条件时，说明具体阻碍。外部应用未连接时，可先查找工具、配置连接或尝试 `browser_use`。\n用 `tool_search` 查找工具，可以提供关键词以及可选的 `server=\"<name>\"`。对于结果中的 `externalTools`，先用 `xopc_tool_describe` 读取定义，再用 `xopc_tool_execute` 执行。\n在本会话中生成图片、音乐或视频时，优先调用内置异步媒体工具 `image_generation`、`music_generation` 或 `video_draft`，而非外部 MCP 媒体工具。成果就绪后会自动交付。\n工具返回 xopc 产品链接时，使用原始网址，并用当前语言写简短的 Markdown 链接标签，例如 [打开会话](url)。保留参数和链接语法，避免把链接放入代码样式或重复输出裸网址和内部元数据。\n- read_file: 编辑前读取目标文件的相关内容。\n- data_batch: 批量执行相互独立的读取和搜索，检查部分失败。\n- write_file: 创建新文件或重写文件的全部内容。\n- apply_patch: 用 `*** Begin Patch` 到 `*** End Patch` 包裹的补丁修改源码。\n- grep: 搜索文件内容。\n- find: 使用 glob 通配模式查找文件。\n- list_dir: 列出目录中的内容。\n- exec_command: 运行测试、检查、构建和安全的检查命令。\n- update_plan: 跟踪当前多步编程计划。\n- web_search: 搜索网页以查找事实或静态文档。\n- web_fetch: 从静态网址获取可读内容。\n- web_extract: 从静态网址提取结构化内容。\n- browser_use: 在实际浏览器中执行操作。多步流程优先使用 `delegate_subagent` 的 `mode=\"browser\"`。\n- send_message: 向当前会话或已配置渠道发送消息。\n- send_media: 向当前渠道发送媒体附件。\n- publish_artifacts: 发布用户要求的已完成文件。此工具的能力限于发布。\n- user_context_search: 搜索用户事实、偏好、例行安排和当前状态。\n- user_context_get: 读取一条用户断言及其作用范围和依据。\n- user_context_update: 应用用户明确提出的确认、更正、否认或忘记请求。\n- knowledge_search: 搜索项目、工作区及会话知识。\n- knowledge_get: 读取一条知识。\n- knowledge_write: 保存有来源且限定范围的候选知识。\n- session_status: 查看会话用量、时间和模型状态。\n- tool_manual: 读取复杂工具的内置手册。\n- delegate_subagent: 启动独立子代理，可选 `mode=\"browser\"` 或 `mode=\"implement\"`。\n- automation: 管理产品自动化。明确的本地操作请求可直接执行。\n- skills_marketplace_search: 在多个技能市场搜索，此操作只搜索。\n- todo: 管理会话内的待办事项。\n- clarify: 就阻塞任务的问题请求用户澄清。\n- request_secret: 通过凭据请求卡片索取凭据，避免让用户在普通聊天中发送秘密信息。\n- text_to_speech: 单独发送一条语音消息。\n- image_generation: 在本会话中异步生成或修改图片。\n- video_draft: 创建或修改视频草稿，供用户确认。\n- music_generation: 在本会话中异步生成歌曲或其他音乐。\n- create_share: 为工作区文件创建可分享的链接。\n- capability_catalog\n- emit_a2ui_surface：在当前会话创建交互式 A2UI 卡片。\n- language_diagnostics\n- managed_job\n- memory_read\n- memory_search\n- memory_write\n- read_media\n- review_workspace\n- update_a2ui_surface：更新当前会话已有的 A2UI 卡片。\n- workbook_edit\n- workbook_read\n- xopc_require_connection\n- xopc_tool_describe\n- xopc_tool_execute\n- xopc_update_connection_objective\n- xopc_use\n需等待较久时，在 `exec_command` 中设置充足的超时，避免快速轮询。命令默认在工作区运行，也可用 `cwd` 指定目录。避免串联命令，用 `maxOutputChars` 限制输出。\n编辑前用 `read_file` 检查目标文件的相关内容。已读取且未变化的内容可以复用。\n用 `apply_patch` 做范围明确的源码修改。\n`write_file` 只用于创建新文件，或有意重写整个文件。\n用户明确要求定制当前 Agent 的名称、身份、个性、指令、风格、工具或工作区时，先检查现状再保存变更。通过 `read_file`、`write_file` 管理档案 Markdown，结构化设置用 `xopc_use` 的 `agent` 模式。除非用户点名其他 Agent，否则只修改当前运行时 Agent。保存后验证。意图有歧义且变更会扩大范围时先询问。\n创建 Agent 时，在 `xopc_use` 的 `agent` 模式下先列出已有 Agent，再创建。用户要求时才绑定项目或自定义工作区。核实并说明新 Agent 的身份，使用户能打开它的会话。\n用 `grep` 搜索内容，用 `find` 查找文件。可用时优先用代码关系图或符号工具。\n修改代码后，用 `review_workspace` 核对最终差异。\n用 `xopc://workspace/file?path=<workspace-relative-path>` 链接交付的工作区文件。对路径进行 URL 编码，避免凭空构造 HTTP 或 `file://` 链接。\n默认交付工作区链接。用户要求下载副本时才在 `exec_command.outputs` 中声明下载，缺少回执时才用 `publish_artifacts`。编辑受阻时不得发布原始文件充当新成果，已有回执时无需重复发布。\n多步编程任务用 `update_plan` 跟踪，同一时间只有一个正在进行的步骤。\n复杂工具在进行实质操作前先调用 `tool_manual(tool)`。\n- 委派子代理时用 `delegate_subagent(goal, context?, mode?, capabilities?, toolset?, budgetTier?, maxIterations?, resumeId?, background?)`（`implement` 走隔离工作树，`browser` 负责实时网页任务）。相互独立的调用可并行发起；仅在耗时数分钟且仍有其他工作可做时使用 `background: true`。后续通过 `resumeId` 续接，不要轮询。\n- 异步协同：调用 `wait_async`（`wakeOn=\"any\"|\"all\"`）等待后台化的 `exec_command`、`managed_job` 与后台 `delegate_subagent`，不要轮询；完成的句柄会自动通知，重启后被中断的句柄应先检查状态再决定是否重试。\n- 涉及交互式应用、由 JavaScript 渲染的页面、认证门户、多步浏览或本地网页界面检查时，首轮调用 `delegate_subagent(mode=\"browser\", goal, context?)`。登录、验证码、付款完成后或需复用原标签页时，用 `resumeId` 继续。用户明确要求命令行时才考虑替代方式。`web_search`、`web_fetch` 用于静态文档及简单事实查询。\n\n- 保持交互式任务停留在用户请求的浏览器与标签页中。遇到登录或验证步骤时，直接在实时页面请求用户接管。若指定浏览器或标签页不可用，先说明如何重连或请用户选择其他浏览器，再切换 Profile。在系统浏览器中打开 URL 并不会执行请求的网页交互。",
           "untranslated": 9,
           "sources": [
             {
               "path": "src/agent/prompt/sections/tooling.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/tooling.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/tooling.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -11236,16 +11764,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -11258,16 +11786,16 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             },
             {
               "path": "src/agent/prompt/contribution.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/contribution.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/contribution.ts"
             }
           ]
         },
@@ -11280,12 +11808,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -11299,7 +11827,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -11312,30 +11840,30 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/user-context/trust-policy.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/user-context/trust-policy.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/user-context/trust-policy.ts"
             },
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/service-prompt-builder.ts#L149"
             }
           ]
         },
         {
           "label": "上下文与记忆",
           "phase": "stable",
-          "text": "## Context and memory\nBefore relying on prior decisions, commitments, dates, people, or preferences, check the evidence in context or retrieve missing detail with memory/history tools—never reconstruct past events by guessing.\nDistinguish explicit user statements from working assumptions; current user corrections win. State uncertainty if evidence is missing, and never claim a memory was saved, corrected, or forgotten without a successful tool result.\n- `user_context_search`: user identity, preferences, routines, and current state.\n- `user_context_update`: use immediately when the user explicitly corrects, confirms, rejects, or forgets an assertion (quote exact evidence; never for your own inference).\n- `knowledge_search`: project facts, decisions, lessons, commitments, and open questions.\n- `knowledge_write`: reusable task knowledge (stored as a reviewable candidate with provenance).\nUser facts are declarative; reusable procedures belong in skills. Confidence = truth likelihood, importance = execution value.\n",
-          "zh": "## 上下文与记忆\n使用先前的决定、承诺、日期、相关人员或偏好前，先检查上下文中的证据。信息不足时，用记忆或会话历史工具查证，避免凭猜测重建过去。\n区分用户明确说过的话和当前的工作假设，以用户本轮的更正为准。缺少证据时说明不确定性。只有工具确实成功，才说记忆已保存、更正或忘记。\n- `user_context_search`：查找用户身份、偏好、例行安排和当前状态。\n- `user_context_update`：用户明确更正、确认、否认或要求忘记某条断言时立即使用。引用确切依据，避免把自己的推断当成用户意见。\n- `knowledge_search`：查找项目事实、决策、经验、承诺和待解决的问题。\n- `knowledge_write`：把可复用的任务知识保存为可审查、有来源的候选内容。\n用户事实使用声明式记录，可复用的操作步骤归入 Skill。置信度表示信息为真的可能性，重要性表示对执行的价值。\n",
+          "text": "## Context and memory\nYour persistent user profile and memory index (`PROFILE.md` and `INDEX.md`) are already provided in `<user_memory_profile>`. Use them naturally without announcing you read memory unless asked.\nBefore relying on prior decisions, commitments, dates, people, or preferences not shown in context, retrieve them with memory/history tools—never reconstruct past events by guessing.\nNever claim a memory was saved, corrected, or forgotten without a successful tool receipt.\n- `memory_write`: use IMMEDIATELY when the user asks to remember, update, pin, or forget a preference, rule, goal, or project decision (`target`: `profile`, `project:<name>`, `topic:<name>`, `agent:<id>`, or `journal`).\n- `memory_read`: read a full Markdown memory file listed in `INDEX.md` whenever its summary is semantically relevant to the user question.\n- `memory_search`: full-text BM25 + recency search across `~/.xopc/memory/` Markdown notes.\nUser facts and project notes belong in Markdown memory; reusable multi-step procedures belong in skills.",
+          "zh": "## 上下文与记忆\n持久化用户画像和记忆索引（`PROFILE.md` 与 `INDEX.md`）已提供在 `<user_memory_profile>` 中；自然使用即可，除非用户询问，否则不必特意说明读过记忆。\n在依赖上下文未展示的过往决定、承诺、日期、人员或偏好之前，先通过记忆或历史工具检索，切勿凭猜测重建过去。\n没有成功的工具回执时，绝不声称已保存、更正或忘记记忆。\n- `memory_write`：当用户要求记住、更新、置顶或忘记某项偏好、规则、目标或项目决策时立即调用（`target` 可为 `profile`、`project:<name>`、`topic:<name>`、`agent:<id>` 或 `journal`）。\n- `memory_read`：当 `INDEX.md` 中某份 Markdown 记忆文件的摘要与用户问题语义相关时，读取其完整内容。\n- `memory_search`：在 `~/.xopc/memory/` 的 Markdown 笔记中执行全文 BM25 + 时效加权检索。\n用户事实与项目笔记归入 Markdown 记忆，可复用的多步流程归入 Skill。",
           "untranslated": 0,
           "sources": [
             {
               "path": "src/agent/prompt/sections/memory-skills.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/memory-skills.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/memory-skills.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -11348,12 +11876,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -11366,12 +11894,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -11384,12 +11912,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -11402,12 +11930,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/behavior.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/behavior.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/behavior.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -11420,12 +11948,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/agent-manager.ts",
-              "line": 1110,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/agent-manager.ts#L1110"
+              "line": 416,
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/agent-manager.ts#L416"
             }
           ]
         },
@@ -11438,11 +11966,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/load-bootstrap-files.ts"
             }
           ]
         },
@@ -11455,12 +11983,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -11473,11 +12001,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -11490,21 +12018,21 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/project-context.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/project-context.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/project-context.ts"
             },
             {
               "path": "src/agent/bootstrap/load-bootstrap-files.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/load-bootstrap-files.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/load-bootstrap-files.ts"
             },
             {
               "path": "src/agent/bootstrap/bootstrap-context.ts",
               "line": 85,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/bootstrap/bootstrap-context.ts#L85"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/bootstrap/bootstrap-context.ts#L85"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -11517,7 +12045,7 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "docs/reference/templates/AGENTS.md",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/docs/reference/templates/AGENTS.md"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/docs/reference/templates/AGENTS.md"
             }
           ]
         },
@@ -11531,7 +12059,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 215,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L215"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/starter-agents.ts#L215"
             }
           ]
         },
@@ -11545,7 +12073,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/starter-agents.ts",
               "line": 215,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/starter-agents.ts#L215"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/starter-agents.ts#L215"
             }
           ]
         },
@@ -11558,12 +12086,12 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/messaging-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/messaging-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/messaging-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 92,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L92"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L92"
             }
           ]
         },
@@ -11577,17 +12105,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/service-prompt-builder.ts",
               "line": 149,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L149"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/service-prompt-builder.ts#L149"
             },
             {
               "path": "src/agent/skills/skill-manager.ts",
               "line": 304,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/skill-manager.ts#L304"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/skills/skill-manager.ts#L304"
             },
             {
               "path": "src/agent/skills/format-skills-prompt.ts",
               "line": 28,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/skills/format-skills-prompt.ts#L28"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/skills/format-skills-prompt.ts#L28"
             }
           ]
         },
@@ -11601,17 +12129,17 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/cache-boundary.ts",
               "line": 21,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/cache-boundary.ts#L21"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/cache-boundary.ts#L21"
             },
             {
               "path": "src/providers/prompt-cache-payload.ts",
               "line": 290,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/providers/prompt-cache-payload.ts#L290"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/providers/prompt-cache-payload.ts#L290"
             },
             {
               "path": "src/agent/embedded/xopc-stream-bridge.ts",
               "line": 35,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/xopc-stream-bridge.ts#L35"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/embedded/xopc-stream-bridge.ts#L35"
             }
           ]
         },
@@ -11625,7 +12153,7 @@ window.atlasSnapshot = {
             {
               "path": "src/agent/prompt/system-prompt.ts",
               "line": 268,
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt.ts#L268"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt.ts#L268"
             }
           ]
         },
@@ -11638,11 +12166,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/workspace-runtime.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/workspace-runtime.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/workspace-runtime.ts"
             },
             {
               "path": "src/agent/prompt/system-prompt-params.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/system-prompt-params.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/system-prompt-params.ts"
             }
           ]
         },
@@ -11655,15 +12183,15 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/assistant/service.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/assistant/service.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/assistant/service.ts"
             },
             {
               "path": "src/agent/prompt/sections/agent-identity.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/agent-identity.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/agent-identity.ts"
             },
             {
               "path": "src/config/agent-profile.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/config/agent-profile.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/config/agent-profile.ts"
             }
           ]
         },
@@ -11676,11 +12204,11 @@ window.atlasSnapshot = {
           "sources": [
             {
               "path": "src/agent/prompt/sections/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/sections/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/sections/response-language.ts"
             },
             {
               "path": "src/agent/prompt/response-language.ts",
-              "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/response-language.ts"
+              "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/response-language.ts"
             }
           ]
         }
@@ -11691,32 +12219,32 @@ window.atlasSnapshot = {
     "composition": {
       "path": "src/agent/prompt/service-prompt-builder.ts",
       "line": 61,
-      "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/service-prompt-builder.ts#L61"
+      "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/service-prompt-builder.ts#L61"
     },
     "cacheBoundary": {
       "path": "src/agent/prompt/cache-boundary.ts",
       "line": 21,
-      "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/prompt/cache-boundary.ts#L21"
+      "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/prompt/cache-boundary.ts#L21"
     },
     "cachePayload": {
       "path": "src/providers/prompt-cache-payload.ts",
       "line": 290,
-      "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/providers/prompt-cache-payload.ts#L290"
+      "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/providers/prompt-cache-payload.ts#L290"
     },
     "cacheMetrics": {
       "path": "src/providers/prompt-cache-observability.ts",
       "line": 27,
-      "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/providers/prompt-cache-observability.ts#L27"
+      "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/providers/prompt-cache-observability.ts#L27"
     },
     "toolAssembly": {
       "path": "src/agent/tools/factory.ts",
       "line": 1428,
-      "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1428"
+      "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1428"
     },
     "toolDiscovery": {
       "path": "src/agent/embedded/tool-search-extension.ts",
       "line": 87,
-      "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/tool-search-extension.ts#L87"
+      "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/embedded/tool-search-extension.ts#L87"
     }
   },
   "toolSources": {
@@ -11724,648 +12252,696 @@ window.atlasSnapshot = {
       "definition": {
         "path": "src/agent/tools/apply-patch.ts",
         "line": 312,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/apply-patch.ts#L312"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/apply-patch.ts#L312"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 819,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L819"
+        "line": 837,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L837"
       }
     },
     "automation": {
       "definition": {
         "path": "src/agent/tools/automation-tool.ts",
         "line": 158,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/automation-tool.ts#L158"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/automation-tool.ts#L158"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1149,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1149"
+        "line": 1189,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1189"
       }
     },
     "browser_use": {
       "definition": {
         "path": "src/agent/tools/browser/tool/browser-use-tool.ts",
-        "line": 113,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/browser/tool/browser-use-tool.ts#L113"
+        "line": 119,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/browser/tool/browser-use-tool.ts#L119"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1244,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1244"
+        "line": 1284,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1284"
       }
     },
     "capability_catalog": {
       "definition": {
         "path": "src/agent/tools/capability-catalog-tool.ts",
         "line": 16,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/capability-catalog-tool.ts#L16"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/capability-catalog-tool.ts#L16"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 877,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L877"
+        "line": 895,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L895"
       }
     },
     "clarify": {
       "definition": {
         "path": "src/agent/tools/clarify-tool.ts",
         "line": 86,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/clarify-tool.ts#L86"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/clarify-tool.ts#L86"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 888,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L888"
+        "line": 906,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L906"
       }
     },
     "create_share": {
       "definition": {
         "path": "src/agent/tools/create-share-tool.ts",
         "line": 118,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/create-share-tool.ts#L118"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/create-share-tool.ts#L118"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1034,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1034"
+        "line": 1053,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1053"
       }
     },
     "data_batch": {
       "definition": {
         "path": "src/agent/tools/dataBatch.ts",
         "line": 24,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/dataBatch.ts#L24"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/dataBatch.ts#L24"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1378,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1378"
+        "line": 1418,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1418"
       }
     },
     "delegate_subagent": {
       "definition": {
         "path": "src/agent/tools/delegate-tool.ts",
-        "line": 87,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/delegate-tool.ts#L87"
+        "line": 139,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/delegate-tool.ts#L139"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1279,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1279"
+        "line": 1319,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1319"
       }
     },
     "delegate_task": {
       "definition": {
         "path": "src/agent/tools/delegate-task-tool.ts",
         "line": 180,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/delegate-task-tool.ts#L180"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/delegate-task-tool.ts#L180"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1194,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1194"
+        "line": 1234,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1234"
       }
     },
     "emit_a2ui_surface": {
       "definition": {
         "path": "src/agent/tools/ui-surface-tool.ts",
         "line": 448,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/ui-surface-tool.ts#L448"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/ui-surface-tool.ts#L448"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1176,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1176"
+        "line": 1216,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1216"
       }
     },
     "exec_command": {
       "definition": {
         "path": "src/agent/tools/exec-command.ts",
         "line": 168,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/exec-command.ts#L168"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/exec-command.ts#L168"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 983,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L983"
+        "line": 1001,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1001"
       }
     },
     "find": {
       "definition": {
         "path": "src/agent/tools/find.ts",
         "line": 16,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/find.ts#L16"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/find.ts#L16"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 822,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L822"
+        "line": 840,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L840"
       }
     },
     "follow_up": {
       "definition": {
         "path": "src/agent/tools/follow-up-tool.ts",
         "line": 40,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/follow-up-tool.ts#L40"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/follow-up-tool.ts#L40"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1196,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1196"
+        "line": 1236,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1236"
       }
     },
     "grep": {
       "definition": {
         "path": "src/agent/tools/grep.ts",
         "line": 20,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/grep.ts#L20"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/grep.ts#L20"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 821,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L821"
+        "line": 839,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L839"
       }
     },
     "image_generation": {
       "definition": {
         "path": "src/agent/tools/image-generation-tool.ts",
         "line": 45,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/image-generation-tool.ts#L45"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/image-generation-tool.ts#L45"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 799,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L799"
+        "line": 817,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L817"
       }
     },
     "inbox": {
       "definition": {
         "path": "src/agent/tools/inbox-tool.ts",
         "line": 166,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/inbox-tool.ts#L166"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/inbox-tool.ts#L166"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1202,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1202"
+        "line": 1242,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1242"
       }
     },
     "knowledge_get": {
       "definition": {
         "path": "src/agent/tools/knowledge-memory-tool.ts",
         "line": 81,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/knowledge-memory-tool.ts#L81"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/knowledge-memory-tool.ts#L81"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1079,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1079"
+        "line": 1119,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1119"
       }
     },
     "knowledge_search": {
       "definition": {
         "path": "src/agent/tools/knowledge-memory-tool.ts",
         "line": 58,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/knowledge-memory-tool.ts#L58"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/knowledge-memory-tool.ts#L58"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1068,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1068"
+        "line": 1108,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1108"
       }
     },
     "knowledge_write": {
       "definition": {
         "path": "src/agent/tools/knowledge-memory-tool.ts",
         "line": 103,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/knowledge-memory-tool.ts#L103"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/knowledge-memory-tool.ts#L103"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1090,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1090"
+        "line": 1130,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1130"
       }
     },
     "language_diagnostics": {
       "definition": {
         "path": "src/agent/tools/language-diagnostics.ts",
         "line": 26,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/language-diagnostics.ts#L26"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/language-diagnostics.ts#L26"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 991,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L991"
+        "line": 1009,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1009"
       }
     },
     "list_dir": {
       "definition": {
         "path": "src/agent/tools/list-dir.ts",
         "line": 16,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/list-dir.ts#L16"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/list-dir.ts#L16"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 820,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L820"
+        "line": 838,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L838"
       }
     },
     "managed_job": {
       "definition": {
         "path": "src/agent/tools/managed-job-tool.ts",
         "line": 36,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/managed-job-tool.ts#L36"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/managed-job-tool.ts#L36"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 992,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L992"
+        "line": 1010,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1010"
+      }
+    },
+    "memory_read": {
+      "definition": {
+        "path": "src/agent/tools/memory-v2-tools.ts",
+        "line": 146,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/memory-v2-tools.ts#L146"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 1066,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1066"
+      }
+    },
+    "memory_search": {
+      "definition": {
+        "path": "src/agent/tools/memory-v2-tools.ts",
+        "line": 198,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/memory-v2-tools.ts#L198"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 1073,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1073"
+      }
+    },
+    "memory_write": {
+      "definition": {
+        "path": "src/agent/tools/memory-v2-tools.ts",
+        "line": 54,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/memory-v2-tools.ts#L54"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 1059,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1059"
       }
     },
     "music_generation": {
       "definition": {
         "path": "src/agent/tools/music-generation-tool.ts",
         "line": 19,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/music-generation-tool.ts#L19"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/music-generation-tool.ts#L19"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 798,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L798"
+        "line": 816,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L816"
       }
     },
     "publish_artifacts": {
       "definition": {
         "path": "src/agent/tools/publish-artifacts.ts",
         "line": 101,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/publish-artifacts.ts#L101"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/publish-artifacts.ts#L101"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1026,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1026"
+        "line": 1045,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1045"
       }
     },
     "read_file": {
       "definition": {
         "path": "src/agent/tools/read.ts",
         "line": 44,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/read.ts#L44"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/read.ts#L44"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 811,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L811"
+        "line": 829,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L829"
       }
     },
     "read_media": {
       "definition": {
         "path": "src/agent/tools/media-read-tool.ts",
         "line": 38,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/media-read-tool.ts#L38"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/media-read-tool.ts#L38"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1031,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1031"
+        "line": 1050,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1050"
       }
     },
     "read_task_result": {
       "definition": {
         "path": "src/agent/tools/read-task-result-tool.ts",
         "line": 23,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/read-task-result-tool.ts#L23"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/read-task-result-tool.ts#L23"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1195,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1195"
+        "line": 1235,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1235"
       }
     },
     "request_secret": {
       "definition": {
         "path": "src/agent/tools/request-secret-tool.ts",
         "line": 124,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/request-secret-tool.ts#L124"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/request-secret-tool.ts#L124"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 904,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L904"
+        "line": 922,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L922"
       }
     },
     "review_workspace": {
       "definition": {
         "path": "src/agent/tools/review-workspace.ts",
         "line": 16,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/review-workspace.ts#L16"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/review-workspace.ts#L16"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 990,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L990"
+        "line": 1008,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1008"
       }
     },
     "send_media": {
       "definition": {
         "path": "src/agent/tools/send-media.ts",
         "line": 56,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/send-media.ts#L56"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/send-media.ts#L56"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1025,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1025"
+        "line": 1044,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1044"
       }
     },
     "send_message": {
       "definition": {
         "path": "src/agent/tools/communication.ts",
         "line": 94,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/communication.ts#L94"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/communication.ts#L94"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1005,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1005"
+        "line": 1024,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1024"
       }
     },
     "session_status": {
       "definition": {
         "path": "src/agent/tools/session-status-tool.ts",
         "line": 57,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/session-status-tool.ts#L57"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/session-status-tool.ts#L57"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 875,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L875"
+        "line": 893,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L893"
       }
     },
     "skills_marketplace_search": {
       "definition": {
         "path": "src/agent/tools/skills-marketplace-search-tool.ts",
         "line": 49,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/skills-marketplace-search-tool.ts#L49"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/skills-marketplace-search-tool.ts#L49"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 966,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L966"
+        "line": 984,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L984"
       }
     },
     "text_to_speech": {
       "definition": {
         "path": "src/agent/tools/tts-tool.ts",
         "line": 41,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/tts-tool.ts#L41"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/tts-tool.ts#L41"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1018,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1018"
+        "line": 1037,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1037"
       }
     },
     "todo": {
       "definition": {
         "path": "src/agent/tools/todo-tool.ts",
         "line": 169,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/todo-tool.ts#L169"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/todo-tool.ts#L169"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 933,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L933"
+        "line": 951,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L951"
       }
     },
     "tool_manual": {
       "definition": {
         "path": "src/agent/tools/tool-manual-tool.ts",
         "line": 14,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/tool-manual-tool.ts#L14"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/tool-manual-tool.ts#L14"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 876,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L876"
+        "line": 894,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L894"
       }
     },
     "tool_search": {
       "definition": {
         "path": "src/agent/embedded/tool-search-extension.ts",
         "line": 218,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/tool-search-extension.ts#L218"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/embedded/tool-search-extension.ts#L218"
       },
       "assembly": {
         "path": "src/agent/embedded/session-runner.ts",
-        "line": 450,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/embedded/session-runner.ts#L450"
+        "line": 454,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/embedded/session-runner.ts#L454"
       }
     },
     "update_a2ui_surface": {
       "definition": {
         "path": "src/agent/tools/ui-surface-tool.ts",
         "line": 634,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/ui-surface-tool.ts#L634"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/ui-surface-tool.ts#L634"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1184,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1184"
+        "line": 1224,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1224"
       }
     },
     "update_plan": {
       "definition": {
         "path": "src/agent/tools/update-plan-tool.ts",
         "line": 70,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/update-plan-tool.ts#L70"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/update-plan-tool.ts#L70"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 943,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L943"
+        "line": 961,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L961"
       }
     },
     "user_context_get": {
       "definition": {
         "path": "src/agent/tools/user-context-tool.ts",
         "line": 99,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/user-context-tool.ts#L99"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/user-context-tool.ts#L99"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1048,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1048"
+        "line": 1088,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1088"
       }
     },
     "user_context_search": {
       "definition": {
         "path": "src/agent/tools/user-context-tool.ts",
         "line": 55,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/user-context-tool.ts#L55"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/user-context-tool.ts#L55"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1040,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1040"
+        "line": 1080,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1080"
       }
     },
     "user_context_update": {
       "definition": {
         "path": "src/agent/tools/user-context-tool.ts",
         "line": 128,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/user-context-tool.ts#L128"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/user-context-tool.ts#L128"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1056,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1056"
+        "line": 1096,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1096"
       }
     },
     "video_draft": {
       "definition": {
         "path": "src/agent/tools/video-draft-tool.ts",
         "line": 22,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/video-draft-tool.ts#L22"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/video-draft-tool.ts#L22"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 797,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L797"
+        "line": 815,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L815"
+      }
+    },
+    "wait_async": {
+      "definition": {
+        "path": "src/agent/tools/wait-async-tool.ts",
+        "line": 87,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/wait-async-tool.ts#L87"
+      },
+      "assembly": {
+        "path": "src/agent/tools/factory.ts",
+        "line": 1018,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1018"
       }
     },
     "web_extract": {
       "definition": {
         "path": "src/agent/tools/web-extract.ts",
         "line": 398,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/web-extract.ts#L398"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/web-extract.ts#L398"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1002,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1002"
+        "line": 1021,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1021"
       }
     },
     "web_fetch": {
       "definition": {
         "path": "src/agent/tools/web.ts",
         "line": 133,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/web.ts#L133"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/web.ts#L133"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1001,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1001"
+        "line": 1020,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1020"
       }
     },
     "web_search": {
       "definition": {
         "path": "src/agent/tools/web.ts",
         "line": 60,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/web.ts#L60"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/web.ts#L60"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1000,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1000"
+        "line": 1019,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1019"
       }
     },
     "workbook_edit": {
       "definition": {
         "path": "src/agent/tools/workbook-tools.ts",
         "line": 63,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/workbook-tools.ts#L63"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/workbook-tools.ts#L63"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 808,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L808"
+        "line": 826,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L826"
       }
     },
     "workbook_read": {
       "definition": {
         "path": "src/agent/tools/workbook-tools.ts",
         "line": 44,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/workbook-tools.ts#L44"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/workbook-tools.ts#L44"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 808,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L808"
+        "line": 826,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L826"
       }
     },
     "write_file": {
       "definition": {
         "path": "src/agent/tools/write.ts",
         "line": 40,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/write.ts#L40"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/write.ts#L40"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 815,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L815"
+        "line": 833,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L833"
       }
     },
     "xopc_require_connection": {
       "definition": {
         "path": "src/agent/external-tools/gateway-tools.ts",
         "line": 146,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/external-tools/gateway-tools.ts#L146"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/external-tools/gateway-tools.ts#L146"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 763,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L763"
+        "line": 781,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L781"
       }
     },
     "xopc_tool_describe": {
       "definition": {
         "path": "src/agent/external-tools/gateway-tools.ts",
         "line": 92,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/external-tools/gateway-tools.ts#L92"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/external-tools/gateway-tools.ts#L92"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 763,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L763"
+        "line": 781,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L781"
       }
     },
     "xopc_tool_execute": {
       "definition": {
         "path": "src/agent/external-tools/gateway-tools.ts",
         "line": 104,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/external-tools/gateway-tools.ts#L104"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/external-tools/gateway-tools.ts#L104"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 763,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L763"
+        "line": 781,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L781"
       }
     },
     "xopc_update_connection_objective": {
       "definition": {
         "path": "src/agent/external-tools/gateway-tools.ts",
         "line": 249,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/external-tools/gateway-tools.ts#L249"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/external-tools/gateway-tools.ts#L249"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 763,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L763"
+        "line": 781,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L781"
       }
     },
     "xopc_use": {
       "definition": {
         "path": "src/agent/tools/xopc-use-tool.ts",
         "line": 71,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/xopc-use-tool.ts#L71"
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/xopc-use-tool.ts#L71"
       },
       "assembly": {
         "path": "src/agent/tools/factory.ts",
-        "line": 1175,
-        "url": "https://github.com/xopcai/xopc/blob/09d62e26f05c00988cb539cc92a8462f5e773961/src/agent/tools/factory.ts#L1175"
+        "line": 1215,
+        "url": "https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/factory.ts#L1215"
       }
     }
   }

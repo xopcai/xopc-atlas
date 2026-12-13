@@ -13,7 +13,7 @@
     <div class="wrap">
       <div class="mast-bar">
         <a class="brand" href="./"><span class="mark" aria-hidden="true">x</span> xopc <span>Atlas</span></a>
-        <a class="snapshot" href="https://github.com/xopcai/xopc/commit/a121eb20969b2c7e1e8faa5942b9a027564b2ebf">实现源码 · a121eb209 · 2026-12-13</a>
+        <a class="snapshot" href="https://github.com/xopcai/xopc/commit/e5f3a7a838a4af03df5811c6549751856aad2c44">实现源码 · e5f3a7a83 · 2026-12-13</a>
       </div>
       <div class="hero">
         <h1>Computer Use · xopc-HCU</h1>
@@ -67,7 +67,7 @@
 
       <section class="topic-section" id="hcu">
         <h2>xopc-HCU 三通道融合架构</h2>
-        <p class="implementation-summary">在统一的任务能力信封（Task Capability Envelope）内，三条执行通道自由协作而无需关闭桌面会话：优先选择最快、确定性最高的通道完成每一步，彻底告别纯截图逐像素盲点。</p>
+        <p class="implementation-summary">在统一的任务能力信封（Task Capability Envelope）内，三条执行通道自由协作而无需关闭桌面会话：优先选择最快、确定性最高的通道完成每一步，彻底告别纯截图逐像素盲点；同时通过 <code>tool_manual(tool="computer_use", topic=...)</code> 按需拆分为 <code>basic</code> / <code>exec</code> / <code>flows</code> / <code>diagnostics</code> 四份聚焦主题手册，兼顾操作精度与上下文瘦身。</p>
         <div class="arch-stack" aria-label="三通道优先级">
           <div class="arch-layer">
             <span class="arch-tag">Ch 1</span>
@@ -92,9 +92,10 @@
           </div>
         </div>
         <div class="source-list">
-          <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tool-manuals/computer.ts#L1">HCU 三通道操作手册 ↗</a>
-          <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/computer/runtime.ts#L527">executeHcu 原语调度 ↗</a>
-          <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/computer/grounder.ts#L58">视觉定位与主模型回退 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/src/agent/tool-manuals/computer.ts#L1">HCU 三通道操作手册 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/src/agent/tool-manuals/computer.ts#L85">四主题聚焦手册（basic/exec/flows/diagnostics）↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/src/computer/runtime.ts#L527">executeHcu 原语调度 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/src/computer/grounder.ts#L58">视觉定位与主模型回退 ↗</a>
         </div>
       </section>
 
@@ -120,10 +121,10 @@
           </article>
         </div>
         <div class="source-list">
-          <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/native/xopc-desktop-driver/crates/driver-protocol/src/lib.rs#L4">xopc-hcu-driver.v1 协议定义 ↗</a>
-          <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/native/xopc-desktop-driver/crates/driver-core/src/lib.rs#L768">单 RPC gui_takeover_input ↗</a>
-          <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/electron/computer/native-hcu-driver.ts#L143">Electron NativeHcuDriver ↗</a>
-          <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/computer/frame-compression.ts#L25">无损坐标帧压缩 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/native/xopc-desktop-driver/crates/driver-protocol/src/lib.rs#L4">xopc-hcu-driver.v1 协议定义 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/native/xopc-desktop-driver/crates/driver-core/src/lib.rs#L768">单 RPC gui_takeover_input ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/electron/computer/native-hcu-driver.ts#L143">Electron NativeHcuDriver ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/src/computer/frame-compression.ts#L25">无损坐标帧压缩 ↗</a>
         </div>
       </section>
 
@@ -160,10 +161,10 @@
           </table>
         </div>
         <div class="source-list">
-          <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/docs/design/technical/computer-use-harmony-takeover-mvp.md#L1">移动端 Computer Use 接管方案 ↗</a>
-          <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/electron/computer/takeover-host.ts#L40">Electron ComputerTakeoverHost ↗</a>
-          <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/electron/computer/takeover-media.ts#L29">私有 Renderer 视频采集管理 ↗</a>
-          <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/computer/assistance.ts#L16">Gateway 协助挂起与续跑绑定 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/docs/design/technical/computer-use-harmony-takeover-mvp.md#L1">移动端 Computer Use 接管方案 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/electron/computer/takeover-host.ts#L40">Electron ComputerTakeoverHost ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/electron/computer/takeover-media.ts#L29">私有 Renderer 视频采集管理 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/src/computer/assistance.ts#L16">Gateway 协助挂起与续跑绑定 ↗</a>
         </div>
       </section>
 
@@ -181,10 +182,10 @@
           <p><code>discover</code> 从目标桌面端点返回受控 <code>appRef</code>，<code>open</code> 按 <code>observe</code> 或 <code>control</code> 模式建立会话（计划模式或只读会话拒绝控制）。同一会话内可通过 <code>add_window</code> 挂载多个已授权窗口并用 <code>switch_window(targetKey)</code> 无缝切换，保留跨窗口记忆。</p>
           <p>默认投递模式为 <code>background</code>（非侵入后台操作，含 Windows 作用域后台文本编辑）；仅当应用明确返回 <code>COMPUTER_BACKGROUND_INPUT_UNSUPPORTED</code> 且用户授权前台控制时，才用 <code>set_delivery_mode("managed_foreground")</code> 切至受控前台。远程端点传输层额外校验设备身份与授权代次。</p>
           <div class="source-list">
-            <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/agent/tools/computer-use-tool.ts#L73">工具入口与只读判断 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/computer/runtime.ts#L666">发现、打开与模型绑定 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/computer/endpoint-transport.ts#L13">端点命令与远程授权 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/computer/broker.ts#L294">Broker 打开会话 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/src/agent/tools/computer-use-tool.ts#L73">工具入口与只读判断 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/src/computer/runtime.ts#L666">发现、打开与模型绑定 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/src/computer/endpoint-transport.ts#L13">端点命令与远程授权 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/src/computer/broker.ts#L294">Broker 打开会话 ↗</a>
           </div>
         </section>
         <section class="topic-step" id="planning">
@@ -192,10 +193,10 @@
           <p><strong>可编程 UI 路径（视觉主模型推荐）</strong>：<code>open(planner="agent", inspect=true)</code> 后，主模型通过 <code>exec</code> 在受限 QuickJS 沙箱中直接编排异步 <code>ui.*</code> 程序（<code>observe</code>、<code>resolve</code>、<code>axQuery</code>、<code>axBatch</code>、<code>zoom</code>、<code>ocr</code>、<code>locate</code>、<code>switchWindow</code>、<code>remember</code>、<code>act</code>、<code>batch</code>、<code>selectOption</code>、<code>waitFor</code>、<code>verify</code>、<code>emitScreenshot</code>），单轮即可完成观察、批量操作与核验。</p>
           <p><strong>独立 GUI 模型路径</strong>：支持原生 Anthropic <code>computer_20250124</code> + Prompt Caching 等视觉适配器；<code>step</code> 预测单步动作，<code>run</code> 在有界循环（默认 6 步、上限 12 步）中复用动作后观察并核对 <code>expect</code>。需要高精坐标定位时，<code>locate</code> 优先调用配置好的 <code>models.computerGrounding</code>，未配置则交回主模型配合 <code>gui_zoom</code> 完成定位。</p>
           <div class="source-list">
-            <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/computer/broker.ts#L458">设备侧窗口观察 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/computer/runtime.ts#L233">QuickJS exec 程序路径 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/computer/runtime.ts#L491">run 有界目标循环 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/computer/model-adapter.ts#L953">Anthropic computer_20250124 适配器 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/src/computer/broker.ts#L458">设备侧窗口观察 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/src/computer/runtime.ts#L233">QuickJS exec 程序路径 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/src/computer/runtime.ts#L491">run 有界目标循环 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/src/computer/model-adapter.ts#L953">Anthropic computer_20250124 适配器 ↗</a>
           </div>
         </section>
         <section class="topic-step" id="broker">
@@ -203,9 +204,9 @@
           <p>Runtime 将动作封装为 <code>ActionEnvelope</code>（携带 <code>actionId</code>、<code>sessionId</code>、<code>observationId</code>、授权代次 <code>generation</code> 与截止时间）。Broker 校验会话与授权、去重 <code>actionId</code>、核查坐标范围并通过宿主审批策略；等待审批期间保持原动作不变。</p>
           <p>准许执行后，Broker 重新采样窗口状态，比对窗口身份、<code>layoutDigest</code> 与编辑焦点；确认未漂移才交由 Rust <code>NativeHcuDriver</code> 派发（含 <code>ax_batch</code> 逐步骤回执），并在派发前后分别落账回执状态与新观察。</p>
           <div class="source-list">
-            <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/computer/runtime.ts#L596">ax_batch 授权派发 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/computer/runtime.ts#L884">待执行动作与回执关联 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/computer/broker.ts#L523">Broker 校验、去重与再采样 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/src/computer/runtime.ts#L596">ax_batch 授权派发 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/src/computer/runtime.ts#L884">待执行动作与回执关联 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/src/computer/broker.ts#L523">Broker 校验、去重与再采样 ↗</a>
           </div>
         </section>
         <section class="topic-step" id="evidence">
@@ -213,10 +214,10 @@
           <p><code>ComputerTaskState</code> 同时检测连续无进展重复动作与 2–6 步震荡环路（<code>A→B→A→B</code>），并维护跨窗口有界笔记（最多 3 条需求 + 3 条进度）。<code>dispatch: completed</code> 仅代表设备确认派发，完成判定必须来自原生可访问性条件（<code>text</code> / <code>field</code> / <code>selected</code> / <code>elementExists</code>）或独立文件产物；若循环开始前目标文本已存在，标记 <code>preexisting</code> 并返回 <code>condition_present</code>。</p>
           <p>结束时调用 <code>close</code> 释放控制（可附带 <code>saveFlowAs</code> 在已有正面原生证据下保存可复用导航流程，后续供 <code>flows</code> / <code>step(flowId)</code> 参考）；<code>ControlGuard</code> 同步维护接管资格（<code>isComputerTakeoverEligible</code>）与事件通知；<code>report</code> 提供仅含元数据的本地故障诊断。</p>
           <div class="source-list">
-            <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/computer/task-state.ts#L88">震荡检测与跨窗口状态 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/computer/runtime.ts#L1095">关闭与控制释放 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/computer/control-guard.ts#L32">控制守卫与接管资格 ↗</a>
-            <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/docs/design/technical/computer-use-diagnostics-evaluation.md#L5">诊断与指标体系 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/src/computer/task-state.ts#L88">震荡检测与跨窗口状态 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/src/computer/runtime.ts#L1095">关闭与控制释放 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/src/computer/control-guard.ts#L32">控制守卫与接管资格 ↗</a>
+            <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/docs/design/technical/computer-use-diagnostics-evaluation.md#L5">诊断与指标体系 ↗</a>
           </div>
         </section>
       </section>
@@ -332,9 +333,9 @@
         </div>
         <p>定位实验每次输入同一题面和截图；xopc 使用 Cloud GPT‑6.1 Sol，对照为 Codex CLI 0.147.0 账户默认模型。</p>
         <div class="source-list">
-          <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/docs/design/technical/computer-use-codex-parity-2026-12-05.md#L326">OSWorld 逐题结果及环境 ↗</a>
-          <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/docs/design/technical/computer-use-codex-parity-2026-12-05.md#L769">定位样本及判分口径 ↗</a>
-          <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/scripts/osworld/README.md#L1">OSWorld 运行入口 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/docs/design/technical/computer-use-codex-parity-2026-12-05.md#L326">OSWorld 逐题结果及环境 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/docs/design/technical/computer-use-codex-parity-2026-12-05.md#L769">定位样本及判分口径 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/scripts/osworld/README.md#L1">OSWorld 运行入口 ↗</a>
         </div>
       </section>
 
@@ -351,15 +352,15 @@
         <h2>产品验收口径</h2>
         <p>真实应用 Beta 门槛为 <strong>60 个任务 × 每题 3 次 ≥ 90% 自主成功</strong>，且 0 虚假成功、0 可观测安全事件。任务必须使用独立判分器与逐次证据；安全指标缺失或 <code>dispatch: unknown</code> 的运行均无法通过发布门槛。</p>
         <div class="source-list">
-          <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/docs/design/technical/computer-use-diagnostics-evaluation.md#L33">评测记录与发布条件 ↗</a>
-          <a class="source" href="https://github.com/xopcai/xopc/blob/a121eb20969b2c7e1e8faa5942b9a027564b2ebf/src/computer/evaluation-harness.ts#L1">独立执行与判分框架 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/docs/design/technical/computer-use-diagnostics-evaluation.md#L33">评测记录与发布条件 ↗</a>
+          <a class="source" href="https://github.com/xopcai/xopc/blob/e5f3a7a838a4af03df5811c6549751856aad2c44/src/computer/evaluation-harness.ts#L1">独立执行与判分框架 ↗</a>
         </div>
       </section>
     </main>
   </div>
   <footer class="site-footer">
     <div class="wrap site-footer-inner">
-      <span>xopc Atlas · 对齐源码 <a href="https://github.com/xopcai/xopc/commit/a121eb20969b2c7e1e8faa5942b9a027564b2ebf">a121eb209</a>（2026-12-13）</span>
+      <span>xopc Atlas · 对齐源码 <a href="https://github.com/xopcai/xopc/commit/e5f3a7a838a4af03df5811c6549751856aad2c44">e5f3a7a83</a>（2026-12-13）</span>
       <nav class="site-footer-links" aria-label="专题索引">
         <a href="./index.html">Agent 图谱</a>
         <a href="./browser-use.html">Browser Use</a>

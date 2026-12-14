@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="试用 xopc 每周发布的任务，记录真实体验，回看验收和复测结果。">
+  <meta name="description" content="体验每周真实任务，对比 xopc 和 WorkBuddy，回看人工验收结果。">
   <title>每周测试 · xopc Atlas</title>
   <link rel="stylesheet" href="../atlas.css">
   <link rel="stylesheet" href="./weekly-test.css">
@@ -19,7 +19,7 @@
       </div>
       <div class="hero">
         <h1>每周测试</h1>
-        <p>在 xopc 里完成几个真实任务，告诉我们实际发生了什么。</p>
+        <p id="weekly-tagline">完成几个真实任务，告诉我们实际发生了什么。</p>
       </div>
     </div>
   </header>
@@ -60,7 +60,13 @@
           <form id="test-form">
             <section class="weekly-card" aria-labelledby="setup-title">
               <h2 id="setup-title">开始前</h2>
-              <p>打开 xopc。每道题用一个新对话，复制题目里的话发给 xopc，等它做完后按页面的标准核对，再选一个结果。</p>
+              <p id="setup-instructions">在 xopc 里用一个新对话跑每道题。按题面的通过标准核对结果。</p>
+              <details id="gsb-rules" class="gsb-rules" open hidden>
+                <summary>怎样判断 Good、Same、Bad</summary>
+                <p>先看哪边真的完成了任务。两边都完成时，再比结果能否直接用、等了多久、补了几次、是否需要自己操作。</p>
+                <p>Good 表示 xopc 更好，Same 表示体验相当，Bad 表示 WorkBuddy 更好。两边都没完成也可能是 Same，逐边结果照实记录。</p>
+                <p>产品缺少功能，记为「未通过」。账号、设备或网络等外部条件使你无法测，选「无法测试」，并说明原因。</p>
+              </details>
               <div class="weekly-fields">
                 <label class="weekly-field">测试端
                   <select name="environment" required>
@@ -75,8 +81,11 @@
                     <option>其他</option>
                   </select>
                 </label>
-                <label class="weekly-field">实测版本
+                <label class="weekly-field"><span id="version-label">实测版本</span>
                   <input name="version" type="text" maxlength="80" placeholder="例如 v0.0.567，找不到可填未知" required>
+                </label>
+                <label class="weekly-field" id="baseline-field" hidden>WorkBuddy 版本
+                  <input name="baselineVersion" type="text" maxlength="120" placeholder="可附上模型或模式，找不到填未知" disabled>
                 </label>
               </div>
             </section>
@@ -92,6 +101,7 @@
 
             <section class="weekly-card" id="receipt" aria-labelledby="receipt-title">
               <h2 id="receipt-title">交结果</h2>
+              <p id="gsb-tally" class="weekly-meta" hidden></p>
               <label class="weekly-field">哪一步最让你困惑？（选填）
                 <textarea name="feedback" rows="2" maxlength="500" placeholder="例如：我找不到在哪里看 AI 正在做什么。"></textarea>
               </label>
@@ -134,6 +144,11 @@
       <div class="task-prompts"></div>
       <h3>怎样算通过</h3>
       <ul class="task-checks"></ul>
+      <div class="task-result"></div>
+    </section>
+  </template>
+  <template id="single-result-template">
+    <div>
       <fieldset class="task-outcome">
         <legend>这题的结果</legend>
         <div class="weekly-options">
@@ -151,7 +166,43 @@
           <input class="task-evidence" type="url" maxlength="2000" placeholder="https://…">
         </label>
       </div>
-    </section>
+    </div>
+  </template>
+  <template id="gsb-result-template">
+    <div>
+      <label class="gsb-optional" hidden><input type="checkbox"> 记录这道选做题</label>
+      <fieldset class="gsb-attempt task-outcome">
+        <legend>实测记录</legend>
+        <div class="gsb-products"></div>
+        <p class="weekly-muted gsb-availability"></p>
+        <fieldset class="task-outcome gsb-judgment" hidden disabled>
+          <legend>两边用下来，哪边更好？</legend>
+          <div class="weekly-options">
+            <label><input type="radio" value="good" required> Good · xopc 更好</label>
+            <label><input type="radio" value="same"> Same · 差不多</label>
+            <label><input type="radio" value="bad"> Bad · WorkBuddy 更好</label>
+          </div>
+        </fieldset>
+        <label class="weekly-field"><span class="gsb-note-label">一句实际差异（必填）</span>
+          <textarea class="gsb-note" rows="2" maxlength="500" required placeholder="例如：两边结果都对，但我多追问了一次才拿到文件。"></textarea>
+        </label>
+      </fieldset>
+    </div>
+  </template>
+  <template id="product-result-template">
+    <div class="gsb-product">
+      <label class="weekly-field"><span class="gsb-product-label"></span>
+        <select required>
+          <option value="">请选择</option>
+          <option value="passed">通过</option>
+          <option value="failed">未通过</option>
+          <option value="blocked">无法测试</option>
+        </select>
+      </label>
+      <label class="weekly-field weekly-evidence"><span class="gsb-evidence-label"></span>
+        <input type="url" maxlength="2000" placeholder="会话、截图或录屏链接">
+      </label>
+    </div>
   </template>
   <template id="prompt-template">
     <div class="weekly-prompt">

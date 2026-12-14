@@ -4,6 +4,7 @@
 .weekly-intro h2 { font-size: clamp(27px, 4vw, 40px); line-height: 1.2; margin-block: 4px 8px; letter-spacing: -.04em; }
 .weekly-meta { color: var(--accent); font-size: 13px; font-weight: 650; }
 .weekly-intro .weekly-field { min-width: min(250px, 100%); }
+.weekly-workbook { margin-top: 12px; }
 .weekly-columns { display: grid; grid-template-columns: minmax(0, 1fr) 227px; gap: 26px; align-items: start; }
 .weekly-guide { position: sticky; top: 20px; order: 1; max-height: calc(100vh - 40px); overflow: auto; padding: 17px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .weekly-guide h2 { font-size: 16px; }
@@ -18,7 +19,6 @@
 .weekly-optional-header h2 { font-size: 22px; }
 .weekly-optional-header p { color: var(--muted); }
 .weekly-card h3, .task-outcome legend { font-size: 15px; font-weight: 700; }
-.weekly-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 15px; }
 .weekly-field { display: grid; gap: 5px; min-width: 0; font-size: 13px; font-weight: 650; }
 .weekly-evidence { margin-top: 10px; }
 .weekly-field :is(select, input, textarea) { width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid #aeb2aa; border-radius: 6px; background: var(--surface); color: var(--ink); font: 16px/1.4 system-ui, sans-serif; }
@@ -60,5 +60,5 @@
 
 @media (max-width: 540px) {
   .weekly-intro { align-items: stretch; flex-direction: column; gap: 12px; }
-  .weekly-fields, .gsb-products { grid-template-columns: minmax(0, 1fr); }
+  .gsb-products { grid-template-columns: minmax(0, 1fr); }
 }

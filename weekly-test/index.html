@@ -40,6 +40,10 @@
           <p id="edition-meta" class="weekly-meta"></p>
           <h2 id="edition-title"></h2>
           <p id="edition-description"></p>
+          <div id="workbook-download" class="weekly-workbook" hidden>
+            <a class="weekly-button primary" id="workbook-link" download>下载 Excel 测评表</a>
+            <p class="weekly-muted">本地填结果、贴截图、写优化建议，完成后交回 Excel。</p>
+          </div>
         </div>
         <label class="weekly-field" for="edition-select">选择测试期次
           <select id="edition-select"></select>
@@ -67,27 +71,6 @@
                 <p>Good 表示 xopc 更好，Same 表示体验相当，Bad 表示 WorkBuddy 更好。两边都没完成也可能是 Same，逐边结果照实记录。</p>
                 <p>产品缺少功能，记为「未通过」。账号、设备或网络等外部条件使你无法测，选「无法测试」，并说明原因。</p>
               </details>
-              <div class="weekly-fields">
-                <label class="weekly-field">测试端
-                  <select name="environment" required>
-                    <option value="">请选择</option>
-                    <option>Web</option>
-                    <option>macOS</option>
-                    <option>Windows</option>
-                    <option>Linux</option>
-                    <option>Android</option>
-                    <option>iOS</option>
-                    <option>HarmonyOS</option>
-                    <option>其他</option>
-                  </select>
-                </label>
-                <label class="weekly-field"><span id="version-label">实测版本</span>
-                  <input name="version" type="text" maxlength="80" placeholder="例如 v0.0.567，找不到可填未知" required>
-                </label>
-                <label class="weekly-field" id="baseline-field" hidden>WorkBuddy 版本
-                  <input name="baselineVersion" type="text" maxlength="120" placeholder="可附上模型或模式，找不到填未知" disabled>
-                </label>
-              </div>
             </section>
 
             <div id="tasks"></div>
@@ -102,7 +85,7 @@
             <section class="weekly-card" id="receipt" aria-labelledby="receipt-title">
               <h2 id="receipt-title">交结果</h2>
               <p id="gsb-tally" class="weekly-meta" hidden></p>
-              <label class="weekly-field">哪一步最让你困惑？（选填）
+              <label class="weekly-field"><span id="feedback-label">哪一步最让你困惑？（选填）</span>
                 <textarea name="feedback" rows="2" maxlength="500" placeholder="例如：我找不到在哪里看 AI 正在做什么。"></textarea>
               </label>
               <p id="submission-instructions">复制回执发给邀请你测试的人，也可以下载成文件发给对方。</p>

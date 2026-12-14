@@ -10,7 +10,7 @@ const products = { xopc: 'xopc', workbuddy: 'WorkBuddy' };
 const preferences = { good: 'Good · xopc 更好', same: 'Same · 差不多', bad: 'Bad · WorkBuddy 更好', uncompared: '未对比', skipped: '未选做' };
 const byId = id => document.getElementById(id);
 const form = byId('test-form');
-const { environment, version, baselineVersion, feedback } = form.elements;
+const { feedback } = form.elements;
 const receiptPreview = byId('receipt-preview');
 const receiptText = byId('receipt-text');
 const receiptStatus = byId('receipt-status');
@@ -67,15 +67,15 @@ function renderEdition() {
   byId('edition-description').textContent = edition.description;
   if (isGsb) {
     byId('weekly-tagline').textContent = '同一个任务，用 xopc 和 WorkBuddy 各做一次。用实际结果和操作过程判断哪边更好。';
-    byId('setup-instructions').textContent = '尽量用同一台设备和同样的素材。每道题按给出的顺序在两款产品里各开一个新对话，发同样的话。先看结果是否正确，再记下你实际等了多久、追问了什么或在哪一步需要接手。';
+    byId('setup-instructions').textContent = edition.introduction ?? '尽量用同一台设备和同样的素材。每道题按给出的顺序在两款产品里各开一个新对话，发同样的话。先看结果是否正确，再记下你实际等了多久、追问了什么或在哪一步需要接手。';
     byId('gsb-rules').hidden = false;
-    byId('version-label').textContent = 'xopc 版本';
-    version.placeholder = baselineVersion.placeholder;
-    version.maxLength = baselineVersion.maxLength;
-    byId('baseline-field').hidden = false;
-    baselineVersion.disabled = false;
-    baselineVersion.required = true;
     byId('gsb-tally').hidden = false;
+    byId('feedback-label').textContent = '你希望哪个产品的哪一步怎么改？（选填）';
+    feedback.placeholder = '例如：xopc 开始做任务后，我分不清它在等我还是还在运行。希望任务卡能明确显示下一步要不要我操作。';
+  }
+  if (edition.workbook) {
+    byId('workbook-link').setAttribute('href', edition.workbook);
+    byId('workbook-download').hidden = false;
   }
 
   const select = byId('edition-select');
@@ -143,6 +143,13 @@ function renderTask(task, index, saved) {
     link.rel = 'noopener noreferrer';
     link.textContent = '查看活动页';
     setup.append(' ', link);
+  }
+  if (task.sampleFile) {
+    const download = document.createElement('a');
+    download.setAttribute('href', task.sampleFile);
+    download.download = '';
+    download.textContent = '下载本地 CSV 样例';
+    setup.append(' ', download);
   }
   const order = index % 2 ? ['workbuddy', 'xopc'] : ['xopc', 'workbuddy'];
   if (isGsb) {
@@ -323,9 +330,6 @@ function renderReview() {
 }
 
 const draft = loadDraft();
-environment.value = draft.environment ?? '';
-version.value = draft.version ?? '';
-baselineVersion.value = draft.baselineVersion ?? '';
 feedback.value = draft.feedback ?? '';
 renderEdition();
 renderReview();
@@ -336,9 +340,6 @@ byId('optional-section').hidden = optionalCount === 0;
 
 function readResults() {
   return {
-    environment: environment.value,
-    version: version.value.trim(),
-    ...(isGsb ? { baselineVersion: baselineVersion.value.trim() } : {}),
     feedback: feedback.value.trim(),
     answers: Object.fromEntries(taskViews.map(({ task, read }) => [task.id, read()])),
   };
@@ -367,9 +368,7 @@ function updateProgress(results) {
     if (task.optional) optionalDone += 1;
     else requiredDone += 1;
   }
-  version.setCustomValidity(results.version ? '' : '请填写实测版本，找不到可以填「未知」。');
   if (isGsb) {
-    baselineVersion.setCustomValidity(results.baselineVersion ? '' : '请填写 WorkBuddy 版本，找不到可以填「未知」。');
     byId('gsb-tally').textContent = gsbTally(completed);
   }
   byId('progress').max = requiredCount;
@@ -383,14 +382,9 @@ function formatReceipt() {
   const results = readResults();
   const lines = [
     `xopc 每周测试｜${edition.label}｜${edition.title}`,
-    `测试期次 ${edition.id} · 测试端 ${results.environment}`,
+    `测试期次 ${edition.id}`,
   ];
-  if (isGsb) {
-    lines.push(`xopc 版本 ${results.version} · WorkBuddy 版本 ${results.baselineVersion}`);
-    lines.push(gsbTally(Object.values(results.answers)));
-  } else {
-    lines[1] += ` · 实测版本 ${results.version}`;
-  }
+  if (isGsb) lines.push(gsbTally(Object.values(results.answers)));
   for (const [index, task] of edition.tasks.entries()) {
     const answer = results.answers[task.id];
     if (isGsb) {
@@ -410,7 +404,7 @@ function formatReceipt() {
     if (answer.note) lines.push(`说明 ${answer.note}`);
     if (answer.evidence) lines.push(`证据 ${answer.evidence}`);
   }
-  if (results.feedback) lines.push('', `最困惑的一步 ${results.feedback}`);
+  if (results.feedback) lines.push('', `${isGsb ? '优化建议' : '最困惑的一步'} ${results.feedback}`);
   return lines.join('\n');
 }
 

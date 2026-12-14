@@ -1,7 +1,7 @@
 'use strict';
 
-// 最新一期放在数组开头。已发放的期次保留原题目和 ID，验收后补充 review。
-window.weeklyTestEditions = [
+// 已发放的期次保留原题目和 ID，验收后补充 review。
+const earlierWeeklyEditions = [
   {
     id: '2026-w51-v2',
     label: '第 01 期 · V2',
@@ -207,4 +207,64 @@ window.weeklyTestEditions = [
     ],
     review: null,
   },
+];
+
+const firstGsbEdition = earlierWeeklyEditions.find(edition => edition.id === '2026-w51-v2');
+const firstGsbTasks = new Map(firstGsbEdition.tasks.map(task => [task.id, task]));
+
+// 最新一期放在数组开头。
+window.weeklyTestEditions = [
+  {
+    id: '2026-w51-v3',
+    label: '第 01 期 · V3',
+    period: '2026.12.14–12.20',
+    title: '第一次使用 xopc 和 WorkBuddy',
+    description: '从开新对话、追问，到拿到文件。5 道必做和 3 道选做，使用题面数据或本地素材，无需外部 Connector。',
+    introduction: '打开两款产品，先各找一次新对话入口，再按每道题给出的顺序测试。把你找不到的入口、看不懂的提示、需要重复的操作记下来，也可以写一句希望它怎么改。',
+    format: 'gsb',
+    workbook: './downloads/xopc-gsb-2026-w51-v3.xlsx',
+    submissionUrl: '',
+    tasks: [
+      {
+        ...firstGsbTasks.get('meeting-change'),
+        setup: '在两款产品里分别找到新对话入口，发出任务，留意是否容易看出它已经开始处理。比较两条通知能否直接发到群里。',
+      },
+      {
+        id: 'recommend-from-list',
+        capability: '表格筛选',
+        type: '固定回归',
+        title: '从活动清单里找出周三上午可报名的场次',
+        setup: '两边都复制完整题目，清单已写在题目里。',
+        prompt: '朋友周三中午前有空。请根据下面的清单找出周三上午仍有名额的场次，给出活动名、开始时间和剩余名额。写成可以直接转发的消息。\n活动｜星期｜开始时间｜剩余名额\n咖啡入门｜周三｜09:30｜4\n室内园艺｜周三｜10:00｜0\n手账工作坊｜周三｜11:00｜2\n社区读书会｜周三｜14:30｜5\n手机摄影｜周四｜09:30｜3',
+        checks: ['只推荐咖啡入门（09:30，4 个名额）和手账工作坊（11:00，2 个名额）。', '文本简洁，转发时不用自己再补时间或名额。'],
+      },
+      firstGsbTasks.get('revise-volunteer-message'),
+      firstGsbTasks.get('handoff-todos'),
+      firstGsbTasks.get('create-roster'),
+      {
+        id: 'summarize-local-csv',
+        capability: '本地文件读取',
+        type: '本周主题',
+        optional: true,
+        title: '从本地 CSV 找出满员活动和剩余名额',
+        setup: '把样例保存到电脑。在两款产品里分别添加同一个 CSV 文件，再发题目。',
+        sampleFile: './activity-sessions.csv',
+        prompt: '请读取我刚添加的 CSV 文件。列出已经满员的活动，再按星期汇总所有活动的剩余名额。给我一段可以转发给活动负责人的简短说明。',
+        checks: ['满员活动只有室内园艺。', '周三合计 11 个名额，周四合计 3 个名额。'],
+      },
+      firstGsbTasks.get('draft-in-editor'),
+      {
+        id: 'check-supply-budget',
+        capability: '数字核对',
+        type: '本周主题',
+        optional: true,
+        title: '核对物料清单，判断还能不能加一笔采购',
+        setup: '两边都用题面里的测试数据。',
+        prompt: '活动物料预算是 300 元。现在买了 3 包纸，每包 30 元；2 卷胶带，每卷 15 元；4 盒材料，每盒 40 元；运费 15 元。请逐项列金额、合计和预算余额。如果再买 10 元的标签，会超出多少？',
+        checks: ['四项分别是 90、30、160 和 15 元，合计 295 元。', '余额 5 元，再买标签会超出 5 元。'],
+      },
+    ],
+    review: null,
+  },
+  ...earlierWeeklyEditions,
 ];

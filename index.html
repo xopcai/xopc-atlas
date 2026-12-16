@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="按 Agent 查看 xopc 的系统提示词、KV Cache 分界和工具清单。">
+  <meta name="description" content="查看 xopc 内置 Agent 和内部模型调用的系统提示词、KV Cache 分界和工具清单。">
   <title>xopc Atlas · Agent 技术方案</title>
   <link rel="stylesheet" href="./atlas.css">
   <script src="./snapshot.js" defer></script>
+  <script src="./internal-prompts.js" defer></script>
   <script src="./atlas.js" defer></script>
 </head>
 <body>
@@ -19,7 +20,7 @@
       </div>
       <div class="hero">
         <h1>Agent 技术方案</h1>
-        <p>逐个查看内置 Agent 发送给模型的系统提示词、KV Cache 分界和可用工具。</p>
+        <p>查看内置 Agent 的系统提示词、KV Cache 分界和可用工具，以及对话、记忆和任务等内部调用的提示词。</p>
       </div>
     </div>
   </header>
@@ -32,7 +33,7 @@
     <a href="./weekly-test/">每周测试</a>
   </nav>
   <div class="wrap layout">
-    <nav class="sidebar" aria-label="内置 Agent" id="agents"></nav>
+    <nav class="sidebar" aria-label="Agent 与内部提示词" id="agents"></nav>
     <main id="main" tabindex="-1">
       <header class="agent-head" id="agent-head"></header>
       <nav class="views" id="views" aria-label="Agent 技术内容"></nav>

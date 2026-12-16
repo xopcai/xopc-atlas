@@ -1,6 +1,8 @@
 'use strict';
 
 const { agents, samples, revision, date, repository, sources, toolSources } = window.atlasSnapshot;
+const internal = window.atlasInternal;
+const selectedVariants = new Map();
 const byId = id => document.getElementById(id);
 
 const roles = {
@@ -56,7 +58,13 @@ function renderNavigation() {
       href: route(agent, state.view),
       ...(agent === state.agent ? { 'aria-current': 'page' } : {}),
     }, agent.title, el('small', {}, agent.id))));
-  byId('agents').replaceChildren(el('h2', {}, '内置 Agent · ' + agents.length), sidebar);
+  const internalLink = el('a', {
+    class: 'agent-link internal-link', href: route(internal, 'prompt'),
+    ...(state.agent === internal ? { 'aria-current': 'page' } : {}),
+  }, '内部提示词 · ' + internal.blocks.length, el('small', {}, '下一轮建议、实时进度等'));
+  byId('agents').replaceChildren(internalLink, el('h2', {}, '内置 Agent · ' + agents.length), sidebar);
+  byId('views').hidden = state.agent === internal;
+  if (state.agent === internal) return;
   if (sidebar.scrollWidth > sidebar.clientWidth) {
     const selected = sidebar.querySelector('[aria-current]').getBoundingClientRect();
     const rail = sidebar.getBoundingClientRect();
@@ -70,6 +78,15 @@ function renderNavigation() {
 
 function renderAgent() {
   const { agent } = state;
+  byId('cache').hidden = byId('copy').hidden = agent === internal;
+  byId('prompt-search').placeholder = agent === internal ? '例如 下一轮、chat.live_status' : '例如 SOUL.md、语言';
+  if (agent === internal) {
+    byId('variant-control').hidden = true;
+    byId('agent-head').replaceChildren(el('div', {},
+      el('h2', {}, internal.title),
+      el('p', {}, '这些提示词由各功能单独发送给模型。展开可查看调用场景、提示词和源码，复制时只包含所选样本的原文。')));
+    return;
+  }
   byId('agent-head').replaceChildren(
     el('div', {}, el('h2', {}, agent.title), el('p', {}, roles[agent.id] ?? agent.description)),
     sourceLink(agent.source, 'Agent 源码 ↗'),
@@ -106,6 +123,7 @@ function renderCache() {
 }
 
 function promptContent(block, language) {
+  if (block.lang === 'zh-CN') return el('pre', { lang: block.lang }, block.text);
   const original = el('pre', { lang: 'en' }, block.text);
   const translated = el('pre', { lang: 'zh-CN' }, block.zh);
   if (language === 'en') return original;
@@ -115,6 +133,36 @@ function promptContent(block, language) {
     el('figure', {}, el('figcaption', {}, '原文'), original));
 }
 
+function internalContent(block, language, query) {
+  const options = block.variants ?? [block];
+  const current = selectedVariants.get(block.id) ?? options[0];
+  const match = option => matches(query, block.label, block.operation, block.description,
+    block.sources.map(ref => ref.path), option.label, option.text, option.zh);
+  let active = match(current) ? current : options.find(match);
+  if (!active) return null;
+
+  const content = el('div', {}, promptContent(active, language));
+  const controls = el('div', { class: 'controls' });
+  const status = el('div', { class: 'copy-status', role: 'status' });
+  if (block.variants) {
+    const select = el('select', { 'aria-label': block.label + '请求样本' },
+      options.map(option => el('option', {}, option.label)));
+    select.selectedIndex = options.indexOf(active);
+    select.addEventListener('change', () => {
+      active = options[select.selectedIndex];
+      selectedVariants.set(block.id, active);
+      content.replaceChildren(promptContent(active, language));
+      status.replaceChildren();
+    });
+    controls.append(select);
+  }
+  const copy = el('button', { type: 'button' }, '复制原文');
+  copy.addEventListener('click', () => copyPrompt(active.text, status));
+  controls.append(copy);
+  return el('div', { class: 'internal-content' },
+    el('p', {}, block.description), controls, status, content);
+}
+
 function updateExpandLabel() {
   const rows = [...byId('blocks').querySelectorAll('details')];
   byId('expand').disabled = rows.length === 0;
@@ -122,16 +170,19 @@ function updateExpandLabel() {
 }
 
 function renderPrompt({ preserveOpen = false } = {}) {
-  const sample = samples[state.sampleId];
+  const isInternal = state.agent === internal;
+  const sample = isInternal ? internal : samples[state.sampleId];
   const language = byId('language').value;
   const query = byId('prompt-search').value.trim();
   const container = byId('blocks');
   const previous = preserveOpen
     ? new Set([...container.querySelectorAll('details[open]')].map(node => node.id))
     : null;
-  const visible = sample.blocks.map((block, index) => ({ ...block, id: 'block-' + (index + 1) }))
-    .filter(block => matches(query, block.label, block.text, block.zh, block.sources.map(ref => ref.path)));
-  const groups = promptPhases.map(([phase, label]) => {
+  const visible = isInternal
+    ? sample.blocks.map(block => ({ ...block, content: internalContent(block, language, query) })).filter(block => block.content)
+    : sample.blocks.map((block, index) => ({ ...block, id: 'block-' + (index + 1) }))
+      .filter(block => matches(query, block.label, block.text, block.zh, block.sources.map(ref => ref.path)));
+  const groups = (isInternal ? internal.phases : promptPhases).map(([phase, label]) => {
     const blocks = visible.filter(block => block.phase === phase);
     if (!blocks.length) return null;
     const rows = blocks.map(block => {
@@ -139,8 +190,8 @@ function renderPrompt({ preserveOpen = false } = {}) {
       const refs = el('div', { class: 'source-list' }, block.sources.map(ref =>
         sourceLink(ref, ref.path + (ref.line ? ':' + ref.line : '') + ' ↗')));
       return el('details', { id: block.id, class: 'block ' + phase, ...(open ? { open: '' } : {}) },
-        el('summary', {}, block.label),
-        el('div', { class: 'block-body' }, promptContent(block, language), refs));
+        el('summary', {}, block.label, isInternal ? el('code', { class: 'operation' }, block.operation) : []),
+        el('div', { class: 'block-body' }, isInternal ? block.content : promptContent(block, language), refs));
     });
     return el('section', { class: 'block-group' }, el('h3', { class: 'group-title', id: phase }, label), rows);
   }).filter(Boolean);
@@ -152,7 +203,7 @@ function renderPrompt({ preserveOpen = false } = {}) {
   const translationNote = language !== 'en' && visible.some(block => block.untranslated)
     ? ' · 译文保留部分英文' : '';
   byId('prompt-status').textContent = (query ? visible.length + ' / ' : '') + sample.blocks.length
-    + ' 个区块 · 公开运行时样本' + translationNote;
+    + (isInternal ? ' 条内部提示词 · 源码 ' + internal.revision.slice(0, 9) : ' 个区块 · 公开运行时样本' + translationNote);
   updateExpandLabel();
 }
 
@@ -206,18 +257,20 @@ function reveal(target) {
 
 function updateRoute() {
   const [agentId, rawView, target] = location.hash.slice(1).split('/');
-  const agent = agents.find(item => item.id === agentId) ?? agents[0];
-  const view = rawView === 'tools' ? 'tools' : 'prompt';
+  const agent = agentId === internal.id ? internal : agents.find(item => item.id === agentId) ?? agents[0];
+  const view = agent !== internal && rawView === 'tools' ? 'tools' : 'prompt';
   const changedAgent = agent !== state.agent || !state.rendered;
   if (changedAgent) {
     state.agent = agent;
-    state.sampleId = agent.variants[0];
+    state.sampleId = agent.variants?.[0];
     byId('prompt-search').value = '';
     byId('tool-search').value = '';
     renderAgent();
-    renderCache();
+    if (agent !== internal) {
+      renderCache();
+      renderTools();
+    }
     renderPrompt();
-    renderTools();
   }
   if (changedAgent || view !== state.view) {
     const focusNav = document.activeElement?.closest('#agents, #views')?.id;
@@ -226,6 +279,9 @@ function updateRoute() {
     byId('prompt-panel').hidden = view !== 'prompt';
     byId('tools-panel').hidden = view !== 'tools';
     if (focusNav) byId(focusNav).querySelector('[aria-current]')?.focus({ preventScroll: true });
+    if (focusNav === 'agents' && !target && byId('main').getBoundingClientRect().top < 0) {
+      byId('main').scrollIntoView({ block: 'start' });
+    }
   }
   state.rendered = true;
   reveal(target);
@@ -247,18 +303,19 @@ byId('expand').addEventListener('click', () => {
   for (const row of rows) row.open = open;
   updateExpandLabel();
 });
-byId('copy').addEventListener('click', async () => {
-  const text = samples[state.sampleId].blocks.map(block => block.text).join('\n');
+async function copyPrompt(text, status) {
   try {
     await navigator.clipboard.writeText(text);
-    byId('prompt-status').textContent = '已复制完整提示词原文。';
+    status.textContent = '已复制完整提示词原文。';
   } catch {
     const field = el('textarea', { 'aria-label': '完整提示词原文', rows: '8' }, text);
-    const status = byId('prompt-status');
     status.replaceChildren('请复制下面已选中的完整原文。', field);
     field.focus();
     field.select();
   }
+}
+byId('copy').addEventListener('click', () => {
+  copyPrompt(samples[state.sampleId].blocks.map(block => block.text).join('\n'), byId('prompt-status'));
 });
 document.addEventListener('click', event => {
   const link = event.target.closest('a');
